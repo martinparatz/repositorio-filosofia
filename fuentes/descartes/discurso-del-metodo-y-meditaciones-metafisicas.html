@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>René Descartes — Discurso del método y Meditaciones metafísicas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-primary: 2px solid var(--primary);
+
+      /* Shared semantic & focus tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.15rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Masthead & Navigation */
+    .masthead-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-edition {
+      color: var(--on-surface);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-md);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--outline-variant);
+    }
+    .nav-link.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .kicker-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+    .lede {
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    /* Key figures strip (Broadsheet hairline columns, no card fills) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.9rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .fig-note {
+      font-size: 0.95rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+    }
+    .fig-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    /* Section structure */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .section-deck {
+      font-size: 1.1rem;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Editorial multi-column layouts */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 0;
+      align-items: start;
+    }
+    .editorial-split > .col-main {
+      padding-right: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .editorial-split > .col-side {
+      border-left: var(--rule-column);
+      padding-left: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .editorial-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 0;
+      align-items: start;
+    }
+    .editorial-equal > .col-left {
+      padding-right: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .editorial-equal > .col-right {
+      border-left: var(--rule-column);
+      padding-left: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-sm);
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Tables */
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+    }
+    .broadsheet-table td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    .broadsheet-table tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    .num-col {
+      text-align: right !important;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive Panel (rare newsprint object) */
+    .lab-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+    }
+
+    /* Buttons & Controls (square corners, no pills, no shadows) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-step[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Status indicators inside tables/panels (on background or low surface: never teal on filled panel) */
+    .status-note {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-doubt {
+      color: var(--error);
+    }
+    .status-certain {
+      color: var(--primary);
+    }
+    .status-default {
+      color: var(--on-surface-variant);
+    }
+    .status-teal-bg {
+      color: var(--secondary);
+    }
+
+    /* Method diagram SVG container */
+    .diagram-frame {
+      background-color: var(--background);
+      border: var(--rule-column);
+      padding: var(--space-md);
+    }
+    .diagram-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Doubt Meter Bar */
+    .meter-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Wax Comparison Grid */
+    .wax-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding-top: var(--space-sm);
+    }
+
+    /* Chain Stepper */
+    .chain-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .chain-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chain-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .chain-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .chain-btn .chain-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+    .chain-btn .chain-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-ink);
+    }
+    .faq-item {
+      border-bottom: var(--rule-column);
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 52px;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .faq-trigger:hover {
+      color: var(--primary);
+    }
+    .faq-question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.25;
+    }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+    .faq-panel {
+      padding-bottom: var(--space-md);
+      color: var(--on-surface-variant);
+    }
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* Self-Check Quiz */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover {
+      background-color: var(--surface-container-high);
+    }
+    .quiz-option.is-correct {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background-color: var(--surface-container-high);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      border-left: var(--rule-primary);
+      padding-left: var(--space-md);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .footer-heading {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-md);
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .editorial-split,
+      .editorial-equal {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+      }
+      .editorial-split > .col-main,
+      .editorial-equal > .col-left {
+        padding-right: 0;
+      }
+      .editorial-split > .col-side,
+      .editorial-equal > .col-right {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+      .chain-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .chain-steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wax-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .site-footer {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- CABECERA / PÁGINA DE INICIO Y NAVEGACIÓN -->
+    <header class="masthead-wrap" id="inicio">
+      <div class="masthead-line">
+        <span class="masthead-edition">Filosofía Moderna · Archivo Analítico de Fuentes</span>
+        <span>René Descartes · 1596–1650</span>
+      </div>
+
+      <nav class="nav-bar" aria-label="Navegación principal">
+        <a class="nav-link active" href="#inicio" onclick="setActiveNav(this)">Inicio</a>
+        <a class="nav-link" href="#filosofia-moderna" onclick="setActiveNav(this)">Filosofía moderna</a>
+        <a class="nav-link" href="#metodo" onclick="setActiveNav(this)">El método</a>
+        <a class="nav-link" href="#duda-cogito" onclick="setActiveNav(this)">Duda y Cogito</a>
+        <a class="nav-link" href="#dios-libertad" onclick="setActiveNav(this)">Dios y libertad</a>
+        <a class="nav-link" href="#preguntas" onclick="setActiveNav(this)">Preguntas frecuentes</a>
+      </nav>
+
+      <div class="masthead">
+        <span class="kicker-tag">Discurso del método (1637) · Meditaciones metafísicas (1641)</span>
+        <h1>El pórtico de la filosofía moderna: método, duda y libertad de pensar</h1>
+        <p class="lede">
+          <em>Vitam impendere vero.</em> Frente al hundimiento de la escolástica aristotélica, René Descartes propuso empezar desde los cimientos mediante una duda metódica radical hasta encontrar una verdad indudable: el yo pensante.
+        </p>
+      </div>
+    </header>
+
+    <!-- INFORMACIÓN CLAVE EN COLUMNAS -->
+    <section aria-label="Información clave de la obra">
+      <div class="columns">
+        <div>
+          <span class="fig-label">Génesis del método</span>
+          <span class="fig-value">10 nov. 1619</span>
+          <span class="fig-note">Intuición inicial de los fundamentos de una «ciencia admirable» durante sus viajes por Europa.</span>
+          <span class="fig-delta">Punto de partida</span>
+        </div>
+        <div>
+          <span class="fig-label">Normas del método</span>
+          <span class="fig-value">4 reglas</span>
+          <span class="fig-note">Simplicidad matemática frente a los interminables silogismos de las universidades.</span>
+          <span class="fig-delta">Evidencia y análisis</span>
+        </div>
+        <div>
+          <span class="fig-label">Certeza primera</span>
+          <span class="fig-value">Cogito</span>
+          <span class="fig-note">«Pienso, luego soy»: la inmediatez del yo pensante resiste incluso al genio maligno.</span>
+          <span class="fig-delta">Giro al idealismo</span>
+        </div>
+        <div>
+          <span class="fig-label">Principio perenne</span>
+          <span class="fig-value">Razón libre</span>
+          <span class="fig-note">No admitir nada por mera autoridad, opinión ajena ni prejuicio heredado.</span>
+          <span class="fig-delta">Legado filosófico</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN I: INICIO DE LA FILOSOFÍA MODERNA E INFORMACIÓN CLAVE -->
+    <section class="section-block reveal" id="filosofia-moderna">
+      <div class="section-open">
+        <span class="section-label">I. El inicio de la filosofía moderna</span>
+        <h2>La crisis del Renacimiento y la «segunda navegación» del pensamiento</h2>
+        <p class="section-deck">
+          El pensamiento cartesiano no brota de una simple curiosidad escolar, sino del desmoronamiento de las convicciones medievales y la urgencia de hallar un suelo firme.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="col-main">
+          <p>
+            Entre la escolástica y Descartes se alza un acontecimiento cultural decisivo: el <strong>Renacimiento</strong>. Encarnado en artistas, científicos y reformadores como Leonardo da Vinci, Ronsard, Galileo y Lutero, el espíritu renacentista quebrantó las certezas heredadas mediante el descubrimiento de la Tierra, la nueva concepción del sistema solar y la ruptura de la unidad religiosa.
+          </p>
+          <p>
+            Al caer el realismo aristotélico que sostenía aquellas creencias, el hombre quedó «sin filosofía», perdido como un náufrago en el piélago de la incertidumbre. Sin embargo, el ser humano no puede vivir sin una convicción básica donde afirmar los pies. En la <em>Segunda Meditación</em>, Descartes describe esa angustia intelectual como quien cae en aguas profundísimas y busca, a semejanza de Arquímedes, un solo punto de apoyo firme e inmóvil.
+          </p>
+
+          <div class="pull-quote">
+            <blockquote>
+              «Arquímedes, para levantar la tierra y transportarla a otro lugar, pedía solamente un punto de apoyo firme e inmóvil; también tendré yo derecho a concebir grandes esperanzas si tengo la fortuna de hallar sólo una cosa que sea cierta e indudable.»
+            </blockquote>
+            <cite>René Descartes — Meditación Segunda</cite>
+          </div>
+
+          <p>
+            Con Descartes comienza así la «segunda navegación» de la filosofía, inaugurando la actitud conocida como <strong>idealismo</strong>: en lugar de la espontaneidad ingenua del realismo antiguo, el pensamiento se vuelve cauteloso, reflexivo e introvertido. Incluye el mundo en el sujeto, transforma las cosas en ideas o representaciones y exige evitar el error prefiriendo una sola verdad cierta a muchas conjeturas dudosas.
+          </p>
+          <p>
+            Formado por los jesuitas en el colegio de <strong>La Flèche</strong> bajo la tutela del padre Francisco Verón, Descartes cursó tres años de filosofía —lógica de Aristóteles, física, matemáticas y metafísica— y reconoció siempre que aquella enseñanza aguzaba el ingenio. No obstante, al concluir sus estudios en 1612 comprobó su esterilidad científica: la escolástica enseñaba a defender verosímilmente cualquier tesis mediante silogismos, pero no a descubrir la verdad.
+          </p>
+        </div>
+
+        <aside class="col-side" aria-label="Información biográfica y cronología interactiva">
+          <div>
+            <h3>Ficha histórica e intelectual</h3>
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>Dato de la fuente</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Autor</strong></td>
+                  <td>René Descartes (<em>Cartesius</em>), nacido en La Haye (Turena francesa) en familia de magistrados.</td>
+                </tr>
+                <tr>
+                  <td><strong>Obras centrales</strong></td>
+                  <td><em>Reglas para la dirección de la mente</em> (1628), <em>Discurso del método</em> (1637), <em>Meditaciones metafísicas</em> (1641).</td>
+                </tr>
+                <tr>
+                  <td><strong>Edición fuente</strong></td>
+                  <td>Traducción al español de Manuel García Morente.</td>
+                </tr>
+                <tr>
+                  <td><strong>Recepción</strong></td>
+                  <td>Seguidores: Malebranche, Arnauld. Críticos y sistemas posteriores: Hobbes, Spinoza, Leibniz, Pascal y Kant.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lab-panel" aria-label="Cronología interactiva de René Descartes">
+            <div class="lab-header">
+              <div>
+                <div class="lab-kicker">Elemento interactivo · Biografía</div>
+                <div class="lab-title">Hitos de una vida filosófica (1596–1667)</div>
+              </div>
+            </div>
+            <div class="btn-row" role="group" aria-label="Seleccionar año">
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="true" onclick="selectTimeline(0, this)">1596</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="selectTimeline(1, this)">1612</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="selectTimeline(2, this)">1619</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="selectTimeline(3, this)">1637–1641</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="selectTimeline(4, this)">1649–1650</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="selectTimeline(5, this)">1667</button>
+            </div>
+            <div id="timeline-output">
+              <p class="fig-label" id="tl-date">31 de marzo de 1596 · La Haye (Touraine)</p>
+              <h4 id="tl-title" style="margin-bottom: var(--space-xs);">Nacimiento en la nobleza de toga</h4>
+              <p id="tl-desc">Hijo de un consejero del Parlamento de Rennes, creció en una familia con tradicional amor por las letras e ingresó muy niño en el colegio jesuita de La Flèche.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN II: EL MÉTODO CARTESIANO -->
+    <section class="section-block reveal" id="metodo">
+      <div class="section-open">
+        <span class="section-label">II. El método cartesiano</span>
+        <h2>Evidencia, análisis y deducción: reglas fijas para descubrir la verdad</h2>
+        <p class="section-deck">
+          Frente al silogismo aristotélico, incapaz de inventar verdades nuevas porque sus premisas ya presuponen la conclusión, Descartes adopta la claridad del análisis geométrico y del álgebra.
+        </p>
+      </div>
+
+      <div class="editorial-equal">
+        <div class="col-left">
+          <p>
+            Descartes parte de una convicción igualitaria sobre la capacidad humana: la razón o buen sentido es la única cualidad que nos hace hombres y nos distingue de los animales, y está entera en cada uno de nosotros; las diferencias provienen solo de cómo la dirigimos. Por ello buscó un método sencillo —reducido a <strong>cuatro normas</strong> en el <em>Discurso</em>— inspirado en la lógica, el análisis de los geómetras antiguos y el álgebra.
+          </p>
+          <p>
+            El primer pilar del método sustituye el criterio escolástico de verdad (adecuación externa con la cosa) por un criterio interno a la conciencia: la <strong>evidencia</strong>. Una idea es verdadera cuando es evidente, y la evidencia exige dos notas inseparables: <strong>claridad</strong> y <strong>distinción</strong>.
+          </p>
+          <p>
+            Para alcanzar lo evidente, el análisis divide todo problema complejo en partes menores hasta tropezar con elementos indivisibles que se conocen de golpe por <em>intuición</em> o «inspección del espíritu», llamados <strong>naturalezas simples</strong> (<em>naturae simplices</em>) en las <em>Regulae</em>. Después, la deducción recompone la cadena de intuiciones paso a paso, tal como un niño que suma conforme a las reglas de la aritmética puede estar seguro de haber hallado todo cuanto el ingenio humano puede conocer sobre esa suma.
+          </p>
+
+          <table class="broadsheet-table" aria-label="Comparación entre lógica escolástica y método cartesiano">
+            <thead>
+              <tr>
+                <th>Rasgo</th>
+                <th>Silogismo escolástico</th>
+                <th>Método cartesiano</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Finalidad</strong></td>
+                <td>Exponer y defender tesis ya sabidas</td>
+                <td>Descubrir e inventar verdades nuevas</td>
+              </tr>
+              <tr>
+                <td><strong>Criterio</strong></td>
+                <td>Autoridad y adecuación externa</td>
+                <td>Evidencia interior (clara y distinta)</td>
+              </tr>
+              <tr>
+                <td><strong>Modelo</strong></td>
+                <td>Disputas formales sobre <em>quæstiones</em></td>
+                <td>Análisis geométrico y orden aritmético</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="col-right">
+          <div class="lab-panel" aria-label="Explorador interactivo de las cuatro reglas del método">
+            <div class="lab-header">
+              <div>
+                <div class="lab-kicker">Elemento interactivo · Arquitectura del método</div>
+                <div class="lab-title">Recorrido por las cuatro operaciones metódicas</div>
+              </div>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Etapas del método">
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="true" onclick="selectMethodStep(0, this)">1. Evidencia</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="selectMethodStep(1, this)">2. Análisis</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="selectMethodStep(2, this)">3. Deducción</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="selectMethodStep(3, this)">4. Enumeración</button>
+            </div>
+
+            <div class="diagram-frame">
+              <svg viewBox="0 0 540 120" role="img" aria-label="Esquema del método cartesiano desde la dificultad compleja hasta la reconstrucción deductiva">
+                <rect x="8" y="24" width="110" height="72" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <text x="63" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">PROBLEMA</text>
+                <text x="63" y="72" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Complejo y confuso</text>
+
+                <line x1="118" y1="60" x2="146" y2="60" stroke="var(--outline)" stroke-width="1.5"></line>
+                <polygon points="146,55 156,60 146,65" fill="var(--outline)"></polygon>
+
+                <rect id="svg-box-1" x="156" y="24" width="112" height="72" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <text id="svg-t1" x="212" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">ANÁLISIS</text>
+                <text x="212" y="72" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">División en partes</text>
+
+                <line x1="268" y1="60" x2="296" y2="60" stroke="var(--outline)" stroke-width="1.5"></line>
+                <polygon points="296,55 306,60 296,65" fill="var(--outline)"></polygon>
+
+                <rect id="svg-box-2" x="306" y="24" width="112" height="72" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></rect>
+                <text id="svg-t2" x="362" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">INTUICIÓN</text>
+                <text x="362" y="72" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-primary-container)">Naturae simplices</text>
+
+                <line x1="418" y1="60" x2="446" y2="60" stroke="var(--outline)" stroke-width="1.5"></line>
+                <polygon points="446,55 456,60 446,65" fill="var(--outline)"></polygon>
+
+                <rect id="svg-box-3" x="456" y="24" width="76" height="72" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <text id="svg-t3" x="494" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">ORDEN</text>
+                <text x="494" y="72" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Deducción</text>
+              </svg>
+            </div>
+
+            <div id="method-detail">
+              <p class="fig-label" id="method-kicker">Regla primera · Criterio de verdad</p>
+              <h4 id="method-title" style="margin-bottom: var(--space-xs);">La evidencia: claridad y distinción</h4>
+              <p id="method-text">Solo es verdadero lo evidente. Una idea es <strong>clara</strong> cuando está separada y conocida aparte de las demás ideas; es <strong>distinta</strong> cuando sus partes internas están separadas entre sí y conocidas con claridad interior.</p>
+              <p id="method-source" style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: 0;">Aplicación: no aceptar jamás cosa alguna como verdadera que no se presente tan clara y distintamente al espíritu que excluya toda ocasión de duda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN III: DUDA METÓDICA, HIPERBÓLICA Y COGITO -->
+    <section class="section-block reveal" id="duda-cogito">
+      <div class="section-open">
+        <span class="section-label">III. Duda metódica, duda hiperbólica y certeza del cogito</span>
+        <h2>Derribar los cimientos para hallar una verdad invulnerable al engaño</h2>
+        <p class="section-deck">
+          La duda cartesiana no es un escepticismo pasivo, sino un método de investigación positiva: poner a prueba todo saber hasta descubrir aquello que ni siquiera un genio maligno puede falsear.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="col-main">
+          <p>
+            En la <em>Meditación Primera</em>, Descartes emprende la tarea de deshacerse de todas las opiniones antiguas recibidas desde la niñez. Para no examinarlas una por una —labor infinita—, dirige sus ataques directamente contra los <strong>principios o cimientos</strong> sobre los que descansaban, resolviendo negar crédito a todo lo dudoso con el mismo rigor que a lo manifiestamente falso.
+          </p>
+          <p>
+            Tras rechazar las opiniones heredadas y poner en suspenso las percepciones sensibles (como la tierra, el cielo o los astros, que podrían confundirse con sueños), quedan aún en pie las verdades simples de la aritmética y la geometría, como que dos y tres juntos hacen cinco. Es aquí donde Descartes introduce la célebre <strong>hipótesis dialéctica del genio o espíritu maligno</strong>: ¿y si un ser omnipotente y astuto empleara toda su industria en engañarme incluso acerca de lo que me parece más patente?
+          </p>
+          <p>
+            Lejos de ser un mero juego, esta duda hiperbólica plantea dos cuestiones decisivas: primero, expresa el punto de vista idealista al mostrar que el objeto pensado es <em>mediato</em> y su existencia necesita garantía; segundo, simboliza la gran pregunta lógica sobre si el universo es cognoscible y racional. Pero en medio de este naufragio surge el límite absoluto de la duda: aunque me engañe quien pueda, no logrará jamás que yo no sea nada mientras estoy pensando que soy algo.
+          </p>
+
+          <div class="pull-quote">
+            <blockquote>
+              «Soy una cosa que piensa, es decir, que duda, afirma, niega, conoce pocas cosas, ignora otras muchas, ama, odia, quiere, no quiere, y también imagina y siente.»
+            </blockquote>
+            <cite>René Descartes — Meditación Tercera</cite>
+          </div>
+
+          <!-- Experimento interactivo de la cera -->
+          <div class="lab-panel" aria-label="Experimento del pedazo de cera de la Meditación Segunda">
+            <div class="lab-header">
+              <div>
+                <div class="lab-kicker">Elemento interactivo · Meditación Segunda</div>
+                <div class="lab-title">El experimento del pedazo de cera: ¿sentidos o entendimiento?</div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-step" aria-pressed="true" onclick="setWaxState('solid', this)">Cera sólida</button>
+                <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="setWaxState('melted', this)">Al fuego (derretida)</button>
+              </div>
+            </div>
+            <div class="wax-grid">
+              <div class="diagram-frame" style="padding: var(--space-sm);">
+                <svg id="wax-svg" viewBox="0 0 120 100" role="img" aria-label="Representación esquemática de un pedazo de cera">
+                  <polygon id="wax-shape" points="28,26 92,26 98,74 22,74" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2"></polygon>
+                  <line x1="20" y1="86" x2="100" y2="86" stroke="var(--outline)" stroke-width="1.5"></line>
+                </svg>
+              </div>
+              <div>
+                <p class="fig-label" id="wax-state-label">Estado inicial · Percepción sensible</p>
+                <p id="wax-state-text" style="margin-bottom: var(--space-xs);">
+                  Vemos su figura definida, la tocamos y creemos conocerla por los sentidos externos o por la facultad imaginativa.
+                </p>
+                <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: 0;">
+                  <strong>Conclusión de Descartes:</strong> La cera sigue siendo el mismo cuerpo, aunque cambie infinitamente de extensión y figura. Como la imaginación no puede recorrer infinitos cambios, su percepción no es visión ni tacto, sino una <em>inspección del espíritu</em> clara y distinta.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulador de la Duda Metódica -->
+        <aside class="col-side" aria-label="Simulador progresivo de la duda metódica">
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <div class="lab-kicker">Elemento interactivo · Filtro epistémico</div>
+                <div class="lab-title">Simulador de la duda metódica</div>
+              </div>
+            </div>
+
+            <p style="font-size: 0.96rem; margin-bottom: 0;">
+              Aplica progresivamente los niveles de la duda cartesiana para observar qué creencias caen y cuál funda el <em>cogito, ergo sum</em>.
+            </p>
+
+            <div class="btn-row" role="group" aria-label="Niveles de duda">
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="true" onclick="setDoubtLevel(0, this)">0. Ingenuo</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="setDoubtLevel(1, this)">1. Autoridad</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="setDoubtLevel(2, this)">2. Sentidos</button>
+              <button type="button" class="btn btn-secondary btn-step" aria-pressed="false" onclick="setDoubtLevel(3, this)">3. Genio maligno</button>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                <span class="fig-label">Alcance de la duda metódica</span>
+                <span class="fig-label" id="doubt-percent">0% suspendido</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" id="doubt-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <p id="doubt-summary" style="font-size: 0.96rem; margin-bottom: 0;">
+              <strong>Actitud natural:</strong> Se admiten sin examen las opiniones de la niñez, la autoridad escolástica y el testimonio directo de los sentidos.
+            </p>
+
+            <table class="broadsheet-table" aria-label="Estado de las proposiciones ante la duda">
+              <thead>
+                <tr>
+                  <th>Creencia sometida a examen</th>
+                  <th class="num-col">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="doubt-table-body">
+                <tr>
+                  <td>Opiniones heredadas y escolástica</td>
+                  <td class="num-col"><span class="status-note status-default">Aceptada</span></td>
+                </tr>
+                <tr>
+                  <td>Existencia de cuerpos (tierra, astros)</td>
+                  <td class="num-col"><span class="status-note status-default">Aceptada</span></td>
+                </tr>
+                <tr>
+                  <td>Imágenes del sueño frente a la vigilia</td>
+                  <td class="num-col"><span class="status-note status-default">Aceptada</span></td>
+                </tr>
+                <tr>
+                  <td>Aritmética y geometría (2 + 3 = 5)</td>
+                  <td class="num-col"><span class="status-note status-default">Aceptada</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Pienso, luego soy (<em>Cogito</em>)</strong></td>
+                  <td class="num-col"><span class="status-note status-certain">Inmediata</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN IV: VERACIDAD DIVINA Y LIBERTAD DE PENSAMIENTO -->
+    <section class="section-block reveal" id="dios-libertad">
+      <div class="section-open">
+        <span class="section-label">IV. Veracidad divina, tránsito al mundo y libertad de pensamiento</span>
+        <h2>De la certeza solitaria del yo a la garantía de lo real y la emancipación racional</h2>
+        <p class="section-deck">
+          El cogito asegura la existencia del sujeto pensante, pero para garantizar que nuestras ideas claras y distintas corresponden a objetos reales es necesaria la prueba de un Dios veraz.
+        </p>
+      </div>
+
+      <div class="editorial-equal">
+        <div class="col-left">
+          <p>
+            Aunque toda idea clara y distinta me persuade de que yo existo mientras la pienso, su sola evidencia interior no demuestra aún que exista su objeto fuera de mí. Para superar el encierro en el yo y destruir la hipótesis del genio maligno, Descartes acomete la demostración de la existencia de Dios en tres pruebas: dos en la <em>Meditación Tercera</em> y el célebre <strong>argumento ontológico</strong> en la <em>Meditación Quinta</em>.
+          </p>
+          <p>
+            En la <em>Meditación Tercera</em> distingue entre la realidad <em>formal</em> (o actual) de una idea como modo de pensar y su realidad <em>objetiva</em>, es decir, lo representado en ella. Como nada procede de la nada, la causa de la idea de un ser sumamente perfecto e infinito no puede hallarse en mi espíritu finito e imperfecto —que solo descubre sus propios defectos al compararse con lo infinito—, sino en Dios mismo.
+          </p>
+          <p>
+            En la <em>Meditación Quinta</em> añade que la existencia actual y eterna pertenece a la esencia de Dios con la misma necesidad con que a un triángulo rectilíneo pertenece que sus tres ángulos sumen dos rectos, o a la idea de montaña la de valle. Siendo sumamente perfecto, Dios no puede ser engañador: su <strong>veracidad</strong> garantiza la racionalidad de la ciencia, el tránsito de las ideas a los cuerpos y la <strong>distinción real entre el alma pensante y el cuerpo</strong>.
+          </p>
+          <p>
+            Por encima de los sistemas históricos, el legado vivo de Descartes es la <strong>libertad de pensar</strong>: rechazar cualquier tutela dogmática para no aceptar nada sino aquello de cuya verdad nos convenza la propia razón. Consciente de la censura sufrida por Galileo al defender el copernicanismo, Descartes procuró disimular parcialmente la novedad de sus tesis y distinguió prudentemente la reforma especulativa del saber frente al orden político y social; pero dejó abierta para siempre la exigencia de libre examen.
+          </p>
+        </div>
+
+        <div class="col-right">
+          <div class="lab-panel" aria-label="Cadena deductiva de la metafísica cartesiana">
+            <div class="lab-header">
+              <div>
+                <div class="lab-kicker">Elemento interactivo · Arquitectura metafísica</div>
+                <div class="lab-title">Cuatro eslabones del yo al mundo real</div>
+              </div>
+            </div>
+
+            <div class="chain-steps" role="group" aria-label="Eslabones metafísicos">
+              <button type="button" class="chain-btn" aria-pressed="true" onclick="selectChain(0, this)">
+                <span class="chain-num">Eslabón 1</span>
+                <span class="chain-name">El Cogito</span>
+              </button>
+              <button type="button" class="chain-btn" aria-pressed="false" onclick="selectChain(1, this)">
+                <span class="chain-num">Eslabón 2</span>
+                <span class="chain-name">Idea de Infinito</span>
+              </button>
+              <button type="button" class="chain-btn" aria-pressed="false" onclick="selectChain(2, this)">
+                <span class="chain-num">Eslabón 3</span>
+                <span class="chain-name">Dios Veraz</span>
+              </button>
+              <button type="button" class="chain-btn" aria-pressed="false" onclick="selectChain(3, this)">
+                <span class="chain-num">Eslabón 4</span>
+                <span class="chain-name">Mundo y Libertad</span>
+              </button>
+            </div>
+
+            <div id="chain-output" style="border-top: var(--rule-column); padding-top: var(--space-md);">
+              <p class="fig-label" id="chain-kicker">Meditación Segunda y Tercera · Base del idealismo</p>
+              <h4 id="chain-title" style="margin-bottom: var(--space-xs);">Inmediatez del pensamiento frente a mediatez del objeto</h4>
+              <p id="chain-desc">
+                Puedo dudar de que exista lo que pienso, pero no puedo dudar de que lo pienso. El yo pensante es la primera realidad cierta, aunque todavía queda por resolver cómo transitar desde mis ideas hasta las cosas exteriores.
+              </p>
+              <p id="chain-note" style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: 0;">
+                <strong>Clave textual:</strong> Toda idea posee una realidad objetiva que exige una causa proporcionada.
+              </p>
+            </div>
+          </div>
+
+          <div class="pull-quote">
+            <blockquote>
+              «No me precio tampoco de ser el primer inventor de mis opiniones, sino solamente de no haberlas admitido ni porque las dijeran otros ni porque no las dijeran, sino sólo porque la razón me convenció de su verdad.»
+            </blockquote>
+            <cite>René Descartes — Discurso del método</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN V: PREGUNTAS FRECUENTES Y AUTOEVALUACIÓN -->
+    <section class="section-block reveal" id="preguntas">
+      <div class="section-open">
+        <span class="section-label">V. Preguntas frecuentes y verificación</span>
+        <h2>Dudas habituales sobre el pensamiento cartesiano</h2>
+        <p class="section-deck">
+          Respuestas directas fundadas en el texto del Discurso del método, las Meditaciones metafísicas y su estudio preliminar.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="col-main">
+          <div class="faq-list" role="region" aria-label="Preguntas frecuentes">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-1" onclick="toggleFaq(this)">
+                <span class="faq-question">¿Es la duda cartesiana un escepticismo definitivo?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-panel" id="faq-1">
+                <p>No. La duda metódica no busca instalar al espíritu en la negación perpetua, sino actuar como un filtro positivo y cauteloso: aquella afirmación que logre salir victoriosa de la duda llevada a sus mayores extremos será el fundamento sólido para reconstruir el saber.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2" onclick="toggleFaq(this)">
+                <span class="faq-question">¿Por qué critica Descartes el silogismo de Aristóteles?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-panel" id="faq-2" hidden>
+                <p>Porque el silogismo carece de capacidad de invención: para no ser falsas, sus premisas deben contener ya de antemano la conclusión. Por eso sirve más para exponer o defender verdades conocidas que para descubrir verdades nuevas, objetivo que sí cumple el análisis matemático.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3" onclick="toggleFaq(this)">
+                <span class="faq-question">¿En qué se distinguen una idea «clara» y una idea «distinta»?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-panel" id="faq-3" hidden>
+                <p>Una idea es <em>clara</em> cuando está separada y conocida separadamente de todas las demás ideas; es <em>distinta</em> cuando sus propios componentes o partes se hallan separados unos de otros y son conocidos con claridad interior.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4" onclick="toggleFaq(this)">
+                <span class="faq-question">¿Qué papel cumple la hipótesis del genio maligno?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-panel" id="faq-4" hidden>
+                <p>Es un movimiento dialéctico riguroso con doble sentido: subraya que el objeto pensado no garantiza por sí solo su existencia fuera de la mente, y plantea la cuestión crítica de si la ciencia es posible o si el universo podría ser irracional e incognoscible.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5" onclick="toggleFaq(this)">
+                <span class="faq-question">¿Por qué demuestra Descartes a Dios después de hallar el cogito?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-panel" id="faq-5" hidden>
+                <p>Porque el cogito prueba la existencia del yo, pero no la existencia de los objetos representados por nuestras ideas claras y distintas ni elimina por sí solo la duda metafísica sobre un posible engaño radical. Solo sabiendo que Dios existe y es veraz queda garantizada la correspondencia entre nuestras ideas claras y la realidad externa.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-6" onclick="toggleFaq(this)">
+                <span class="faq-question">¿Buscaba Descartes una subversión política o social?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-panel" id="faq-6" hidden>
+                <p>Aunque el racionalismo y el libre examen carecen de límites teóricos en su aplicación, Descartes jura expresamente no querer realizar en el orden político y social la misma subversión radical que emprende en el terreno especulativo de la filosofía, y actúa con cautela tras conocer la condena de Galileo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="col-side" aria-label="Comprobación rápida de lectura">
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <div class="lab-kicker">Elemento interactivo · Autoevaluación</div>
+                <div class="lab-title">Comprueba los conceptos clave</div>
+              </div>
+              <span class="fig-label" id="quiz-progress">Pregunta 1 de 4</span>
+            </div>
+
+            <p id="quiz-question" style="font-family: var(--font-headline); font-weight: 700; font-size: 1.08rem; margin-bottom: 0;">
+              ¿Con qué facultad percibimos verdaderamente lo que permanece en el pedazo de cera al derretirse?
+            </p>
+
+            <div class="quiz-options" id="quiz-options">
+              <button type="button" class="quiz-option" onclick="answerQuiz(0, this)">Con la vista y el tacto perfeccionados</button>
+              <button type="button" class="quiz-option" onclick="answerQuiz(1, this)">Con la imaginación, recorriendo sus figuras</button>
+              <button type="button" class="quiz-option" onclick="answerQuiz(2, this)">Solo con el entendimiento o inspección del espíritu</button>
+            </div>
+
+            <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+
+            <div class="btn-row" style="justify-content: space-between; align-items: center;">
+              <span class="fig-label" id="quiz-score">Aciertos: 0 / 4</span>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()">Siguiente pregunta</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA / FUENTE -->
+    <footer class="site-footer">
+      <div>
+        <div class="footer-heading">Fuente documental única</div>
+        <p style="margin-bottom: 0;">
+          Todos los conceptos históricos, argumentos filosóficos y citas proceden exclusivamente de <em>Discurso del método / Meditaciones metafísicas</em> de René Descartes (1637 y 1641), en la traducción de Manuel García Morente, incluyendo su prólogo crítico, notas biográficas y comentario sistemático.
+        </p>
+      </div>
+      <div>
+        <div class="footer-heading">Estructura del sitio</div>
+        <p style="margin-bottom: 0;">
+          Inicio y datos clave · I. Filosofía moderna y Renacimiento · II. Método de las cuatro reglas · III. Duda metódica y Cogito · IV. Veracidad divina y libertad de pensamiento · V. Preguntas frecuentes y verificación.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const TIMELINE_DATA = [
+      {
+        date: `31 de marzo de 1596 · La Haye (Touraine)`,
+        title: `Nacimiento en la nobleza de toga`,
+        desc: `Hijo de un consejero del Parlamento de Rennes, creció en una familia con tradicional amor por las letras e ingresó muy niño en el colegio jesuita de La Flèche.`
+      },
+      {
+        date: `1612 · Fin de los estudios en La Flèche`,
+        title: `Propósito de buscar la verdad en sí mismo`,
+        desc: `Tras cursar tres años de filosofía escolástica con el padre Francisco Verón, concluye que la lógica tradicional aguza el ingenio pero no descubre verdades científicas, y decide buscar en su propio entendimiento.`
+      },
+      {
+        date: `10 de noviembre de 1619 · Años de peregrinación`,
+        title: `Descubrimiento del nuevo método`,
+        desc: `En medio de sus viajes por Europa (Alemania, Holanda, Países Bajos y Dinamarca, bajo Mauricio de Nassau y el duque de Baviera), comprende con entusiasmo los fundamentos de una ciencia admirable.`
+      },
+      {
+        date: `1637 y 1641 · Plenitud filosófica`,
+        title: `Discurso del método y Meditaciones metafísicas`,
+        desc: `Publica las cuatro normas del método y las seis meditaciones sobre la filosofía primera, demostrando la existencia de Dios y la distinción real entre el alma humana y el cuerpo.`
+      },
+      {
+        date: `1649–1650 · Estocolmo, Suecia`,
+        title: `Honores en la corte y fallecimiento`,
+        desc: `Recibido en Estocolmo en 1649 para disertar ante la corte sobre física, matemáticas y filosofía, muere el 11 de febrero de 1650 a los cincuenta y tres años por el rigor del clima.`
+      },
+      {
+        date: `1667 · París y prohibición`,
+        title: `Traslado a Sainte-Geneviève-du-Mont e Índice`,
+        desc: `Sus restos vuelven a París, pero se prohíbe el elogio fúnebre del padre Lallemand y sus libros entran en el Índice (donec corrigantur) bajo presión de los jesuitas y la Sorbona.`
+      }
+    ];
+
+    const METHOD_STEPS = [
+      {
+        kicker: `Regla primera · Criterio de verdad`,
+        title: `La evidencia: claridad y distinción`,
+        text: `Solo es verdadero lo evidente. Una idea es <strong>clara</strong> cuando está separada y conocida aparte de las demás ideas; es <strong>distinta</strong> cuando sus partes internas están separadas entre sí y conocidas con claridad interior.`,
+        source: `Aplicación: no aceptar jamás cosa alguna como verdadera que no se presente tan clara y distintamente al espíritu que excluya toda ocasión de duda.`,
+        highlight: 2
+      },
+      {
+        kicker: `Regla segunda · El análisis`,
+        title: `División en naturalezas simples`,
+        text: `Considerar el problema como ya resuelto —al modo de Euclides y el álgebra— y dividir cada dificultad en tantas partes como sea posible hasta llegar a elementos indivisibles que se aprehenden por intuición inmediata.`,
+        source: `Aplicación: detener el fraccionamiento únicamente al encontrar naturalezas simples de cuya verdad no quepa duda alguna.`,
+        highlight: 1
+      },
+      {
+        kicker: `Regla tercera · La deducción`,
+        title: `Concatenación ordenada de intuiciones`,
+        text: `Conducir por orden los pensamientos, ascendiendo poco a poco desde los objetos más simples y fáciles de conocer hasta el conocimiento de los más compuestos.`,
+        source: `Aplicación: la deducción cartesiana es una sucesión continua de intuiciones infalibles sobre las relaciones entre ideas claras.`,
+        highlight: 3
+      },
+      {
+        kicker: `Regla cuarta · La enumeración`,
+        title: `Recuento completo sin omisiones`,
+        text: `Hacer en todo enumeraciones tan completas y revisiones tan generales que pueda estarse seguro de no haber omitido nada en el tránsito de lo simple a lo complejo.`,
+        source: `Aplicación: igual que un niño que hace una suma siguiendo las reglas aritméticas, el método asegura certeza total al revisar cada paso.`,
+        highlight: 3
+      }
+    ];
+
+    const DOUBT_LEVELS = [
+      {
+        percent: 0,
+        summary: `<strong>Actitud natural:</strong> Se admiten sin examen las opiniones de la niñez, la autoridad escolástica y el testimonio directo de los sentidos.`,
+        states: [
+          { label: `Aceptada`, cls: `status-default` },
+          { label: `Aceptada`, cls: `status-default` },
+          { label: `Aceptada`, cls: `status-default` },
+          { label: `Aceptada`, cls: `status-default` },
+          { label: `Inmediata`, cls: `status-certain` }
+        ]
+      },
+      {
+        percent: 25,
+        summary: `<strong>Nivel 1 (Crítica a la autoridad):</strong> Se rechaza todo juicio admitido por costumbre, opinión ajena o autoridad escolástica sin examen propio de la razón.`,
+        states: [
+          { label: `Suspendida`, cls: `status-doubt` },
+          { label: `Aceptada`, cls: `status-default` },
+          { label: `Aceptada`, cls: `status-default` },
+          { label: `Aceptada`, cls: `status-default` },
+          { label: `Inmediata`, cls: `status-certain` }
+        ]
+      },
+      {
+        percent: 60,
+        summary: `<strong>Nivel 2 (Sentidos y sueño):</strong> No hay señal infalible que distinga la vigilia del sueño; caen la tierra, el cielo, los astros y las cualidades sensibles de los cuerpos.`,
+        states: [
+          { label: `Suspendida`, cls: `status-doubt` },
+          { label: `Suspendida`, cls: `status-doubt` },
+          { label: `Suspendida`, cls: `status-doubt` },
+          { label: `Aún en pie`, cls: `status-default` },
+          { label: `Inmediata`, cls: `status-certain` }
+        ]
+      },
+      {
+        percent: 85,
+        summary: `<strong>Nivel 3 (Duda hiperbólica · Genio maligno):</strong> Si un genio astuto me engañase aun en lo más patente, caerían incluso las verdades matemáticas; solo resiste el <em>Cogito</em>.`,
+        states: [
+          { label: `Falsa (provisional)`, cls: `status-doubt` },
+          { label: `Falsa (provisional)`, cls: `status-doubt` },
+          { label: `Falsa (provisional)`, cls: `status-doubt` },
+          { label: `Suspendida`, cls: `status-doubt` },
+          { label: `Verdad indudable`, cls: `status-certain` }
+        ]
+      }
+    ];
+
+    const CHAIN_DATA = [
+      {
+        kicker: `Meditación Segunda y Tercera · Base del idealismo`,
+        title: `Inmediatez del pensamiento frente a mediatez del objeto`,
+        desc: `Puedo dudar de que exista lo que pienso, pero no puedo dudar de que lo pienso. El yo pensante es la primera realidad cierta, aunque todavía queda por resolver cómo transitar desde mis ideas hasta las cosas exteriores.`,
+        note: `<strong>Clave textual:</strong> Toda idea posee una realidad objetiva que exige una causa proporcionada.`
+      },
+      {
+        kicker: `Meditación Tercera · Realidad objetiva`,
+        title: `La idea de lo infinito antecede a la de lo finito`,
+        desc: `Al responder a la segunda objeción, Descartes distingue entre la idea tomada materialmente (operación del espíritu) y objetivamente (la cosa representada). Yo, ser finito que duda e ignora, no puedo producir por mí mismo la idea de un ser sumamente perfecto e infinito.`,
+        note: `<strong>Clave textual:</strong> La noción de lo perfecto es anterior en mí a la de mis propios defectos.`
+      },
+      {
+        kicker: `Meditación Quinta · Argumento ontológico`,
+        title: `La existencia pertenece a la esencia de Dios`,
+        desc: `Así como no se concibe un triángulo rectilíneo sin que sus tres ángulos sumen dos rectos ni una montaña sin valle, tampoco es posible concebir a Dios —ser sumamente perfecto— privado de existencia actual y eterna. Es la única idea cuya esencia garantiza la existencia de su objeto.`,
+        note: `<strong>Clave textual:</strong> Un Dios sumamente perfecto no puede ser engañador, pues el engaño denota imperfección.`
+      },
+      {
+        kicker: `Meditación Sexta y legado · Racionalidad y libertad`,
+        title: `Garantía de la ciencia, distinción alma-cuerpo y libre examen`,
+        desc: `Destruido el genio maligno por la veracidad divina, queda asegurada la cognoscibilidad de lo real, la existencia de los cuerpos y la distinción real entre el alma pensante y el cuerpo. El espíritu humano queda libre de todo yugo dogmático para juzgar únicamente según su razón.`,
+        note: `<strong>Clave textual:</strong> El principal mérito cartesiano es enseñar a sacudirse el yugo de la autoridad y los prejuicios.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        question: `¿Con qué facultad percibimos verdaderamente lo que permanece en el pedazo de cera al derretirse?`,
+        options: [
+          `Con la vista y el tacto perfeccionados`,
+          `Con la imaginación, recorriendo sus figuras`,
+          `Solo con el entendimiento o inspección del espíritu`
+        ],
+        correct: 2,
+        explanation: `Correcto. Ni los sentidos ni la imaginación pueden abarcar la infinidad de cambios de extensión de la cera; solo el entendimiento la concibe claramente.`
+      },
+      {
+        question: `¿Qué defecto grave atribuye Descartes al silogismo aristotélico en el origen del método?`,
+        options: [
+          `Su incapacidad de invención, pues sus premisas ya contienen la conclusión`,
+          `Que no se enseñaba en los colegios jesuitas de Francia`,
+          `Que rechazaba el uso de ideas claras y distintas`
+        ],
+        correct: 0,
+        explanation: `Exacto. Según el texto, el silogismo sirve para exponer o defender tesis ya sabidas, no para descubrir verdades nuevas.`
+      },
+      {
+        question: `En la Meditación Quinta, ¿a qué compara Descartes la imposibilidad de separar la existencia de la esencia de Dios?`,
+        options: [
+          `A la distinción entre el sueño y la vigilia`,
+          `A concebir una montaña sin valle o un triángulo sin tres ángulos`,
+          `A la suma aritmética realizada por un niño`
+        ],
+        correct: 1,
+        explanation: `Correcto. Es el argumento ontológico: la existencia pertenece a la naturaleza del ser sumamente perfecto tanto como el valle a la montaña.`
+      },
+      {
+        question: `¿Cuál es la actitud filosófica que inaugura Descartes al incluir el mundo en el sujeto y exigir certeza interior?`,
+        options: [
+          `El escepticismo absoluto y definitivo`,
+          `El realismo ingenuo aristotélico`,
+          `El idealismo filosófico moderno`
+        ],
+        correct: 2,
+        explanation: `Exacto. La filosofía moderna debuta con Descartes en idealismo: transforma las cosas en ideas cuyo criterio de verdad es interior al pensamiento.`
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function setActiveNav(el) {
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(function (link) {
+        link.classList.remove('active');
+      });
+      if (el) el.classList.add('active');
+    }
+
+    function selectTimeline(index, btn) {
+      const item = TIMELINE_DATA[index];
+      if (!item) return;
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('.btn-step').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+
+      const d = document.getElementById('tl-date');
+      const t = document.getElementById('tl-title');
+      const p = document.getElementById('tl-desc');
+      if (d) d.textContent = item.date;
+      if (t) t.textContent = item.title;
+      if (p) p.textContent = item.desc;
+    }
+
+    function selectMethodStep(index, btn) {
+      const step = METHOD_STEPS[index];
+      if (!step) return;
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('.btn-step').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+
+      const k = document.getElementById('method-kicker');
+      const t = document.getElementById('method-title');
+      const txt = document.getElementById('method-text');
+      const src = document.getElementById('method-source');
+      if (k) k.textContent = step.kicker;
+      if (t) t.textContent = step.title;
+      if (txt) txt.innerHTML = step.text;
+      if (src) src.textContent = step.source;
+
+      for (let i = 1; i <= 3; i++) {
+        const box = document.getElementById('svg-box-' + i);
+        const label = document.getElementById('svg-t' + i);
+        if (!box || !label) continue;
+        if (i === step.highlight) {
+          box.setAttribute('fill', 'var(--primary-container)');
+          box.setAttribute('stroke', 'var(--primary)');
+          box.setAttribute('stroke-width', '2');
+          label.setAttribute('fill', 'var(--primary)');
+        } else {
+          box.setAttribute('fill', 'var(--background)');
+          box.setAttribute('stroke', 'var(--outline)');
+          box.setAttribute('stroke-width', '1.5');
+          label.setAttribute('fill', 'var(--on-surface)');
+        }
+      }
+    }
+
+    function setDoubtLevel(level, btn) {
+      const data = DOUBT_LEVELS[level];
+      if (!data) return;
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('.btn-step').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+
+      const bar = document.getElementById('doubt-bar');
+      const pct = document.getElementById('doubt-percent');
+      const sum = document.getElementById('doubt-summary');
+      const tbody = document.getElementById('doubt-table-body');
+
+      if (bar) bar.style.width = data.percent + '%';
+      if (pct) pct.textContent = data.percent + '% suspendido';
+      if (sum) sum.innerHTML = data.summary;
+
+      const rows = [
+        `Opiniones heredadas y escolástica`,
+        `Existencia de cuerpos (tierra, astros)`,
+        `Imágenes del sueño frente a la vigilia`,
+        `Aritmética y geometría (2 + 3 = 5)`,
+        `<strong>Pienso, luego soy (<em>Cogito</em>)</strong>`
+      ];
+
+      if (tbody) {
+        let html = ``;
+        for (let i = 0; i < rows.length; i++) {
+          const st = data.states[i];
+          html += `<tr><td>${rows[i]}</td><td class="num-col"><span class="status-note ${st.cls}">${st.label}</span></td></tr>`;
+        }
+        tbody.innerHTML = html;
+      }
+    }
+
+    function setWaxState(mode, btn) {
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('.btn-step').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+
+      const shape = document.getElementById('wax-shape');
+      const label = document.getElementById('wax-state-label');
+      const text = document.getElementById('wax-state-text');
+
+      if (mode === 'melted') {
+        if (shape) shape.setAttribute('points', '12,68 42,58 78,60 108,70 102,80 18,80');
+        if (label) label.textContent = `Al acercarla al fuego · Cambio sensible total`;
+        if (text) text.textContent = `Aumenta su extensión al derretirse y hervir; pierde su forma antigua y adopta nuevas figuras imposibles de recorrer una por una con la imaginación.`;
+      } else {
+        if (shape) shape.setAttribute('points', '28,26 92,26 98,74 22,74');
+        if (label) label.textContent = `Estado inicial · Percepción sensible`;
+        if (text) text.textContent = `Vemos su figura definida, la tocamos y creemos conocerla por los sentidos externos o por la facultad imaginativa.`;
+      }
+    }
+
+    function selectChain(index, btn) {
+      const item = CHAIN_DATA[index];
+      if (!item) return;
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('.chain-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+
+      const k = document.getElementById('chain-kicker');
+      const t = document.getElementById('chain-title');
+      const d = document.getElementById('chain-desc');
+      const n = document.getElementById('chain-note');
+
+      if (k) k.textContent = item.kicker;
+      if (t) t.textContent = item.title;
+      if (d) d.textContent = item.desc;
+      if (n) n.innerHTML = item.note;
+    }
+
+    function toggleFaq(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (panel) {
+        if (expanded) {
+          panel.setAttribute('hidden', '');
+        } else {
+          panel.removeAttribute('hidden');
+        }
+      }
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_DATA[quizIndex];
+      if (!q) return;
+      quizAnswered = false;
+
+      const prog = document.getElementById('quiz-progress');
+      const qText = document.getElementById('quiz-question');
+      const opts = document.getElementById('quiz-options');
+      const fb = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (prog) prog.textContent = `Pregunta ${quizIndex + 1} de ${QUIZ_DATA.length}`;
+      if (qText) qText.textContent = q.question;
+      if (fb) {
+        fb.textContent = ``;
+        fb.setAttribute('hidden', '');
+      }
+      if (nextBtn) {
+        nextBtn.textContent = quizIndex === QUIZ_DATA.length - 1 ? `Reiniciar test` : `Siguiente pregunta`;
+      }
+      if (opts) {
+        let html = ``;
+        for (let i = 0; i < q.options.length; i++) {
+          html += `<button type="button" class="quiz-option" onclick="answerQuiz(${i}, this)">${q.options[i]}</button>`;
+        }
+        opts.innerHTML = html;
+      }
+    }
+
+    function answerQuiz(choice, btn) {
+      if (quizAnswered) return;
+      const q = QUIZ_DATA[quizIndex];
+      if (!q) return;
+      quizAnswered = true;
+
+      const opts = document.querySelectorAll('#quiz-options .quiz-option');
+      opts.forEach(function (opt, idx) {
+        if (idx === q.correct) {
+          opt.classList.add('is-correct');
+        } else if (idx === choice) {
+          opt.classList.add('is-wrong');
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      const scoreEl = document.getElementById('quiz-score');
+      if (choice === q.correct) {
+        quizScore += 1;
+        if (fb) fb.textContent = q.explanation;
+      } else {
+        if (fb) fb.textContent = `Revisa la fuente: ` + q.explanation;
+      }
+      if (fb) fb.removeAttribute('hidden');
+      if (scoreEl) scoreEl.textContent = `Aciertos: ${quizScore} / ${QUIZ_DATA.length}`;
+    }
+
+    function nextQuizQuestion() {
+      if (quizIndex < QUIZ_DATA.length - 1) {
+        quizIndex += 1;
+      } else {
+        quizIndex = 0;
+        quizScore = 0;
+        const scoreEl = document.getElementById('quiz-score');
+        if (scoreEl) scoreEl.textContent = `Aciertos: 0 / ${QUIZ_DATA.length}`;
+      }
+      renderQuizQuestion();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

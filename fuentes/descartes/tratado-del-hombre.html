@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Tratado del Hombre de René Descartes — Atlas Interactivo del Cuerpo-Máquina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: #1e6b43;
+      --positive-container: #dff0e6;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.15rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    p {
+      margin: 0;
+      max-width: 66ch;
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.75rem 1.25rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Hairline Columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .columns > *,
+    .columns-2 > *,
+    .columns-3 > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child,
+    .columns-2 > :first-child,
+    .columns-3 > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      margin-block: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Section Headers */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Editorial Layout Grids */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .interactive-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.96rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Filled Panel (Reserved for interactive instruments/forms per Broadsheet) */
+    .instrument-panel {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .instrument-panel .tag {
+      color: var(--primary);
+    }
+    .canvas-well {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+    .instrument-panel .canvas-well .tag {
+      color: var(--secondary);
+    }
+
+    /* Bullet lists */
+    .key-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .key-points li {
+      border-left: 2px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+
+    /* Step selector strip */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .step-btn.is-active {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .step-btn .step-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .step-btn .step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.25;
+    }
+
+    /* Scenario controls */
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .slider-control {
+      display: grid;
+      gap: var(--space-xs);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .readout-badge {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      min-width: 7ch;
+      text-align: right;
+    }
+
+    /* Inputs */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .text-input,
+    .select-input {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+    .select-input {
+      padding-right: 2.25rem;
+    }
+    .text-input:focus,
+    .select-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Filter toolbar alignment */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Knowledge Grid & Expandable Rows */
+    .kb-list {
+      border-top: var(--rule-ink);
+    }
+    .kb-item {
+      border-bottom: var(--rule-column);
+    }
+    .kb-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+      font-family: inherit;
+    }
+    .kb-trigger:hover .kb-title {
+      color: var(--primary);
+    }
+    .kb-meta {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kb-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .kb-body {
+      padding: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 72ch;
+    }
+    .kb-body[hidden] {
+      display: none;
+    }
+
+    /* Memory Lab */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .trace-btn {
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .trace-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .trace-btn.is-primed {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .trace-btn.is-associated {
+      border-color: var(--tertiary);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Timeline */
+    .timeline-list {
+      display: grid;
+      gap: 0;
+      border-top: var(--rule-ink);
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 160px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-column);
+    }
+    .timeline-date {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      text-align: left;
+      padding: 0.75rem var(--space-md);
+      min-height: 44px;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      gap: var(--space-sm);
+      align-items: baseline;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--outline);
+      background-color: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      border-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      border-color: var(--error);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .quiz-feedback {
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+    }
+    .quiz-feedback.is-correct { border-left-color: var(--positive); }
+    .quiz-feedback.is-wrong { border-left-color: var(--error); }
+
+    /* SVG Schematics */
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pineal-gland-group {
+      transform-box: fill-box;
+      transform-origin: center top;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flow-pulse {
+      stroke-dasharray: 8 6;
+      animation: flowDash 1.4s linear infinite;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .step-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .memory-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .editorial-split,
+      .interactive-split,
+      .columns-3 {
+        grid-template-columns: 1fr;
+      }
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .columns > :nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .columns-3 > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns-3 > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .columns,
+      .columns-2,
+      .filter-toolbar,
+      .timeline-row {
+        grid-template-columns: 1fr;
+      }
+      .columns > *,
+      .columns-2 > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns > :first-child,
+      .columns-2 > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .flow-pulse { animation: none !important; }
+    }
+
+    /* Footer */
+    .broadsheet-footer {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD / INICIO -->
+    <header id="inicio">
+      <div class="masthead-line">
+        <span>Tratado del Hombre · René Descartes (A-T XI)</span>
+        <nav class="masthead-nav" aria-label="Navegación principal">
+          <a href="#mecanicismo">Mecanicismo</a>
+          <a href="#corazon">Corazón y Fuego</a>
+          <a href="#simulador">Autómata y Glándula H</a>
+          <a href="#analogias">Analogías</a>
+          <a href="#sentidos-memoria">Sentidos y Memoria</a>
+          <a href="#conocimiento">Base de Conocimiento</a>
+          <a href="#cuestionario">Cuestionario</a>
+          <a href="#faq">Preguntas</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <span class="section-label">Filosofía Natural y Fisiología Mecánica</span>
+        <h1>«Una estatua o máquina de tierra»: anatomía mecánica en el Tratado del Hombre</h1>
+        <p class="standfirst">
+          Descartes propone explicar la digestión, la circulación de la sangre, el movimiento reflejo, los sentidos, la imaginación y la memoria sin invocar un alma vegetativa ni sensitiva, reduciendo las funciones del cuerpo vivo a materia, calor cardíaco, partículas sutiles y conductos hidráulicos.
+        </p>
+        <div class="masthead-actions">
+          <a href="#simulador" class="btn btn-primary">Explorar simulador de la glándula pineal</a>
+          <a href="#conocimiento" class="btn btn-secondary">Consultar base de conocimientos</a>
+        </div>
+      </div>
+
+      <div class="columns" aria-label="Resumen estructural de la obra">
+        <div>
+          <div class="kpi-label">Estructura del tratado</div>
+          <div class="kpi-value">3 Partes</div>
+          <span class="tag">Cuerpo · Movimientos · Sentidos</span>
+        </div>
+        <div>
+          <div class="kpi-label">Naturaleza del ser</div>
+          <div class="kpi-value">Alma + Cuerpo</div>
+          <span class="tag">Unión de dos sustancias</span>
+        </div>
+        <div>
+          <div class="kpi-label">Motor circulatorio</div>
+          <div class="kpi-value">Fuego sin luz</div>
+          <span class="tag">Diástole térmica activa</span>
+        </div>
+        <div>
+          <div class="kpi-label">Sede rectora</div>
+          <div class="kpi-value">Glándula H</div>
+          <span class="tag">Fuente de espíritus animales</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 1: EL PARADIGMA MECANICISTA Y EL MÉTODO -->
+    <section id="mecanicismo" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Primera Parte · Principios del maquinismo</span>
+        <h2>Renovar las ciencias: reducir la vida orgánica a partículas, tamaño y velocidad</h2>
+        <p class="section-lede">
+          En los párrafos iniciales y finales de la obra, Descartes sustituye las almas tradicionales de la biología por la sola disposición material de los órganos.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Al igual que nosotros, los hombres descritos por Descartes están compuestos de un alma y un cuerpo. Sin embargo, para explicar las operaciones corporales, parte de una hipótesis constructiva: imaginar el cuerpo como una <strong>estatua o máquina de tierra</strong> moldeada por Dios con el color exterior y la figura de todos nuestros miembros, dotada en su interior de todas las piezas necesarias para moverse, comer, respirar e imitar nuestras funciones naturales.
+          </p>
+          <p>
+            No se detiene a describir los órganos visibles —huesos, nervios, músculos, arterias, estómago, hígado, bazo, corazón y cerebro—, pues remite a lo que cualquier anatomista experto puede mostrar a simple vista. Su esfuerzo se concentra en las piezas <strong>invisibles a causa de su reducido tamaño</strong>, explicándolas a través de los movimientos que producen y reduciendo el estudio del ser vivo a <strong>número de partículas, posición, tamaño y velocidad</strong>.
+          </p>
+          <p>
+            Esta postura supone una auténtica <strong>renovación del cuerpo de las ciencias</strong>. Frente a quienes sostienen que Descartes desprecia los hechos o practica una ciencia «angélica», el análisis de sus textos muestra que solo advierte contra los experimentos mal comprendidos y el conocimiento espontáneo sin examen racional: la experiencia sigue siendo complemento indispensable para el fin último de la ciencia, que es <strong>constituirnos en rectores de la naturaleza</strong>.
+          </p>
+        </div>
+
+        <div>
+          <blockquote class="pull-quote">
+            «No debemos concebir en esta máquina alma vegetativa o sensitiva alguna, ni otro principio de movimiento y de vida. Todo puede ser explicado en virtud de su sangre y de los espíritus de la misma agitados por el calor del fuego que arde continuamente en su corazón.»
+            <cite>René Descartes · Conclusión del Tratado del Hombre</cite>
+          </blockquote>
+
+          <ul class="key-points">
+            <li><strong>Teoría fibrilar:</strong> Como señala Georges Canguilhem, Descartes admite la unidad de descomposición fibrilar de todos los vivientes, anticipando la doctrina que Haller celebraría un siglo después.</li>
+            <li><strong>El cerebro y los músculos:</strong> Louis de la Forge subraya en su prólogo que la inserción de las fibras en los músculos es la acción principal de la máquina y que el cerebro actúa como fuente rectora de los movimientos.</li>
+            <li><strong>Uso de hipótesis:</strong> Ya en <em>Las Reglas para la dirección de la mente</em>, Descartes legitima adoptar hipótesis si clarifican la indagación y modificarlas cuando varía el conocimiento experimental.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th>Eje de análisis</th>
+              <th>Fisiología tradicional anterior</th>
+              <th>Modelo mecanicista de Descartes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Principio de movimiento y calor</strong></td>
+              <td>Atribuido al alma vegetativa, sensitiva o a una entelequia intrínseca.</td>
+              <td>Propiedades mecánicas de la materia y un «fuego sin luz» en el corazón idéntico al de los cuerpos inanimados.</td>
+            </tr>
+            <tr>
+              <td><strong>Explicación anatómica</strong></td>
+              <td>Cualidades ocultas y descripción morfológica macroscópica.</td>
+              <td>Partículas invisibles explicadas por su tamaño, figura, posición, velocidad y disposición de órganos.</td>
+            </tr>
+            <tr>
+              <td><strong>Papel de la experiencia</strong></td>
+              <td>Aceptación del conocimiento espontáneo o silogismo escolástico.</td>
+              <td>Observación sometida al análisis de la razón matemática y comprobación experimental revisable.</td>
+            </tr>
+            <tr>
+              <td><strong>Relación con el alma</strong></td>
+              <td>El alma anima y coordina cada función orgánica vital.</td>
+              <td>El cuerpo funciona como reloj o autómata; el alma racional se une al cuerpo con sede principal en la glándula pineal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CORAZÓN, CIRCULACIÓN Y FUEGO SIN LUZ -->
+    <section id="corazon" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Primera Parte, Arts. 3–14 · Iatromecánica</span>
+        <h2>El «fuego sin luz» del corazón: fermentación, diástole térmica y debate con Harvey</h2>
+        <p class="section-lede">
+          Descartes fue quizá el primer defensor abierto de la circulación sanguínea de William Harvey frente a oponentes como Riolano o Primirose, pero reinterpretó su motor como una caldera termomecánica.
+        </p>
+      </div>
+
+      <div class="instrument-panel card-wrapper">
+        <div class="step-strip" role="tablist" aria-label="Etapas del circuito digestivo y cardíaco">
+          <button type="button" class="step-btn is-active" id="circ-btn-0" onclick="selectCircStep(0)" role="tab" aria-selected="true">
+            <span class="step-num">Etapa 01</span>
+            <span class="step-title">Estómago y quilo</span>
+          </button>
+          <button type="button" class="step-btn" id="circ-btn-1" onclick="selectCircStep(1)" role="tab" aria-selected="false">
+            <span class="step-num">Etapa 02</span>
+            <span class="step-title">Hígado y fermentación</span>
+          </button>
+          <button type="button" class="step-btn" id="circ-btn-2" onclick="selectCircStep(2)" role="tab" aria-selected="false">
+            <span class="step-num">Etapa 03</span>
+            <span class="step-title">Corazón y fuego sin luz</span>
+          </button>
+          <button type="button" class="step-btn" id="circ-btn-3" onclick="selectCircStep(3)" role="tab" aria-selected="false">
+            <span class="step-num">Etapa 04</span>
+            <span class="step-title">Pulmón y distribución</span>
+          </button>
+        </div>
+
+        <div class="interactive-split">
+          <div class="canvas-well">
+            <svg class="schematic-svg" viewBox="0 0 640 310" role="img" aria-label="Diagrama esquemático de la digestión y circulación termomecánica según Descartes">
+              <!-- Fondo técnico -->
+              <line x1="20" y1="285" x2="620" y2="285" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- Conductos de conexión -->
+              <path id="svg-pipe-0" d="M 115 145 L 185 145" fill="none" stroke="var(--outline-variant)" stroke-width="4"/>
+              <path id="svg-pipe-1" d="M 275 145 L 330 145" fill="none" stroke="var(--primary)" stroke-width="4"/>
+              <path id="svg-pipe-2" d="M 385 110 L 385 75 L 485 75" fill="none" stroke="var(--primary)" stroke-width="4"/>
+              <path id="svg-pipe-3" d="M 525 140 L 425 180 L 585 180" fill="none" stroke="var(--primary)" stroke-width="4"/>
+              <path id="svg-pipe-carotid" d="M 415 115 L 415 35 L 585 35" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="5 4"/>
+
+              <!-- Etapa 1: Estómago -->
+              <g id="svg-stage-0">
+                <rect x="25" y="100" width="90" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="70" y="135" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">ESTÓMAGO</text>
+                <text x="70" y="155" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Agua fuerte</text>
+                <text x="70" y="172" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">y quilo</text>
+              </g>
+
+              <!-- Etapa 2: Hígado -->
+              <g id="svg-stage-1">
+                <rect x="185" y="100" width="90" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="230" y="135" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">HÍGADO</text>
+                <text x="230" y="155" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Poros filtran</text>
+                <text x="230" y="172" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">vino clarete</text>
+              </g>
+
+              <!-- Etapa 3: Corazón -->
+              <g id="svg-stage-2">
+                <rect x="330" y="110" width="110" height="115" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                <line x1="385" y1="110" x2="385" y2="225" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <text x="357" y="140" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-primary-container)">CÁMARA</text>
+                <text x="357" y="154" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-primary-container)">DER.</text>
+                <text x="412" y="140" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-primary-container)">CÁMARA</text>
+                <text x="412" y="154" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-primary-container)">IZQ.</text>
+                <polygon points="385,170 374,196 396,196" fill="var(--primary)"/>
+                <text x="385" y="214" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-primary-container)">FUEGO SIN LUZ</text>
+              </g>
+
+              <!-- Etapa 4: Pulmón -->
+              <g id="svg-stage-3">
+                <rect x="485" y="55" width="115" height="85" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="542" y="88" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">PULMÓN</text>
+                <text x="542" y="106" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Condensación</text>
+                <text x="542" y="122" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Arteria venosa</text>
+              </g>
+
+              <!-- Etiquetas de flujo -->
+              <text x="150" y="136" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-surface-variant)">QUILO</text>
+              <text x="302" y="136" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--primary)">VENA CAVA</text>
+              <text x="435" y="66" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--primary)">VAPOR SUTILIZADO</text>
+              <text x="520" y="198" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--primary)">ARTERIAS AL CUERPO</text>
+              <text x="500" y="25" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--secondary)">CARÓTIDAS → CEREBRO</text>
+              <text x="320" y="302" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-surface-variant)">ESQUEMA IATROMECÁNICO · DILATACIÓN POR CALOR (DIÁSTOLE ACTIVA)</text>
+            </svg>
+          </div>
+
+          <div id="circ-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="columns-2">
+        <div>
+          <span class="tag">Posición de William Harvey</span>
+          <h3>El corazón como músculo-bomba (sístole activa)</h3>
+          <p>
+            En <em>De motu cordis</em>, Harvey apela «a la observación y a la razón» para concebir el corazón como un músculo cuyas contracciones activas expulsan la sangre hacia la periferia a través de los vasos. La fase activa del movimiento circulatorio corresponde a la <strong>sístole</strong> cardíaca, actuando como una bomba mecánica.
+          </p>
+        </div>
+        <div>
+          <span class="tag">Posición de René Descartes</span>
+          <h3>El corazón como víscera térmica (diástole activa)</h3>
+          <p>
+            Como explica Georges Canguilhem, para Descartes el corazón es una víscera que manifiesta pasivamente los efectos de su calor propio sobre la sangre que cae gota a gota en paredes de elasticidad limitada. Por ello, la fase activa corresponde a la <strong>diástole</strong> (ebullición y dilatación térmica). Al carecer aún del microscopio y de hallazgos posteriores como los alvéolos y la red capilar descritos por <strong>Malpighi</strong> (o los de Pecquet, Bartholin y Rudbeck), su modelo iatromecánico resultó rudimentario en sus datos empíricos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: SIMULADOR INTERACTIVO DEL AUTÓMATA, GLÁNDULA H Y ARCO REFLEJO -->
+    <section id="simulador" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Segunda Parte, Arts. 15–26 y 72–73 · Simulador interactivo</span>
+        <h2>Espíritus animales, glándula pineal (H) y distribución por válvulas y poros</h2>
+        <p class="section-lede">
+          Las partes más pequeñas y agitadas de la sangre ascienden al cerebro por las carótidas y se filtran a través de la glándula H convertidas en espíritus animales. Selecciona un escenario del tratado para observar cómo un estímulo o la inclinación de H abre los poros cerebrales y gobierna los músculos.
+        </p>
+      </div>
+
+      <div class="instrument-panel">
+        <div>
+          <span class="label-voice">Selecciona un escenario mecánico del Tratado</span>
+          <div class="scenario-bar" style="margin-top: var(--space-sm);" role="group" aria-label="Escenarios del autómata cartesiano">
+            <button type="button" class="btn btn-ghost is-active" id="scen-btn-0" onclick="selectScenario(0)">1. Fuego quema mano B</button>
+            <button type="button" class="btn btn-ghost" id="scen-btn-1" onclick="selectScenario(1)">2. Fuego modera mano fría</button>
+            <button type="button" class="btn btn-ghost" id="scen-btn-2" onclick="selectScenario(2)">3. Cabeza girada izquierda</button>
+            <button type="button" class="btn btn-ghost" id="scen-btn-3" onclick="selectScenario(3)">4. Inclinación hacia memoria B</button>
+            <button type="button" class="btn btn-ghost" id="scen-btn-4" onclick="selectScenario(4)">5. Músculos del ojo D y E</button>
+          </div>
+        </div>
+
+        <div class="interactive-split">
+          <div class="canvas-well">
+            <svg id="automaton-svg" class="schematic-svg" viewBox="0 0 660 400" role="img" aria-label="Esquema interactivo de la glándula pineal H, poros cerebrales, nervios y músculos">
+              <!-- Contorno craneal / bóveda del cerebro -->
+              <rect x="130" y="22" width="400" height="190" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="145" y="42" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">CONCAVIDADES CEREBRALES (EE / PORTAVIENTOS)</text>
+
+              <!-- Sede de la Memoria B -->
+              <rect x="405" y="56" width="110" height="90" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="460" y="76" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-surface)">SEDE MEMORIA B</text>
+              <path d="M 420 92 L 500 92 M 420 110 L 500 110 M 420 128 L 500 128 M 445 84 L 445 136 M 475 84 L 475 136" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- Glándula Pineal H (pivota dinámicamente) -->
+              <g id="pineal-group" class="pineal-gland-group">
+                <path d="M 305 56 C 288 76, 288 112, 305 124 C 322 112, 322 76, 305 56 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                <circle cx="305" cy="94" r="4" fill="var(--primary)"/>
+                <text x="305" y="140" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="11" fill="var(--primary)">GLÁNDULA H</text>
+              </g>
+
+              <!-- Poros y Tubos cerebrales -->
+              <g id="brain-pores">
+                <circle cx="190" cy="175" r="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="190" y="179" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-surface)">oR</text>
+
+                <circle cx="245" cy="175" r="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="245" y="179" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-surface)">os</text>
+
+                <circle cx="305" cy="175" r="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="305" y="179" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-surface)">o / p</text>
+
+                <circle cx="365" cy="175" r="14" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="365" y="179" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-surface)">x / z</text>
+              </g>
+
+              <!-- Rutas de flujo dinámico (espíritus animales + filamentos nerviosos) -->
+              <path id="path-carotid-up" d="M 80 280 L 80 94 L 290 94" fill="none" stroke="var(--primary)" stroke-width="3" class="flow-pulse"/>
+              <path id="path-sensory-in" d="M 190 330 L 190 190" fill="none" stroke="var(--tertiary)" stroke-width="2.5"/>
+              <path id="path-motor-out-1" d="M 305 124 L 190 161 L 190 250 L 300 285" fill="none" stroke="var(--secondary)" stroke-width="3" class="flow-pulse"/>
+              <path id="path-motor-out-2" d="M 305 124 L 245 161 L 245 270" fill="none" stroke="var(--secondary)" stroke-width="2" opacity="0.35"/>
+              <path id="path-memory-link" d="M 322 94 L 405 94" fill="none" stroke="var(--data-4)" stroke-width="2" opacity="0.25"/>
+
+              <!-- Órganos inferiores: Corazón / Fuego / Músculos -->
+              <rect x="25" y="280" width="110" height="82" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="80" y="315" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-primary-container)">CORAZÓN</text>
+              <text x="80" y="332" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-primary-container)">Carótidas → H</text>
+
+              <rect x="145" y="315" width="120" height="55" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text id="svg-stimulus-title" x="205" y="338" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--primary)">FUEGO A → MANO B</text>
+              <text id="svg-stimulus-sub" x="205" y="355" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Tira del tubo 7</text>
+
+              <rect x="295" y="255" width="160" height="115" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text id="svg-effector-title" x="375" y="280" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-surface)">MÚSCULOS Y RESPUESTA</text>
+              <text id="svg-effector-line1" x="375" y="302" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Retirada de mano/brazo</text>
+              <text id="svg-effector-line2" x="375" y="320" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Giro de ojos y cabeza</text>
+              <text id="svg-effector-line3" x="375" y="340" text-anchor="middle" font-family="Source Serif 4, serif" font-size="11" fill="var(--primary)">Corazón, hígado, lágrimas</text>
+
+              <!-- Leyenda inferior -->
+              <rect x="475" y="255" width="165" height="115" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="488" y="278" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="10" fill="var(--on-surface)">LEYENDA MECÁNICA</text>
+              <line x1="488" y1="296" x2="512" y2="296" stroke="var(--primary)" stroke-width="3"/>
+              <text x="520" y="300" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Sangre sutil → H</text>
+              <line x1="488" y1="318" x2="512" y2="318" stroke="var(--tertiary)" stroke-width="2.5"/>
+              <text x="520" y="322" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Filamento nervioso</text>
+              <line x1="488" y1="340" x2="512" y2="340" stroke="var(--secondary)" stroke-width="3"/>
+              <text x="520" y="344" font-family="Source Serif 4, serif" font-size="11" fill="var(--on-surface-variant)">Espíritus animales</text>
+            </svg>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div id="scenario-readout" aria-live="polite" style="display: grid; gap: var(--space-sm);">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="slider-control">
+              <label for="heat-slider" class="label-voice">Agitación cardíaca y velocidad de los espíritus animales</label>
+              <div class="slider-row">
+                <input type="range" id="heat-slider" min="1" max="5" value="3" oninput="updateHeatFromSlider(this.value)">
+                <span id="heat-readout" class="readout-badge">Nivel 3 / 5</span>
+              </div>
+              <p id="heat-explanation" style="font-size: 0.94rem; color: var(--on-surface-variant); margin: 0;">
+                Flujo equilibrado: las partes gruesas nutren la corteza cerebral, las más sutiles no retenidas van a la generación y las más rápidas penetran en la glándula H.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size: 0.96rem; color: var(--on-surface-variant);">
+        <strong>Perspectiva psicosomática contemporánea:</strong> El psiquiatra Jean Delay (<em>Introducción a la medicina psicosomática</em>, 1965) destacó la singularidad de comparar la especulación cartesiana sobre la región epifisoepitalámica y los espíritus animales con los hallazgos experimentales sobre la región hipofisohipotalámica, la activación cerebral por hormonas, las neurohormonas y las aminas biógenas.
+      </p>
+    </section>
+
+    <!-- SECCIÓN 4: LAS TRES GRANDES ANALOGÍAS MECÁNICAS -->
+    <section id="analogias" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Segunda Parte, Arts. 15–16 y Tercera Parte · Pedagogía analógica</span>
+        <h2>Relojes, fuentes hidráulicas y órganos de iglesia: la gramática mecánica del cuerpo</h2>
+        <p class="section-lede">
+          Para hacer inteligibles los conductos invisibles del cerebro y los nervios, Descartes compara sistemáticamente la máquina corporal con los ingenios artificiales más avanzados de su siglo.
+        </p>
+      </div>
+
+      <div class="scenario-bar" role="tablist" aria-label="Selector de analogía mecánica">
+        <button type="button" class="btn btn-secondary is-active" id="analogy-btn-0" onclick="selectAnalogy(0)" role="tab" aria-selected="true">Fuentes y grutas artificiales</button>
+        <button type="button" class="btn btn-secondary" id="analogy-btn-1" onclick="selectAnalogy(1)" role="tab" aria-selected="false">Órganos de las iglesias</button>
+        <button type="button" class="btn btn-secondary" id="analogy-btn-2" onclick="selectAnalogy(2)" role="tab" aria-selected="false">Relojes de pared y molinos</button>
+      </div>
+
+      <div id="analogy-content" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: SENTIDOS INTERNOS, IMAGINACIÓN Y MEMORIA -->
+    <section id="sentidos-memoria" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Tercera Parte, Arts. 69–73 · Sentidos y Memoria</span>
+        <h2>Del hambre a la huella en las redes cerebrales: sentir, imaginar y recordar</h2>
+        <p class="section-lede">
+          Incluso los apetitos internos y la asociación de recuerdos se explican mediante líquidos ácidos, filamentos nerviosos y pliegues físicos grabados en la sede B del cerebro.
+        </p>
+      </div>
+
+      <div class="columns-2">
+        <div>
+          <span class="tag">Sentido interno</span>
+          <h3>El hambre y el «agua fuerte» del estómago</h3>
+          <p>
+            Desde las extremidades de las arterias penetran sin cesar en el estómago líquidos que se comportan como <strong>agua fuerte</strong>. Si no encuentran suficientes alimentos para disolver y agotar su fuerza, actúan contra las paredes del propio estómago, tirando con mayor intensidad de los filamentos nerviosos y moviendo las partes cerebrales correspondientes para que el alma conciba la idea de <em>hambre</em>.
+          </p>
+          <p>
+            Si estos líquidos actúan preferentemente sobre cierto tipo de sustancias —del mismo modo que el agua fuerte disuelve más fácilmente los metales que la cera—, mueven los nervios de forma particular, haciendo que el alma sienta el deseo específico de unos alimentos frente a otros.
+          </p>
+        </div>
+
+        <div>
+          <span class="tag">Art. 69 · Sentido común vs. Imaginación</span>
+          <h3>Qué es una «Idea» en el Tratado del Hombre</h3>
+          <p>
+            Descartes reúne bajo el nombre de <strong>Idea</strong> todas las impresiones que reciben los espíritus al salir de la superficie de la glándula H. Cuando estas impresiones dependen de la presencia actual de los objetos exteriores, se atribuyen al <strong>sentido común</strong>; cuando provienen de otras causas internas sin presencia del objeto, se atribuyen a la <strong>imaginación</strong>.
+          </p>
+          <p>
+            Además, la desigualdad entre las partes de los espíritus explica los distintos <strong>humores o inclinaciones</strong>: por ello una misma acción puede agradarnos estando de buen humor y desagradarnos cuando estamos tristes o apenados.
+          </p>
+        </div>
+      </div>
+
+      <!-- Laboratorio de Memoria Asociativa -->
+      <div class="instrument-panel card-wrapper">
+        <div style="display: grid; gap: var(--space-xs);">
+          <span class="section-label">Artículos 70–71 · Experimento interactivo de trazas cerebrales</span>
+          <h3>Memoria asociativa en la parte interior B del cerebro</h3>
+          <p style="font-size: 0.96rem; color: var(--on-surface-variant);">
+            Al pasar desde la glándula H por los tubos 2, 4, 6, los espíritus ensanchan los poros y pliegan las pequeñas redes de B, trazando figuras tanto más duraderas cuanto más fuerte, larga o frecuente es la acción. Pulsa un estímulo inicial para observar qué huellas asociadas (<em>c</em> y <em>d</em>) se abren conjuntamente al activarse (<em>a</em> y <em>b</em>).
+          </p>
+        </div>
+
+        <div class="memory-grid">
+          <div style="display: grid; gap: var(--space-sm);">
+            <span class="label-voice">1. Estímulo en los orificios (a, b)</span>
+            <button type="button" class="trace-btn is-primed" id="mem-btn-0" onclick="selectMemoryTrace(0)">
+              <span class="label-voice">Ejemplo 1 · Visión facial</span>
+              <strong>Observar dos ojos con una nariz</strong>
+            </button>
+            <button type="button" class="trace-btn" id="mem-btn-1" onclick="selectMemoryTrace(1)">
+              <span class="label-voice">Ejemplo 2 · Experiencia térmica</span>
+              <strong>Ver las llamas del fuego</strong>
+            </button>
+            <button type="button" class="trace-btn" id="mem-btn-2" onclick="selectMemoryTrace(2)">
+              <span class="label-voice">Caso 3 · Inclinación espontánea de H</span>
+              <strong>Giro fortuito de la glándula hacia B</strong>
+            </button>
+          </div>
+
+          <div class="canvas-well" id="memory-result" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: BASE DE CONOCIMIENTOS BUSCABLE Y LÍNEA TEMPORAL -->
+    <section id="conocimiento" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Archivo Estructurado · Búsqueda y Cronología</span>
+        <h2>Base de conocimientos: glosario técnico, artículos del tratado y recepción histórica</h2>
+        <p class="section-lede">
+          Explora los conceptos fundamentales, hechos clave y artículos recogidos en las fuentes. Filtra por categoría o busca un término concreto.
+        </p>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="field-group">
+          <label for="kb-search">Buscar concepto, órgano, artículo o autor</label>
+          <input type="search" id="kb-search" class="text-input" oninput="filterKnowledgeBase()" placeholder="Ej.: glándula, Harvey, Malpighi, agua fuerte, Artículo 71">
+        </div>
+        <div class="field-group">
+          <label for="kb-category">Filtrar por área temática</label>
+          <select id="kb-category" class="select-input" onchange="filterKnowledgeBase()">
+            <option value="all">Todas las categorías</option>
+            <option value="mecanicismo">Mecanicismo y Método</option>
+            <option value="corazon">Corazón y Circulación</option>
+            <option value="cerebro">Espíritus y Glándula H</option>
+            <option value="sentidos">Sentidos y Memoria</option>
+            <option value="articulos">Índice de Artículos</option>
+            <option value="critica">Recepción y Crítica</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="kb-count" class="label-voice" style="color: var(--on-surface-variant);"></div>
+      <div id="kb-list" class="kb-list">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Línea temporal histórica -->
+      <div style="margin-top: var(--space-lg); display: grid; gap: var(--space-md);">
+        <div>
+          <span class="section-label">Contexto e Impacto Histórico</span>
+          <h3>De Gómez Pereira a la cibernética: trayectoria del paradigma hombre-máquina</h3>
+        </div>
+        <div class="timeline-list">
+          <div class="timeline-row">
+            <div class="timeline-date">1541</div>
+            <div>
+              <strong>Gómez Pereira — <em>Antoniana Margarita</em> (Medina del Campo)</strong>
+              <p>Obra citada por Pierre Bayle como precedente duramente atacado por el teólogo salmantino Miguel Palacios. Su escasa difusión explica que Descartes la desconociera; la diferencia histórica residió en que Descartes logró «crear escuela».</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-date">Siglo XVII (Ed. A-T)</div>
+            <div>
+              <strong><em>El Tratado del Hombre</em> y la defensa de Harvey</strong>
+              <p>Descartes formula el modelo del hombre-máquina en <em>El Mundo</em> y <em>El Discurso del Método</em>, defiende la circulación sanguínea de Harvey y establece las bases del reflejo mecánico y la glándula pineal. Louis de la Forge añade comentarios sobre fibras musculares y cerebro.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-date">c. 1670 – Siglo XVIII</div>
+            <div>
+              <strong>Iatromecánica, microscopía y materialismo de La Mettrie</strong>
+              <p>Borelli asiste al salón cartesiano de Bourdelot y Sprengel vincula la escuela iatromecánica italiana al cartesianismo. Malpighi descubre con el microscopio los alvéolos y la red capilar pulmonar. Más tarde, La Mettrie radicaliza el esquema descartando el alma sustancial como «palabra vana» para nombrar solo la parte material que piensa.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-date">1965 – 1978</div>
+            <div>
+              <strong>Cibernética, psicosomática e historia de la ciencia</strong>
+              <p>Jean Delay compara los espíritus animales con hormonas y aminas biógenas hipotalámicas; M. Gueroult (1965) y M. Garrido (1973) destacan que el pensamiento matemático y la teoría de los computadores suponen un paso decisivo hacia el cumplimiento empírico de la tesis de los animales-máquina; Georges Canguilhem (1975) reconstruye la formación del concepto de reflejo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7: CUESTIONARIO DE COMPRENSIÓN -->
+    <section id="cuestionario" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Evaluación Interactiva · Comprueba tu dominio</span>
+        <h2>Cuestionario sobre el Tratado del Hombre</h2>
+        <p class="section-lede">
+          Ocho preguntas fundamentadas exclusivamente en los textos de Descartes y los estudios críticos de la edición. Tu progreso se conserva en la sesión.
+        </p>
+      </div>
+
+      <div class="quiz-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); border-bottom: var(--rule-column); padding-bottom: var(--space-sm);">
+          <span id="quiz-progress-label" class="label-voice">Pregunta 1 de 8</span>
+          <span id="quiz-score-label" class="label-voice" style="color: var(--primary);">Aciertos: 0 / 0</span>
+        </div>
+
+        <div id="quiz-stage">
+          <!-- Populated by JS -->
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); border-top: var(--rule-column); padding-top: var(--space-md);">
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="prevQuizQuestion()">Anterior</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()">Siguiente</button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 8: PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Preguntas Frecuentes · Síntesis rápida</span>
+        <h2>Dudas habituales sobre la fisiología cartesiana</h2>
+      </div>
+
+      <div id="faq-list" class="kb-list">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA / FUENTES -->
+    <footer class="broadsheet-footer">
+      <span class="label-voice" style="color: var(--on-surface);">Fuentes documentales de este atlas interactivo</span>
+      <p style="max-width: 80ch;">
+        Contenido elaborado íntegramente a partir de los extractos de <em>Tratado del Hombre</em> de René Descartes (edición Adam-Tannery, tomo XI, págs. 119–202, con referencias a <em>El Discurso del Método</em>, <em>Las Reglas para la dirección de la mente</em>, <em>El Mundo</em> y <em>Tratado de las Pasiones</em>) y su aparato crítico, que incluye análisis de Georges Canguilhem (<em>La formación del concepto de reflejo en los siglos XVII y XVIII</em>), Jean Delay (<em>Introducción a la medicina psicosomática</em>), Pierre Bayle, Pedro Laín Entralgo, Emilio Balaguer, M. Garrido, M. Gueroult y Louis de la Forge.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA (All strings in template literals to prevent escaping bugs)
+       ========================================================================= */
+
+    const CIRCULATION_STEPS = [
+      {
+        title: `1. Digestión en el estómago («agua fuerte»)`,
+        tag: `Primera Parte · Art. 3 (A-T XI, 121)`,
+        summary: `Los alimentos ingresan en el estómago, donde penetran sin cesar desde las extremidades de las arterias unos líquidos que actúan como «agua fuerte», disolviendo la materia ingerida para formar el quilo.`
+      },
+      {
+        title: `2. Transformación del quilo en sangre en el hígado`,
+        tag: `Primera Parte · Art. 4 (A-T XI, 122)`,
+        summary: `Los poros del hígado están dispuestos de tal modo que, al penetrar el quilo en ellos, se sutiliza, se transforma y adquiere color y forma de sangre, igual que el jugo de las uvas negras —que es blanco— se convierte en vino clarete al fermentar en su hollejo.`
+      },
+      {
+        title: `3. Ebullición por el «fuego sin luz» del corazón`,
+        tag: `Primera Parte · Art. 5 (A-T XI, 123)`,
+        summary: `La sangre venosa gotea por la vena cava en la concavidad derecha del corazón. Su carne alberga un «fuego sin luz» similar al calor de la fermentación del heno o de las uvas: al contacto con él, la sangre se expande, dilata y vaporiza bruscamente como leche o sangre vertida en un recipiente muy caliente.`
+      },
+      {
+        title: `4. Condensación pulmonar, cámara izquierda y carótidas`,
+        tag: `Primera Parte · Arts. 6 y 14 (A-T XI, 123–129)`,
+        summary: `El vapor sanguíneo se exhala al pulmón, donde se condensa; luego pasa por la «arteria venosa» (vena pulmonar) hacia la concavidad izquierda del corazón, desde donde se distribuye por las arterias de todo el cuerpo, ascendiendo sus partes más vivas por las carótidas hacia la glándula pineal.`
+      }
+    ];
+
+    const SCENARIOS = [
+      {
+        title: `1. Fuego intenso quema la mano B (Arco reflejo completo)`,
+        ref: `Tercera Parte · Fig. 37 (A-T XI, 196)`,
+        tilt: `-14deg`,
+        sensoryColor: `var(--primary)`,
+        motor1Opacity: `1`,
+        motor2Opacity: `1`,
+        memOpacity: `0.2`,
+        stimTitle: `FUEGO A QUEMA MANO B`,
+        stimSub: `Tira del filamento tubo 7`,
+        effTitle: `PASOS oR Y os`,
+        eff1: `oR: Retira mano, brazo y cuerpo`,
+        eff2: `oR: Vuelve cabeza y ojos al fuego`,
+        eff3: `os: Encoge corazón, lágrimas y grito`,
+        steps: [
+          `El fuego A actúa con fuerza sobre los filamentos nerviosos de la mano B, tirando al instante del extremo del tubo 7 en el cerebro.`,
+          `El tirón abre el poro o, donde los espíritus encuentran dos pasos principales dispuestos por Dios según los instintos naturales: oR y os.`,
+          `Por oR fluyen hacia los músculos que retiran la mano, doblan el cuerpo y giran la cabeza y los ojos hacia el fuego para preservarse.`,
+          `Por os se dirigen a los nervios de las emociones interiores del dolor (encogen el corazón, agitan el hígado) y sus signos externos (lágrimas, arrugar la frente, grito).`
+        ]
+      },
+      {
+        title: `2. Fuego moderado con la mano B muy fría`,
+        ref: `Tercera Parte · Fig. 37`,
+        tilt: `8deg`,
+        sensoryColor: `var(--tertiary)`,
+        motor1Opacity: `1`,
+        motor2Opacity: `0.2`,
+        memOpacity: `0.2`,
+        stimTitle: `FUEGO MODERADO A`,
+        stimSub: `Mano B fría sin quemadura`,
+        effTitle: `PASOS o Y p`,
+        eff1: `No entra en los pasos O y R`,
+        eff2: `Desvío hacia poros o y p`,
+        eff3: `Músculos acercan la mano al calor`,
+        steps: [
+          `Cuando la mano B está muy fría y el fuego A la calienta moderadamente sin llegar a quemarla, la tracción del filamento en el tubo 7 es distinta.`,
+          `Los espíritus animales que entran por el tubo 7 no se dirigen hacia O ni hacia R, evitando la reacción de huida.`,
+          `En su lugar fluyen hacia los poros o y p, cuya abertura conduce a los nervios encargados de los movimientos adecuados para acercar la mano y recibir el calor.`
+        ]
+      },
+      {
+        title: `3. Postura previa: cabeza girada hacia la izquierda`,
+        ref: `Tercera Parte · Págs. 196–198`,
+        tilt: `12deg`,
+        sensoryColor: `var(--tertiary)`,
+        motor1Opacity: `1`,
+        motor2Opacity: `0.3`,
+        memOpacity: `0.2`,
+        stimTitle: `CABEZA A LA IZQUIERDA`,
+        stimSub: `Modifica tensión en x y z`,
+        effTitle: `DESVÍO HACIA PORO z`,
+        eff1: `Filamentos en z muy relajados`,
+        eff2: `Filamentos en x tensos y comprimidos`,
+        eff3: `Flujo desde R hacia z para enderezar`,
+        steps: [
+          `La situación de los miembros exteriores modifica físicamente la tensión de los filamentos cerebrales que abren los poros hacia los nervios.`,
+          `Si la cabeza está girada a la derecha, los filamentos hacia x están relajados; pero si está girada a la izquierda, los filamentos hacia z quedan relajados y fácilmente separables mientras los de x quedan comprimidos.`,
+          `Así, aunque el fuego queme la mano B, los espíritus pasan de 7 a N, luego a o, R y s, pero desde R se desvían hacia z en vez de x para enderezar la cabeza correctamente.`
+        ]
+      },
+      {
+        title: `4. Inclinación espontánea de H hacia la memoria B`,
+        ref: `Tercera Parte · Art. 73 y págs. 185–186`,
+        tilt: `18deg`,
+        sensoryColor: `var(--data-4)`,
+        motor1Opacity: `0.3`,
+        motor2Opacity: `0.2`,
+        memOpacity: `1`,
+        stimTitle: `SIN OBJETO EXTERIOR`,
+        stimSub: `Desigualdad de espíritus`,
+        effTitle: `IMPRESIÓN EN SEDE B`,
+        eff1: `Glándula H inclinada hacia B`,
+        eff2: `Recibe trazas ya grabadas`,
+        eff3: `Recuerdo involuntario y humor`,
+        steps: [
+          `Basta muy poca fuerza para mover la glándula pineal H hacia uno u otro lado; si los tubos están entreabiertos de forma desigual, las partes desiguales de los espíritus la empujan rápidamente.`,
+          `Cuando H se inclina por la sola fuerza de los espíritus hacia una zona de la memoria B sin intervención del alma racional ni de los sentidos externos, los espíritus reciben la figura allí impresa.`,
+          `De este modo, acontecimientos pasados regresan casualmente a la memoria e influyen en los humores e inclinaciones sin excitación sensorial presente.`
+        ]
+      },
+      {
+        title: `5. Músculos antagonistas del ojo (D y E)`,
+        ref: `Segunda Parte · Art. 22`,
+        tilt: `-6deg`,
+        sensoryColor: `var(--secondary)`,
+        motor1Opacity: `1`,
+        motor2Opacity: `0.8`,
+        memOpacity: `0.2`,
+        stimTitle: `TUBOS bf, ef, dg, eg`,
+        stimSub: `Circuito entre D y E`,
+        effTitle: `MOVIMIENTO OPUESTO`,
+        eff1: `D recibe por bf y ef; sale por dg`,
+        eff2: `E recibe por eg y dg; devuelve por ef`,
+        eff3: `Partes sutiles escapan por la piel`,
+        steps: [
+          `El músculo D (que mueve el ojo en un sentido) recibe espíritus del cerebro por el tubo bf y desde el músculo opuesto por ef, pudiendo evacuarlos por dg.`,
+          `El músculo antagonista E recibe espíritus del cerebro por el tubo eg y desde D por dg, devolviéndolos a D por ef según la presión diferencial.`,
+          `Aunque no haya un conducto visible de salida externa, sus partículas se sutilizan sin cesar por la agitación y se dispersan continuamente a través de la piel y la carne de los músculos.`
+        ]
+      }
+    ];
+
+    const ANALOGIES = [
+      {
+        title: `Fuentes artificiales y grutas reales`,
+        ref: `Segunda Parte · Art. 16 (A-T XI, 130–131)`,
+        intro: `Descartes compara la mecánica hidráulica del cuerpo con las grutas y fuentes de los jardines reales, donde la mera presión del agua basta para animar figuras mitológicas complejas sin mente propia.`,
+        rows: [
+          [`El corazón`, `El manantial`, `Impulsa de forma constante el fluido hacia todo el sistema.`],
+          [`Los espíritus animales`, `El agua`, `Sustancia móvil y sutil que transmite la fuerza por los conductos.`],
+          [`Concavidades del cerebro`, `Registros del agua`, `Cámaras desde donde se reparte la presión hacia unos u otros tubos.`],
+          [`Los nervios`, `Los tubos de la fuente`, `Conductos cerrados que comunican el depósito central con las piezas móviles.`],
+          [`Músculos y tendones`, `Ingenios y resortes`, `Mecanismos que ejecutan la contracción o desplazamiento de los miembros.`],
+          [`Objetos exteriores`, `Extranjeros que pisan losetas`, `Al acercarse cuando Diana se baña la hacen ocultarse tras unos rosales; si persisten, surge Neptuno amenazando con su tridente; si van a otro lado, un monstruo marino les arroja agua al rostro.`]
+        ]
+      },
+      {
+        title: `Órganos de las iglesias`,
+        ref: `Tercera Parte · Págs. 165–167`,
+        intro: `Para explicar cómo distribuye el cerebro los espíritus hacia la memoria y los músculos, Descartes recurre al órgano tubular: su armonía no depende de su apariencia externa sino exclusivamente del aire, los tubos y la distribución.`,
+        rows: [
+          [`Corazón y arterias`, `Fuelles del órgano`, `Lanzan continuamente los espíritus hacia las cavidades centrales.`],
+          [`Concavidades del cerebro`, `Portavientos`, `Receptáculos donde se acumula la presión antes de entrar en los conductos.`],
+          [`Objetos sobre los nervios`, `Dedos del organista en el teclado`, `Según la tecla que pulsen, dirigen el aire desde el portavientos hacia unos tubos u otros.`],
+          [`Poros del cerebro`, `Tubos del órgano`, `Su abertura y disposición determinan qué movimientos o funciones se producen.`],
+          [`Irrelevancia del aspecto externo`, `Forma exterior de los tubos`, `Las funciones no dependen del aspecto visible de la sustancia cerebral estudiado por los anatomistas, sino de espíritus, poros y distribución.`]
+        ]
+      },
+      {
+        title: `Relojes de pared, relojes y molinos`,
+        ref: `Primera y Segunda Parte · Conclusión del Tratado`,
+        intro: `Las actividades vitales continuas —como la digestión, el latido cardíaco, el crecimiento, la respiración, la vigilia y el sueño— operan de manera autónoma como máquinas de relojería.`,
+        rows: [
+          [`Respiración y latido`, `Movimiento continuo del reloj`, `Transcurren de modo ininterrumpido gracias al curso constante de los espíritus.`],
+          [`Disposición de los órganos`, `Contrapesos y ruedas`, `Basta su arreglo físico para producir todas las funciones sin alma vegetativa ni sensitiva.`],
+          [`Calor del corazón`, `Fuegos de cuerpos inanimados`, `Su naturaleza material es idéntica a la de cualquier otro fuego físico sin luz.`]
+        ]
+      }
+    ];
+
+    const MEMORY_TRACES = [
+      {
+        title: `Visión de un rostro parcial → Recuerdo de rostro completo`,
+        ref: `Tercera Parte · Art. 71 (A-T XI, 179)`,
+        explanation: `Si se abren de nuevo los orificios cerebrales a y b correspondientes a ver dos ojos y una nariz, esa misma apertura arrastra la apertura de c y d porque en ocasiones anteriores todos esos orificios se abrieron conjuntamente.`,
+        activatedNodes: [`Dos ojos`, `Una nariz`],
+        associatedNodes: [`Frente`, `Boca`, `Todas las demás partes del rostro`]
+      },
+      {
+        title: `Visión de las llamas → Recuerdo del calor`,
+        ref: `Tercera Parte · Art. 71 (A-T XI, 179)`,
+        explanation: `Al observar fuego en el presente se reabren los poros visuales ligados a la llama; como en experiencias pasadas se sintió calor simultáneamente mientras se contemplaban las llamas, los poros térmicos asociados se abren al instante.`,
+        activatedNodes: [`Visión del fuego`, `Llamas presentes`],
+        associatedNodes: [`Sensación previa de calor`, `Disposición de alerta térmica`]
+      },
+      {
+        title: `Inclinación de H sin objeto presente → Recuerdo casual`,
+        ref: `Tercera Parte · Págs. 185–186`,
+        explanation: `Cuando la glándula H se inclina hacia una región de la sede B donde una figura quedó grabada con nitidez superior a las demás, los espíritus reciben esa traza y devuelven a la conciencia acontecimientos pasados sin excitación externa.`,
+        activatedNodes: [`Inclinación espontánea de H`, `Flujo desigual de espíritus`],
+        associatedNodes: [`Figura grabada con mayor claridad en B`, `Evocación involuntaria del pasado`]
+      }
+    ];
+
+    const KNOWLEDGE_ITEMS = [
+      {
+        id: `kb-estatua`,
+        category: `mecanicismo`,
+        catLabel: `Mecanicismo y Método`,
+        title: `Estatua o máquina de tierra (Hombre-máquina)`,
+        body: `Suposición metodológica con la que inicia El Tratado del Hombre: concebir el cuerpo humano como una estatua fabricada por Dios semejante a nosotros en su exterior e interior, cuyas funciones —moverse, comer, respirar— proceden exclusivamente de la materia y la disposición de sus órganos.`
+      },
+      {
+        id: `kb-experiencia`,
+        category: `mecanicismo`,
+        catLabel: `Mecanicismo y Método`,
+        title: `Papel de la experiencia y rectores de la naturaleza`,
+        body: `Descartes advierte que muchos errores nacen de «experimentos inadecuadamente comprendidos» y de aceptar experiencias espontáneas sin someterlas al análisis de la razón. Sin embargo, no rechaza los hechos ni propone una ciencia «angélica»: exige la experiencia como complemento indispensable para cumplir la finalidad científica de constituirnos en «rectores de la naturaleza».`
+      },
+      {
+        id: `kb-fibrilar`,
+        category: `mecanicismo`,
+        catLabel: `Mecanicismo y Método`,
+        title: `Teoría fibrilar y carne de los órganos`,
+        body: `Como comenta Georges Canguilhem, aunque Descartes usa de modo ambiguo el término «carne» (del corazón, del pulmón o de los músculos) y no escribe como histólogo, admite la unidad de descomposición fibrilar de todos los seres vivos, anticipando la teoría fibrilar que Haller celebraría en el siglo XVIII.`
+      },
+      {
+        id: `kb-fuego`,
+        category: `corazon`,
+        catLabel: `Corazón y Circulación`,
+        title: `El «fuego sin luz» en el corazón`,
+        body: `Calor albergado en los poros de la carne cardíaca, comparable al que engendra la fermentación del heno o de las uvas. Su naturaleza física no difiere de otros fuegos en cuerpos inanimados, e introduce una concepción termomecánica de la circulación sanguínea.`
+      },
+      {
+        id: `kb-harvey`,
+        category: `corazon`,
+        catLabel: `Corazón y Circulación`,
+        title: `Descartes frente a William Harvey (sístole vs. diástole)`,
+        body: `Descartes defendió abiertamente la circulación de la sangre descubierta por Harvey frente a detractores como Riolano, Matías García, Primirose y Parisano. Disintió, sin embargo, del mecanismo: Harvey veía el corazón como un músculo-bomba cuya fase activa es la sístole; Descartes lo entendía como víscera pasiva dilatada en la diástole por la ebullición térmica de la sangre.`
+      },
+      {
+        id: `kb-malpighi`,
+        category: `corazon`,
+        catLabel: `Corazón y Circulación`,
+        title: `Límite anatómico: Malpighi y el microscopio`,
+        body: `El modelo iatromecánico cartesiano fue inevitablemente rudimentario en sus datos por preceder al uso sistemático del microscopio. Descubrimientos como el de Malpighi —quien demostró que los pulmones son alvéolos membranosos rodeados de una red capilar que comunica arterias y venas— y los de Pecquet, Bartholin y Rudbeck no pudieron incorporarse a su tratado.`
+      },
+      {
+        id: `kb-espiritus`,
+        category: `cerebro`,
+        catLabel: `Espíritus y Glándula H`,
+        title: `Espíritus animales: origen material y leyes físicas`,
+        body: `Partes más pequeñas, rápidas y agitadas de la sangre que, tras recibir la velocidad del calor cardíaco y ascender por las carótidas, se desvían hacia la glándula pineal mientras las gruesas nutren la corteza cerebral. Conservan plena materialidad (como afirma también en El Mundo y Primae cogitationes) y obedecen las leyes generales de la naturaleza.`
+      },
+      {
+        id: `kb-glandula`,
+        category: `cerebro`,
+        catLabel: `Espíritus y Glándula H`,
+        title: `Glándula pineal (Glándula H)`,
+        body: `«Principal sede del alma y lugar en que se producen nuestros pensamientos». Actúa como una fuente abundante desde cuyos orificios fluyen los espíritus hacia las concavidades EE y los tubos aa. Requiere muy poca fuerza para inclinarse hacia uno u otro lado y dirigir el giro de los tubos internos hacia los músculos.`
+      },
+      {
+        id: `kb-delay`,
+        category: `cerebro`,
+        catLabel: `Espíritus y Glándula H`,
+        title: `Lectura psicosomática de Jean Delay (1965)`,
+        body: `En Introducción a la medicina psicosomática, Jean Delay señala el paralelismo entre la especulación cartesiana sobre la región epifisoepitalámica (glándula H) y los espíritus animales con la fisiología moderna de la región hipofisohipotalámica, hormonas, neurohormonas y aminas biógenas.`
+      },
+      {
+        id: `kb-hambre`,
+        category: `sentidos`,
+        catLabel: `Sentidos y Memoria`,
+        title: `Sentido interno del hambre y apetitos selectivos`,
+        body: `Líquidos semejantes al «agua fuerte» llegan continuamente al estómago desde las arterias; cuando no encuentran alimento bastante para disolver, actúan contra los filamentos nerviosos gástricos, generando la idea de hambre. Su afinidad selectiva (como el agua fuerte disuelve metales mejor que cera) origina el apetito por alimentos específicos.`
+      },
+      {
+        id: `kb-idea`,
+        category: `sentidos`,
+        catLabel: `Sentidos y Memoria`,
+        title: `Idea, sentido común e imaginación (Art. 69)`,
+        body: `Descartes llama Idea a toda impresión recibida por los espíritus al salir de la glándula H. Se atribuye al sentido común cuando depende de la presencia de objetos exteriores, y a la imaginación cuando surge de causas internas sin presencia del objeto.`
+      },
+      {
+        id: `kb-memoria`,
+        category: `sentidos`,
+        catLabel: `Sentidos y Memoria`,
+        title: `Trazas mnésicas en la sede B y asociación (Arts. 70–71)`,
+        body: `Los espíritus pasan desde H por tubos (2, 4, 6) hacia las redes de la zona interior B del cerebro, ensanchando poros y plegando fibras para grabar figuras duraderas como un sistema de signos. Si se reabren los orificios a y b, pueden reabrir conjuntamente c y d (ejemplo del rostro completo al ver ojos y nariz, o del calor al ver fuego).`
+      },
+      {
+        id: `kb-art1-14`,
+        category: `articulos`,
+        catLabel: `Índice de Artículos`,
+        title: `Primera Parte: Sobre la Máquina de su Cuerpo (Arts. 1–14)`,
+        body: `Comprende la composición del hombre descrito (Art. 1), su semejanza anatómica con nuestro cuerpo (Art. 2), digestión estomacal (Art. 3), conversión del quilo en sangre (Art. 4), calentamiento y dilatación en el corazón (Art. 5), respiración (Art. 6), conductos de la generación (Art. 13) y engendramiento de los espíritus animales (Art. 14).`
+      },
+      {
+        id: `kb-art15-26`,
+        category: `articulos`,
+        catLabel: `Índice de Artículos`,
+        title: `Segunda Parte: Sobre los movimientos de esta Máquina (Arts. 15–26)`,
+        body: `Explica cómo los espíritus animales son el principal resorte motor (Art. 15), la comparación con máquinas de artificio (Art. 16), el movimiento semejante al nuestro (Art. 22), párpados (Art. 23), respiración (Art. 24), digestión bucal (Art. 25) e incitación por objetos exteriores (Art. 26).`
+      },
+      {
+        id: `kb-art69-73`,
+        category: `articulos`,
+        catLabel: `Índice de Artículos`,
+        title: `Tercera Parte: Sentidos, Memoria y Glándula Pineal (Arts. 69–73)`,
+        body: `Aborda la diferencia entre sentir e imaginar (Art. 69), conservación de trazas en la memoria (Art. 70), excitación mutua de recuerdos (Art. 71), mínima fuerza necesaria para mover la glándula pineal (Art. 72) y la diferencia entre espíritus como causa de tales movimientos (Art. 73).`
+      },
+      {
+        id: `kb-lamettrie`,
+        category: `critica`,
+        catLabel: `Recepción y Crítica`,
+        title: `De Descartes a La Mettrie: radicalización materialista`,
+        body: `Al prescindir del alma como principio de movimiento y calor en El Discurso del Método y El Tratado del Hombre, Descartes abrió la puerta a reducir la esfera del pensamiento. Para La Mettrie, el término «alma» pasó a ser «una palabra vana» que solo nombra la parte material que piensa en nosotros, incapaz de distinguirse de la materia donde reside.`
+      },
+      {
+        id: `kb-cibernetica`,
+        category: `critica`,
+        catLabel: `Recepción y Crítica`,
+        title: `Proyección hacia la cibernética y computación (Garrido y Gueroult)`,
+        body: `Según Manuel Garrido (1973) y Martial Gueroult (1965), la tesis mecanicista del animal-máquina nació como una hipótesis especulativa, pero el desarrollo del pensamiento matemático y la teoría de los computadores ha supuesto un paso decisivo hacia su cumplimiento empírico.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `¿Cómo pide Descartes imaginar el cuerpo humano al comienzo del Tratado del Hombre?`,
+        options: [
+          `Como una estatua o máquina de tierra formada por Dios con piezas dispuestas para imitar nuestras funciones.`,
+          `Como un tejido vivo gobernado por un alma vegetativa independiente de las leyes físicas.`,
+          `Como una sustancia puramente espiritual sin correspondencia con órganos visibles.`,
+          `Como un mecanismo movido exclusivamente por aire atmosférico inhalado desde los pulmones.`
+        ],
+        correct: 0,
+        explanation: `Descartes supone expresamente que el cuerpo no es otra cosa que «una estatua o máquina de tierra» cuyas funciones dependen únicamente de la materia y la disposición de sus órganos.`
+      },
+      {
+        q: `¿Cuál es la postura de Descartes respecto a la experiencia y los hechos en la investigación científica?`,
+        options: [
+          `Rechaza toda observación por considerarla contraria a la geometría.`,
+          `Defiende una ciencia «angélica» de esencias completamente independiente de las cosas.`,
+          `Advierte contra experiencias mal comprendidas o no analizadas por la razón, pero exige la experiencia para ser rectores de la naturaleza.`,
+          `Sostiene que basta el razonamiento silogístico para explicar los fenómenos anatómicos.`
+        ],
+        correct: 2,
+        explanation: `Las fuentes subrayan que Descartes contrapone la experiencia espontánea sin análisis racional al objeto formal de la matemática, pero necesita la experiencia como complemento para constituirnos en rectores de la naturaleza.`
+      },
+      {
+        q: `¿Qué analogía emplea Descartes para explicar la transformación del quilo en sangre dentro del hígado?`,
+        options: [
+          `Un molino de viento que tritura granos.`,
+          `El jugo de las uvas negras —que es blanco— convirtiéndose en vino clarete al fermentar en su hollejo.`,
+          `Un fuelle de órgano impulsando aire hacia los portavientos.`,
+          `El agua fuerte disolviendo metales más rápido que la cera.`
+        ],
+        correct: 1,
+        explanation: `En el Artículo 4, Descartes compara los poros del hígado que colorean y sutilizan el quilo con el jugo blanco de las uvas negras que se transforma en vino clarete al fermentar.`
+      },
+      {
+        q: `Según el análisis de Georges Canguilhem, ¿en qué discrepa Descartes de William Harvey respecto al corazón?`,
+        options: [
+          `Descartes rechaza la circulación sanguínea y defiende que la sangre se consume en el hígado.`,
+          `Harvey sostiene que el corazón es pasivo, mientras Descartes afirma que se contrae como un músculo.`,
+          `Para Harvey la fase activa es la sístole muscular (bomba); para Descartes es la diástole producida por el calor del «fuego sin luz».`,
+          `Descartes incorpora los hallazgos microscópicos de Malpighi para corregir a Harvey.`
+        ],
+        correct: 2,
+        explanation: `Descartes defendió la circulación de Harvey, pero entendió el corazón como una víscera térmica cuya expansión (diástole) por ebullición del fuego sin luz impulsa la sangre.`
+      },
+      {
+        q: `¿De qué tres únicos factores dependen las funciones cerebrales según la analogía del órgano de iglesia?`,
+        options: [
+          `Del color de la corteza, del peso del cráneo y del alma vegetativa.`,
+          `De los espíritus procedentes del corazón, de los poros del cerebro y del modo en que los espíritus se distribuyen por esos poros.`,
+          `De la forma exterior de los tubos visibles y de la contracción muscular del corazón.`,
+          `De la cantidad de aire inhalado por la nariz y el paladar.`
+        ],
+        correct: 1,
+        explanation: `Así como la armonía de un órgano depende del aire de los fuelles, los tubos y la distribución del aire, las funciones cerebrales dependen solo de los espíritus del corazón, los poros y su distribución.`
+      },
+      {
+        q: `En el ejemplo de la gruta con fuentes artificiales, ¿a qué elemento anatómico corresponden los «extranjeros» que pisan las losetas?`,
+        options: [
+          `A las concavidades del cerebro.`,
+          `A los músculos y tendones.`,
+          `A los objetos exteriores cuya presencia actúa sobre los órganos de los sentidos.`,
+          `A la sangre gruesa que nutre el cerebro.`
+        ],
+        correct: 2,
+        explanation: `Los visitantes extranjeros que al pisar losetas hacen ocultarse a Diana o aparecer a Neptuno representan los objetos exteriores que estimulan los sentidos y provocan movimientos variados.`
+      },
+      {
+        q: `¿Cómo explica Descartes el sentimiento interno del hambre?`,
+        options: [
+          `Como una advertencia directa del alma sensitiva alojada en el hígado.`,
+          `Por la falta de espíritus animales en la glándula pineal.`,
+          `Por líquidos semejantes al «agua fuerte» que, al no hallar alimento suficiente en el estómago, actúan sobre los filamentos nerviosos gástricos.`,
+          `Por la condensación del vapor sanguíneo en los pulmones.`
+        ],
+        correct: 2,
+        explanation: `Cuando los líquidos ácidos procedentes de las arterias no tienen bastante alimento para disolver, tiran con más fuerza de los filamentos nerviosos del estómago, provocando la idea de hambre.`
+      },
+      {
+        q: `En la sede B de la memoria (Art. 71), ¿por qué ver dos ojos y una nariz nos hace imaginar el resto del rostro?`,
+        options: [
+          `Porque abrir ciertos orificios (a y b) que antes se abrieron junto con otros (c y d) provoca que estos últimos vuelvan a abrirse simultáneamente.`,
+          `Porque la glándula pineal conserva imágenes fotográficas fijas que nunca se borran.`,
+          `Porque el nervio óptico se conecta directamente con el corazón sin pasar por el cerebro.`,
+          `Porque todos los rostros están impresos de forma innata antes del nacimiento.`
+        ],
+        correct: 0,
+        explanation: `La asociación mnésica es mecánica: los orificios de las redes cerebrales de B que se abrieron conjuntamente en experiencias previas tienden a reabrirse unos a otros.`
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: `¿Niega Descartes la existencia del alma en el Tratado del Hombre?`,
+        a: `No. Al inicio afirma explícitamente que estos hombres están compuestos de un alma y un cuerpo y que deben mostrarse cómo ambas naturalezas se unen. Lo que niega en la máquina corporal es la necesidad de un «alma vegetativa o sensitiva» para explicar funciones orgánicas como la digestión, la respiración, el latido, los reflejos o la retención mnésica.`
+      },
+      {
+        q: `¿Por qué advierte Descartes contra la experiencia si al mismo tiempo describe experimentos y anatomía?`,
+        a: `Descartes critica la aceptación acrítica del conocimiento espontáneo y los «experimentos inadecuadamente comprendidos». No desprecia los hechos ni pretende una ciencia puramente abstracta: la experiencia sometida al análisis racional es indispensable para avanzar, revisar hipótesis y alcanzar la meta de convertirnos en rectores de la naturaleza.`
+      },
+      {
+        q: `¿Por qué la teoría cardíaca de Descartes difiere de la medicina moderna y de Harvey?`,
+        a: `Aunque fue de los primeros defensores de la circulación descubierta por Harvey, Descartes asumió que la dilatación térmica (diástole) provocada por el «fuego sin luz» movía la sangre, en vez de la contracción muscular (sístole) propuesta por Harvey. Además, escribía antes de que el microscopio permitiera a Malpighi descubrir los alvéolos y la red capilar pulmonar.`
+      },
+      {
+        q: `¿Qué diferencia hay entre sentir e imaginar según el Artículo 69?`,
+        a: `Descartes denomina «Idea» a toda impresión que reciben los espíritus animales al salir de la glándula pineal H. Cuando esa impresión depende de la presencia actual de objetos exteriores frente a los sentidos, pertenece al «sentido común» (sentir); cuando proviene de causas internas sin objeto presente —como las trazas en la sede B o el curso desigual de los espíritus—, pertenece a la imaginación.`
+      },
+      {
+        q: `¿Cómo se vincula esta obra con autores posteriores como La Mettrie o la cibernética?`,
+        a: `Al demostrar que un cuerpo puede ejecutar acciones complejas sin hacer del alma el principio del movimiento ni del calor, Descartes abrió la posibilidad de reducir también el ámbito del pensamiento, paso que radicalizó La Mettrie al considerar el alma «una palabra vana» indiscernible de la materia. En el siglo XX, pensadores como Gueroult y Garrido señalaron que la teoría matemática y de los computadores representa un avance empírico hacia el cumplimiento de la hipótesis mecanicista.`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    let appState = {
+      circStep: 0,
+      scenario: 0,
+      heatLevel: 3,
+      analogy: 0,
+      memoryTrace: 0,
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    /* =========================================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+       ========================================================================= */
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* ignore transient save issues */
+        }
+      }
+    }
+
+    /* =========================================================================
+       SECTION 2: CIRCULATION STEPPER
+       ========================================================================= */
+    function selectCircStep(idx) {
+      const safeIdx = Math.max(0, Math.min(CIRCULATION_STEPS.length - 1, Number(idx) || 0));
+      appState.circStep = safeIdx;
+
+      for (let i = 0; i < CIRCULATION_STEPS.length; i++) {
+        const btn = document.getElementById(`circ-btn-${i}`);
+        if (btn) {
+          const active = i === safeIdx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+        const stage = document.getElementById(`svg-stage-${i}`);
+        if (stage) {
+          stage.setAttribute('opacity', i === safeIdx ? '1' : '0.45');
+        }
+      }
+
+      const detail = document.getElementById('circ-detail');
+      if (detail) {
+        const step = CIRCULATION_STEPS[safeIdx];
+        detail.innerHTML = `
+          <span class="tag">${step.tag}</span>
+          <h3 style="margin-top: var(--space-xs);">${step.title}</h3>
+          <p style="margin-top: var(--space-sm);">${step.summary}</p>
+        `;
+      }
+      saveAppState();
+    }
+
+    /* =========================================================================
+       SECTION 3: AUTOMATON & PINEAL SIMULATOR
+       ========================================================================= */
+    function selectScenario(idx) {
+      const safeIdx = Math.max(0, Math.min(SCENARIOS.length - 1, Number(idx) || 0));
+      appState.scenario = safeIdx;
+      const sc = SCENARIOS[safeIdx];
+
+      for (let i = 0; i < SCENARIOS.length; i++) {
+        const btn = document.getElementById(`scen-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle('is-active', i === safeIdx);
+        }
+      }
+
+      const pineal = document.getElementById('pineal-group');
+      if (pineal) {
+        pineal.style.transform = `rotate(${sc.tilt})`;
+      }
+
+      const stimTitle = document.getElementById('svg-stimulus-title');
+      const stimSub = document.getElementById('svg-stimulus-sub');
+      const effTitle = document.getElementById('svg-effector-title');
+      const eff1 = document.getElementById('svg-effector-line1');
+      const eff2 = document.getElementById('svg-effector-line2');
+      const eff3 = document.getElementById('svg-effector-line3');
+
+      if (stimTitle) stimTitle.textContent = sc.stimTitle;
+      if (stimSub) stimSub.textContent = sc.stimSub;
+      if (effTitle) effTitle.textContent = sc.effTitle;
+      if (eff1) eff1.textContent = sc.eff1;
+      if (eff2) eff2.textContent = sc.eff2;
+      if (eff3) eff3.textContent = sc.eff3;
+
+      const pathSens = document.getElementById('path-sensory-in');
+      const pathM1 = document.getElementById('path-motor-out-1');
+      const pathM2 = document.getElementById('path-motor-out-2');
+      const pathMem = document.getElementById('path-memory-link');
+
+      if (pathSens) pathSens.setAttribute('stroke', sc.sensoryColor);
+      if (pathM1) pathM1.setAttribute('opacity', sc.motor1Opacity);
+      if (pathM2) pathM2.setAttribute('opacity', sc.motor2Opacity);
+      if (pathMem) pathMem.setAttribute('opacity', sc.memOpacity);
+
+      const readout = document.getElementById('scenario-readout');
+      if (readout) {
+        const stepsHtml = sc.steps.map(s => `<li>${s}</li>`).join('');
+        readout.innerHTML = `
+          <span class="tag">${sc.ref}</span>
+          <h3>${sc.title}</h3>
+          <ul class="key-points">${stepsHtml}</ul>
+        `;
+      }
+      saveAppState();
+    }
+
+    function updateHeatFromSlider(val) {
+      const level = Math.max(1, Math.min(5, Number(val) || 3));
+      appState.heatLevel = level;
+      applyHeatVisuals(level);
+      saveAppState();
+    }
+
+    function applyHeatVisuals(level) {
+      const slider = document.getElementById('heat-slider');
+      const badge = document.getElementById('heat-readout');
+      const expl = document.getElementById('heat-explanation');
+      const carotid = document.getElementById('path-carotid-up');
+      const motor1 = document.getElementById('path-motor-out-1');
+
+      if (slider && Number(slider.value) !== level) {
+        slider.value = String(level);
+      }
+      if (badge) {
+        badge.textContent = `Nivel ${level} / 5`;
+      }
+
+      const durations = [`2.4s`, `1.9s`, `1.4s`, `0.95s`, `0.6s`];
+      const dur = durations[level - 1] || `1.4s`;
+      if (carotid) carotid.style.animationDuration = dur;
+      if (motor1) motor1.style.animationDuration = dur;
+
+      const messages = [
+        `Nivel mínimo: menor dilatación cardíaca; los espíritus fluyen con lentitud hacia las concavidades cerebrales y apenas desvían la glándula H.`,
+        `Nivel moderado-bajo: circulación pausada; predominan las rutas ordinarias de respiración y mantenimiento.`,
+        `Flujo equilibrado: las partes gruesas nutren la corteza cerebral, las más sutiles no retenidas van a la generación y las más rápidas penetran en la glándula H.`,
+        `Agitación viva: intensa dilatación térmica en el corazón; los espíritus salen en gran número por H y abren con rapidez los poros motores.`,
+        `Máxima ebullición cardíaca: extrema velocidad de partículas en la glándula H, capaz de girar con prontitud los tubos internos y desencadenar movimientos enérgicos y emociones intensas.`
+      ];
+      if (expl) {
+        expl.textContent = messages[level - 1] || messages[2];
+      }
+    }
+
+    /* =========================================================================
+       SECTION 4: ANALOGY MAPPER
+       ========================================================================= */
+    function selectAnalogy(idx) {
+      const safeIdx = Math.max(0, Math.min(ANALOGIES.length - 1, Number(idx) || 0));
+      appState.analogy = safeIdx;
+      const item = ANALOGIES[safeIdx];
+
+      for (let i = 0; i < ANALOGIES.length; i++) {
+        const btn = document.getElementById(`analogy-btn-${i}`);
+        if (btn) {
+          const active = i === safeIdx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+
+      const container = document.getElementById('analogy-content');
+      if (container) {
+        const rowsHtml = item.rows.map(r => `
+          <tr>
+            <td><strong>${r[0]}</strong></td>
+            <td>${r[1]}</td>
+            <td>${r[2]}</td>
+          </tr>
+        `).join('');
+        container.innerHTML = `
+          <div style="display: grid; gap: var(--space-md); margin-top: var(--space-md);">
+            <div>
+              <span class="tag">${item.ref}</span>
+              <h3 style="margin-top: var(--space-xs);">${item.title}</h3>
+              <p style="margin-top: var(--space-xs);">${item.intro}</p>
+            </div>
+            <div class="table-wrap">
+              <table class="broadsheet-table">
+                <thead>
+                  <tr>
+                    <th>Elemento en el cuerpo humano</th>
+                    <th>Equivalente mecánico en la analogía</th>
+                    <th>Función descrita por Descartes</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+      saveAppState();
+    }
+
+    /* =========================================================================
+       SECTION 5: MEMORY ASSOCIATIVE LAB
+       ========================================================================= */
+    function selectMemoryTrace(idx) {
+      const safeIdx = Math.max(0, Math.min(MEMORY_TRACES.length - 1, Number(idx) || 0));
+      appState.memoryTrace = safeIdx;
+      const trace = MEMORY_TRACES[safeIdx];
+
+      for (let i = 0; i < MEMORY_TRACES.length; i++) {
+        const btn = document.getElementById(`mem-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle('is-primed', i === safeIdx);
+        }
+      }
+
+      const panel = document.getElementById('memory-result');
+      if (panel) {
+        const actList = trace.activatedNodes.map(n => `<li><strong>Orificio abierto (a, b):</strong> ${n}</li>`).join('');
+        const assocList = trace.associatedNodes.map(n => `<li><strong>Poros arrastrados (c, d):</strong> ${n}</li>`).join('');
+        panel.innerHTML = `
+          <span class="tag">${trace.ref}</span>
+          <h4 style="margin-top: var(--space-xs); font-size: 1.125rem;">${trace.title}</h4>
+          <p style="margin-top: var(--space-xs); font-size: 0.96rem;">${trace.explanation}</p>
+          <div style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);">
+            <ul class="key-points">${actList}${assocList}</ul>
+          </div>
+        `;
+      }
+      saveAppState();
+    }
+
+    /* =========================================================================
+       SECTION 6: SEARCHABLE KNOWLEDGE BASE & FAQ
+       ========================================================================= */
+    function renderKnowledgeBase(items) {
+      const listEl = document.getElementById('kb-list');
+      const countEl = document.getElementById('kb-count');
+      if (!listEl) return;
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ${items.length} de ${KNOWLEDGE_ITEMS.length} entradas documentadas`;
+      }
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div style="padding: var(--space-lg) 0;">
+            <p><strong>No hay coincidencias con esos criterios.</strong></p>
+            <p style="color: var(--on-surface-variant); margin-top: var(--space-xs);">Prueba con otro término (por ejemplo, «Harvey», «glándula», «fuego») o restablece el filtro de categoría.</p>
+            <button type="button" class="btn btn-secondary" style="margin-top: var(--space-md);" onclick="resetKnowledgeFilters()">Mostrar todas las entradas</button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => `
+        <div class="kb-item">
+          <button type="button" class="kb-trigger" aria-expanded="false" aria-controls="panel-${item.id}" onclick="toggleAccordion(this, 'panel-${item.id}')">
+            <div class="kb-meta">
+              <span class="tag">${item.catLabel}</span>
+              <span class="kb-title">${item.title}</span>
+            </div>
+            <span class="label-voice" aria-hidden="true">+ Expandir</span>
+          </button>
+          <div id="panel-${item.id}" class="kb-body" hidden>
+            <p>${item.body}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterKnowledgeBase() {
+      const searchEl = document.getElementById('kb-search');
+      const catEl = document.getElementById('kb-category');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+
+      const filtered = KNOWLEDGE_ITEMS.filter(item => {
+        const matchesCat = cat === `all` || item.category === cat;
+        const text = `${item.title} ${item.body} ${item.catLabel}`.toLowerCase();
+        const matchesQuery = query === `` || text.includes(query);
+        return matchesCat && matchesQuery;
+      });
+      renderKnowledgeBase(filtered);
+    }
+
+    function resetKnowledgeFilters() {
+      const searchEl = document.getElementById('kb-search');
+      const catEl = document.getElementById('kb-category');
+      if (searchEl) searchEl.value = ``;
+      if (catEl) catEl.value = `all`;
+      renderKnowledgeBase(KNOWLEDGE_ITEMS);
+    }
+
+    function toggleAccordion(btn, panelId) {
+      const panel = document.getElementById(panelId);
+      if (!btn || !panel) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.hidden = expanded;
+      const indicator = btn.querySelector('[aria-hidden="true"]');
+      if (indicator) {
+        indicator.textContent = expanded ? '+ Expandir' : '− Ocultar';
+      }
+    }
+
+    function renderFaqList() {
+      const faqEl = document.getElementById('faq-list');
+      if (!faqEl) return;
+      faqEl.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="kb-item">
+          <button type="button" class="kb-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="faq-panel-${idx}" onclick="toggleAccordion(this, 'faq-panel-${idx}')">
+            <span class="kb-title">${item.q}</span>
+            <span class="label-voice" aria-hidden="true">${idx === 0 ? '− Ocultar' : '+ Expandir'}</span>
+          </button>
+          <div id="faq-panel-${idx}" class="kb-body" ${idx === 0 ? '' : 'hidden'}>
+            <p>${item.a}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       SECTION 7: INTERACTIVE QUIZ
+       ========================================================================= */
+    function renderQuiz() {
+      const stage = document.getElementById('quiz-stage');
+      const progLabel = document.getElementById('quiz-progress-label');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (!stage) return;
+
+      const idx = Math.max(0, Math.min(QUIZ_QUESTIONS.length - 1, appState.quizIndex));
+      appState.quizIndex = idx;
+      const qObj = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[idx];
+      const hasAnswered = typeof chosen === 'number';
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof appState.quizAnswers[i] === 'number') {
+          answeredCount++;
+          if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+            correctCount++;
+          }
+        }
+      }
+
+      if (progLabel) progLabel.textContent = `Pregunta ${idx + 1} de ${QUIZ_QUESTIONS.length}`;
+      if (scoreLabel) scoreLabel.textContent = `Aciertos: ${correctCount} / ${answeredCount}`;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optionsHtml = qObj.options.map((opt, optIdx) => {
+        let cls = `quiz-option`;
+        if (hasAnswered) {
+          if (optIdx === qObj.correct) {
+            cls += ` is-correct`;
+          } else if (optIdx === chosen) {
+            cls += ` is-wrong`;
+          }
+        }
+        return `
+          <button type="button" class="${cls}" ${hasAnswered ? 'disabled' : ''} onclick="answerQuizQuestion(${idx}, ${optIdx})">
+            <span class="label-voice">${letters[optIdx]}.</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        const isRight = chosen === qObj.correct;
+        feedbackHtml = `
+          <div class="quiz-feedback ${isRight ? 'is-correct' : 'is-wrong'}" role="status">
+            <strong>${isRight ? 'Respuesta correcta.' : 'Respuesta incorrecta.'}</strong> ${qObj.explanation}
+          </div>
+        `;
+      }
+
+      let summaryBanner = ``;
+      if (answeredCount === QUIZ_QUESTIONS.length) {
+        summaryBanner = `
+          <div class="quiz-feedback is-correct" style="margin-top: var(--space-sm);">
+            <strong>Cuestionario completado:</strong> Has obtenido ${correctCount} aciertos de ${QUIZ_QUESTIONS.length} posibles sobre la fisiología mecánica de Descartes.
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <h3 style="line-height: 1.3;">${qObj.q}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+        ${summaryBanner}
+      `;
+    }
+
+    function answerQuizQuestion(qIdx, optIdx) {
+      if (typeof appState.quizAnswers[qIdx] === 'number') return;
+      appState.quizAnswers[qIdx] = optIdx;
+      const resetBtn = document.getElementById('quiz-reset-btn');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = 'Reiniciar cuestionario';
+      }
+      renderQuiz();
+      saveAppState();
+    }
+
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex--;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex++;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Pulsa de nuevo para confirmar reinicio';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reiniciar cuestionario';
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.circStep === 'number') appState.circStep = saved.circStep;
+            if (typeof saved.scenario === 'number') appState.scenario = saved.scenario;
+            if (typeof saved.heatLevel === 'number') appState.heatLevel = saved.heatLevel;
+            if (typeof saved.analogy === 'number') appState.analogy = saved.analogy;
+            if (typeof saved.memoryTrace === 'number') appState.memoryTrace = saved.memoryTrace;
+            if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          /* fallback to default state */
+        }
+      }
+
+      selectCircStep(appState.circStep);
+      selectScenario(appState.scenario);
+      applyHeatVisuals(appState.heatLevel);
+      selectAnalogy(appState.analogy);
+      selectMemoryTrace(appState.memoryTrace);
+      renderKnowledgeBase(KNOWLEDGE_ITEMS);
+      renderFaqList();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
