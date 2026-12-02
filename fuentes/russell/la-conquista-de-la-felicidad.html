@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>La conquista de la felicidad — Dossier interactivo sobre Bertrand Russell</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Extended semantic & component surface tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ec;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fdecec;
+      --secondary-border: #c8c4b8;
+      --focus: #1f4e5f;
+
+      /* 3. Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --body-size: clamp(1.03125rem, 1rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--on-surface);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 64ch;
+      margin: 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Header & Navigation */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) 0 var(--space-md);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover, .nav-link:focus-visible {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--secondary-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Cards & Figures */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 2rem;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .tag-chip.teal {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .tag-chip.positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .compare-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    @container (max-width: 620px) {
+      .compare-columns { grid-template-columns: 1fr; }
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Comparator Tabs (section-local, not page-level) */
+    .selector-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .choice-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-pill:hover {
+      background: var(--surface-container);
+    }
+    .choice-pill[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    .briefing-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Diagnostic Tool */
+    .diagnostic-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .slider-group:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .slider-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .slider-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .slider-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .chart-box {
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Inputs & Search */
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+    .textarea-input {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .text-input:focus, .textarea-input:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .search-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Expandable details */
+    details.concept-detail, details.faq-item {
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    details.faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: 0;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    details.faq-item summary {
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    .summary-marker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    details[open] .summary-marker {
+      color: var(--on-surface);
+    }
+
+    /* Timeline */
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .timeline-node {
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-node:hover {
+      background: var(--surface-container);
+    }
+    .timeline-node[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .timeline-year {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .timeline-short {
+      font-size: 0.8rem;
+      line-height: 1.25;
+      color: inherit;
+      opacity: 0.9;
+    }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      font-size: 0.95rem;
+    }
+    .quiz-feedback.correct {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: left;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .footer-rule {
+      border-top: var(--section-rule);
+      padding-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile layout shift */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-grid, .diagnostic-layout, .search-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- CABECERA Y PORTADA -->
+    <header id="inicio">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Dossier filosófico</span>
+        <span class="dossier-meta">Bertrand Russell · 1930 · Traducción de Juan Manuel Ibeas · Prólogo de Fernando Savater</span>
+      </div>
+
+      <nav class="top-nav" aria-label="Secciones principales de la obra">
+        <a class="nav-link" href="#premisa">00 Premisa</a>
+        <a class="nav-link" href="#causas-infelicidad">01 Infelicidad</a>
+        <a class="nav-link" href="#causas-felicidad">02 Felicidad</a>
+        <a class="nav-link" href="#diagnostico">03 Diagnóstico</a>
+        <a class="nav-link" href="#atlas">04 Atlas</a>
+        <a class="nav-link" href="#linea-tiempo">05 Cronología</a>
+        <a class="nav-link" href="#cuestionario">06 Cuestionario</a>
+        <a class="nav-link" href="#faq">07 Preguntas</a>
+      </nav>
+
+      <h1 class="display-title">La conquista de la felicidad</h1>
+      <p class="standfirst">
+        Un proyecto de sentido común para escapar de la prisión del ego y recuperar el entusiasmo por el mundo exterior.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#diagnostico">Evaluar mi equilibrio actual</a>
+        <a class="btn btn-secondary" href="#atlas">Explorar conceptos y ejemplos</a>
+      </div>
+
+      <div class="kpi-grid" aria-label="Claves estructurales de la obra">
+        <div class="figure-card">
+          <div class="figure-label">Publicación original</div>
+          <div class="value">1930</div>
+          <p class="slider-hint">Escrita en el período de entreguerras como guía práctica, no para eruditos.</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Formas de absorción en el ego</div>
+          <div class="value">3 perfiles</div>
+          <p class="slider-hint">El pecador subconsciente, el narcisista y el megalómano (Capítulo 1).</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Pasiones egocéntricas</div>
+          <div class="value">5 cárceles</div>
+          <p class="slider-hint">Miedo, envidia, sentimiento de pecado, autocompasión y autoadmiración.</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Requisitos mínimos</div>
+          <div class="value">5 pilares</div>
+          <p class="slider-hint">Comida y cobijo, salud, amor, trabajo satisfactorio y respeto de los allegados.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 00 PREMISA Y AUTOBIOGRAFÍA -->
+    <section id="premisa" class="reveal">
+      <div class="dossier-bar">
+        <span class="dossier-pill">00 · Premisa</span>
+        <span class="dossier-meta">Prefacio y Prólogo · Una lección de sentido común</span>
+      </div>
+      <div class="split-grid">
+        <div>
+          <h2 class="section-title">La felicidad cotidiana no es un espejismo, sino una conquista</h2>
+          <div class="prose">
+            <p>
+              Frente a filósofos contemporáneos que vieron la búsqueda de la dicha como una ingenuidad trivial, Bertrand Russell propone una ética terrenal y pragmática. Como señala Fernando Savater en el prólogo, este proyecto de raíz estoica y empirista parte de un acto de humildad: renunciar a creer que la desventura nos hace «interesantes» o intelectualmente superiores.
+            </p>
+            <p>
+              Russell delimita con rigor su público: no aborda aquí catástrofes extremas como la guerra, la enfermedad grave o la miseria absoluta (asuntos que trató en sus obras políticas), sino la <strong>infelicidad cotidiana normal</strong> de quienes tienen salud suficiente, ingresos para cubrir alimento y cobijo y libertad democrática, pero viven atenazados por hábitos mentales erróneos.
+            </p>
+          </div>
+          <blockquote class="pull-quote">
+            «He escrito este libro partiendo de la convicción de que muchas personas que son desdichadas podrían llegar a ser felices si hacen un esfuerzo bien dirigido.»
+            <cite>Bertrand Russell — Prefacio de La conquista de la felicidad</cite>
+          </blockquote>
+        </div>
+
+        <aside class="aside-box">
+          <div class="index-num">NOTA AUTOBIOGRÁFICA · CAPÍTULO 1</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">El aprendizaje personal de Russell</h3>
+          <p style="margin-top: 0;">
+            Russell confiesa que no nació feliz. De niño, su himno favorito era <em>«Harto del mundo y agobiado por el peso de mis pecados»</em>. A los cinco años calculó que, si vivía hasta los setenta, solo había soportado una catorceava parte de su vida, y el tedio por venir le pareció insoportable.
+          </p>
+          <p style="margin-bottom: 0;">
+            En la adolescencia estuvo al borde del suicidio —lo salvó su deseo de aprender más matemáticas—. Logró disfrutar cada año más de la vida al abandonar la meditación constante sobre sus defectos y dirigir su atención hacia objetos externos: el estado del mundo, diversas ramas del conocimiento y las personas por las que sentía afecto.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 PRIMERA PARTE: CAUSAS DE LA INFELICIDAD -->
+    <section id="causas-infelicidad" class="reveal">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 · Primera parte</span>
+        <span class="dossier-meta">Capítulos 1 al 9 · Anatomía de la desdicha moderna</span>
+      </div>
+      <h2 class="section-title">La desdicha crece cuando la atención queda atrapada en el propio yo</h2>
+      <p class="standfirst" style="margin-bottom: var(--space-lg);">
+        El interés por uno mismo no conduce a ninguna actividad progresiva; en cambio, todo interés externo inspira acción y protege contra el tedio.
+      </p>
+
+      <div class="equal-grid" style="margin-bottom: var(--space-xl);">
+        <article class="figure-card">
+          <div class="index-num">PERFIL 01 · CAPÍTULO 1</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">El pecador</h3>
+          <p>
+            No es quien comete faltas, sino quien vive absorto en la conciencia del pecado. Arrastra prohibiciones infantiles enterradas en el subconsciente —sobre el sexo, la bebida o el lenguaje— que emergen en la enfermedad o la embriaguez y envenenan todo placer. Busca en el fondo la aprobación maternal perdida.
+          </p>
+          <span class="tag-chip">Cura: rebelión racional</span>
+        </article>
+
+        <article class="figure-card">
+          <div class="index-num">PERFIL 02 · CAPÍTULO 1</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">El narcisista</h3>
+          <p>
+            Sustituye la capacidad de amar por el deseo obsesivo de ser admirado —como el protagonista de <em>Las amistades peligrosas</em>—. En el trabajo artístico o político convierte la técnica en mero escaparate para la adulación; al no interesarse en la materia misma, cosecha hastío y ridículo.
+          </p>
+          <span class="tag-chip">Cura: éxito en intereses objetivos</span>
+        </article>
+
+        <article class="figure-card">
+          <div class="index-num">PERFIL 03 · CAPÍTULO 1</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">El megalómano</h3>
+          <p>
+            Prefiere ser temido antes que amado. Suele nacer de una humillación profunda: Napoleón, becario humillado por aristócratas en la escuela, no descansó hasta humillar al zar y terminó en Santa Elena; Alejandro Magno se creyó dios. El poder ilimitado conduce al desastre interior o exterior.
+          </p>
+          <span class="tag-chip">Cura: sentido de la realidad</span>
+        </article>
+      </div>
+
+      <!-- Comparador interactivo: Prisión del Ego vs Vida Objetiva -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <span class="dossier-pill">Comparador interactivo</span>
+          <span class="dossier-meta">Selecciona un mecanismo de infelicidad para contrastarlo con su antídoto</span>
+        </div>
+
+        <div class="selector-strip" role="group" aria-label="Mecanismos de infelicidad analizados por Russell">
+          <button type="button" class="choice-pill" data-trap="byron" aria-pressed="true" onclick="selectTrap('byron')">Infelicidad byroniana</button>
+          <button type="button" class="choice-pill" data-trap="competencia" aria-pressed="false" onclick="selectTrap('competencia')">Competencia febril</button>
+          <button type="button" class="choice-pill" data-trap="aburrimiento" aria-pressed="false" onclick="selectTrap('aburrimiento')">Miedo al aburrimiento</button>
+          <button type="button" class="choice-pill" data-trap="envidia" aria-pressed="false" onclick="selectTrap('envidia')">Envidia comparativa</button>
+          <button type="button" class="choice-pill" data-trap="pecado" aria-pressed="false" onclick="selectTrap('pecado')">Culpa y persecución</button>
+        </div>
+
+        <div id="trap-comparison" class="compare-columns" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 SEGUNDA PARTE: CAUSAS DE LA FELICIDAD -->
+    <section id="causas-felicidad" class="reveal">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 · Segunda parte</span>
+        <span class="dossier-meta">Capítulos 10 al 17 · El camino hacia la vida objetiva</span>
+      </div>
+      <h2 class="section-title">El entusiasmo nace de intereses amplios y reacciones amistosas</h2>
+      <p class="standfirst" style="margin-bottom: var(--space-lg);">
+        El hombre feliz vive objetivamente: su afecto es libre, su trabajo construye algo perdurable y su mente sabe descansar en intereses ajenos a su provecho inmediato.
+      </p>
+
+      <!-- Parábola de las máquinas de salchichas + diagrama SVG -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div class="split-grid" style="align-items: center;">
+          <div>
+            <div class="index-num">PARÁBOLA CENTRAL · CAPÍTULO 10</div>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Las dos máquinas de hacer salchichas</h3>
+            <p>
+              Russell imagina dos máquinas diseñadas con precisión para transformar cerdo en deliciosas salchichas. La primera conservó su entusiasmo por el cerdo —el mundo exterior— y produjo innumerables salchichas. La segunda pensó que su propio mecanismo era más maravilloso, rechazó la materia prima y se dedicó a estudiar su interior: al quedarse sin alimento natural, quedó inmóvil, vacía y estúpida.
+            </p>
+            <p style="margin-bottom: 0;">
+              <strong>Moraleja:</strong> la mente solo convierte los sucesos en experiencias gracias al interés que ponemos en ellos. Cuantas más cosas nos interesen —fresas, fútbol, lectura, astronomía—, menos expuestos estaremos a los caprichos del destino.
+            </p>
+          </div>
+          <div aria-label="Esquema comparativo entre la mente orientada al exterior y la mente introvertida">
+            <svg viewBox="0 0 420 260" width="100%" role="img" aria-label="Diagrama de las dos máquinas de Russell: flujo externo frente a bucle introvertido">
+              <!-- Máquina 1: Entusiasmo objetivo -->
+              <rect x="12" y="14" width="396" height="104" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="26" y="36" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">MÁQUINA I · MENTE OBJETIVA (ENTUSIASMO)</text>
+              <rect x="26" y="52" width="102" height="46" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" />
+              <text x="77" y="73" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Mundo exterior</text>
+              <text x="77" y="88" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">hechos, afectos</text>
+
+              <line x1="128" y1="75" x2="158" y2="75" stroke="var(--data-1)" stroke-width="2" />
+              <polygon points="158,70 166,75 158,80" fill="var(--data-1)" />
+
+              <rect x="166" y="52" width="100" height="46" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" />
+              <text x="216" y="73" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Mente activa</text>
+              <text x="216" y="88" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">combina e integra</text>
+
+              <line x1="266" y1="75" x2="296" y2="75" stroke="var(--data-3)" stroke-width="2" />
+              <polygon points="296,70 304,75 296,80" fill="var(--data-3)" />
+
+              <rect x="304" y="52" width="90" height="46" rx="4" fill="var(--positive-bg)" stroke="var(--data-3)" stroke-width="1.5" />
+              <text x="349" y="73" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--positive)">Experiencia</text>
+              <text x="349" y="88" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--positive)">vitalidad y gozo</text>
+
+              <!-- Máquina 2: Introvertida -->
+              <rect x="12" y="138" width="396" height="108" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="26" y="160" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">MÁQUINA II · ENSIMISMAMIENTO (PARÁLISIS)</text>
+
+              <rect x="26" y="176" width="102" height="46" rx="4" fill="var(--surface-container-low)" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="77" y="197" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Materia externa</text>
+              <text x="77" y="212" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--data-4)">rechazada</text>
+
+              <line x1="133" y1="192" x2="147" y2="206" stroke="var(--data-4)" stroke-width="2" />
+              <line x1="147" y1="192" x2="133" y2="206" stroke="var(--data-4)" stroke-width="2" />
+
+              <rect x="166" y="176" width="132" height="46" rx="4" fill="var(--error-bg)" stroke="var(--data-4)" stroke-width="1.5" />
+              <text x="232" y="197" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Autoexamen cerrado</text>
+              <text x="232" y="212" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--data-4)">vacío e inmovilidad</text>
+
+              <path d="M 298 190 C 330 178, 330 226, 298 212" fill="none" stroke="var(--data-4)" stroke-width="1.75" />
+              <polygon points="301,208 293,212 301,217" fill="var(--data-4)" />
+              <text x="342" y="203" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">bucle estéril</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuatro pilares prácticos -->
+      <div class="equal-grid" style="margin-bottom: var(--space-xl);">
+        <article class="figure-card">
+          <div class="index-num">01 · CAPÍTULO 10</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Interés amistoso por el mundo</h3>
+          <p>
+            Como el geólogo que ama las rocas o el jardinero que combate a los conejos sin despreciar la sencillez de su gozo, la educación solo cambia el objeto de nuestra actividad, no la emoción de superar dificultades. Conviene tener una confianza moderada: quien se subestima se sorprende alegremente con sus logros.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="index-num">02 · CAPÍTULO 12</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Cariño recíproco y libre</h3>
+          <p>
+            Sentirse querido da seguridad para explorar el mundo. Pero el afecto no se compra con favores calculados ni se ejerce de modo «vampírico» absorbiendo la energía ajena. El mejor cariño es recíprocamente vitalizador; incluso en la maternidad, conservar intereses profesionales evita la avaricia emocional.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="index-num">03 · CAPÍTULO 14</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Habilidad y construcción</h3>
+          <p>
+            Un trabajo satisface cuando ejercita una destreza y construye algo con propósito a partir del caos —como un plan de riego que hace florecer el desierto—. Quien prostituye su talento intelectual por dinero en proyectos que desprecia pierde el respeto por sí mismo.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="index-num">04 · CAPÍTULOS 15 Y 16</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Descanso mental y justo medio</h3>
+          <p>
+            Los intereses no personales (leer sobre otra ciencia, la historia o las estrellas) dejan la mente consciente en barbecho y devuelven el sentido de la proporción. En la acción, hay que unir esfuerzo ante lo remediable y resignación humorística ante los roces menores.
+          </p>
+        </article>
+      </div>
+
+      <!-- Tabla comparativa estructurada -->
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Ámbito vital</th>
+              <th>Enfoque egocéntrico (Infelicidad)</th>
+              <th>Enfoque objetivo de Russell (Felicidad)</th>
+              <th>Ejemplo de la obra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Conocimiento y curiosidad</strong></td>
+              <td>Estudiar por estatus o desdeñar lo sencillo por hastío refinado.</td>
+              <td>Interés amistoso por múltiples objetos sin buscar utilidad monetaria inmediata.</td>
+              <td>El geólogo y sus rocas frente a quien estudia arañas por odio.</td>
+            </tr>
+            <tr>
+              <td><strong>Trabajo y éxito</strong></td>
+              <td>Carrera de cien metros hacia la tumba para eclipsar a los vecinos.</td>
+              <td>Ejercitar una habilidad en una tarea constructiva que conserve el autorrespeto.</td>
+              <td>El ejecutivo agotado en Europa frente al diseñador de canales de riego.</td>
+            </tr>
+            <tr>
+              <td><strong>Vínculos y familia</strong></td>
+              <td>Adulación narcisista, vampirismo afectivo o sacrificio parental avaro.</td>
+              <td>Cooperación mutua que rompe la concha del ego; dar y recibir en igual medida.</td>
+              <td>Madres que mantienen su profesión tras la primera infancia de sus hijos.</td>
+            </tr>
+            <tr>
+              <td><strong>Contratiempos diarios</strong></td>
+              <td>Furia ante un tren perdido o imagen rígida de héroe trágico.</td>
+              <td>Tener una «galería de retratos» propios, incluidos algunos algo ridículos.</td>
+              <td>Contar las 347 veces que el vecino narra la anécdota del obispo de Tierra del Fuego.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03 DIAGNÓSTICO DEL EQUILIBRIO DE RUSSELL -->
+    <section id="diagnostico" class="reveal">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 · Herramienta interactiva</span>
+        <span class="dossier-meta">Capítulos 4, 10, 12, 14, 15, 16 y 17 · Simulador del equilibrio vital</span>
+      </div>
+      <h2 class="section-title">Diagnóstico del equilibrio entre el esfuerzo, los afectos y el mundo exterior</h2>
+      <p class="standfirst" style="margin-bottom: var(--space-lg);">
+        Ajusta los seis ejes de la segunda parte del libro o carga uno de los perfiles descritos por Russell para observar dónde se concentra la tensión y qué receta práctica recomienda la obra.
+      </p>
+
+      <div class="figure-card">
+        <div class="selector-strip" role="group" aria-label="Perfiles de ejemplo basados en la obra">
+          <button type="button" class="choice-pill" onclick="applyPreset('ejecutivo')">Perfil: Ejecutivo competitivo</button>
+          <button type="button" class="choice-pill" onclick="applyPreset('byron')">Perfil: Intelectual byroniano</button>
+          <button type="button" class="choice-pill" onclick="applyPreset('jardinero')">Perfil: Vida objetiva equilibrada</button>
+        </div>
+
+        <div class="diagnostic-layout">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="axis-entusiasmo">1. Entusiasmo e intereses amplios (Cap. 10)</label>
+                <span class="slider-val" id="val-entusiasmo">6 / 10</span>
+              </div>
+              <p class="slider-hint">Reacciones amistosas y curiosidad por cosas y personas fuera de ti.</p>
+              <input type="range" id="axis-entusiasmo" min="1" max="10" value="6" oninput="updateDiagnostic('entusiasmo', this.value)">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="axis-monotonia">2. Tolerancia a la monotonía fructífera (Cap. 4)</label>
+                <span class="slider-val" id="val-monotonia">6 / 10</span>
+              </div>
+              <p class="slider-hint">Capacidad de calma sin necesitar excitación constante como una droga.</p>
+              <input type="range" id="axis-monotonia" min="1" max="10" value="6" oninput="updateDiagnostic('monotonia', this.value)">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="axis-carino">3. Cariño recíproco y no calculado (Cap. 12)</label>
+                <span class="slider-val" id="val-carino">6 / 10</span>
+              </div>
+              <p class="slider-hint">Dar y recibir afecto en igual medida sin buscar adulación ni dominio.</p>
+              <input type="range" id="axis-carino" min="1" max="10" value="6" oninput="updateDiagnostic('carino', this.value)">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="axis-trabajo">4. Trabajo hábil y constructivo (Cap. 14)</label>
+                <span class="slider-val" id="val-trabajo">6 / 10</span>
+              </div>
+              <p class="slider-hint">Sensación de crear orden y valor sin sacrificar el respeto por uno mismo.</p>
+              <input type="range" id="axis-trabajo" min="1" max="10" value="6" oninput="updateDiagnostic('trabajo', this.value)">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="axis-impersonal">5. Intereses no personales de reposo (Cap. 15)</label>
+                <span class="slider-val" id="val-impersonal">6 / 10</span>
+              </div>
+              <p class="slider-hint">Lecturas o aficiones ajenas al deber laboral que dejan la mente en barbecho.</p>
+              <input type="range" id="axis-impersonal" min="1" max="10" value="6" oninput="updateDiagnostic('impersonal', this.value)">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="axis-resignacion">6. Justo medio: esfuerzo y resignación (Cap. 16)</label>
+                <span class="slider-val" id="val-resignacion">6 / 10</span>
+              </div>
+              <p class="slider-hint">Acción decidida en lo importante y sentido del humor ante pequeños contratiempos.</p>
+              <input type="range" id="axis-resignacion" min="1" max="10" value="6" oninput="updateDiagnostic('resignacion', this.value)">
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="aside-box" style="border-radius: var(--rounded-lg);">
+              <div class="figure-label">Índice de orientación objetiva</div>
+              <div class="value" id="diag-score" style="font-family: var(--font-headline); font-size: 2.25rem; font-weight: 700; margin: var(--space-xs) 0;">6,0 / 10</div>
+              <div id="diag-badge" class="tag-chip teal">Equilibrio en construcción</div>
+            </div>
+
+            <div id="radar-container" class="chart-box" aria-live="polite">
+              <svg id="radar-svg" viewBox="0 0 340 300" width="100%" style="max-width: 340px;" role="img" aria-label="Gráfico hexagonal del equilibrio en los seis ejes de Bertrand Russell">
+                <!-- Populated dynamically -->
+              </svg>
+            </div>
+
+            <div id="diag-advice" class="prose" style="font-size: 0.95rem;" aria-live="polite">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="field-stack">
+              <label class="field-label" for="personal-note">Tu nota de práctica filosófica (se guarda automáticamente)</label>
+              <textarea id="personal-note" class="textarea-input" oninput="savePersonalNote(this.value)" placeholder="Ejemplo: qué interés no personal despierta mi curiosidad o qué contratiempo menor voy a tomar con humor hoy…"></textarea>
+              <span id="note-status" class="status-note"></span>
+            </div>
+
+            <div class="cta-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-primary" onclick="exportDiagnostic()">Exportar resumen (.txt)</button>
+              <button type="button" class="btn btn-secondary" id="reset-diag-btn" onclick="resetDiagnostic(this)">Restablecer diagnóstico</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 ATLAS BUSCABLE DE CONCEPTOS Y EJEMPLOS -->
+    <section id="atlas" class="reveal">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 · Atlas de la obra</span>
+        <span class="dossier-meta">Sección buscable · Conceptos, ejemplos y explicaciones expandibles</span>
+      </div>
+      <h2 class="section-title">Mapa de ideas, parábolas y casos reales</h2>
+      <p class="standfirst" style="margin-bottom: var(--space-lg);">
+        Filtra por parte del libro o busca un término concreto (como «conejos», «Salomón», «Napoleón», «barbecho» o «dinosaurios») para ver su función en la argumentación de Russell.
+      </p>
+
+      <div class="search-toolbar">
+        <div class="field-stack">
+          <label class="field-label" for="atlas-search">Buscar concepto, capítulo o ejemplo</label>
+          <input type="search" id="atlas-search" class="text-input" oninput="onAtlasSearch(this.value)" placeholder="Escribe una palabra clave…">
+        </div>
+        <div id="atlas-count" class="dossier-meta" style="padding-bottom: var(--space-sm);">Mostrando 12 de 12 fichas</div>
+      </div>
+
+      <div class="selector-strip" role="group" aria-label="Filtrar fichas por categoría">
+        <button type="button" class="choice-pill" data-cat="todos" aria-pressed="true" onclick="setAtlasCategory('todos')">Todos</button>
+        <button type="button" class="choice-pill" data-cat="premisa" aria-pressed="false" onclick="setAtlasCategory('premisa')">Premisa y prólogo</button>
+        <button type="button" class="choice-pill" data-cat="infelicidad" aria-pressed="false" onclick="setAtlasCategory('infelicidad')">Infelicidad</button>
+        <button type="button" class="choice-pill" data-cat="felicidad" aria-pressed="false" onclick="setAtlasCategory('felicidad')">Felicidad</button>
+        <button type="button" class="choice-pill" data-cat="ejemplos" aria-pressed="false" onclick="setAtlasCategory('ejemplos')">Ejemplos y parábolas</button>
+      </div>
+
+      <div id="atlas-grid" class="equal-grid" aria-live="polite">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- 05 LÍNEA DE TIEMPO -->
+    <section id="linea-tiempo" class="reveal">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 · Cronología</span>
+        <span class="dossier-meta">Biografía de Bertrand Russell y contexto histórico de la obra</span>
+      </div>
+      <h2 class="section-title">De la austeridad victoriana al humanismo de entreguerras</h2>
+      <p class="standfirst" style="margin-bottom: var(--space-lg);">
+        Recorre los hitos documentados en la edición para comprender cómo la experiencia personal de Russell dio forma a sus recetas de felicidad.
+      </p>
+
+      <div class="timeline-rail" role="group" aria-label="Hitos cronológicos de Bertrand Russell">
+        <button type="button" class="timeline-node" data-step="0" aria-pressed="true" onclick="selectTimeline(0)">
+          <span class="timeline-year">1872–1875</span>
+          <span class="timeline-short">Trelleck y orfandad</span>
+        </button>
+        <button type="button" class="timeline-node" data-step="1" aria-pressed="false" onclick="selectTimeline(1)">
+          <span class="timeline-year">Niñez</span>
+          <span class="timeline-short">Cálculo a los 5 años</span>
+        </button>
+        <button type="button" class="timeline-node" data-step="2" aria-pressed="false" onclick="selectTimeline(2)">
+          <span class="timeline-year">Juventud</span>
+          <span class="timeline-short">Salvado por matemáticas</span>
+        </button>
+        <button type="button" class="timeline-node" data-step="3" aria-pressed="false" onclick="selectTimeline(3)">
+          <span class="timeline-year">1903</span>
+          <span class="timeline-short">Principios de las matemáticas</span>
+        </button>
+        <button type="button" class="timeline-node" data-step="4" aria-pressed="false" onclick="selectTimeline(4)">
+          <span class="timeline-year">1930</span>
+          <span class="timeline-short">La conquista de la felicidad</span>
+        </button>
+        <button type="button" class="timeline-node" data-step="5" aria-pressed="false" onclick="selectTimeline(5)">
+          <span class="timeline-year">1950</span>
+          <span class="timeline-short">Premio Nobel</span>
+        </button>
+        <button type="button" class="timeline-node" data-step="6" aria-pressed="false" onclick="selectTimeline(6)">
+          <span class="timeline-year">1953</span>
+          <span class="timeline-short">Movimiento Pugwash</span>
+        </button>
+        <button type="button" class="timeline-node" data-step="7" aria-pressed="false" onclick="selectTimeline(7)">
+          <span class="timeline-year">Siglo XXI</span>
+          <span class="timeline-short">Lectura de Savater</span>
+        </button>
+      </div>
+
+      <div id="timeline-detail" class="figure-card" aria-live="polite">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- 06 CUESTIONARIO DE COMPRENSIÓN -->
+    <section id="cuestionario" class="reveal">
+      <div class="dossier-bar">
+        <span class="dossier-pill">06 · Cuestionario</span>
+        <span class="dossier-meta">6 cuestiones de comprensión basadas en los textos de Russell</span>
+      </div>
+      <div class="split-grid" style="align-items: end; margin-bottom: var(--space-lg);">
+        <div>
+          <h2 class="section-title">Comprueba tu lectura de la obra</h2>
+          <p class="standfirst">
+            Selecciona una respuesta en cada cuestión para verificar si coincide con el análisis de Bertrand Russell.
+          </p>
+        </div>
+        <div class="aside-box" style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); border-radius: var(--rounded-lg);">
+          <div>
+            <div class="figure-label">Puntuación actual</div>
+            <div id="quiz-score" style="font-family: var(--font-headline); font-size: 1.5rem; font-weight: 700;">0 / 6 aciertos</div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+        </div>
+      </div>
+
+      <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- 07 PREGUNTAS FRECUENTES Y CIERRE -->
+    <section id="faq" class="reveal">
+      <div class="dossier-bar">
+        <span class="dossier-pill">07 · Preguntas frecuentes</span>
+        <span class="dossier-meta">Aclaraciones clave desde el prólogo y los capítulos analizados</span>
+      </div>
+      <h2 class="section-title">Preguntas frecuentes sobre La conquista de la felicidad</h2>
+      <p class="standfirst" style="margin-bottom: var(--space-lg);">
+        Despliega cada cuestión para consultar la postura exacta que sostiene el libro.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <details class="faq-item">
+          <summary>
+            <span>¿Es un manual de autoayuda superficial o una obra filosófica?</span>
+            <span class="summary-marker">VER RESPUESTA</span>
+          </summary>
+          <div class="prose" style="margin-top: var(--space-sm);">
+            <p>
+              Podría parecer autoayuda por su estilo diáfano y sus recetas confirmadas por la propia experiencia de Russell, pero como destaca el texto introductorio y el prólogo de Fernando Savater, es un proyecto de raíz estoica e ilustrado sobre cómo vivir mejor y repensar la posición del ser humano en el mundo sin dogmas oscurantistas ni erudición estéril.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Sirven estos consejos para quien sufre guerra, pobreza extrema o persecución?</span>
+            <span class="summary-marker">VER RESPUESTA</span>
+          </summary>
+          <div class="prose" style="margin-top: var(--space-sm);">
+            <p>
+              Russell lo aclara explícitamente: existen causas externas graves (guerras, explotación económica, enfermedad, pérdida de los hijos, tiranías) que exigen cambios sociales y políticos, tratados en otros libros suyos. En esta obra se dirige a lectores que ya cuentan con alimento, cobijo y salud básica, para curar la infelicidad cotidiana que nace de hábitos mentales y éticas erróneas.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Por qué dice Russell que «nos aburrimos menos, pero tenemos más miedo de aburrirnos»?</span>
+            <span class="summary-marker">VER RESPUESTA</span>
+          </summary>
+          <div class="prose" style="margin-top: var(--space-sm);">
+            <p>
+              La era moderna redujo el tedio de las aldeas agrícolas antiguas o las veladas victorianas forzadas en familia. Sin embargo, al buscar excitación constante para evitar cualquier pausa, la gente convierte el estímulo en una droga que embota el paladar. Russell defiende una dosis de «monotonía fructífera» desde la infancia para poder sostener proyectos constructivos a largo plazo.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Cómo se combate el sentimiento irracional de culpa o pecado?</span>
+            <span class="summary-marker">VER RESPUESTA</span>
+          </summary>
+          <div class="prose" style="margin-top: var(--space-sm);">
+            <p>
+              No basta con descartar conscientemente los tabúes infantiles si siguen operando en el subconsciente cuando estamos cansados, enfermos o bebidos. Hay que obligar al subconsciente a tomar nota de nuestras convicciones racionales adultas, examinando y rechazando cada remordimiento absurdo en momentos de vigor, sin perder el respeto por uno mismo.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Por qué critica Russell el ideal de la «madre sacrificada»?</span>
+            <span class="summary-marker">VER RESPUESTA</span>
+          </summary>
+          <div class="prose" style="margin-top: var(--space-sm);">
+            <p>
+              Porque cuando la sociedad exige a una madre renunciar a toda vocación e interés propio más allá de lo razonable, ella tiende a esperar compensaciones emocionales desmedidas de sus hijos y se vuelve emocionalmente avara. Para Russell, la maternidad no debe impedir el ejercicio profesional ni delegar cuidados especializados una vez superados los primeros meses.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Puedo curar el egocentrismo obligándome a tener aficiones «como medicina»?</span>
+            <span class="summary-marker">VER RESPUESTA</span>
+          </summary>
+          <div class="prose" style="margin-top: var(--space-sm);">
+            <p>
+              No. En el capítulo 17 advierte contra los intereses simulados: no sirve decirse «sería feliz coleccionando sellos» si los sellos no despiertan ningún interés real. Primero hay que diagnosticar y disipar la pasión egocéntrica dominante (culpa, miedo, autocompasión); entonces los intereses objetivos genuinos brotarán de manera espontánea.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-xl); border-radius: var(--rounded-lg);">
+        <div class="index-num">LLAMADA A LA ACCIÓN FINAL</div>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">Del diagnóstico intelectual a la práctica diaria</h3>
+        <p style="max-width: 65ch;">
+          Como concluye el capítulo 17, la felicidad no requiere creencias oscuras cuando las circunstancias básicas acompañan: exige abrir las puertas de la prisión del ego, cultivar afectos libres y dejar que la mente respire en contacto con la amplitud del mundo.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#diagnostico">Revisar mi diagnóstico personal</a>
+          <a class="btn btn-secondary" href="#cuestionario">Ir al cuestionario de lectura</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-rule">
+      <p style="margin: 0 0 var(--space-xs) 0;">
+        <strong>Fuentes utilizadas:</strong> Extractos de <em>La conquista de la felicidad</em> (<em>The Conquest of Happiness</em>, 1930) de Bertrand Russell, traducción de Juan Manuel Ibeas, nota biográfica introductoria y prólogo «Una lección de sentido común» de Fernando Savater.
+      </p>
+      <p style="margin: 0;">
+        Sitio educativo interactivo de Filosofía. Todos los conceptos, citas, cifras biográficas y ejemplos proceden exclusivamente del material fuente proporcionado.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ==============================
+    // 1. DATOS ESTRUCTURADOS (100% FUENTES)
+    // ==============================
+    const TRAP_DATA = {
+      byron: {
+        title: `Infelicidad byroniana y pesimismo filosófico (Cap. 2)`,
+        problemTag: `La trampa: invertir causa y efecto`,
+        problemText: `Pensadores como Lord Byron, Joseph Wood Krutch en The Modern Temper o el autor del Eclesiastés («todo es vanidad») atribuyen su desdicha a la naturaleza del universo. Según Russell, ponen «el carro delante de los caballos»: son infelices por razones inconscientes —o por una riqueza que elimina todo esfuerzo— y visten ese estado de ánimo como sabiduría superior.`,
+        exampleProblem: `Salomón construye estanques, prueba vinos y música y concluye que «donde hay mucha ciencia hay mucho dolor».`,
+        antidoteTag: `El antídoto: acción real y sentido del presente`,
+        antidoteText: `La razón no impide la felicidad. El estado de ánimo de que «todo es vanidad» no se refuta con metafísica, sino con una necesidad imperiosa de acción (como cuidar a un hijo enfermo). Además, cada etapa del ciclo vital tiene valor en sí misma sin exigir eternidad ni un final de melodrama.`,
+        exampleAntidote: `Salir de los corrillos literarios desconectados de la comunidad y comprometerse con necesidades reales del mundo.`
+      },
+      competencia: {
+        title: `La competencia y el culto al éxito (Cap. 3)`,
+        problemTag: `La trampa: la carrera de cien metros hacia la tumba`,
+        problemText: `El hombre de negocios llama «lucha por la vida» a lo que en realidad es una lucha por eclipsar a sus vecinos. Vive en una noria voluntaria: madruga sin ver a su mujer ni a sus hijos, almuerza cerrando tratos, cena por compromiso y envenena también su ocio leyendo solo para presumir o viajando aburrido.`,
+        exampleProblem: `Como «la viuda hindú», acepta el tormento porque el dinero se ha vuelto su religión; actúa como «modernos dinosaurios» que prefieren poder a inteligencia.`,
+        antidoteTag: `El antídoto: tiempo libre, seguridad y disfrute tranquilo`,
+        antidoteText: `El éxito es solo un ingrediente de la felicidad, y sale demasiado caro si sacrifica todos los demás. Hay que valorar el descanso restaurador de los nervios, la conversación general y el conocimiento desinteresado por encima de la ostentación financiera.`,
+        exampleAntidote: `Aprender qué hacer con el tiempo libre (literatura, música, naturaleza) para que el logro no deje al individuo presa del tedio.`
+      },
+      aburrimiento: {
+        title: `El aburrimiento y la adicción a la excitación (Cap. 4)`,
+        problemTag: `La trampa: huir de la calma hacia estímulos extremos`,
+        problemText: `Lo contrario del aburrimiento no es el placer, sino la excitación. Hoy nos aburrimos menos que en las aldeas medievales o en el «agradable rato en familia» victoriano, pero tenemos pánico a aburrirnos. Quien llena la vida de distracciones pasivas embota su paladar y necesita dosis crecientes, como ocurre con una droga.`,
+        exampleProblem: `Niños colmados de espectáculos y viajes pierden la raíz con los ritmos lentos de la tierra y son incapaces de emprender metas duraderas.`,
+        antidoteTag: `El antídoto: soportar la monotonía fructífera`,
+        antidoteText: `Ciertas cosas valiosas —como la sensibilidad poética de Wordsworth en El Preludio o los proyectos constructivos serios— exigen poder atravesar períodos tranquilos y repetitivos. El cuerpo humano está adaptado al ritmo lento de estaciones y descanso.`,
+        exampleAntidote: `Permitir a los jóvenes extraer placer de su entorno mediante esfuerzo e inventiva propios, en contacto con la naturaleza.`
+      },
+      envidia: {
+        title: `La envidia y el hábito de comparar (Cap. 6 / fragmento)`,
+        problemTag: `La trampa: medir cada dicha frente a otra ajena`,
+        problemText: `El envidioso destruye lo bueno que tiene comparándolo con un ideal lejano o con el éxito de otro. Incluso en la primavera más luminosa arruina su propio jardín pensando que en otro lugar es mejor. Esta insatisfacción instintiva alimenta también el odio colectivo que explota la propaganda.`,
+        exampleProblem: `«Hace un día espléndido, pero la primavera en Sicilia es mil veces más bella y las rosas de Sharon superan a las de mi jardín.»`,
+        antidoteTag: `El antídoto: disfrute pleno, menos fatiga y vida instintiva sana`,
+        antidoteText: `Darse cuenta de lo absurdo de las comparaciones ya inicia la cura. Reducir la fatiga laboral y construir una vida satisfactoria en afectos y proyectos propios disuelve la envidia sin necesidad de sermones morales.`,
+        exampleAntidote: `Quien es feliz en su matrimonio, con sus hijos o en un trabajo que ama rara vez envidia la riqueza de los demás.`
+      },
+      pecado: {
+        title: `Sentimiento de pecado y manía persecutoria (Cap. 7 y 8)`,
+        problemTag: `La trampa: moral subconsciente infantil y doble vara`,
+        problemText: `Tabúes infantiles irracionales permanecen enterrados en el subconsciente y regresan en momentos de debilidad, fatiga o embriaguez, mientras ignoran daños reales adultos (triquiñuelas en negocios, crueldad con empleados o familia). A su vez, quien sufre manía persecutoria olvida que él también critica a los demás.`,
+        exampleProblem: `Recordar las 99 veces que callamos nuestras críticas y olvidar la centésima en que sí hablamos, o el inventor que culpa a una «camarilla cerrada».`,
+        antidoteTag: `El antídoto: reeducar al subconsciente con la razón adulta`,
+        antidoteText: `Hacer que las convicciones racionales formadas en momentos de vigor se impriman con fuerza en el subconsciente, arrancando supersticiones heredadas y aceptando con realismo que nadie —tampoco nosotros— es perfecto ante los ojos ajenos.`,
+        exampleAntidote: `Sustituir el remordimiento abyecto (que destruye el respeto propio) por el análisis sereno de las circunstancias que provocaron un error.`
+      }
+    };
+
+    const ATLAS_ITEMS = [
+      {
+        id: `a1`,
+        category: `premisa`,
+        categoryLabel: `Premisa y prólogo`,
+        title: `El orgullo de ser desdichado`,
+        chapter: `Prólogo y Capítulo 1`,
+        summary: `Quienes son desdichados, como quienes duermen mal, suelen enorgullecerse de ello como si la infelicidad demostrara lucidez o distinción.`,
+        detail: `Savater y Russell coinciden en que el primer paso hacia la felicidad es un acto de humildad: dejar de intentar ser «interesante» mediante la desventura y aceptar que el orgullo del pesimista suele parecerse al del zorro que perdió la cola.`
+      },
+      {
+        id: `a2`,
+        category: `infelicidad`,
+        categoryLabel: `Infelicidad`,
+        title: `La carretera de Nueva York en fin de semana`,
+        chapter: `Capítulo 1`,
+        summary: `Conductores acomodados buscando placer en fila india, absortos solo en adelantar al coche de delante e invadidos por el tedio.`,
+        detail: `Russell usa esta escena típicamente moderna para ilustrar dos infelicidades: la ansiedad e incapacidad de divertirse de la calle laboral entre semana, y la búsqueda tensa, competitiva y aburrida de placer en los días libres.`
+      },
+      {
+        id: `a3`,
+        category: `infelicidad`,
+        categoryLabel: `Infelicidad`,
+        title: `Intoxicación como «suicidio temporal»`,
+        chapter: `Capítulo 1`,
+        summary: `Quien pierde la esperanza de ser feliz busca únicamente distracción y olvido, haciendo soportable la vida volviéndose «menos vivo».`,
+        detail: `En fiestas donde la gente llega decidida a alegrarse como quien va al dentista, el alcohol no da dicha positiva sino un cese momentáneo del dolor y la liberación de culpas reprimidas por la razón.`
+      },
+      {
+        id: `a4`,
+        category: `infelicidad`,
+        categoryLabel: `Infelicidad`,
+        title: `Los modernos dinosaurios`,
+        chapter: `Capítulo 3`,
+        summary: `Individuos moldeados por una voluntad hipertrófica que prefieren el poder y el éxito monetario a los sentidos y al intelecto.`,
+        detail: `Como sus prototipos prehistóricos, estos modelos de la filosofía puritana competitiva corren el riesgo de extinguirse por fatiga nerviosa y esterilidad vital al ser incapaces de disfrutar tranquilamente la existencia.`
+      },
+      {
+        id: `a5`,
+        category: `ejemplos`,
+        categoryLabel: `Ejemplos y parábolas`,
+        title: `Napoleón y Alejandro Magno`,
+        chapter: `Capítulo 1`,
+        summary: `Ejemplos históricos del megalómano que intenta compensar humillaciones o límites humanos acumulando poder ilimitado.`,
+        detail: `Napoleón, humillado en la escuela por compañeros aristócratas, disfrutó viéndolos inclinarse ante él, pero su ansia de humillar al zar lo condujo a Santa Elena. Alejandro, al conquistar cuanto pudo, decidió ser un dios y murió entre excesos e iras.`
+      },
+      {
+        id: `a6`,
+        category: `ejemplos`,
+        categoryLabel: `Ejemplos y parábolas`,
+        title: `El jardinero contra los conejos`,
+        chapter: `Capítulo 10`,
+        summary: `Placer simple de librar una batalla ingeniosa y exitosa contra una dificultad concreta, equivalente al del científico frente a un bacilo.`,
+        detail: `Russell rebate a quienes desprecian los goces sencillos: emocionalmente, la alegría de su jardinero al proteger el huerto es análoga a la del investigador que combate el bacilo de la fiebre amarilla.`
+      },
+      {
+        id: `a7`,
+        category: `felicidad`,
+        categoryLabel: `Felicidad`,
+        title: `Interés amistoso por el mundo`,
+        chapter: `Capítulo 10`,
+        summary: `El secreto de la felicidad consiste en ampliar al máximo los intereses y reaccionar a ellos de forma amistosa y no hostil.`,
+        detail: `Un geólogo que disfruta estudiando rocas halla serenidad y sosiego; en cambio, quien investiga hábitats de arañas solo porque las odia y quiere exterminarlas no obtiene satisfacción duradera.`
+      },
+      {
+        id: `a8`,
+        category: `ejemplos`,
+        categoryLabel: `Ejemplos y parábolas`,
+        title: `Las dos máquinas de salchichas`,
+        chapter: `Capítulo 10`,
+        summary: `Parábola sobre la diferencia entre la mente alimentada por el mundo exterior y la mente introvertida que se estudia a sí misma.`,
+        detail: `Sin materiales procedentes del mundo externo, la maquinaria mental más refinada queda inmóvil y vacía. Los sucesos solo se transforman en experiencias gracias al interés genuino que ponemos en ellos.`
+      },
+      {
+        id: `a9`,
+        category: `felicidad`,
+        categoryLabel: `Felicidad`,
+        title: `Cariño vitalizador vs. afecto vampírico`,
+        chapter: `Capítulo 12`,
+        summary: `El verdadero cariño da y recibe vitalidad en igual medida; el vampírico absorbe energía ajena para fines egoístas.`,
+        detail: `Recibir cariño genera seguridad para explorar el mundo, pero solo libera todo su potencial cuando impulsa a dar cariño sin cálculo. Quien usa a sus seres queridos como mero estímulo para su ambición destruye la reciprocidad.`
+      },
+      {
+        id: `a10`,
+        category: `felicidad`,
+        categoryLabel: `Felicidad`,
+        title: `Trabajo constructivo vs. destrucción`,
+        chapter: `Capítulo 14`,
+        summary: `Construir consiste en pasar de un estado caótico a un resultado que encarna un propósito perdurable, como un plan de riego.`,
+        detail: `El trabajo que combina destreza y construcción cura el hábito de odiar y sostiene el autorrespeto. Russell observa que los grandes científicos suelen ser más felices que los grandes artistas como Miguel Ángel.`
+      },
+      {
+        id: `a11`,
+        category: `felicidad`,
+        categoryLabel: `Felicidad`,
+        title: `La mente en barbecho e intereses no personales`,
+        chapter: `Capítulo 15`,
+        summary: `Aficiones secundarias sin impacto económico ni decisiones urgentes que permiten madurar al subconsciente y recuperar la proporción.`,
+        detail: `Un científico que lee sobre otra disciplina, o quien contempla el Concilio de Trento y el ciclo vital de las estrellas, recuerda la pequeñez del individuo y a la vez la grandeza de la conciencia humana, en línea con Spinoza.`
+      },
+      {
+        id: `a12`,
+        category: `ejemplos`,
+        categoryLabel: `Ejemplos y parábolas`,
+        title: `La galería de retratos y el obispo de Tierra del Fuego`,
+        chapter: `Capítulo 16`,
+        summary: `Usar el sentido del humor y diversas autoimágenes —incluso cómicas— para no enfurecerse ante molestias cotidianas.`,
+        detail: `En vez de verse siempre como un héroe de tragedia clásica cuando se rompe el cordón del zapato o un conocido cuenta por 347ª vez la historia del obispo de Tierra del Fuego, conviene reírse y reservar la energía para lo esencial.`
+      }
+    ];
+
+    const TIMELINE_DATA = [
+      {
+        year: `1872–1875`,
+        title: `Nacimiento en Trelleck y temprana orfandad`,
+        text: `Bertrand Arthur William Russell nace en Trelleck (Gales, Inglaterra) en el seno de una familia noble. Pierde a sus padres a la edad de tres años y queda al cuidado de sus abuelos paternos; su abuelo, lord John Russell, había sido primer ministro de Inglaterra en dos ocasiones.`
+      },
+      {
+        year: `Infancia (~1877)`,
+        title: `Educación puritana y cálculo de los cinco años`,
+        text: `Criado por una abuela rigorista, asimila una severa moral puritana. Su himno favorito era «Harto del mundo y agobiado por el peso de mis pecados». A los cinco años pensó que, si vivía hasta los setenta, solo había soportado una catorceava parte de su existencia y temió los años venideros.`
+      },
+      {
+        year: `Adolescencia`,
+        title: `Al borde del suicidio, salvado por las matemáticas`,
+        text: `Odiaba la vida y pensaba en el suicidio, pero lo salvó el deseo apasionado de aprender más matemáticas. Savater sugiere que aquella búsqueda de certezas intelectuales seguras reflejaba también la falta de calidez paternal.`
+      },
+      {
+        year: `1903`,
+        title: `Los principios de las matemáticas y la Filosofía Analítica`,
+        text: `Tras formarse en filosofía y matemáticas y ejercer como profesor universitario, publica en 1903 su primera gran obra, Los principios de las matemáticas. Su evolución intelectual recorrerá el Idealismo Absoluto, el Atomismo Lógico y el Realismo.`
+      },
+      {
+        year: `1930`,
+        title: `Publicación de La conquista de la felicidad`,
+        text: `En pleno período de entreguerras, cuando goza de gran influencia social pero aún conserva un aura polémica, publica este libro práctico de sentido común dirigido a personas corrientes que buscan escapar de la infelicidad cotidiana.`
+      },
+      {
+        year: `1950`,
+        title: `Premio Nobel`,
+        text: `Su trayectoria filosófica y literaria —que incluye también obras como De la educación, Matrimonio y moral y Teoría y práctica del bolchevismo— culmina con la obtención del Premio Nobel en 1950.`
+      },
+      {
+        year: `1953`,
+        title: `Movimiento Pugwash con Albert Einstein`,
+        text: `Funda en 1953 junto con Einstein el movimiento Pugwash contra el armamentismo nuclear, coherente con su propuesta pacifista de evitar las guerras entre naciones y procurar el bien común de la humanidad.`
+      },
+      {
+        year: `Siglo XXI`,
+        title: `Vigencia y prólogo de Fernando Savater`,
+        text: `Fernando Savater destaca en el prólogo la vigencia de este manual «de sentido común» frente al pesimismo existencialista, subrayando tanto sus aciertos proféticos (como el descenso demográfico en Occidente) como las limitaciones históricas de su época respecto al papel laboral de la mujer y el auge audiovisual.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `1. Según el Capítulo 4, ¿qué es verdaderamente lo contrario del aburrimiento?`,
+        options: [
+          `El placer tranquilo`,
+          `La excitación`,
+          `La riqueza material`,
+          `La sabiduría filosófica`
+        ],
+        correct: 1,
+        explanation: `En el Capítulo 4 Russell afirma literalmente que el aburrimiento es un deseo frustrado de que ocurra algo que distinga un día de otro: «lo contrario del aburrimiento no es el placer, sino la excitación».`
+      },
+      {
+        id: `q2`,
+        question: `2. ¿Qué enseña la parábola de las dos máquinas de hacer salchichas (Capítulo 10)?`,
+        options: [
+          `Que la industrialización destruye el ocio humano`,
+          `Que sin intereses externos la mente introvertida queda vacía e inmovilizada`,
+          `Que es preferible no analizar nunca los propios sentimientos`,
+          `Que el trabajo manual es superior al trabajo científico`
+        ],
+        correct: 1,
+        explanation: `La segunda máquina rechaza el cerdo (material del mundo exterior) para admirar su propio mecanismo y se queda inmóvil; así le ocurre a la mente que dirige toda su atención hacia su vacío interior.`
+      },
+      {
+        id: `q3`,
+        question: `3. ¿Por qué suelen fracasar quienes intentan «comprar» el afecto mediante actos de excepcional amabilidad (Capítulo 12)?`,
+        options: [
+          `Porque los beneficiarios perciben el cálculo y valoran menos un cariño solicitado con desesperación`,
+          `Porque la bondad siempre genera envidia en los demás`,
+          `Porque Russell sostiene que el afecto es imposible fuera del matrimonio`,
+          `Porque solo las personas ricas pueden inspirar gratitud`
+        ],
+        correct: 0,
+        explanation: `Russell observa que la condición humana suele conceder más afecto a quienes menos lo mendigan y percibe enseguida cuando la amabilidad es un pago calculado para obtener seguridad.`
+      },
+      {
+        id: `q4`,
+        question: `4. ¿Cuál es el criterio de Russell para distinguir la construcción de la destrucción (Capítulo 14)?`,
+        options: [
+          `La construcción produce dinero y la destrucción lo gasta`,
+          `La construcción parte de algo caótico y plasma un propósito; la destrucción parte de algo con propósito y lo vuelve caótico`,
+          `La construcción es siempre lenta y la destrucción es siempre instantánea`,
+          `Solo el arte y la ciencia son formas de construcción`
+        ],
+        correct: 1,
+        explanation: `Tanto al levantar un edificio como al diseñar un plan de riego o criar hijos satisfactorios, la construcción transforma el desorden inicial en un resultado con propósito duradero.`
+      },
+      {
+        id: `q5`,
+        question: `5. Ante los pequeños contratiempos diarios —como perder un tren o escuchar 347 veces la misma anécdota—, ¿qué propone el Capítulo 16?`,
+        options: [
+          `Reprimir toda emoción mediante la disciplina monástica`,
+          `Disponer de una «galería de retratos» propios que incluya papeles algo ridículos`,
+          `Cambiar inmediatamente de entorno social y de país`,
+          `Exigir a los demás mayor puntualidad y consideración`
+        ],
+        correct: 1,
+        explanation: `Quien solo se imagina como un héroe de tragedia clásica se enfurece ante roces triviales; contar con un repertorio variado de autoimágenes permite reírse de los incidentes menores.`
+      },
+      {
+        id: `q6`,
+        question: `6. ¿Para qué sirven los «intereses no personales» descritos en el Capítulo 15?`,
+        options: [
+          `Para competir mejor en los clubes literarios y ganar prestigio`,
+          `Para sustituir la necesidad de afecto familiar o amistad`,
+          `Para dejar la mente consciente en barbecho, evitar la fatiga nerviosa y recuperar el sentido de la proporción`,
+          `Para demostrarse a uno mismo que todo esfuerzo práctico es vanidad`
+        ],
+        correct: 2,
+        explanation: `Aficiones secundarias que no exigen decisiones rápidas ni implican dinero permiten que maduren los procesos subconscientes y recuerdan nuestra proporción dentro del universo.`
+      }
+    ];
+
+    const AXIS_META = {
+      entusiasmo: { label: `Entusiasmo`, short: `Entusiasmo`, tip: `Amplía tus intereses hacia objetos externos con actitud amistosa (Cap. 10).` },
+      monotonia: { label: `Calma fructífera`, short: `Calma`, tip: `Reduce el exceso de estímulos pasivos y acepta pausas tranquilas para sostener proyectos (Cap. 4).` },
+      carino: { label: `Cariño recíproco`, short: `Cariño`, tip: `Equilibra dar y recibir afecto de manera libre y sin cálculo ni avaricia emocional (Cap. 12).` },
+      trabajo: { label: `Trabajo constructivo`, short: `Trabajo`, tip: `Busca tareas donde ejercites una habilidad y construyas algo digno de tu propio respeto (Cap. 14).` },
+      impersonal: { label: `Interés no personal`, short: `No personal`, tip: `Cultiva una curiosidad secundaria ajena al trabajo y al dinero para dejar la mente en barbecho (Cap. 15).` },
+      resignacion: { label: `Esfuerzo / Resignación`, short: `Justo medio`, tip: `Aplica energía a lo importante y adopta una «galería de retratos» con humor ante molestias menores (Cap. 16).` }
+    };
+
+    const PRESETS = {
+      ejecutivo: {
+        entusiasmo: 3,
+        monotonia: 2,
+        carino: 4,
+        trabajo: 5,
+        impersonal: 2,
+        resignacion: 3
+      },
+      byron: {
+        entusiasmo: 3,
+        monotonia: 4,
+        carino: 4,
+        trabajo: 4,
+        impersonal: 6,
+        resignacion: 3
+      },
+      jardinero: {
+        entusiasmo: 9,
+        monotonia: 8,
+        carino: 8,
+        trabajo: 9,
+        impersonal: 8,
+        resignacion: 8
+      }
+    };
+
+    // ==============================
+    // 2. ESTADO DE LA APLICACIÓN
+    // ==============================
+    const DEFAULT_STATE = {
+      activeTrap: `byron`,
+      atlasCategory: `todos`,
+      atlasQuery: ``,
+      timelineStep: 0,
+      axes: {
+        entusiasmo: 6,
+        monotonia: 6,
+        carino: 6,
+        trabajo: 6,
+        impersonal: 6,
+        resignacion: 6
+      },
+      personalNote: ``,
+      quizAnswers: {}
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let persistTimer = null;
+
+    function cloneState() {
+      return JSON.parse(JSON.stringify(appState));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(cloneState());
+        } catch (err) {
+          // Silently handle transient host save issues
+        }
+      }
+    }
+
+    function schedulePersist() {
+      if (persistTimer) clearTimeout(persistTimer);
+      persistTimer = setTimeout(function () {
+        persistState();
+      }, 220);
+    }
+
+    // ==============================
+    // 3. COMPARADOR DE TRAMPAS
+    // ==============================
+    function selectTrap(key) {
+      if (!TRAP_DATA[key]) return;
+      appState.activeTrap = key;
+      const buttons = document.querySelectorAll(`[data-trap]`);
+      buttons.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.trap === key ? `true` : `false`);
+      });
+      renderTrapComparison();
+      schedulePersist();
+    }
+
+    function renderTrapComparison() {
+      const container = document.getElementById(`trap-comparison`);
+      if (!container) return;
+      const item = TRAP_DATA[appState.activeTrap] || TRAP_DATA.byron;
+
+      container.innerHTML = `
+        <div class="aside-box" style="border-top-color: var(--data-4); border-radius: var(--rounded-lg);">
+          <div class="tag-chip" style="background: var(--error-bg); color: var(--data-4); margin-bottom: var(--space-sm);">${item.problemTag}</div>
+          <h3 class="subhead">${item.title}</h3>
+          <p>${item.problemText}</p>
+          <p style="margin-bottom: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+            <strong>Ejemplo en la obra:</strong> ${item.exampleProblem}
+          </p>
+        </div>
+        <div class="aside-box" style="border-top-color: var(--positive); background: var(--positive-bg); border-radius: var(--rounded-lg);">
+          <div class="tag-chip positive" style="margin-bottom: var(--space-sm);">${item.antidoteTag}</div>
+          <h3 class="subhead">Cómo salir del círculo</h3>
+          <p>${item.antidoteText}</p>
+          <p style="margin-bottom: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+            <strong>Práctica sugerida:</strong> ${item.exampleAntidote}
+          </p>
+        </div>
+      `;
+    }
+
+    // ==============================
+    // 4. DIAGNÓSTICO DE RUSSELL (RADAR SVG + RECETAS)
+    // ==============================
+    function updateDiagnostic(axisKey, rawVal) {
+      const val = Math.max(1, Math.min(10, parseInt(rawVal, 10) || 6));
+      appState.axes[axisKey] = val;
+      const valSpan = document.getElementById(`val-${axisKey}`);
+      if (valSpan) valSpan.textContent = `${val} / 10`;
+      renderDiagnosticOutputs();
+      schedulePersist();
+    }
+
+    function applyPreset(presetKey) {
+      const preset = PRESETS[presetKey];
+      if (!preset) return;
+      Object.keys(preset).forEach(function (k) {
+        appState.axes[k] = preset[k];
+        const slider = document.getElementById(`axis-${k}`);
+        if (slider) slider.value = preset[k];
+        const valSpan = document.getElementById(`val-${k}`);
+        if (valSpan) valSpan.textContent = `${preset[k]} / 10`;
+      });
+      renderDiagnosticOutputs();
+      schedulePersist();
+    }
+
+    function renderDiagnosticOutputs() {
+      const keys = Object.keys(AXIS_META);
+      const values = keys.map(function (k) { return appState.axes[k]; });
+      const avg = values.reduce(function (acc, v) { return acc + v; }, 0) / keys.length;
+
+      const scoreEl = document.getElementById(`diag-score`);
+      if (scoreEl) {
+        scoreEl.textContent = `${avg.toFixed(1).replace(`.`, `,`)} / 10`;
+      }
+
+      const badgeEl = document.getElementById(`diag-badge`);
+      if (badgeEl) {
+        if (avg >= 7.5) {
+          badgeEl.textContent = `Orientación objetiva sólida`;
+          badgeEl.className = `tag-chip positive`;
+        } else if (avg >= 5.0) {
+          badgeEl.textContent = `Equilibrio en construcción`;
+          badgeEl.className = `tag-chip teal`;
+        } else {
+          badgeEl.textContent = `Riesgo de encierro egocéntrico`;
+          badgeEl.className = `tag-chip`;
+        }
+      }
+
+      // Sort axes ascending to find top 2 lowest priorities
+      const sorted = keys.slice().sort(function (a, b) {
+        return appState.axes[a] - appState.axes[b];
+      });
+      const firstLow = AXIS_META[sorted[0]];
+      const secondLow = AXIS_META[sorted[1]];
+
+      const adviceEl = document.getElementById(`diag-advice`);
+      if (adviceEl) {
+        adviceEl.innerHTML = `
+          <p style="margin-bottom: var(--space-sm);">
+            <strong>Prioridades sugeridas según Russell:</strong>
+          </p>
+          <ul style="margin: 0; padding-left: 1.25rem;">
+            <li style="margin-bottom: var(--space-xs);"><strong>${firstLow.label} (${appState.axes[sorted[0]]}/10):</strong> ${firstLow.tip}</li>
+            <li><strong>${secondLow.label} (${appState.axes[sorted[1]]}/10):</strong> ${secondLow.tip}</li>
+          </ul>
+        `;
+      }
+
+      renderRadarSvg(keys);
+    }
+
+    function renderRadarSvg(keys) {
+      const svg = document.getElementById(`radar-svg`);
+      if (!svg) return;
+
+      const cx = 170;
+      const cy = 150;
+      const maxR = 96;
+      const levels = [2, 4, 6, 8, 10];
+      let html = ``;
+
+      // Grid rings
+      levels.forEach(function (lvl) {
+        const r = (lvl / 10) * maxR;
+        const pts = keys.map(function (_, idx) {
+          const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / keys.length;
+          return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+        }).join(` `);
+        const strokeColor = lvl === 8 ? `var(--data-2)` : `var(--outline-variant)`;
+        const dash = lvl === 8 ? `4 3` : `none`;
+        html += `<polygon points="${pts}" fill="none" stroke="${strokeColor}" stroke-width="1" stroke-dasharray="${dash}" />`;
+      });
+
+      // Axes lines and labels
+      keys.forEach(function (k, idx) {
+        const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / keys.length;
+        const xEnd = cx + maxR * Math.cos(angle);
+        const yEnd = cy + maxR * Math.sin(angle);
+        html += `<line x1="${cx}" y1="${cy}" x2="${xEnd.toFixed(1)}" y2="${yEnd.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1" />`;
+
+        const labelR = maxR + 22;
+        const lx = cx + labelR * Math.cos(angle);
+        const ly = cy + labelR * Math.sin(angle);
+        let anchor = `middle`;
+        if (Math.cos(angle) > 0.25) anchor = `start`;
+        else if (Math.cos(angle) < -0.25) anchor = `end`;
+
+        html += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--on-surface-variant)">${AXIS_META[k].short}</text>`;
+      });
+
+      // User polygon
+      const userPts = keys.map(function (k, idx) {
+        const r = (appState.axes[k] / 10) * maxR;
+        const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / keys.length;
+        return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+      }).join(` `);
+
+      html += `<polygon points="${userPts}" fill="var(--data-1)" fill-opacity="0.18" stroke="var(--data-1)" stroke-width="2.2" />`;
+
+      // Vertices
+      keys.forEach(function (k, idx) {
+        const r = (appState.axes[k] / 10) * maxR;
+        const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / keys.length;
+        const px = cx + r * Math.cos(angle);
+        const py = cy + r * Math.sin(angle);
+        html += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="1.5" />`;
+      });
+
+      // Legend hint at bottom
+      html += `<text x="170" y="290" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Línea discontinua dorada = referencia de equilibrio (8/10)</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function savePersonalNote(text) {
+      appState.personalNote = text;
+      const status = document.getElementById(`note-status`);
+      if (status) {
+        status.textContent = text.trim() ? `Nota guardada en tu sesión.` : ``;
+      }
+      schedulePersist();
+    }
+
+    function resetDiagnostic(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para confirmar`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restablecer diagnóstico`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restablecer diagnóstico`;
+      btn.classList.remove(`btn-danger-armed`);
+
+      appState.axes = JSON.parse(JSON.stringify(DEFAULT_STATE.axes));
+      appState.personalNote = ``;
+      Object.keys(appState.axes).forEach(function (k) {
+        const slider = document.getElementById(`axis-${k}`);
+        if (slider) slider.value = appState.axes[k];
+        const valSpan = document.getElementById(`val-${k}`);
+        if (valSpan) valSpan.textContent = `${appState.axes[k]} / 10`;
+      });
+      const noteInput = document.getElementById(`personal-note`);
+      if (noteInput) noteInput.value = ``;
+      const status = document.getElementById(`note-status`);
+      if (status) status.textContent = `Diagnóstico restablecido a los valores iniciales.`;
+      renderDiagnosticOutputs();
+      schedulePersist();
+    }
+
+    function exportDiagnostic() {
+      const keys = Object.keys(AXIS_META);
+      const avg = keys.reduce(function (acc, k) { return acc + appState.axes[k]; }, 0) / keys.length;
+      const lines = [
+        `DIAGNÓSTICO DE EQUILIBRIO — LA CONQUISTA DE LA FELICIDAD (BERTRAND RUSSELL)`,
+        `Índice general de orientación objetiva: ${avg.toFixed(1)} / 10`,
+        ``,
+        `Puntuaciones por eje:`
+      ];
+      keys.forEach(function (k) {
+        lines.push(`- ${AXIS_META[k].label}: ${appState.axes[k]} / 10 — ${AXIS_META[k].tip}`);
+      });
+      lines.push(``);
+      lines.push(`Nota personal del lector:`);
+      lines.push(appState.personalNote.trim() ? appState.personalNote.trim() : `(Sin nota registrada)`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `diagnostico-russell.txt`
+        });
+      }
+    }
+
+    // ==============================
+    // 5. ATLAS BUSCABLE DE CONCEPTOS
+    // ==============================
+    function setAtlasCategory(cat) {
+      appState.atlasCategory = cat;
+      const pills = document.querySelectorAll(`[data-cat]`);
+      pills.forEach(function (p) {
+        p.setAttribute(`aria-pressed`, p.dataset.cat === cat ? `true` : `false`);
+      });
+      renderAtlas();
+      schedulePersist();
+    }
+
+    function onAtlasSearch(query) {
+      appState.atlasQuery = query;
+      renderAtlas();
+    }
+
+    function clearAtlasFilters() {
+      appState.atlasQuery = ``;
+      appState.atlasCategory = `todos`;
+      const input = document.getElementById(`atlas-search`);
+      if (input) input.value = ``;
+      const pills = document.querySelectorAll(`[data-cat]`);
+      pills.forEach(function (p) {
+        p.setAttribute(`aria-pressed`, p.dataset.cat === `todos` ? `true` : `false`);
+      });
+      renderAtlas();
+      schedulePersist();
+    }
+
+    function renderAtlas() {
+      const grid = document.getElementById(`atlas-grid`);
+      const countEl = document.getElementById(`atlas-count`);
+      if (!grid) return;
+
+      const q = (appState.atlasQuery || ``).trim().toLowerCase();
+      const cat = appState.atlasCategory || `todos`;
+
+      const filtered = ATLAS_ITEMS.filter(function (item) {
+        const matchCat = cat === `todos` || item.category === cat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = `${item.title} ${item.chapter} ${item.summary} ${item.detail} ${item.categoryLabel}`.toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ${filtered.length} de ${ATLAS_ITEMS.length} fichas`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3 class="subhead">No hay fichas que coincidan con «${q.replace(/</g, `&lt;`)}»</h3>
+            <p style="margin-top: 0;">Ningún concepto de la selección actual contiene ese término en esta categoría.</p>
+            <button type="button" class="btn btn-secondary" onclick="clearAtlasFilters()">Mostrar todas las fichas</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (item) {
+        const chipClass = item.category === `felicidad` ? `tag-chip positive` : (item.category === `ejemplos` ? `tag-chip teal` : `tag-chip`);
+        return `
+          <article class="figure-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+              <span class="${chipClass}">${item.categoryLabel}</span>
+              <span class="index-num">${item.chapter}</span>
+            </div>
+            <h3 class="subhead">${item.title}</h3>
+            <p style="margin-bottom: var(--space-sm);">${item.summary}</p>
+            <details class="concept-detail">
+              <summary>
+                <span>Explicación y contexto en el libro</span>
+                <span class="summary-marker">EXPANDIR</span>
+              </summary>
+              <p style="margin-top: var(--space-sm); margin-bottom: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+                ${item.detail}
+              </p>
+            </details>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // ==============================
+    // 6. LÍNEA DE TIEMPO
+    // ==============================
+    function selectTimeline(index) {
+      if (index < 0 || index >= TIMELINE_DATA.length) return;
+      appState.timelineStep = index;
+      const nodes = document.querySelectorAll(`[data-step]`);
+      nodes.forEach(function (n) {
+        n.setAttribute(`aria-pressed`, parseInt(n.dataset.step, 10) === index ? `true` : `false`);
+      });
+      renderTimelineDetail();
+      schedulePersist();
+    }
+
+    function renderTimelineDetail() {
+      const box = document.getElementById(`timeline-detail`);
+      if (!box) return;
+      const step = TIMELINE_DATA[appState.timelineStep] || TIMELINE_DATA[0];
+      const prevDisabled = appState.timelineStep <= 0 ? `disabled` : ``;
+      const nextDisabled = appState.timelineStep >= TIMELINE_DATA.length - 1 ? `disabled` : ``;
+
+      box.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="tag-chip teal">${step.year}</span>
+          <span class="index-num">HITO ${appState.timelineStep + 1} DE ${TIMELINE_DATA.length}</span>
+        </div>
+        <h3 class="subhead">${step.title}</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">${step.text}</p>
+        <div class="cta-row" style="margin-top: 0;">
+          <button type="button" class="btn btn-secondary" ${prevDisabled} onclick="selectTimeline(${appState.timelineStep - 1})">Hito anterior</button>
+          <button type="button" class="btn btn-secondary" ${nextDisabled} onclick="selectTimeline(${appState.timelineStep + 1})">Siguiente hito</button>
+        </div>
+      `;
+    }
+
+    // ==============================
+    // 7. CUESTIONARIO DE COMPRENSIÓN
+    // ==============================
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      schedulePersist();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar cuestionario`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      btn.classList.remove(`btn-danger-armed`);
+      appState.quizAnswers = {};
+      renderQuiz();
+      schedulePersist();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const scoreEl = document.getElementById(`quiz-score`);
+      if (!container) return;
+
+      let hits = 0;
+      QUIZ_DATA.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.correct) hits += 1;
+      });
+      if (scoreEl) scoreEl.textContent = `${hits} / ${QUIZ_DATA.length} aciertos`;
+
+      container.innerHTML = QUIZ_DATA.map(function (q) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = chosen === q.correct;
+
+        const optionsHtml = q.options.map(function (opt, idx) {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (idx === q.correct) cls += ` is-correct`;
+            else if (idx === chosen) cls += ` is-wrong`;
+          }
+          const letter = String.fromCharCode(65 + idx);
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">
+              <span class="index-num" style="margin-top: 2px;">${letter}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered ? `
+          <div class="quiz-feedback ${isCorrect ? `correct` : `wrong`}">
+            <strong>${isCorrect ? `Respuesta correcta.` : `Revisa el enfoque de Russell.`}</strong> ${q.explanation}
+          </div>
+        ` : ``;
+
+        return `
+          <article class="figure-card">
+            <h3 class="subhead" style="margin-bottom: var(--space-md);">${q.question}</h3>
+            <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // ==============================
+    // 8. REVELADO SUAVE AL HACER SCROLL
+    // ==============================
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (s) { s.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (s) { observer.observe(s); });
+    }
+
+    // ==============================
+    // 9. INICIALIZACIÓN Y PERSISTENCIA
+    // ==============================
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.activeTrap && TRAP_DATA[saved.activeTrap]) {
+        appState.activeTrap = saved.activeTrap;
+      }
+      if (typeof saved.atlasCategory === `string`) {
+        appState.atlasCategory = saved.atlasCategory;
+      }
+      if (typeof saved.atlasQuery === `string`) {
+        appState.atlasQuery = saved.atlasQuery;
+      }
+      if (typeof saved.timelineStep === `number` && saved.timelineStep >= 0 && saved.timelineStep < TIMELINE_DATA.length) {
+        appState.timelineStep = saved.timelineStep;
+      }
+      if (saved.axes && typeof saved.axes === `object`) {
+        Object.keys(DEFAULT_STATE.axes).forEach(function (k) {
+          const val = parseInt(saved.axes[k], 10);
+          if (!isNaN(val) && val >= 1 && val <= 10) {
+            appState.axes[k] = val;
+          }
+        });
+      }
+      if (typeof saved.personalNote === `string`) {
+        appState.personalNote = saved.personalNote;
+      }
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+        appState.quizAnswers = saved.quizAnswers;
+      }
+    }
+
+    function syncControlsToState() {
+      document.querySelectorAll(`[data-trap]`).forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.trap === appState.activeTrap ? `true` : `false`);
+      });
+      document.querySelectorAll(`[data-cat]`).forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.cat === appState.atlasCategory ? `true` : `false`);
+      });
+      document.querySelectorAll(`[data-step]`).forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, parseInt(btn.dataset.step, 10) === appState.timelineStep ? `true` : `false`);
+      });
+
+      const searchEl = document.getElementById(`atlas-search`);
+      if (searchEl) searchEl.value = appState.atlasQuery || ``;
+
+      Object.keys(appState.axes).forEach(function (k) {
+        const slider = document.getElementById(`axis-${k}`);
+        if (slider) slider.value = appState.axes[k];
+        const valSpan = document.getElementById(`val-${k}`);
+        if (valSpan) valSpan.textContent = `${appState.axes[k]} / 10`;
+      });
+
+      const noteEl = document.getElementById(`personal-note`);
+      if (noteEl) noteEl.value = appState.personalNote || ``;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (err) {
+          // Proceed with default state if host state unavailable
+        }
+      }
+
+      syncControlsToState();
+      renderTrapComparison();
+      renderDiagnosticOutputs();
+      renderAtlas();
+      renderTimelineDetail();
+      renderQuiz();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

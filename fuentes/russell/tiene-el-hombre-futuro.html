@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>¿Tiene el hombre futuro? — Dossier interactivo de Bertrand Russell</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Supporting soft surface tints */
+      --tag-tint: #f5e6c4;
+      --positive-tint: #e3f0ea;
+      --error-tint: #fbeae8;
+      --secondary-tint: #e5eff3;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --warning: #9a6312;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p { margin: 0; }
+    .prose { max-width: 65ch; }
+    .prose + .prose { margin-top: var(--space-md); }
+
+    /* Dossier Bar (Treatment 1) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Navigation inside static header */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--primary-container);
+    }
+
+    /* Hero section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 58ch;
+    }
+    .hero-summary {
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      padding: 0.625rem var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--secondary);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Author dossier aside */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .author-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      border-left: 3px solid var(--primary-container);
+      padding-left: var(--space-md);
+      margin: var(--space-xs) 0;
+    }
+    .meta-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .meta-list strong { color: var(--on-surface); font-weight: 600; }
+
+    /* Key figures row */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Section framing */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    .section-header .standfirst {
+      font-size: 1.0625rem;
+      margin-top: var(--space-xs);
+    }
+
+    /* Tag chips */
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.1875rem var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tag-tint);
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+    }
+    .tag-slate {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    /* Interactive Search & Filter Controls */
+    .controls-bar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.7fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--secondary-tint);
+      outline: none;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Knowledge cards */
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kb-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .kb-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kb-card h3 {
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+    .kb-card p {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .kb-detail {
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: none;
+    }
+    .kb-detail.open { display: block; }
+    .kb-toggle {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      margin-top: auto;
+    }
+    .kb-toggle:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Concept relationship map */
+    .concept-map-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .concept-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .concept-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .concept-node rect {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .concept-node.active rect {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+    .concept-node text {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+    .concept-detail-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Two-column asymmetric layout for nuclear dilemma */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Tables */
+    .table-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Chart card */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-wrap {
+      position: relative;
+      min-height: 280px;
+      width: 100%;
+    }
+    .source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Risk / Scenario Explorer */
+    .explorer-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .scenario-output {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .status-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+    .status-critical { background: var(--error-tint); color: var(--error); }
+    .status-fragile { background: var(--tag-tint); color: var(--tertiary); }
+    .status-stable { background: var(--positive-tint); color: var(--positive); }
+
+    /* Timeline */
+    .timeline-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-md);
+    }
+    .timeline-btn {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .timeline-btn[aria-current="step"] {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .timeline-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      flex-shrink: 0;
+      min-width: 72px;
+    }
+    .timeline-detail {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Comparison cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .compare-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .compare-card ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+    .compare-card li strong { color: var(--on-surface); }
+
+    /* Federations & Roadmap */
+    .fed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .fed-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* FAQ Accordion (<details>) */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--section-rule);
+    }
+    .faq-item {
+      border-bottom: var(--card-border);
+      background: var(--surface-container-low);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { background: var(--surface-container); }
+    .faq-icon {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .faq-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Quiz & Study Checklist */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.incorrect {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.9375rem;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.9375rem;
+    }
+    .check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Scroll reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .controls-bar,
+      .concept-map-panel,
+      .split-grid,
+      .explorer-panel,
+      .timeline-shell,
+      .compare-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .site-nav { gap: var(--space-xs) var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & HERO -->
+    <header class="masthead" id="inicio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dosier filosófico</span>
+          <span class="dossier-meta">Bertrand Russell · 1961 / Prólogo 1982</span>
+        </div>
+        <span class="dossier-meta" id="study-progress-pill">Progreso de estudio: 0 / 5 ejes</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="#inicio">Inicio</a>
+        <a class="nav-link" href="#base-conocimiento">Base de conocimiento</a>
+        <a class="nav-link" href="#dilema-nuclear">Armas y riesgo</a>
+        <a class="nav-link" href="#cientificos-linea">Científicos y cronología</a>
+        <a class="nav-link" href="#gobierno-mundial">Gobierno mundial</a>
+        <a class="nav-link" href="#preguntas-frecuentes">Preguntas frecuentes</a>
+        <a class="nav-link" href="#evaluacion">Cuestionario</a>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">¿Tiene el hombre futuro?</h1>
+          <p class="standfirst">
+            Un recorrido interactivo por la defensa de la supervivencia humana, la ética científica y la abolición de la guerra en la era nuclear.
+          </p>
+          <p class="hero-summary prose">
+            Escrito en el verano de 1961, cuando la carrera entre bombas atómicas y de hidrógeno amenazaba con convertir la Guerra Fría en destrucción absoluta, Bertrand Russell examina una pregunta urgente: ¿puede una civilización científica sobrevivir a su propio poder destructivo, o desaparecerá víctima de instituciones políticas anticuadas?
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#base-conocimiento">
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              Explorar la base de conocimientos
+            </a>
+            <a class="btn btn-secondary" href="#evaluacion">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              Poner a prueba la comprensión
+            </a>
+          </div>
+        </div>
+
+        <aside class="aside-box" aria-label="Ficha de la obra y del autor">
+          <span class="aside-title">Sobre el autor y la edición</span>
+          <blockquote class="author-quote">
+            «Recordad vuestra humanidad y olvidad todo lo demás.»
+          </blockquote>
+          <div class="meta-list">
+            <div><strong>Autor:</strong> Bertrand Russell (1872–1970), filósofo, matemático y Premio Nobel de Literatura (1950).</div>
+            <div><strong>Publicación original:</strong> <em>Has Man a Future?</em> (1961), trad. de Ricardo Pochtar.</div>
+            <div><strong>Prólogo de 1982:</strong> «Una voz contra la guerra», de Juan Luis Cebrián.</div>
+            <div><strong>Tesis central:</strong> La humanidad no está sujeta a un destino fatal; es dueña de sus decisiones y debe abolir la guerra antes de que la guerra acabe con ella.</div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="card-grid" aria-label="Cifras clave de la obra">
+        <article class="figure-card">
+          <span class="index-num">01 · Desfase evolutivo</span>
+          <span class="value">500.000 años</span>
+          <p class="caption">Tiempo transcurrido desde que cesó la mejora craneana biológica, frente a 5 siglos de aceleración técnica vertiginosa.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02 · Escala termonuclear</span>
+          <span class="value">1.000×</span>
+          <p class="caption">Potencia de la bomba de hidrógeno respecto a la bomba atómica; la prueba de Bikini (1954) liberó entre 15 y 22 megatones de TNT.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03 · Estimación Pentágono 1958</span>
+          <span class="value">360M+</span>
+          <p class="caption">Muertes calculadas entre EE. UU. (160M) y la URSS (200M), además de toda la población de Europa occidental y Gran Bretaña.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">04 · Conciencia científica</span>
+          <span class="value">9.235</span>
+          <p class="caption">Científicos que firmaron en 1958 la petición de Linus Pauling a la ONU para detener de inmediato los ensayos nucleares.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: BASE DE CONOCIMIENTO BUSCABLE Y RELACIONES -->
+    <section id="base-conocimiento" class="section-block reveal-section" aria-labelledby="kb-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 01</span>
+          <span class="dossier-meta">Base de conocimientos estructurada · Capítulos 1 al 11</span>
+        </div>
+        <span class="dossier-meta" id="kb-count">Mostrando 8 conceptos clave</span>
+      </div>
+
+      <div class="section-header">
+        <h2 id="kb-heading">El argumento completo de Russell, indexado por temas y evidencias</h2>
+        <p class="standfirst">
+          Filtra por eje temático o busca conceptos, personajes históricos y datos específicos extraídos directamente de la obra y su prólogo.
+        </p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="field-group">
+          <label class="field-label" for="kb-search">Buscar en la base de conocimiento</label>
+          <input
+            type="search"
+            id="kb-search"
+            class="text-input"
+            placeholder="Ej.: Bikini, Pugwash, Osiris, Thule, educación…"
+            oninput="filterKnowledgeBase()"
+          >
+        </div>
+        <div class="field-group">
+          <span class="field-label">Filtrar por eje filosófico</span>
+          <div class="filter-pills" role="group" aria-label="Categorías temáticas">
+            <button type="button" class="filter-btn" data-cat="todos" aria-pressed="true" onclick="setKnowledgeCategory('todos', this)">Todos</button>
+            <button type="button" class="filter-btn" data-cat="filosofia" aria-pressed="false" onclick="setKnowledgeCategory('filosofia', this)">Filosofía y Ética</button>
+            <button type="button" class="filter-btn" data-cat="nuclear" aria-pressed="false" onclick="setKnowledgeCategory('nuclear', this)">Armas y Riesgo</button>
+            <button type="button" class="filter-btn" data-cat="cientificos" aria-pressed="false" onclick="setKnowledgeCategory('cientificos', this)">Científicos</button>
+            <button type="button" class="filter-btn" data-cat="gobierno" aria-pressed="false" onclick="setKnowledgeCategory('gobierno', this)">Paz y Gobierno</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kb-grid" id="kb-grid" aria-live="polite"></div>
+
+      <!-- Interactive Concept Map -->
+      <div class="concept-map-panel">
+        <div class="concept-svg-wrap">
+          <p class="field-label" style="margin-bottom: var(--space-sm);">Relación entre ideas (selecciona un nodo)</p>
+          <svg viewBox="0 0 620 260" width="100%" height="auto" role="img" aria-label="Mapa de relaciones lógicas entre las tesis de Bertrand Russell">
+            <defs>
+              <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+              </marker>
+            </defs>
+            <!-- Connectors -->
+            <line x1="175" y1="55" x2="225" y2="55" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-head)" />
+            <line x1="395" y1="55" x2="440" y2="55" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-head)" />
+            <line x1="520" y1="90" x2="520" y2="145" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-head)" />
+            <line x1="440" y1="185" x2="355" y2="185" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-head)" />
+            <line x1="185" y1="185" x2="100" y2="95" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-head)" />
+
+            <g class="concept-node active" id="node-desfase" tabindex="0" role="button" aria-label="Nodo 1: Desfase técnica y sabiduría" onclick="selectConceptNode('desfase')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectConceptNode('desfase');}">
+              <rect x="15" y="20" width="160" height="70" rx="4" />
+              <text x="95" y="50" text-anchor="middle">1. Desfase entre</text>
+              <text x="95" y="68" text-anchor="middle">técnica y sabiduría</text>
+            </g>
+
+            <g class="concept-node" id="node-escalada" tabindex="0" role="button" aria-label="Nodo 2: Escalada nuclear y disuasión" onclick="selectConceptNode('escalada')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectConceptNode('escalada');}">
+              <rect x="230" y="20" width="165" height="70" rx="4" />
+              <text x="312" y="50" text-anchor="middle">2. Escalada nuclear</text>
+              <text x="312" y="68" text-anchor="middle">y falsas alarmas</text>
+            </g>
+
+            <g class="concept-node" id="node-ciencia" tabindex="0" role="button" aria-label="Nodo 3: Responsabilidad científica" onclick="selectConceptNode('ciencia')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectConceptNode('ciencia');}">
+              <rect x="445" y="20" width="160" height="70" rx="4" />
+              <text x="525" y="50" text-anchor="middle">3. Alerta científica</text>
+              <text x="525" y="68" text-anchor="middle">y Pugwash (1955)</text>
+            </g>
+
+            <g class="concept-node" id="node-desarme" tabindex="0" role="button" aria-label="Nodo 4: Primeros pasos hacia la paz" onclick="selectConceptNode('desarme')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectConceptNode('desarme');}">
+              <rect x="445" y="150" width="160" height="70" rx="4" />
+              <text x="525" y="180" text-anchor="middle">4. Desarme gradual</text>
+              <text x="525" y="198" text-anchor="middle">y fin de ensayos</text>
+            </g>
+
+            <g class="concept-node" id="node-gobierno" tabindex="0" role="button" aria-label="Nodo 5: Gobierno Mundial y Educación" onclick="selectConceptNode('gobierno')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectConceptNode('gobierno');}">
+              <rect x="180" y="150" width="170" height="70" rx="4" />
+              <text x="265" y="180" text-anchor="middle">5. Gobierno Mundial</text>
+              <text x="265" y="198" text-anchor="middle">y nueva educación</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="concept-detail-box" id="concept-detail-box" aria-live="polite">
+          <span class="aside-title" id="concept-node-kicker">Eje 01 · Capítulos 1 y 4</span>
+          <h3 id="concept-node-title">El desfase entre habilidad técnica y sabiduría</h3>
+          <p id="concept-node-body">
+            Durante 500.000 años la inteligencia biológica innata apenas cambió, pero en los últimos cinco siglos el dominio científico creció de forma vertiginosa. Los instintos tribales de miedo y hostilidad —útiles antaño frente a fieras— hoy operan sobre armas capaces de aniquilar la civilización.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ARSENAL NUCLEAR Y DILEMA DE SUPERVIVENCIA -->
+    <section id="dilema-nuclear" class="section-block reveal-section" aria-labelledby="nuclear-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 02</span>
+          <span class="dossier-meta">Fisión, fusión y disuasión · Capítulos 2, 3, 4 y 8 + Prólogo</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 id="nuclear-heading">De la fisión en Hiroshima a la bomba de cobalto y el riesgo de accidente</h2>
+        <p class="standfirst">
+          Russell explica la física básica del armamento nuclear para demostrar por qué los refugios subterráneos y la doctrina del «primer golpe» no garantizan la supervivencia.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">
+            La bomba atómica de Hiroshima (6 de agosto de 1945) liberó energía por <strong>fisión</strong> al dividir el núcleo de uranio U235. Menos de una década después, la prueba de Bikini (1 de marzo de 1954) inauguró la era de la bomba de hidrógeno: un artefacto en tres etapas que combina fisión de U235, <strong>fusión</strong> de hidrógeno en helio (el proceso solar descrito por Einstein mediante la equivalencia masa-energía) y una gruesa envoltura externa de uranio corriente que multiplica la radiación.
+          </p>
+          <p class="prose">
+            El accidente del pesquero japonés <em>Lucky Dragon</em> reveló al público el alcance del <em>fall-out</em>: polvo radiactivo (estroncio 90, carbono 14 y yodo radiactivo) que asciende a la atmósfera superior y envenena agua, cultivos y tejidos humanos, provocando leucemia, cáncer de huesos y daño genético hereditario. Según el genetista A. H. Sturtevant, 1.800 niños nacidos en 1954 ya estaban contaminados por las pruebas.
+          </p>
+          <p class="prose">
+            A ello se suma la política de <strong>represalias instantáneas</strong>: en bases como Thule (Groenlandia), los bombarderos despegan en uno o dos minutos tras una señal de radar. Bandadas de gansos salvajes —y en una ocasión la Luna— ya provocaron alertas erróneas que estuvieron a punto de desencadenar una guerra nuclear accidental.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <h3 style="font-size: 1.25rem;">Magnitud humana y arsenales citados en la obra</h3>
+          <p class="source-note">Comparación de datos cuantitativos documentados en el texto (1958) y en el prólogo (1982).</p>
+          <div style="display:flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="filter-btn" id="chart-btn-casualties" aria-pressed="true" onclick="switchChartDataset('casualties')">Bajas estimadas (Pentágono 1958)</button>
+            <button type="button" class="filter-btn" id="chart-btn-arsenals" aria-pressed="false" onclick="switchChartDataset('arsenals')">Cargas nucleares (Prólogo 1982)</button>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="nuclearChart" aria-label="Gráfico estadístico sobre estimaciones nucleares de la obra"></canvas>
+          </div>
+          <p class="source-note" id="chart-source-caption">
+            Fuente: Resumen del informe del Pentágono citado por Russell en el cap. 3 (1958): 160M en EE. UU., 200M en la URSS y totalidad de Europa occidental y Gran Bretaña.
+          </p>
+        </div>
+      </div>
+
+      <!-- Comparative Table of Weapons -->
+      <div class="table-card">
+        <h3 style="font-size: 1.25rem; margin-bottom: var(--space-md);">Comparativa de tecnologías nucleares analizadas por Russell</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Artefacto</th>
+              <th>Mecanismo físico</th>
+              <th>Hito o costo citado</th>
+              <th>Alcance y efecto principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bomba atómica</strong><br><span class="tag tag-slate">Cap. 2 · 1945</span></td>
+              <td>Fisión nuclear (división de uranio U235 mediante reacción en cadena).</td>
+              <td class="num-cell">6 ago. 1945 (Hiroshima)</td>
+              <td>Capaz de arrasar ciudades enteras, pero insuficiente para exterminar poblaciones rurales dispersas.</td>
+            </tr>
+            <tr>
+              <td><strong>Bomba de hidrógeno</strong><br><span class="tag">Cap. 3 · 1954</span></td>
+              <td>Tres etapas: fisión U235 → fusión hidrógeno-helio → fisión de envoltura de uranio corriente.</td>
+              <td class="num-cell">15–22 Mt TNT (1.000× más potente)</td>
+              <td>Destruye grandes urbes y genera <em>fall-out</em> global (estroncio 90, carbono 14) con daño genético hereditario.</td>
+            </tr>
+            <tr>
+              <td><strong>Bomba de cobalto</strong><br><span class="tag">Cap. 6 · 1961</span></td>
+              <td>Similar a la bomba H, sustituyendo la cubierta externa de uranio por cobalto.</td>
+              <td class="num-cell">6.000M USD (1/20 del gasto militar anual)</td>
+              <td>Forma más barata de «Máquina del Fin del Mundo»; libera cobalto radiactivo persistente capaz de extinguir la población global en pocos años.</td>
+            </tr>
+            <tr>
+              <td><strong>Bomba de neutrones</strong><br><span class="tag tag-slate">Prólogo · 1982</span></td>
+              <td>Arma táctica diseñada para maximizar la radiación letal sin onda expansiva destructiva sobre edificios.</td>
+              <td class="num-cell">Cita de J. L. Cebrián (1982)</td>
+              <td>Destruye la vida animal y humana preservando instalaciones y enseres urbanos intactos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Scenario Explorer -->
+      <div class="explorer-panel" aria-labelledby="explorer-heading">
+        <div class="slider-group">
+          <div>
+            <span class="tag tag-slate">Explorador conceptual · Caps. 3, 6, 8 y 9</span>
+            <h3 id="explorer-heading" style="font-size: 1.35rem; margin-top: var(--space-xs);">
+              Variables de estabilidad según Bertrand Russell
+            </h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Ajusta las condiciones políticas descritas en el libro para observar cómo cambia el diagnóstico de supervivencia que plantea el autor.
+            </p>
+          </div>
+
+          <div class="control-row">
+            <div class="control-header">
+              <label class="field-label" for="slider-powers">Potencias con armamento nuclear</label>
+              <span class="control-val" id="val-powers">3 potencias (EE. UU., URSS, G. B.)</span>
+            </div>
+            <input type="range" id="slider-powers" min="0" max="3" step="1" value="1" oninput="updateScenarioExplorer()">
+          </div>
+
+          <div class="control-row">
+            <div class="control-header">
+              <label class="field-label" for="slider-alert">Doctrina de respuesta militar</label>
+              <span class="control-val" id="val-alert">Represalia en 2 minutos (Thule)</span>
+            </div>
+            <input type="range" id="slider-alert" min="0" max="2" step="1" value="0" oninput="updateScenarioExplorer()">
+          </div>
+
+          <div class="control-row">
+            <div class="control-header">
+              <label class="field-label" for="slider-authority">Control supranacional e inspecciones</label>
+              <span class="control-val" id="val-authority">Anarquía de Estados soberanos</span>
+            </div>
+            <input type="range" id="slider-authority" min="0" max="2" step="1" value="0" oninput="updateScenarioExplorer()">
+          </div>
+        </div>
+
+        <div class="scenario-output" id="scenario-output" aria-live="polite">
+          <span class="status-badge status-critical" id="scenario-badge">Riesgo extremo de catástrofe</span>
+          <h4 id="scenario-title" style="font-size: 1.25rem;">El «equilibrio de terror» bajo alerta permanente</h4>
+          <p id="scenario-desc" style="font-size: 0.9375rem;">
+            Mientras las armas estén en manos de Estados soberanos bajo doctrina de represalia inmediata, cualquier error humano o falla de radar (como los gansos salvajes o la Luna en Thule) puede desatar una guerra nuclear no intencional. C. P. Snow advirtió en 1961 que, sin cambios, alguna bomba estallaría en menos de diez años.
+          </p>
+          <div class="meta-list" id="scenario-evidence">
+            <div><strong>Referencia en la obra:</strong> Cap. 3 (La bomba de hidrógeno) y Cap. 8 (Primeros pasos).</div>
+            <div><strong>Efecto sobre la disuasión:</strong> La suerte reemplaza a la prudencia política.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: CIENTÍFICOS Y LÍNEA DE TIEMPO -->
+    <section id="cientificos-linea" class="section-block reveal-section" aria-labelledby="timeline-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 03</span>
+          <span class="dossier-meta">Científicos contra la bomba · Capítulos 2, 5 y Prólogo</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 id="timeline-heading">Los científicos no fueron instrumentos dóciles: cronología de una resistencia ignorada</h2>
+        <p class="standfirst">
+          Russell refuta la idea de que los físicos nucleares sirvieron ciegamente a sus gobiernos y reconstruye sus intentos de frenar la carrera armamentista desde 1945.
+        </p>
+      </div>
+
+      <div class="timeline-shell">
+        <div class="timeline-list" id="timeline-list" role="list" aria-label="Hitos históricos de la obra"></div>
+        <div class="timeline-detail" id="timeline-detail" aria-live="polite"></div>
+      </div>
+
+      <div class="compare-grid">
+        <article class="compare-card">
+          <span class="tag tag-positive">Postura científica internacionalista</span>
+          <h3 style="font-size: 1.25rem;">Pugwash, Informe Franck y Linus Pauling</h3>
+          <ul>
+            <li><strong>Anticipación técnica:</strong> En junio de 1945 advirtieron que el secreto nuclear no duraría más de 3 o 4 años y pidieron no usar la bomba en Japón.</li>
+            <li><strong>Visión universal:</strong> En el Manifiesto Russell-Einstein (1955) hablaron como miembros de la especie humana, sin banderas nacionales.</li>
+            <li><strong>Puente Este-Oeste:</strong> Demostraron en Pugwash que científicos comunistas y occidentales podían acordar bases objetivas de inspección y desarme.</li>
+          </ul>
+        </article>
+
+        <article class="compare-card">
+          <span class="tag">Lógica político-militar de la Guerra Fría</span>
+          <h3 style="font-size: 1.25rem;">Gobiernos, defensa civil y «equilibrio de terror»</h3>
+          <ul>
+            <li><strong>Ilusión del monopolio:</strong> Políticos y militares creyeron retener el secreto atómico; cuando la URSS lo rompió en 1949, desataron la caza de brujas macartista.</li>
+            <li><strong>Negociación teatral:</strong> En conferencias de desarme (como 1955), cada bando incluía cláusulas inaceptables para culpar al rival.</li>
+            <li><strong>Defensa civil ilusoria:</strong> Herman Kahn propuso refugios de 30 billones de dólares, ignorando el colapso médico, alimentario y mental de los sobrevivientes.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: GOBIERNO MUNDIAL Y EDUCACIÓN -->
+    <section id="gobierno-mundial" class="section-block reveal-section" aria-labelledby="worldgov-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 04</span>
+          <span class="dossier-meta">Arquitectura de la paz · Capítulos 6, 7, 8, 9, 10 y 11</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 id="worldgov-heading">De los primeros pasos al Gobierno Mundial Federal y la reforma educativa</h2>
+        <p class="standfirst">
+          Para Russell, la paz duradera exige medidas diplomáticas inmediatas y una autoridad supranacional que monopolice las armas de destrucción masiva y transforme la educación.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1.35rem; margin-bottom: var(--space-md);">Hoja de ruta inmediata: los primeros pasos (Caps. 8, 9 y 10)</h3>
+        <div class="step-list">
+          <article class="step-card">
+            <span class="index-num">Paso 01</span>
+            <h4 style="font-size: 1.0625rem;">Declaración de enemigo común</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">EE. UU., URSS y países neutrales reconocen solemnemente que el enemigo no es el otro bloque, sino la bomba de hidrógeno.</p>
+          </article>
+          <article class="step-card">
+            <span class="index-num">Paso 02</span>
+            <h4 style="font-size: 1.0625rem;">Moratoria de dos años</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Tregua sin actos de provocación (como Berlín occidental o Cuba), supervisada por observadores imparciales de la ONU.</p>
+          </article>
+          <article class="step-card">
+            <span class="index-num">Paso 03</span>
+            <h4 style="font-size: 1.0625rem;">Fin de ensayos y no proliferación</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Detener pruebas nucleares e impedir que nuevos Estados adquieran armas atómicas antes de que el azar gobierne al mundo.</p>
+          </article>
+          <article class="step-card">
+            <span class="index-num">Paso 04</span>
+            <h4 style="font-size: 1.0625rem;">Inspecciones neutrales y espacio</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Cese de fabricación con inspectores neutrales, retirada de tropas extranjeras y control internacional de satélites y cohetes.</p>
+          </article>
+          <article class="step-card">
+            <span class="index-num">Paso 05</span>
+            <h4 style="font-size: 1.0625rem;">Negociación territorial y ONU sin veto</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Reconocer regímenes existentes (como China), resolver Berlín sin amenazas de fuerza y abrir la ONU eliminando el veto.</p>
+          </article>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1.35rem; margin-bottom: var(--space-xs);">Las 9 federaciones subordinadas del Gobierno Mundial (Cap. 6)</h3>
+        <p class="prose" style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Las naciones conservarían autonomía en asuntos internos, mientras una Constitución Mundial regularía la paz con fuerzas armadas multinacionales integradas por efectivos mezclados y mandos provenientes de países pequeños, un tribunal internacional vinculante y un esfuerzo sostenido hacia la igualdad económica global.
+        </p>
+        <div class="fed-grid">
+          <div class="fed-tile"><span class="index-num">Fed. 01</span><strong>China</strong></div>
+          <div class="fed-tile"><span class="index-num">Fed. 02</span><strong>India y Ceilán</strong></div>
+          <div class="fed-tile"><span class="index-num">Fed. 03</span><strong>Japón e Indonesia</strong></div>
+          <div class="fed-tile"><span class="index-num">Fed. 04</span><strong>Mundo islámico (de Pakistán a Marruecos)</strong></div>
+          <div class="fed-tile"><span class="index-num">Fed. 05</span><strong>África ecuatorial</strong></div>
+          <div class="fed-tile"><span class="index-num">Fed. 06</span><strong>URSS y países satélites</strong></div>
+          <div class="fed-tile"><span class="index-num">Fed. 07</span><strong>Europa occ., Gran Bretaña, Irlanda, Australia y N. Zelanda</strong></div>
+          <div class="fed-tile"><span class="index-num">Fed. 08</span><strong>Estados Unidos y Canadá</strong></div>
+          <div class="fed-tile"><span class="index-num">Fed. 09</span><strong>América Latina</strong></div>
+        </div>
+        <p class="source-note" style="margin-top: var(--space-sm);">
+          Casos especiales cuya inserción requería solución específica en 1961: Yugoslavia, Israel, Sudáfrica y Corea.
+        </p>
+      </div>
+
+      <!-- Cultural & Educational Shift -->
+      <div class="aside-box">
+        <span class="aside-title">Capítulo 11 · Un mundo estable</span>
+        <h3 style="font-size: 1.35rem;">Educación para la cooperación y aventura sin matanza</h3>
+        <p class="prose">
+          Russell sostiene que al menos el <strong>90% de la naturaleza humana depende de la educación</strong> y sólo el 10% es genético. En un mundo estable, la enseñanza de la historia dejaría de glorificar a generales por su habilidad para matar extranjeros (como Nelson o Wellington) para celebrar realizaciones científicas, artísticas y cívicas (como Shakespeare, Newton y Darwin). Los recursos liberados del gasto militar financiarían expediciones al Ártico, la Antártida, el Himalaya, los Andes y <strong>viajes espaciales</strong>, ofreciendo a los jóvenes disciplina y aventura cooperativa sin destrucción.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 05: PREGUNTAS FRECUENTES -->
+    <section id="preguntas-frecuentes" class="section-block reveal-section" aria-labelledby="faq-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 05</span>
+          <span class="dossier-meta">Preguntas frecuentes · Objeciones y respuestas</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 id="faq-heading">Dudas esenciales sobre la filosofía pacifista de Bertrand Russell</h2>
+        <p class="standfirst">
+          Explicaciones expandibles basadas exclusivamente en los argumentos expuestos en los capítulos del libro y su prólogo.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span>1. ¿Por qué afirma Russell que la «naturaleza humana» no condena a la humanidad a la guerra?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            Porque lo que se llama «naturaleza humana» depende en al menos un 90% de la costumbre, la tradición y la educación. Russell cita dos pruebas concretas: Suecia no ha librado ninguna guerra desde 1814 sin que sus habitantes sufran frustración alguna, y los duelos privados —que antaño se defendían como inevitables— hoy parecen absurdos gracias a la ley y al cambio de hábitos.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>2. ¿Por qué rechaza la consigna «Libertad o muerte» aplicada a la guerra nuclear?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            Cuando Patrick Henry pronunció esa frase en la independencia estadounidense, su muerte podía contribuir al triunfo de la libertad. En cambio, una guerra termonuclear puede extinguir la especie humana o dejar regímenes dictatoriales de racionamiento («socialismo de catástrofe»). Sobre un mundo de cadáveres no puede edificarse ni la libertad ni el comunismo ni el anticomunismo; mientras haya vida humana, las tiranías pueden reformarse o caer.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>3. ¿Son moralmente responsables los científicos de la amenaza nuclear?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            Russell distingue entre quienes trabajan para gobiernos fabricando armamento y la gran mayoría de los científicos de primer orden (Einstein, Bohr, Franck, Pauling, Rotblat, Yukawa), quienes sí lucharon activamente contra el peligro nuclear. Desarrollaron la primera bomba ante el temor justificado a la Alemania nazi, pero en 1945 pidieron no arrojarla sobre Japón y desde 1955 impulsaron el Movimiento de Pugwash.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>4. ¿Por qué fracasó el Plan Baruch de 1946 para controlar la energía atómica?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            Aunque Russell reconoce la generosidad inicial de EE. UU. al proponer una Autoridad Internacional cuando aún tenía el monopolio nuclear, el plan contenía condiciones que la URSS de Stalin consideró inaceptables por desconfianza y porque sabía que perdería casi todas las votaciones en la ONU frente a las potencias no comunistas. El gobierno soviético se negó a negociar y la oportunidad se perdió.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>5. ¿No podría un Gobierno Mundial convertirse en una tiranía militar planetaria?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            Russell señala que el riesgo de sublevación militar ya existe en los Estados nacionales actuales, pero en el Gobierno Mundial se reduciría mediante un diseño institucional específico: ninguna unidad militar tendría composición nacional homogénea (serían contingentes mezclados), los altos mandos corresponderían preferentemente a ciudadanos de países pequeños sin ambiciones hegemónicas, y el ejecutivo rendiría cuentas ante una legislatura federal.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>6. ¿Cómo se mantendría la cohesión social de un Gobierno Mundial sin enemigos externos?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            Mediante una educación orientada a enfrentar los enemigos comunes reales que seguirían existiendo: la pobreza, la desnutrición y las epidemias, además de recordar constantemente que debilitar la fidelidad a la autoridad mundial reabriría la puerta a la guerra científica. A ello se suma el progreso hacia la igualdad económica entre naciones ricas y subdesarrolladas.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>7. ¿Qué confirmó la historia veinte años después, según el prólogo de Juan Luis Cebrián (1982)?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            Aunque en 1963 se firmó el Tratado de Moscú limitando ensayos atmosféricos, espaciales y submarinos tras la crisis de los misiles de Cuba, se confirmó la profecía de Russell: sin una autoridad supranacional, otros países desarrollaron sus propios arsenales (Francia, China, India, e indicios en Sudáfrica e Israel), y para 1982 EE. UU. y la URSS acumulaban 9.000 y 7.000 cargas nucleares respectivamente.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 06: CUESTIONARIO DE COMPRENSIÓN Y PROGRESO PERSISTENTE -->
+    <section id="evaluacion" class="section-block reveal-section" aria-labelledby="quiz-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 06</span>
+          <span class="dossier-meta">Evaluación interactiva · Progreso guardado automáticamente</span>
+        </div>
+        <span class="dossier-meta" id="quiz-score-badge">Puntuación: 0 / 6</span>
+      </div>
+
+      <div class="section-header">
+        <h2 id="quiz-heading">Cuestionario filosófico y seguimiento de lectura</h2>
+        <p class="standfirst">
+          Comprueba tu dominio de los argumentos de Russell y registra los cinco ejes esenciales de la obra. Tus respuestas se conservan entre sesiones.
+        </p>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <div>
+            <span class="index-num" id="quiz-progress-label">Pregunta 1 de 6</span>
+            <h3 id="quiz-question" style="font-size: 1.35rem; margin-top: var(--space-xs);"></h3>
+          </div>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="navigateQuiz(-1)">Anterior</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="navigateQuiz(1)">Siguiente</button>
+            <button type="button" class="btn btn-ghost" id="quiz-reset-btn" onclick="resetQuizState(this)">Reiniciar cuestionario</button>
+          </div>
+        </div>
+
+        <div class="quiz-options" id="quiz-options" role="radiogroup" aria-labelledby="quiz-question"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+          Selecciona una respuesta para ver la justificación fundamentada en el texto de Russell.
+        </div>
+      </div>
+
+      <!-- Checklist + Export -->
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <div>
+            <span class="index-num">Guía de estudio personal</span>
+            <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Ejes clave comprendidos</h3>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="exportStudySummary()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            Exportar resumen de estudio (.txt)
+          </button>
+        </div>
+
+        <div class="checklist-grid" id="study-checklist">
+          <label class="check-label">
+            <input type="checkbox" data-axis="axis_1" onchange="toggleStudyAxis('axis_1', this.checked)">
+            <span><strong>1. Desfase evolutivo:</strong> 500.000 años sin cambio craneano frente a 5 siglos de aceleración técnica (Cap. 1).</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" data-axis="axis_2" onchange="toggleStudyAxis('axis_2', this.checked)">
+            <span><strong>2. Fisión, fusión y fall-out:</strong> De Hiroshima (1945) a Bikini (1954) y el riesgo genético hereditario (Caps. 2–3).</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" data-axis="axis_3" onchange="toggleStudyAxis('axis_3', this.checked)">
+            <span><strong>3. Conciencia científica:</strong> El Informe Franck (1945), el Manifiesto de Pugwash (1955) y Linus Pauling (Cap. 5).</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" data-axis="axis_4" onchange="toggleStudyAxis('axis_4', this.checked)">
+            <span><strong>4. Disuasión fallida:</strong> Falsas alarmas en Thule y crítica al fanatismo de «Libertad o muerte» (Caps. 4 y 8).</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" data-axis="axis_5" onchange="toggleStudyAxis('axis_5', this.checked)">
+            <span><strong>5. Gobierno Mundial y educación:</strong> 9 federaciones, derecho penal internacional y reforma educativa (Caps. 6–11).</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dossier-footer">
+      <div>
+        <strong>Fuente primaria:</strong> Bertrand Russell, <em>¿Tiene el hombre futuro?</em> (<em>Has Man a Future?</em>, 1961; traducción de Ricardo Pochtar) y prólogo «Una voz contra la guerra» de Juan Luis Cebrián (Madrid, marzo de 1982).
+      </div>
+      <div>
+        Sitio pedagógico de filosofía política estructurado exclusivamente a partir del texto fuente.
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- DATA: Knowledge Base (strictly grounded in source text) ---
+    const KNOWLEDGE_ITEMS = [
+      {
+        id: `kb-1`,
+        category: `filosofia`,
+        tag: `Cap. 1 · ¿Prólogo o epílogo?`,
+        title: `Desfase entre habilidad técnica y sabiduría`,
+        summary: `La capacidad craneana dejó de crecer hace unos 500.000 años, pero el progreso técnico de los últimos cinco siglos supera a toda la historia previa.`,
+        detail: `Russell advierte que los hábitos emocionales e instintivos del hombre se moldearon en eras primitivas frente a peligros naturales. Al dominar el fuego, la agricultura y el lenguaje, el ser humano venció a las fieras pero redirigió su hostilidad hacia grupos humanos rivales en 6.000 años de guerra sistemática.`
+      },
+      {
+        id: `kb-2`,
+        category: `filosofia`,
+        tag: `Cap. 1 · Alegato final`,
+        title: `La súplica ante el Juez Osiris`,
+        summary: `Inspirado en el Libro de los Muertos egipcio, Russell imagina al último hombre defendiendo la perduración de nuestra especie.`,
+        detail: `No podría alegar una historia de felicidad general —marcada por penurias desde la agricultura y la desigualdad—, sino las potencialidades humanas encarnadas en la ciencia (de las nebulosas a los átomos), la poesía, la pintura, la Sinfonía Coral y el amor.`
+      },
+      {
+        id: `kb-3`,
+        category: `nuclear`,
+        tag: `Cap. 2 y 3 · Física y radiación`,
+        title: `De la fisión de U235 a la fusión y el fall-out`,
+        summary: `La bomba de hidrógeno es unas 1.000 veces más potente que la atómica y disemina polvo radiactivo global.`,
+        detail: `La bomba H combina fisión de U235, fusión de hidrógeno en helio y una cubierta externa de uranio corriente. En Bikini (1 de marzo de 1954) liberó 15–22 megatones de TNT; el accidente del pesquero Lucky Dragon reveló cómo el estroncio 90 y el carbono 14 causan leucemia, cáncer óseo y daño genético hereditario.`
+      },
+      {
+        id: `kb-4`,
+        category: `filosofia`,
+        tag: `Cap. 4 · ¿Libertad o muerte?`,
+        title: `Crítica al fanatismo nuclear y a la doble moral`,
+        summary: `Aplicar la divisa de Patrick Henry a la guerra nuclear es absurdo: sobre un mundo de cadáveres no triunfa ninguna ideología.`,
+        detail: `Mientras sobreviva la especie, las tiranías pueden reformarse o derrocarse. Russell denuncia tanto la represión soviética (Hungría) como la hipocresía occidental (apoyo a Franco, Portugal en Angola, Suez, Cuba, Guatemala, persecución macartista como el caso Pete Seeger en 1961 y bases estadounidenses secretas en Gran Bretaña).`
+      },
+      {
+        id: `kb-5`,
+        category: `cientificos`,
+        tag: `Cap. 2 y 5 · Resistencia científica`,
+        title: `Informe Franck (1945) y Movimiento de Pugwash (1955)`,
+        summary: `Los científicos más destacados intentaron impedir el uso militar y la proliferación de la bomba desde antes de Hiroshima.`,
+        detail: `Siete científicos del Informe Franck (junio de 1945) y Niels Bohr pidieron demostrar la bomba en un desierto y crear control internacional, prediciendo que la URSS tardaría 3–4 años (tardó exactamente 4). En julio de 1955, once eminencias —entre ellas Einstein dos días antes de morir, Born, Pauling, Rotblat y Yukawa— lanzaron el Manifiesto Russell-Einstein.`
+      },
+      {
+        id: `kb-6`,
+        category: `nuclear`,
+        tag: `Cap. 8 · Alerta permanente`,
+        title: `Thule, falsas alarmas y fin de la disuasión`,
+        summary: `La doctrina de represalias inmediatas confía la supervivencia del planeta a minutos de reacción frente a pantallas de radar.`,
+        detail: `En Thule (Groenlandia), bandadas de gansos salvajes y la Luna fueron confundidos con cohetes soviéticos, haciendo despegar bombarderos con bombas H (detenidos por suerte o por un iceberg que cortó comunicaciones). Además, al proliferar las potencias nucleares, ni siquiera se sabría contra quién tomar represalias.`
+      },
+      {
+        id: `kb-7`,
+        category: `gobierno`,
+        tag: `Cap. 6 y 7 · Orden supranacional`,
+        title: `Gobierno Mundial Federal y monopolio armado`,
+        summary: `La única garantía estable para el hombre científico es entregar todas las armas de destrucción masiva a una autoridad mundial.`,
+        detail: `Propone desarmar a los Estados hasta nivel policial, crear una fuerza armada multinacional con mandos de países pequeños, una legislatura basada en 9 federaciones subordinadas, un tribunal penal internacional y políticas activas de igualdad económica para eliminar la envidia y la opresión.`
+      },
+      {
+        id: `kb-8`,
+        category: `gobierno`,
+        tag: `Cap. 4 y 11 · Cultura y futuro`,
+        title: `90% educación: transformar la «naturaleza humana»`,
+        summary: `La guerra no es inevitable: Suecia no guerrea desde 1814 y los duelos privados desaparecieron cuando cambiaron leyes y costumbres.`,
+        detail: `Al menos el 90% de la conducta depende de la educación. Russell propone enseñar historia universal centrada en creadores como Shakespeare, Newton y Darwin en lugar de conquistadores, y canalizar el espíritu juvenil hacia expediciones científicas (Ártico, Antártida, Himalaya, Andes) y viajes espaciales.`
+      }
+    ];
+
+    const CONCEPT_NODES = {
+      desfase: {
+        kicker: `Eje 01 · Capítulos 1 y 4`,
+        title: `El desfase entre habilidad técnica y sabiduría`,
+        body: `Durante 500.000 años la inteligencia biológica innata apenas cambió, pero en los últimos cinco siglos el dominio científico creció de forma vertiginosa. Los instintos tribales de miedo y hostilidad —útiles antaño frente a fieras— hoy operan sobre armas capaces de aniquilar la civilización.`
+      },
+      escalada: {
+        kicker: `Eje 02 · Capítulos 2, 3 y 8`,
+        title: `Escalada nuclear, fall-out y falsas alarmas`,
+        body: `De la fisión en Hiroshima (1945) se pasó a bombas H 1.000 veces más potentes (Bikini, 1954) y a la amenaza de la bomba de cobalto. Bajo la doctrina de represalia instantánea (Thule), un error de radar o la proliferación entre Estados vuelve casi segura una catástrofe accidental.`
+      },
+      ciencia: {
+        kicker: `Eje 03 · Capítulos 2 y 5`,
+        title: `La conciencia científica y el Movimiento de Pugwash`,
+        body: `Lejos de ser instrumentos pasivos, físicos y biólogos de primer orden (Informe Franck, Niels Bohr, Manifiesto Russell-Einstein de 1955, petición de 9.235 científicos de Linus Pauling en 1958) alertaron al mundo y tendieron puentes entre científicos comunistas y occidentales.`
+      },
+      desarme: {
+        kicker: `Eje 04 · Capítulos 8, 9 y 10`,
+        title: `Primeros pasos hacia una paz negociada`,
+        body: `Antes de alcanzar soluciones definitivas, Russell propone medidas graduales: declarar a la bomba como enemigo común, establecer una moratoria de dos años sin provocaciones, prohibir ensayos y proliferación, retirar tropas extranjeras, controlar el espacio y reformar la ONU sin derecho de veto.`
+      },
+      gobierno: {
+        kicker: `Eje 05 · Capítulos 6, 7 y 11`,
+        title: `Gobierno Mundial Federal y reforma educativa`,
+        body: `La supervivencia a largo plazo exige una autoridad supranacional con monopolio de las armas pesadas, 9 federaciones equilibradas, igualdad económica progresiva y una educación que sustituya el chovinismo militar por cooperación científica y exploración espacial.`
+      }
+    };
+
+    const TIMELINE_EVENTS = [
+      {
+        year: `1872–1918`,
+        title: `Formación y primer encarcelamiento pacifista`,
+        source: `Prólogo de Juan Luis Cebrián`,
+        body: `Bertrand Russell nace en Gales en mayo de 1872. Matemático y lógico en Cambridge (coautor con Whitehead de Los principios matemáticos), la Primera Guerra Mundial divide su vida en dos en 1914. Su oposición pública al conflicto le cuesta cuatro meses y medio de cárcel en 1918.`
+      },
+      {
+        year: `Jun. 1945`,
+        title: `El Informe Franck y las advertencias de Niels Bohr`,
+        source: `Capítulo 2 · La bomba atómica`,
+        body: `Tras derrotar a la Alemania nazi, siete científicos nucleares presentan el Informe Franck pidiendo no lanzar la bomba sobre Japón, hacer una demostración pública en un desierto y crear control internacional. Advirtieron que la URSS anularía la ventaja estadounidense en 3 o 4 años.`
+      },
+      {
+        year: `Ago.–Nov. 1945`,
+        title: `Hiroshima y discurso en la Cámara de los Lores`,
+        source: `Capítulo 2 · La bomba atómica`,
+        body: `El 6 de agosto de 1945 estalla la bomba atómica sobre Hiroshima. El 28 de noviembre, ante la Cámara de los Lores, Russell anticipa teóricamente la fusión del hidrógeno y plantea el dilema histórico: o desaparece la guerra, o desaparece toda la humanidad civilizada.`
+      },
+      {
+        year: `1946–1949`,
+        title: `Fracaso del Plan Baruch y fin del monopolio`,
+        source: `Capítulo 2 · La bomba atómica`,
+        body: `En 1946 EE. UU. presenta el Plan Baruch para una Autoridad Internacional Atómica, pero la URSS de Stalin lo rechaza temiendo quedar en minoría permanente en la ONU. En agosto de 1949 —exactamente cuatro años después de Hiroshima— la URSS detona su propia bomba atómica.`
+      },
+      {
+        year: `1950`,
+        title: `Premio Nobel de Literatura`,
+        source: `Prólogo de Juan Luis Cebrián`,
+        body: `Russell recibe el Premio Nobel de Literatura en 1950, coronando una vasta producción filosófica que se prolongaría con lucidez hasta su muerte a los 98 años en 1970.`
+      },
+      {
+        year: `1 mar. 1954`,
+        title: `Prueba de Bikini (15–22 Mt) y caso Lucky Dragon`,
+        source: `Capítulo 3 · La bomba de hidrógeno`,
+        body: `EE. UU. detona en Bikini una bomba de hidrógeno unas mil veces más potente que la atómica. Un cambio de viento cubre de polvo radiactivo al pesquero japonés Lucky Dragon fuera de la zona de peligro, enfermando a toda la tripulación y matando a un marinero.`
+      },
+      {
+        year: `9 jul. 1955`,
+        title: `Manifiesto Russell-Einstein y Movimiento de Pugwash`,
+        source: `Capítulo 5 · Los científicos y la bomba H`,
+        body: `Firmado por Einstein dos días antes de morir y presentado por Russell junto a otros diez científicos (Born, Pauling, Rotblat, Yukawa, entre otros). Financiado por Cyrus Eaton en Pugwash (Canadá), reunió a científicos de bloques rivales bajo el lema «Recordad vuestra humanidad».`
+      },
+      {
+        year: `1956–1958`,
+        title: `Gavin, informe del Pentágono y petición de Pauling`,
+        source: `Capítulos 3 y 5`,
+        body: `En 1956 el general Gavin admite que los vientos decidirían si un ataque nuclear mataría centenares de millones en la URSS o en Europa occidental. En 1958 el Pentágono estima 360 millones de bajas entre EE. UU. y la URSS, y Linus Pauling entrega a la ONU una petición firmada por 9.235 científicos.`
+      },
+      {
+        year: `1961`,
+        title: `Publicación de «¿Tiene el hombre futuro?»`,
+        source: `Obra principal (1961)`,
+        body: `Escrito en plena crisis de Berlín y bajo la amenaza de la bomba de cobalto y los satélites armados, Russell sistematiza su propuesta de desarme gradual, Gobierno Mundial Federal y reforma educativa.`
+      },
+      {
+        year: `1962–1982`,
+        title: `De la distensión (Moscú 1963) al balance de 1982`,
+        source: `Prólogo «Veinte años después» (1982)`,
+        body: `Tras la crisis de los misiles de Cuba y los acuerdos de Nassau (1962), el Tratado de Moscú (5 de agosto de 1963) prohíbe ensayos atmosféricos, espaciales y submarinos. Sin embargo, para 1982 EE. UU. (9.000 cargas) y la URSS (7.000) multiplicaron arsenales y el club nuclear incluyó a Francia, China e India.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `Según el capítulo 1, ¿cuál es la raíz evolutiva del peligro actual de la humanidad?`,
+        options: [
+          `Que la inteligencia biológica humana creció demasiado rápido en los últimos cinco siglos.`,
+          `Que las técnicas científicas avanzaron muchísimo más rápido que los hábitos mentales e instintivos heredados de hace 500.000 años.`,
+          `Que las guerras del pasado siempre redujeron la población humana en todos los continentes.`,
+          `Que la escritura impidió transmitir la experiencia entre generaciones.`
+        ],
+        correct: 1,
+        explanation: `En el capítulo 1, Russell señala que la capacidad craneana dejó de evolucionar hace unos 500.000 años, mientras el progreso de los últimos cinco siglos disparó el poder técnico, debilitando la sabiduría frente a viejos instintos tribales.`
+      },
+      {
+        question: `¿Por qué motivo criticó Russell la aplicación de la consigna «Dadme la Libertad, o si no la Muerte» en la era termonuclear?`,
+        options: [
+          `Porque la muerte colectiva en una guerra nuclear no ayuda a conquistar la libertad, sino que puede extinguir la especie o imponer dictaduras de catástrofe.`,
+          `Porque consideraba que Patrick Henry no defendía una causa justa en la independencia estadounidense.`,
+          `Porque creía que los sistemas totalitarios son moralmente superiores a las democracias.`,
+          `Porque aseguraba que una guerra nuclear respetaría siempre a los países neutrales de Europa.`
+        ],
+        correct: 0,
+        explanation: `En el capítulo 4, Russell distingue el sacrificio de Patrick Henry (que servía para lograr la libertad) del fanatismo nuclear: sobre un mundo de cadáveres es imposible construir tanto el comunismo como el anticomunismo.`
+      },
+      {
+        question: `¿Qué demostró accidentalmente el caso del barco pesquero japonés Lucky Dragon en marzo de 1954?`,
+        options: [
+          `Que la bomba atómica de U235 no producía ningún tipo de radiación residual.`,
+          `Que los refugios subterráneos podían proteger al 100% de la población costera.`,
+          `Que el polvo radiactivo (fall-out) de la bomba de hidrógeno viaja con el viento mucho más allá de la zona de explosión y resulta letal.`,
+          `Que los vientos dominantes siempre llevan la radiación hacia el hemisferio sur.`
+        ],
+        correct: 2,
+        explanation: `En el capítulo 3 se relata cómo un cambio repentino de viento tras la prueba de Bikini cubrió de polvo radiactivo al Lucky Dragon fuera de la «zona de peligro», enfermando a toda la tripulación y causando una muerte.`
+      },
+      {
+        question: `¿Qué predijo exactamente el Informe Franck (junio de 1945) respecto al secreto nuclear estadounidense?`,
+        options: [
+          `Que Estados Unidos mantendría el monopolio atómico durante al menos cincuenta años.`,
+          `Que otras naciones anularían la ventaja inicial en tres o cuatro años (la URSS la obtuvo exactamente cuatro años después).`,
+          `Que la Alemania nazi fabricaría la bomba antes de terminar 1945.`,
+          `Que ningún científico soviético comprendería la fisión del U235.`
+        ],
+        correct: 1,
+        explanation: `Siete científicos advirtieron al secretario de Guerra en junio de 1945 que no hay secreto duradero y que en 3 o 4 años otra potencia igualaría la bomba; la URSS realizó su prueba en agosto de 1949.`
+      },
+      {
+        question: `En el modelo de Gobierno Mundial Federal (capítulo 6), ¿cómo propone Russell evitar que las fuerzas armadas internacionales den un golpe de Estado?`,
+        options: [
+          `Suprimiendo por completo todo cuerpo armado, incluso la policía local.`,
+          `Entregando el mando militar exclusivo a la potencia con mayor arsenal previo.`,
+          `Mezclando efectivos de distintas naciones en cada unidad y confiando los altos mandos a ciudadanos de países pequeños.`,
+          `Dejando las armas nucleares bajo custodia rotativa de EE. UU. y la URSS.`
+        ],
+        correct: 2,
+        explanation: `Para impedir fidelidades nacionales o ambiciones de dominio mundial, Russell propone contingentes multinacionales mezclados y mandos principales provenientes de países pequeños, bajo un ejecutivo responsable ante una legislatura federal.`
+      },
+      {
+        question: `¿Qué argumento usa Russell en los capítulos 4 y 11 para refutar que «la guerra forma parte inmutable de la naturaleza humana»?`,
+        options: [
+          `Que el 90% de la naturaleza humana depende de la educación, ejemplificado en Suecia (sin guerra desde 1814) y en la abolición de los duelos privados.`,
+          `Que la genética humana cambiará espontáneamente en dos generaciones tras el desarme.`,
+          `Que los seres humanos son tan biológicamente dóciles y uniformes como las hormigas y las abejas.`,
+          `Que la abolición de la guerra eliminará todo tipo de competencia deportiva o científica.`
+        ],
+        correct: 0,
+        explanation: `Russell sostiene que al menos el 90% de la conducta depende de educación, costumbre y ley; cita a Suecia (en paz desde 1814) y la desaparición de los duelos privados, proponiendo canalizar la competencia hacia expediciones científicas y viajes espaciales.`
+      }
+    ];
+
+    // --- STATE ---
+    let activeCategory = `todos`;
+    let activeQuizIdx = 0;
+    let quizAnswers = {}; // { questionIndex: selectedOptionIndex }
+    let studyAxes = { axis_1: false, axis_2: false, axis_3: false, axis_4: false, axis_5: false };
+    let activeChartMode = `casualties`;
+    let chartInstance = null;
+
+    // --- PERSISTENCE HELPERS ---
+    async function saveAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          activeQuizIdx,
+          quizAnswers,
+          studyAxes,
+          activeCategory,
+          activeChartMode
+        });
+      } catch (e) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    async function loadAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          if (typeof saved.activeQuizIdx === `number` && saved.activeQuizIdx >= 0 && saved.activeQuizIdx < QUIZ_QUESTIONS.length) {
+            activeQuizIdx = saved.activeQuizIdx;
+          }
+          if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+            quizAnswers = saved.quizAnswers;
+          }
+          if (saved.studyAxes && typeof saved.studyAxes === `object`) {
+            studyAxes = Object.assign({}, studyAxes, saved.studyAxes);
+          }
+          if (typeof saved.activeCategory === `string`) {
+            activeCategory = saved.activeCategory;
+          }
+          if (saved.activeChartMode === `casualties` || saved.activeChartMode === `arsenals`) {
+            activeChartMode = saved.activeChartMode;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+    }
+
+    // --- KNOWLEDGE BASE ---
+    function setKnowledgeCategory(cat, btnEl) {
+      activeCategory = cat;
+      const buttons = document.querySelectorAll(`.filter-btn[data-cat]`);
+      buttons.forEach(function (b) {
+        b.setAttribute(`aria-pressed`, b === btnEl ? `true` : `false`);
+      });
+      filterKnowledgeBase();
+      saveAppState();
+    }
+
+    function toggleKnowledgeDetail(id, btnEl) {
+      const detail = document.getElementById(`detail-` + id);
+      if (!detail || !btnEl) return;
+      const isOpen = detail.classList.toggle(`open`);
+      btnEl.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btnEl.textContent = isOpen ? `Ocultar detalle` : `Ver análisis de la obra`;
+    }
+
+    function filterKnowledgeBase() {
+      const searchEl = document.getElementById(`kb-search`);
+      const gridEl = document.getElementById(`kb-grid`);
+      const countEl = document.getElementById(`kb-count`);
+      if (!gridEl || !countEl) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const filtered = KNOWLEDGE_ITEMS.filter(function (item) {
+        const matchCat = activeCategory === `todos` || item.category === activeCategory;
+        if (!matchCat) return false;
+        if (!query) return true;
+        const haystack = (item.title + ` ` + item.summary + ` ` + item.detail + ` ` + item.tag).toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      countEl.textContent = `Mostrando ` + filtered.length + ` de ` + KNOWLEDGE_ITEMS.length + ` conceptos clave`;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="figure-card" style="grid-column: 1 / -1;"><span class="index-num">Sin coincidencias</span><p class="caption">No hay fichas que coincidan con «` + escapeHtml(query) + `» en esta categoría. Limpia la búsqueda o cambia el filtro superior.</p></div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(function (item) {
+        return `<article class="kb-card">
+          <div class="kb-card-top">
+            <span class="tag tag-slate">` + escapeHtml(item.tag) + `</span>
+          </div>
+          <h3>` + escapeHtml(item.title) + `</h3>
+          <p>` + escapeHtml(item.summary) + `</p>
+          <div class="kb-detail" id="detail-` + item.id + `">` + escapeHtml(item.detail) + `</div>
+          <button type="button" class="kb-toggle" aria-expanded="false" onclick="toggleKnowledgeDetail('` + item.id + `', this)">Ver análisis de la obra</button>
+        </article>`;
+      }).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // --- CONCEPT MAP ---
+    function selectConceptNode(nodeKey) {
+      const data = CONCEPT_NODES[nodeKey];
+      if (!data) return;
+
+      const allNodes = document.querySelectorAll(`.concept-node`);
+      allNodes.forEach(function (n) { n.classList.remove(`active`); });
+      const activeEl = document.getElementById(`node-` + nodeKey);
+      if (activeEl) activeEl.classList.add(`active`);
+
+      const kicker = document.getElementById(`concept-node-kicker`);
+      const title = document.getElementById(`concept-node-title`);
+      const body = document.getElementById(`concept-node-body`);
+      if (kicker) kicker.textContent = data.kicker;
+      if (title) title.textContent = data.title;
+      if (body) body.textContent = data.body;
+    }
+
+    // --- CHART.JS (strictly reading CSS custom properties from :root) ---
+    function getThemeVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function switchChartDataset(mode) {
+      activeChartMode = mode;
+      const btnCas = document.getElementById(`chart-btn-casualties`);
+      const btnArs = document.getElementById(`chart-btn-arsenals`);
+      if (btnCas) btnCas.setAttribute(`aria-pressed`, mode === `casualties` ? `true` : `false`);
+      if (btnArs) btnArs.setAttribute(`aria-pressed`, mode === `arsenals` ? `true` : `false`);
+      renderNuclearChart();
+      saveAppState();
+    }
+
+    function renderNuclearChart() {
+      const canvas = document.getElementById(`nuclearChart`);
+      const caption = document.getElementById(`chart-source-caption`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const data1 = getThemeVar(`--data-1`);
+      const data2 = getThemeVar(`--data-2`);
+      const data4 = getThemeVar(`--data-4`);
+      const ink = getThemeVar(`--on-surface`);
+      const gridColor = getThemeVar(`--outline-variant`);
+      const labelFont = getThemeVar(`--font-label`);
+
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      let config;
+      if (activeChartMode === `casualties`) {
+        if (caption) {
+          caption.textContent = `Fuente: Resumen del informe del Pentágono citado por Russell en el cap. 3 (1958): 160M en EE. UU., 200M en la URSS y totalidad de Europa occidental y Gran Bretaña.`;
+        }
+        config = {
+          type: `bar`,
+          data: {
+            labels: [`EE. UU. (estimación)`, `URSS (estimación)`, `Europa Occ. y G. B.`],
+            datasets: [{
+              label: `Millones de muertes estimadas (1958)`,
+              data: [160, 200, null],
+              backgroundColor: [data1, data4, data2],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    if (ctx.dataIndex === 2) return `Totalidad de la población (según informe de 1958)`;
+                    return ctx.parsed.y + ` millones de muertes estimadas`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: ink, font: { family: labelFont, size: 11 } }
+              },
+              y: {
+                beginAtZero: true,
+                max: 240,
+                grid: { color: gridColor },
+                ticks: {
+                  color: ink,
+                  font: { family: labelFont, size: 11 },
+                  callback: function (v) { return v + `M`; }
+                }
+              }
+            }
+          }
+        };
+      } else {
+        if (caption) {
+          caption.textContent = `Fuente: Prólogo «Veinte años después» (Juan Luis Cebrián, 1982): 9.000 cargas estadounidenses y 7.000 rusas; vectores iniciales tratados: 1.700 americanos y 2.000+ soviéticos.`;
+        }
+        config = {
+          type: `bar`,
+          data: {
+            labels: [`Cargas EE. UU.`, `Cargas URSS`, `Vectores EE. UU.`, `Vectores URSS (+2.000)`],
+            datasets: [{
+              label: `Cantidad citada en Prólogo (1982)`,
+              data: [9000, 7000, 1700, 2000],
+              backgroundColor: [data1, data4, data2, data2],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: ink, font: { family: labelFont, size: 11 } }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: gridColor },
+                ticks: { color: ink, font: { family: labelFont, size: 11 } }
+              }
+            }
+          }
+        };
+      }
+
+      chartInstance = new Chart(canvas, config);
+    }
+
+    // --- SCENARIO EXPLORER ---
+    function updateScenarioExplorer() {
+      const pEl = document.getElementById(`slider-powers`);
+      const aEl = document.getElementById(`slider-alert`);
+      const gEl = document.getElementById(`slider-authority`);
+      if (!pEl || !aEl || !gEl) return;
+
+      const p = Number(pEl.value);
+      const a = Number(aEl.value);
+      const g = Number(gEl.value);
+
+      const powerLabels = [
+        `Monopolio inicial (1945)`,
+        `3 potencias (EE. UU., URSS, G. B.)`,
+        `Proliferación (Francia, China…)`,
+        `Decena de potencias (1968–1982)`
+      ];
+      const alertLabels = [
+        `Represalia en 2 minutos (Thule)`,
+        `Verificación diplomática lenta`,
+        `Desarme y cese de alerta nuclear`
+      ];
+      const authLabels = [
+        `Anarquía de Estados soberanos`,
+        `Tratados de limitación sin sanción`,
+        `Autoridad supranacional con monopolio`
+      ];
+
+      const vp = document.getElementById(`val-powers`);
+      const va = document.getElementById(`val-alert`);
+      const vg = document.getElementById(`val-authority`);
+      if (vp) vp.textContent = powerLabels[p];
+      if (va) va.textContent = alertLabels[a];
+      if (vg) vg.textContent = authLabels[g];
+
+      const badge = document.getElementById(`scenario-badge`);
+      const title = document.getElementById(`scenario-title`);
+      const desc = document.getElementById(`scenario-desc`);
+      const ev = document.getElementById(`scenario-evidence`);
+      if (!badge || !title || !desc || !ev) return;
+
+      if (g === 2 && a === 2) {
+        badge.className = `status-badge status-stable`;
+        badge.textContent = `Condición de supervivencia a largo plazo`;
+        title.textContent = `Monopolio supranacional y fin de la guerra científica`;
+        desc.textContent = `Con las fuerzas nacionales reducidas al nivel de policía interna y las armas de destrucción masiva bajo una Autoridad Mundial con inspectores neutrales, desaparece el incentivo del «primer golpe». El ahorro militar puede dedicarse a igualdad económica, ciencia y exploración espacial.`;
+        ev.innerHTML = `<div><strong>Referencia en la obra:</strong> Cap. 6 (Condiciones a largo plazo) y Cap. 11 (Un mundo estable).</div><div><strong>Efecto:</strong> La ley sustituye a la anarquía internacional, como antaño eliminó los duelos privados.</div>`;
+      } else if (g === 1 || a === 1) {
+        badge.className = `status-badge status-fragile`;
+        badge.textContent = `Tregua frágil e inestable`;
+        title.textContent = `Acuerdos sobre el papel sin poder coercitivo real`;
+        desc.textContent = `Russell advirtió ya en la Cámara de los Lores (1945) y en el cap. 8 que las prohibiciones sin una autoridad supranacional capaz de hacerlas cumplir fracasan cuando surge una crisis grave. Como mostró el Prólogo de 1982, la no proliferación sin desarme efectivo despertó celos de otras potencias soberanas.`;
+        ev.innerHTML = `<div><strong>Referencia en la obra:</strong> Cap. 2 (Discurso 1945), Cap. 8 (Primeros pasos) y Prólogo (1982).</div><div><strong>Efecto:</strong> Reduce tensiones inmediatas, pero deja intacto el riesgo futuro.</div>`;
+      } else {
+        badge.className = `status-badge status-critical`;
+        badge.textContent = p >= 2 ? `Juegos donde el azar es el amo` : `Riesgo extremo de catástrofe accidental`;
+        title.textContent = p >= 2
+          ? `Proliferación múltiple e imposibilidad de disuasión`
+          : `El «equilibrio de terror» bajo alerta de 2 minutos`;
+        desc.textContent = p >= 2
+          ? `Cuando muchas naciones poseen la bomba, cualquier conflicto local entre potencias menores puede arrastrar al mundo por el sistema de alianzas; además, tras un ataque podría ser imposible identificar al agresor (Melman, cap. 8). Como señaló un diplomático suizo en 1968, la historia se vuelve un juego regido por el azar.`
+          : `Mientras la doctrina del «primer golpe» exija despegar en uno o dos minutos ante señales de radar como en Thule (Groenlandia), errores humanos o fenómenos benignos (gansos salvajes, la Luna) pueden iniciar una guerra nuclear no intencional.`;
+        ev.innerHTML = `<div><strong>Referencia en la obra:</strong> Cap. 3, Cap. 8 (Thule e Inspection for Disarmament) y Prólogo (1982).</div><div><strong>Efecto:</strong> Cuanto más dura la Guerra Fría en estas condiciones, más se acerca el accidente a la certeza.</div>`;
+      }
+    }
+
+    // --- TIMELINE ---
+    function initTimeline() {
+      const listEl = document.getElementById(`timeline-list`);
+      if (!listEl) return;
+
+      listEl.innerHTML = TIMELINE_EVENTS.map(function (ev, idx) {
+        return `<button type="button" class="timeline-btn" aria-current="` + (idx === 0 ? `step` : `false`) + `" onclick="selectTimelineEvent(` + idx + `)">
+          <span class="timeline-year">` + escapeHtml(ev.year) + `</span>
+          <span>` + escapeHtml(ev.title) + `</span>
+        </button>`;
+      }).join(``);
+
+      selectTimelineEvent(0);
+    }
+
+    function selectTimelineEvent(idx) {
+      const ev = TIMELINE_EVENTS[idx];
+      const detailEl = document.getElementById(`timeline-detail`);
+      if (!ev || !detailEl) return;
+
+      const btns = document.querySelectorAll(`.timeline-btn`);
+      btns.forEach(function (b, i) {
+        b.setAttribute(`aria-current`, i === idx ? `step` : `false`);
+      });
+
+      detailEl.innerHTML = `
+        <span class="aside-title">` + escapeHtml(ev.year) + ` · ` + escapeHtml(ev.source) + `</span>
+        <h3 style="font-size: 1.35rem;">` + escapeHtml(ev.title) + `</h3>
+        <p class="prose">` + escapeHtml(ev.body) + `</p>
+      `;
+    }
+
+    // --- QUIZ ---
+    function renderQuiz() {
+      const q = QUIZ_QUESTIONS[activeQuizIdx];
+      const qEl = document.getElementById(`quiz-question`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const progEl = document.getElementById(`quiz-progress-label`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+
+      if (!q || !qEl || !optsEl || !progEl || !fbEl) return;
+
+      progEl.textContent = `Pregunta ` + (activeQuizIdx + 1) + ` de ` + QUIZ_QUESTIONS.length;
+      qEl.textContent = q.question;
+
+      const userChoice = quizAnswers[activeQuizIdx];
+      const answered = typeof userChoice === `number`;
+
+      optsEl.innerHTML = q.options.map(function (opt, idx) {
+        let cls = `quiz-option`;
+        if (answered) {
+          if (idx === q.correct) cls += ` correct`;
+          else if (idx === userChoice) cls += ` incorrect`;
+        }
+        const letter = String.fromCharCode(65 + idx);
+        return `<button type="button" class="` + cls + `" ` + (answered ? `disabled` : ``) + ` onclick="selectQuizAnswer(` + idx + `)">
+          <span class="index-num" style="margin-top: 2px;">` + letter + `</span>
+          <span>` + escapeHtml(opt) + `</span>
+        </button>`;
+      }).join(``);
+
+      if (answered) {
+        const isCorrect = userChoice === q.correct;
+        fbEl.innerHTML = `<strong>` + (isCorrect ? `Respuesta correcta.` : `Respuesta incorrecta.`) + `</strong> ` + escapeHtml(q.explanation);
+      } else {
+        fbEl.textContent = `Selecciona una respuesta para ver la justificación fundamentada en el texto de Russell.`;
+      }
+
+      if (prevBtn) prevBtn.disabled = activeQuizIdx === 0;
+      if (nextBtn) nextBtn.disabled = activeQuizIdx === QUIZ_QUESTIONS.length - 1;
+
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (item, idx) {
+        if (quizAnswers[idx] === item.correct) score++;
+      });
+      if (scoreBadge) scoreBadge.textContent = `Puntuación: ` + score + ` / ` + QUIZ_QUESTIONS.length;
+    }
+
+    function selectQuizAnswer(optionIdx) {
+      quizAnswers[activeQuizIdx] = optionIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function navigateQuiz(delta) {
+      const next = activeQuizIdx + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      activeQuizIdx = next;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuizState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para confirmar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      quizAnswers = {};
+      activeQuizIdx = 0;
+      renderQuiz();
+      saveAppState();
+    }
+
+    // --- STUDY CHECKLIST & EXPORT ---
+    function syncStudyChecklistUI() {
+      let count = 0;
+      Object.keys(studyAxes).forEach(function (key) {
+        const checked = Boolean(studyAxes[key]);
+        if (checked) count++;
+        const box = document.querySelector(`input[type="checkbox"][data-axis="` + key + `"]`);
+        if (box) box.checked = checked;
+      });
+      const pill = document.getElementById(`study-progress-pill`);
+      if (pill) pill.textContent = `Progreso de estudio: ` + count + ` / 5 ejes`;
+    }
+
+    function toggleStudyAxis(axisKey, isChecked) {
+      studyAxes[axisKey] = Boolean(isChecked);
+      syncStudyChecklistUI();
+      saveAppState();
+    }
+
+    function exportStudySummary() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (item, idx) {
+        if (quizAnswers[idx] === item.correct) score++;
+      });
+      const completedCount = Object.values(studyAxes).filter(Boolean).length;
+
+      const lines = [
+        `RESUMEN DE ESTUDIO — ¿TIENE EL HOMBRE FUTURO? (BERTRAND RUSSELL, 1961)`,
+        `====================================================================`,
+        `Ejes comprendidos: ` + completedCount + ` / 5`,
+        `Puntuación en cuestionario: ` + score + ` / ` + QUIZ_QUESTIONS.length,
+        ``,
+        `TESIS PRINCIPALES DE LA OBRA:`,
+        `1. Desfase técnica/sabiduría (Cap. 1): 500.000 años sin cambio craneano frente a 5 siglos de aceleración científica.`,
+        `2. Fisión, fusión y fall-out (Caps. 2–3): Hiroshima (1945), Bikini (1954, 15–22 Mt), Lucky Dragon y daño genético.`,
+        `3. Crítica al fanatismo (Cap. 4): Sobre un mundo de cadáveres no triunfa ninguna causa.`,
+        `4. Científicos contra la bomba (Cap. 5): Informe Franck (1945), Pugwash (1955), Linus Pauling (9.235 firmas, 1958).`,
+        `5. Primeros pasos y Gobierno Mundial (Caps. 6–11): Cese de ensayos, no proliferación, 9 federaciones y 90% educación.`
+      ];
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `resumen_russell_futuro.txt`
+        });
+      }
+    }
+
+    // --- FAQ ICON TOGGLE ---
+    function initFaqDetails() {
+      const items = document.querySelectorAll(`.faq-item`);
+      items.forEach(function (det) {
+        det.addEventListener(`toggle`, function () {
+          const icon = det.querySelector(`.faq-icon`);
+          if (icon) icon.textContent = det.open ? `−` : `+`;
+        });
+      });
+    }
+
+    // --- SCROLL REVEAL ---
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (s) { s.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (s) { obs.observe(s); });
+    }
+
+    // --- INIT ---
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      await loadAppState();
+
+      // Sync category filter button state
+      const filterBtns = document.querySelectorAll(`.filter-btn[data-cat]`);
+      filterBtns.forEach(function (b) {
+        b.setAttribute(`aria-pressed`, b.dataset.cat === activeCategory ? `true` : `false`);
+      });
+
+      filterKnowledgeBase();
+      selectConceptNode(`desfase`);
+      switchChartDataset(activeChartMode);
+      updateScenarioExplorer();
+      initTimeline();
+      renderQuiz();
+      syncStudyChecklistUI();
+      initFaqDetails();
+      initScrollReveal();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>La perspectiva científica — Guía interactiva sobre Bertrand Russell (1931)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --button-secondary-border: #c8c4b8;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fef3f2;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #edf7f2;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 { font-size: var(--display-size); line-height: 1.07; }
+    h2 { font-size: var(--headline-size); line-height: 1.14; }
+    h3 { font-size: var(--subhead-size); line-height: 1.25; }
+
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    p + p { margin-top: var(--space-md); }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 64ch;
+    }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.05em;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .tag-warm {
+      display: inline-block;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .tag-petrol {
+      display: inline-block;
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Navigation bar */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .progress-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons & Interactive Controls */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border-color: var(--button-secondary-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-secondary-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:focus, .select-input:focus {
+      box-shadow: 0 0 0 2px var(--secondary);
+      outline: none;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Pull quotes */
+    .quote-block {
+      border-left: 3px solid var(--primary-container);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .quote-block blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--on-surface);
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Section spacing */
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Simulator Meter */
+    .meter-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      margin: var(--space-sm) 0;
+    }
+    .meter-love {
+      background: var(--data-3);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-power {
+      background: var(--data-4);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .status-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .status-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+    .status-list li strong {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    /* Timeline */
+    .timeline-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .year-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .year-chip:hover {
+      background: var(--surface-container);
+    }
+    .year-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .year-chip.is-highlight {
+      border-color: var(--tertiary);
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      min-height: 300px;
+      height: 320px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+
+    /* Knowledge base cards */
+    .kb-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .kb-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .kb-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .kb-detail {
+      margin-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) var(--space-lg);
+      min-height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .faq-trigger:hover {
+      background: var(--surface-container);
+    }
+    .faq-panel {
+      padding: 0 var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    /* Quiz */
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-secondary-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .feedback-banner.is-ok {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .feedback-banner.is-bad {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+
+    .calc-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .kb-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- CABECERA Y NAVEGACIÓN -->
+    <header>
+      <nav class="top-nav" aria-label="Navegación principal">
+        <div class="nav-links">
+          <a class="nav-link" href="#tesis">Tesis central</a>
+          <a class="nav-link" href="#biografia">Autor y cronología</a>
+          <a class="nav-link" href="#metodo">Método científico</a>
+          <a class="nav-link" href="#tecnica">Técnica y datos</a>
+          <a class="nav-link" href="#sociedad">Sociedad futura</a>
+          <a class="nav-link" href="#base-conocimiento">Base de conocimiento</a>
+          <a class="nav-link" href="#faq">Preguntas frecuentes</a>
+          <a class="nav-link" href="#evaluacion">Autoevaluación</a>
+        </div>
+        <div class="progress-pill" id="header-progress">
+          <i data-lucide="bookmark-check" width="16" height="16" aria-hidden="true"></i>
+          <span id="progress-summary">0/12 conceptos · 0/8 preguntas</span>
+        </div>
+      </nav>
+
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Filosofía de la ciencia</span>
+          <span class="dossier-meta">Bertrand Russell · The Scientific Outlook (1931)</span>
+        </div>
+        <span class="dossier-meta">Guía pedagógica interactiva</span>
+      </div>
+
+      <h1>La perspectiva científica</h1>
+      <p class="standfirst">
+        Cómo la ciencia transformó la contemplación del mundo en poder técnico sobre la naturaleza y los seres humanos, y por qué el porvenir exige unir el conocimiento con una nueva ética moral.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="dossier-meta">Publicación original</span>
+          <div class="value">1931</div>
+          <p>Obra de divulgación del período de entreguerras dedicada a «considerar la influencia de la ciencia sobre la vida humana».</p>
+        </div>
+        <div class="figure-card">
+          <span class="dossier-meta">Arquitectura de la obra</span>
+          <div class="value">3 Ejes</div>
+          <p>El conocimiento científico (método), la técnica científica (aplicación) y la sociedad científica del futuro.</p>
+        </div>
+        <div class="figure-card">
+          <span class="dossier-meta">Tensión filosófica</span>
+          <div class="value">Amor / Poder</div>
+          <p>La ciencia nace del amor a la verdad, pero la técnica la ha puesto al servicio del poder manipulador.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 01: TESIS CENTRAL Y SIMULADOR -->
+    <section id="tesis" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">El argumento central</span>
+        </div>
+        <span class="tag-warm">De la contemplación a la manipulación</span>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <h2>El doble impulso de la ciencia: buscar la verdad o ejercer el poder</h2>
+          <p class="standfirst">Cuando la ciencia como persecución del poder suplanta a la ciencia como amor al conocimiento, la sociedad gana eficacia técnica pero corre el riesgo de vaciarse de sentido humano.</p>
+          <p>
+            Russell sostiene que la actividad científica brota de un impulso doble. Por un lado, podemos estudiar un objeto porque lo amamos y deseamos contemplarlo —ese impulso originó el conocimiento científico en la historia—. Por otro lado, podemos estudiarlo para adquirir poder manipulador sobre él, origen de la técnica industrial y gubernamental.
+          </p>
+          <p>
+            En su forma pura, una sociedad organizada únicamente bajo el impulso-poder sería compatible con el dominio técnico, pero incompatible con la búsqueda libre de la verdad, el arte, el amor y el deleite espontáneo. La salida que propone el filósofo no es renunciar a la ciencia, sino acompañarla de una perspectiva moral que subordine el poder al bien genuino.
+          </p>
+
+          <div class="quote-block">
+            <blockquote>«El conocimiento es bueno, y la ignorancia es mala… Lo que es peligroso es el poder manejado por amor al poder, y no el poder manejado por amor al bien genuino.»</blockquote>
+            <cite>Bertrand Russell — La perspectiva científica, Tercera parte</cite>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-meta">Laboratorio conceptual</span>
+            <span class="tag-petrol" id="sim-regime-tag">Equilibrio moral</span>
+          </div>
+          <h3>Simulador: Balance entre impulso-amor e impulso-poder</h3>
+          <p>Desplaza el regulador o elige un escenario histórico-filosófico descrito por Russell para examinar cómo cambia el carácter de la ciencia y de la sociedad.</p>
+
+          <div class="btn-group" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" onclick="setImpulsePreset(85)">Ciencia contemplativa</button>
+            <button type="button" class="btn btn-secondary" onclick="setImpulsePreset(55)">Síntesis moral (Russell)</button>
+            <button type="button" class="btn btn-secondary" onclick="setImpulsePreset(15)">Sociedad científica pura</button>
+          </div>
+
+          <div class="field-group" style="margin-top: var(--space-md);">
+            <label class="field-label" for="impulse-slider">
+              Proporción de impulso-amor frente a impulso-poder: <span id="impulse-label-val">55% amor / 45% poder</span>
+            </label>
+            <input type="range" id="impulse-slider" min="5" max="95" step="5" value="55" oninput="updateImpulseSimulator(this.value)">
+          </div>
+
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-love" id="meter-love" style="width: 55%;"></div>
+            <div class="meter-power" id="meter-power" style="width: 45%;"></div>
+          </div>
+
+          <ul class="status-list" id="sim-output">
+            <li><strong>Concepción de la verdad</strong><span id="sim-truth">—</span></li>
+            <li><strong>Relación con el individuo</strong><span id="sim-individual">—</span></li>
+            <li><strong>Riesgo principal</strong><span id="sim-risk">—</span></li>
+            <li><strong>Diagnóstico de Russell</strong><span id="sim-diagnosis">—</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: BIOGRAFÍA Y CRONOLOGÍA -->
+    <section id="biografia" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">El autor y su época · 1872–1970</span>
+        </div>
+        <span class="tag-petrol">Filosofía analítica y divulgación</span>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <h2>Bertrand Russell: de la lógica matemática al compromiso civil</h2>
+          <p>
+            Nacido en Trelleck, Gales, en 1872, Bertrand Arthur William Russell —tercer conde Russell— articuló su pensamiento desde 1900 en oposición al idealismo alemán de Kant y Hegel. Junto con G. E. Moore y A. N. Whitehead (con quien publicó <em>Principia mathematica</em> entre 1910 y 1913), buscó un lenguaje lógico-matemático libre de las vaguedades del lenguaje ordinario, dando origen al <strong>atomismo lógico</strong> y preparando el terreno al positivismo lógico del Círculo de Viena.
+          </p>
+          <p>
+            Aunque para Russell la filosofía carece de verdades deductivas definitivas («Ciencia es lo que sabemos; filosofía, lo que no sabemos»), su labor de entreguerras —desde <em>El ABC de la relatividad</em> (1925) hasta <em>La perspectiva científica</em> (1931)— unió el análisis lógico con la preocupación moral por la paz y la educación.
+          </p>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <span class="field-label">Tradición e influencias señaladas en la fuente</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+              <strong>Precursores:</strong> Leibniz (átomos y lenguaje perfecto), Guillermo de Occam (no multiplicar los entes sin necesidad), Frege y Peano (notación lógica), William James (origen fisiológico de las sensaciones).<br>
+              <strong>Diálogo científico y contemporáneo:</strong> Max Planck, Albert Einstein, Ernst Mach y Ludwig Wittgenstein (a quien prologó el <em>Tractatus</em> en 1922).
+            </p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-meta">Cronología interactiva</span>
+            <span class="dossier-meta" id="timeline-count">21 hitos documentados</span>
+          </div>
+          <h3>Recorrido vital e intelectual (1872–1970)</h3>
+          <div class="btn-group" style="margin: var(--space-sm) 0 var(--space-md);">
+            <button type="button" class="btn btn-secondary is-active" onclick="filterTimeline('all', this)">Todos</button>
+            <button type="button" class="btn btn-secondary" onclick="filterTimeline('logica', this)">Lógica (1872–1913)</button>
+            <button type="button" class="btn btn-secondary" onclick="filterTimeline('entreguerras', this)">Pacifismo y obra (1914–1931)</button>
+            <button type="button" class="btn btn-secondary" onclick="filterTimeline('tardia', this)">Nobel y paz (1936–1970)</button>
+          </div>
+
+          <div class="timeline-rail" id="timeline-rail" role="group" aria-label="Años clave de Bertrand Russell"></div>
+
+          <div class="aside-box" style="margin-top: var(--space-md);" id="timeline-detail">
+            <span class="tag-warm" id="tl-year-tag">1931</span>
+            <h3 id="tl-title" style="margin-top: var(--space-xs);">Publicación de La perspectiva científica</h3>
+            <p id="tl-desc" style="margin-top: var(--space-xs);">Selecciona un año para explorar su contexto biográfico y filosófico.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: EL CONOCIMIENTO Y EL MÉTODO CIENTÍFICO -->
+    <section id="metodo" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Primera parte · El método y sus límites</span>
+        </div>
+        <span class="tag-warm">Observación, inducción y aproximación</span>
+      </div>
+
+      <h2>El espíritu inductivo destronó las certezas medievales mediante aproximaciones sucesivas</h2>
+      <p class="standfirst">
+        El método científico combina dos momentos esenciales: observar hechos significativos —a menudo aislados artificialmente en un experimento— y formular leyes generales que permiten predecir hechos futuros.
+      </p>
+      <p>
+        Russell advierte que la actitud científica no es natural en el ser humano: la mayoría de nuestras opiniones son realizaciones de deseos, como los sueños freudianos. Frente a la deducción escolástica que partía de textos sagrados o de la autoridad de Aristóteles, la ciencia moderna acepta el principio de aproximación y el <strong>error probable</strong>.
+      </p>
+
+      <!-- Comparador de los 4 pioneros -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Galería metodológica · Capítulo I</span>
+          <span class="dossier-meta">De la astronomía a la fisiología</span>
+        </div>
+        <h3>Cuatro hitos del método científico según Russell</h3>
+        <div class="btn-group" style="margin-top: var(--space-sm);" id="pioneer-tabs">
+          <button type="button" class="btn btn-secondary is-active" onclick="selectPioneer('galileo', this)">Galileo (1564–1642)</button>
+          <button type="button" class="btn btn-secondary" onclick="selectPioneer('newton', this)">Newton (1642–1727)</button>
+          <button type="button" class="btn btn-secondary" onclick="selectPioneer('darwin', this)">Darwin (Evolución)</button>
+          <button type="button" class="btn btn-secondary" onclick="selectPioneer('pavlov', this)">Pavlov (Reflejos)</button>
+        </div>
+
+        <div class="split-grid" style="margin-top: var(--space-md);" id="pioneer-detail">
+          <div>
+            <span class="tag-petrol" id="pio-domain">Física y Astronomía</span>
+            <h3 id="pio-name" style="margin-top: var(--space-xs);">Galileo Galilei: el padre de los tiempos modernos</h3>
+            <p id="pio-summary" style="margin-top: var(--space-sm);"></p>
+          </div>
+          <ul class="status-list" style="margin-top: 0;">
+            <li><strong>Aporte al método</strong><span id="pio-method"></span></li>
+            <li><strong>Dogma enfrentado</strong><span id="pio-dogma"></span></li>
+            <li><strong>Límite o revisión posterior</strong><span id="pio-limit"></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Gráfico de Error Probable y Certeza -->
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-meta">Visualización de datos · Capítulo II</span>
+            <span class="tag-petrol">Revista Nature (1931)</span>
+          </div>
+          <h3>La idea de aproximación: rotación de Urano y márgenes de error</h3>
+          <p style="font-size: 0.94rem;">
+            Ninguna ciencia exacta pretende poseer la verdad absoluta. En el ejemplo citado de <em>Nature</em> (7 de febrero de 1931), sucesivas mediciones espectroscópicas del período de rotación de Urano redujeron el error probable sin invalidar los hallazgos previos, del mismo modo que medir una estatura en 1,69 m afina una estimación inicial de 1,70 m (± 0,02 m).
+          </p>
+          <div class="btn-group" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary is-active" onclick="switchMethodChart('urano', this)">Rotación de Urano (1911–1930)</button>
+            <button type="button" class="btn btn-secondary" onclick="switchMethodChart('certeza', this)">Certeza objetiva vs. subjetiva</button>
+          </div>
+          <div class="chart-box">
+            <canvas id="method-chart"></canvas>
+          </div>
+          <p class="dossier-meta" id="method-chart-caption" style="margin-top: var(--space-sm); text-transform: none;">
+            Fuente: Extracto de Nature (1931) citado en el Cap. II: Lowell y Slipher (1911), L. Campbell (1917) y Moore y Menzel (1930).
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="figure-card">
+            <span class="tag-warm">Metafísica científica · Cap. IV</span>
+            <h3 style="margin-top: var(--space-xs);">La paradoja de la física moderna</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              Mientras el público de la calle comenzaba a creer en la ciencia, los físicos teóricos (como Eddington o Jeans) perdían certeza metafísica: el Sol dejó de ser un dios de cabellera dorada para volverse «ondas de probabilidad», y el universo de la relatividad pasó a describirse como la superficie tetradimensional de una burbuja de jabón.
+            </p>
+            <p style="font-size: 0.95rem;">
+              Russell distingue entre la ciencia como <strong>metafísica</strong> (donde orden, unidad y continuidad son invenciones humanas como los catálogos) y la ciencia como <strong>sentido común educado</strong>, más triunfante que nunca en sus aplicaciones prácticas.
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <span class="tag-petrol">Ciencia y religión · Cap. V</span>
+            <h3 style="margin-top: var(--space-xs);">¿Prueba la termodinámica o la biología a un Creador?</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              Russell rechaza que la segunda ley de la termodinámica (la decadencia térmica del universo) pruebe un Creador: si éste obedece leyes físicas, también tendría que haber sido creado; si no las obedece, ninguna ley causal física puede deducirlo. En biología, recuerda la fecundación fisicoquímica de huevos sin espermatozoide lograda por Jacob Loeb y las investigaciones experimentales de embriología citadas por Hogben.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: LA TÉCNICA CIENTÍFICA Y DATOS -->
+    <section id="tecnica" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">Segunda parte · Técnica, población y sociedad</span>
+        </div>
+        <span class="tag-warm">Fuerzas ocultas y organización de masas</span>
+      </div>
+
+      <h2>De la rueda hidráulica a la turbina: la técnica transforma la vida cotidiana y la opinión</h2>
+      <p class="standfirst">
+        La técnica científica se distingue de las artes tradicionales en que aprovecha fuerzas naturales mediante procesos ocultos a la observación no educada, frutos de la investigación deliberada.
+      </p>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-meta">Indicadores citados en la obra</span>
+            <span class="tag-petrol">Capítulos VI – XI</span>
+          </div>
+          <h3>Magnitudes del cambio técnico (1700–1931)</h3>
+          <div class="btn-group" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-secondary is-active" onclick="switchTechChart('poblacion', this)">Población europea</button>
+            <button type="button" class="btn btn-secondary" onclick="switchTechChart('alimentos', this)">Eficiencia de nitratos</button>
+          </div>
+          <div class="chart-box">
+            <canvas id="tech-chart"></canvas>
+          </div>
+          <p class="dossier-meta" id="tech-chart-caption" style="margin-top: var(--space-sm); text-transform: none;">
+            Inglaterra pasó de ~5 millones en 1700 a ~40 millones hacia 1931; la población de descendencia europea sumaba ~725 millones. En Londres, las ganancias reales semanales subieron un 30% entre 1886 y 1928.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-meta">Calculadora agrícola del Cap. VIII</span>
+            <span class="tag-warm">Fuente: Nature (11 oct. 1930)</span>
+          </div>
+          <h3>Simulador de nitratos artificiales vs. roturación</h3>
+          <p style="font-size: 0.94rem;">
+            Al sustituir los nitratos orgánicos limitados de Chile por nitratos fabricados del nitrógeno del aire, la química multiplicó el suministro mundial de alimentos. Prueba las proporciones exactas citadas por Russell:
+          </p>
+
+          <div class="calc-row" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="nitrogen-tons">Toneladas de nitrógeno</label>
+              <input type="number" id="nitrogen-tons" class="text-input" min="1" max="5000" value="10" oninput="updateNitrogenCalc()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="agri-budget">Presupuesto invertido (£ esterlinas)</label>
+              <input type="number" id="agri-budget" class="text-input" min="3" max="100000" step="3" value="30" oninput="updateNitrogenCalc()">
+            </div>
+          </div>
+
+          <ul class="status-list">
+            <li><strong>Personas alimentadas por año (34 por t)</strong><span id="calc-people">340 personas</span></li>
+            <li><strong>Equivalencia en tierras nuevas (ratio 25 / 3)</strong><span id="calc-land-cost">£250 requeridas abriendo tierras</span></li>
+            <li><strong>Ahorro relativo de capital</strong><span id="calc-savings">88% menos gasto frente a nuevas tierras</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tabla de técnica tradicional vs científica + uniformidad -->
+      <div class="two-col-grid">
+        <div class="data-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ámbito</th>
+                <th>Técnica precientífica</th>
+                <th>Técnica científica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Energía hidráulica</strong></td>
+                <td>Molino tradicional: todo el mecanismo entra por los ojos.</td>
+                <td>Turbina moderna: proceso sorprendente para el no instruido.</td>
+              </tr>
+              <tr>
+                <td><strong>Fertilidad agrícola</strong></td>
+                <td>Cuerpos humanos como abono mágico o nitratos orgánicos finitos.</td>
+                <td>Nitratos sintéticos del aire y química orgánica del ciclo vital.</td>
+              </tr>
+              <tr>
+                <td><strong>Control de plagas</strong></td>
+                <td>Resignación ante epidemias o medidas empíricas aisladas.</td>
+                <td>Fumigación físico-química y control biológico (<em>Encarsia formosa</em> contra la mosca blanca en Cheshunt, 1926).</td>
+              </tr>
+              <tr>
+                <td><strong>Vuelo y materiales</strong></td>
+                <td>Imitar alas de pájaros; depender de seda, caucho y madera naturales.</td>
+                <td>Motor de explosión nacido del automóvil; seda, caucho y madera artificiales.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag-petrol">Técnica en la sociedad · Cap. XI</span>
+          <h3 style="margin-top: var(--space-xs);">Publicidad y los tres agentes de uniformidad</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+            Para Russell, el estudio más real de psicología de masas lo realizan los anunciantes: el jabón A (respaldado por composición química) pierde frente al jabón B (repetición constante y estrellas de Hollywood). La gente cree lo que ha oído repetir sin recordar su origen.
+          </p>
+          <p style="font-size: 0.94rem;">
+            Además de la educación estatal, tres medios fabrican uniformidad moderna: <strong>la prensa</strong> (dominada por grandes tiradas y consorcios como Rothermere y Beaverbrook en Inglaterra), <strong>el cinematógrafo</strong> (Hollywood) y <strong>la radio</strong>. El agricultor moderno ya no es autosuficiente: vende su cosecha y depende de organizaciones internacionales, bancos y partidos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: LA SOCIEDAD CIENTÍFICA -->
+    <section id="sociedad" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">Tercera parte · La sociedad creada artificialmente</span>
+        </div>
+        <span class="tag-warm">Advertencia ética y política</span>
+      </div>
+
+      <h2>El horizonte de la sociedad científica: Estado mundial, élite técnica y riesgo totalitario</h2>
+      <p class="standfirst">
+        A diferencia de las sociedades surgidas por evolución espontánea, la sociedad científica se diseña deliberadamente mediante planificación técnica en la producción, la educación y la propaganda.
+      </p>
+
+      <div class="two-col-grid">
+        <div class="figure-card">
+          <span class="tag-petrol">Ética cristiana / tradicional</span>
+          <h3 style="margin-top: var(--space-xs);">Primacía del alma individual</h3>
+          <ul class="status-list">
+            <li><strong>Valor central</strong><span>El individuo y la salvación o dignidad de cada persona.</span></li>
+            <li><strong>Sacrificio</strong><span>Rechaza sacrificar a un inocente por un bien colectivo ulterior.</span></li>
+            <li><strong>Afectos privados</strong><span>La familia y los vínculos personales son el núcleo afectivo.</span></li>
+            <li><strong>Origen histórico</strong><span>Nacida entre comunidades sin poder político estatal.</span></li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag-warm">Ética científica proyectada</span>
+          <h3 style="margin-top: var(--space-xs);">Primacía del organismo social</h3>
+          <ul class="status-list">
+            <li><strong>Valor central</strong><span>La sociedad vista como un todo (metáfora del cuerpo humano).</span></li>
+            <li><strong>Sacrificio</strong><span>Dispuesta a amputar un miembro por la salud del conjunto, sin invocar culpa.</span></li>
+            <li><strong>Afectos privados</strong><span>Sospechosos en la élite gobernante; crianza profesional (modelo Watson).</span></li>
+            <li><strong>Forma de gobierno</strong><span>Oligarquía de opinión en un Estado mundial para evitar la guerra.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <span class="field-label">El estancamiento que teme Russell dentro de la élite científica</span>
+        <p style="margin-top: var(--space-xs);">
+          En la sociedad científica proyectada, la clase directora recibiría formación en iniciativa, acceso reservado a los arcanos de la ciencia y deber de servicio, mientras los trabajadores manuales serían mantenidos satisfechos con diversiones continuas. Sin embargo, Russell advierte que los directores de investigación de edad avanzada acabarían frenando las innovaciones teóricas subversivas de los jóvenes —fomentando solo la técnica aplicada y una metafísica oficial sagrada—, hasta reducir a la larga el propio progreso científico.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: BASE DE CONOCIMIENTO BUSCABLE -->
+    <section id="base-conocimiento" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">Archivo estructurado de estudio</span>
+        </div>
+        <span class="tag-petrol">Conceptos, hechos y relaciones</span>
+      </div>
+
+      <h2>Base de conocimiento de La perspectiva científica</h2>
+      <p>Busca cualquier concepto, autor o mecanismo citado en la obra, filtra por eje temático y marca como dominados los conceptos que ya hayas asimilado (tu progreso se guarda automáticamente).</p>
+
+      <div class="figure-card">
+        <div class="kb-controls">
+          <div class="field-group">
+            <label class="field-label" for="kb-search">Buscar concepto, autor o ejemplo</label>
+            <input type="search" id="kb-search" class="text-input" placeholder="Ej.: Galileo, error probable, nitratos, Pavlov, poder…" oninput="renderKnowledgeBase()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="kb-category">Filtrar por eje</label>
+            <select id="kb-category" class="select-input" onchange="renderKnowledgeBase()">
+              <option value="all">Todos los ejes (12)</option>
+              <option value="metodo">Método y Lógica</option>
+              <option value="religion">Metafísica y Religión</option>
+              <option value="tecnica">Técnica y Estadísticas</option>
+              <option value="sociedad">Sociedad y Ética</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid" id="kb-grid"></div>
+      <div id="kb-empty" class="aside-box" style="display: none;">
+        <p><strong>No se encontraron conceptos con ese criterio.</strong> Prueba limpiar el filtro o buscar términos como «inducción», «Urano», «publicidad» o «impulso-amor».</p>
+        <button type="button" class="btn btn-secondary" style="margin-top: var(--space-sm);" onclick="resetKbFilters()">Mostrar todos los conceptos</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 07: PREGUNTAS FRECUENTES -->
+    <section id="faq" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">07</span>
+          <span class="dossier-meta">Dudas clave aclaradas desde el texto</span>
+        </div>
+        <span class="tag-warm">Preguntas frecuentes</span>
+      </div>
+
+      <h2>Preguntas frecuentes sobre la obra</h2>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+    <!-- SECCIÓN 08: AUTOEVALUACIÓN INTERACTIVA -->
+    <section id="evaluacion" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">08</span>
+          <span class="dossier-meta">Comprobación de comprensión</span>
+        </div>
+        <span class="tag-petrol" id="quiz-score-badge">Puntuación: 0 / 8</span>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-meta" id="quiz-step-label">Pregunta 1 de 8</span>
+            <span class="dossier-meta" id="quiz-topic-label">Método científico</span>
+          </div>
+          <h3 id="quiz-question">Cargando pregunta…</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div id="quiz-feedback" style="display: none;"></div>
+
+          <div class="btn-group" style="margin-top: var(--space-lg); justify-content: space-between;">
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary" id="quiz-prev" onclick="moveQuiz(-1)">Anterior</button>
+              <button type="button" class="btn btn-primary" id="quiz-next" onclick="moveQuiz(1)">Siguiente</button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="quiz-reset" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="figure-card">
+            <span class="tag-warm">Tu progreso de estudio</span>
+            <h3 style="margin-top: var(--space-xs);">Resumen de sesión</h3>
+            <ul class="status-list">
+              <li><strong>Preguntas respondidas</strong><span id="stat-answered">0 de 8</span></li>
+              <li><strong>Aciertos</strong><span id="stat-correct">0</span></li>
+              <li><strong>Conceptos dominados</strong><span id="stat-mastered">0 de 12</span></li>
+            </ul>
+            <div class="btn-group" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="exportStudyGuide()">
+                <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+                Exportar guía de estudio (.txt)
+              </button>
+            </div>
+            <p id="export-status" class="dossier-meta" style="margin-top: var(--space-sm); text-transform: none;"></p>
+          </div>
+
+          <div class="aside-box">
+            <span class="field-label">Nota pedagógica</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+              Tus respuestas del cuestionario, los conceptos marcados como dominados y la posición del simulador Amor/Poder se guardan en tu cuaderno para que puedas retomar el repaso en cualquier momento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Fuentes utilizadas:</strong> Extractos de <em>La perspectiva científica</em> (<em>The Scientific Outlook</em>, 1931) de Bertrand Russell, traducción de Guillermo Sans Huelin, junto con la cronología biográfica, estudio preliminar y notas bibliográficas incluidas en la edición de referencia. Toda la información, cifras y ejemplos proceden exclusivamente de dichas fuentes.
+      </p>
+      <a class="btn btn-secondary" href="#tesis">Volver al simulador principal</a>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // 1. DATOS ESTRUCTURADOS (100% basados en la fuente)
+    // =========================================================
+
+    const IMPULSE_STATES = [
+      {
+        minLove: 70,
+        tag: `Ciencia contemplativa`,
+        truth: `Búsqueda desinteresada y abierta; visión que se persigue con asombro.`,
+        individual: `Respeto al deleite espontáneo, al arte, al afecto y al espíritu crítico.`,
+        risk: `Menor eficacia material inmediata si no se traduce en técnica útil.`,
+        diagnosis: `Así nació históricamente la ciencia: del amor al objeto estudiado. Sus pioneros sufrieron persecución por fidelidad a la verdad.`
+      },
+      {
+        minLove: 40,
+        tag: `Equilibrio moral`,
+        truth: `Aproximaciones sucesivas contrastadas con rigor y cautela empírica.`,
+        individual: `El conocimiento se pone al servicio del bien genuino y de la vida emocional.`,
+        risk: `Requiere vigilancia moral constante para que el poder no se vuelva un fin en sí mismo.`,
+        diagnosis: `La esperanza final de Russell: unir la perspectiva científica con una nueva perspectiva moral que libere al ser humano de sí mismo.`
+      },
+      {
+        minLove: 0,
+        tag: `Sociedad científica pura`,
+        truth: `Concepción gubernamental/instrumental: «verdadero» equivale a manipulable con ventaja.`,
+        individual: `Sacrificable por el todo social; afectos privados vigilados o suprimidos en la élite.`,
+        risk: `Oligarquía tecnocrática borracha de poder; incompatible con el arte, el amor y la verdad.`,
+        diagnosis: `Los directores hacen algo solo porque pueden hacerlo. La ciencia abdica de su noble culto inicial y se vuelve sostén del poder.`
+      }
+    ];
+
+    const TIMELINE_DATA = [
+      { year: `1872`, phase: `logica`, title: `Nacimiento en Gales`, desc: `Nace el 18 de mayo en Trelleck, Gales, hijo del vizconde de Amberley y nieto de lord John Russell.` },
+      { year: `1874–1876`, phase: `logica`, title: `Orfandad temprana`, desc: `Mueren su madre (difteria) y su padre. Su abuela paterna se encarga de su educación.` },
+      { year: `1883`, phase: `logica`, title: `Iniciación matemática`, desc: `Su hermano mayor Frank le introduce en el mundo de las matemáticas.` },
+      { year: `1890–1894`, phase: `logica`, title: `Trinity College de Cambridge`, desc: `Ingresa en Cambridge (1890), se gradúa en matemáticas (1893) y se casa con Alys Pearsall Smith (1894).` },
+      { year: `1896–1900`, phase: `logica`, title: `Rebelión contra el idealismo`, desc: `Publica La socialdemocracia alemana (1896), rompe con el idealismo alemán junto a G. E. Moore (1898) y edita su libro sobre Leibniz (1900).` },
+      { year: `1903`, phase: `logica`, title: `Los principios de las matemáticas`, desc: `Traza el esbozo lógico-matemático para formalizar los fundamentos del conocimiento al margen de la metafísica.` },
+      { year: `1908–1913`, phase: `logica`, title: `Royal Society y Principia mathematica`, desc: `Ingresa en la Royal Society (1908) y publica junto a A. N. Whitehead los tres volúmenes de Principia mathematica (1910–1913).` },
+      { year: `1914–1916`, phase: `entreguerras`, title: `Pacifismo y pérdida de cátedra`, desc: `Publica Nuestro conocimiento del mundo exterior (1914). Por su campaña pacifista se afilia al Partido Laborista y pierde su cátedra en Trinity College (1916).` },
+      { year: `1918`, phase: `entreguerras`, title: `Seis meses de prisión`, desc: `Encarcelado por oponerse a la guerra; allí redacta Introducción a la filosofía matemática.` },
+      { year: `1920–1922`, phase: `entreguerras`, title: `Viaje a la U.R.S.S. y Wittgenstein`, desc: `Critica el totalitarismo soviético en Teoría y práctica del bolchevismo (1920), publica Análisis de la mente (1921) y prologa el Tractatus de Wittgenstein (1922).` },
+      { year: `1925–1927`, phase: `entreguerras`, title: `Divulgación y pedagogía`, desc: `Publica El ABC de la relatividad (1925), funda una escuela experimental en Telegraph House con Dora Black y edita Por qué no soy cristiano (1927).` },
+      { year: `1930`, phase: `entreguerras`, title: `La conquista de la felicidad`, desc: `Obra de divulgación moral y práctica en el período de entreguerras.` },
+      { year: `1931`, phase: `entreguerras`, highlight: true, title: `Publicación de La perspectiva científica`, desc: `Muere su hermano Frank, hereda el título de conde y edita The Scientific Outlook (La perspectiva científica).` },
+      { year: `1936–1940`, phase: `tardia`, title: `Estancia en España y Estados Unidos`, desc: `Terceras nupcias y visita a Churriana (1936); profesor en Chicago y Los Ángeles (1938–1939). Pierde su puesto en el City College de Nueva York y lo defienden Einstein y Dewey (1940).` },
+      { year: `1944–1948`, phase: `tardia`, title: `Regreso a Cambridge y obras mayores`, desc: `Readmitido en Trinity College (1944); publica Historia de la filosofía occidental (1945) y El conocimiento humano (1948).` },
+      { year: `1950`, phase: `tardia`, title: `Premio Nobel de Literatura`, desc: `Recibe el Premio Nobel de Literatura en reconocimiento a su vasta obra filosófica y divulgativa.` },
+      { year: `1954–1959`, phase: `tardia`, title: `Advertencia nuclear y balance filosófico`, desc: `Redacta la advertencia nuclear firmada por Einstein (1954), impulsa el desarme (1958) y publica La evolución de mi pensamiento filosófico (1959).` },
+      { year: `1960–1963`, phase: `tardia`, title: `Desobediencia civil y Fundación para la Paz`, desc: `Crea el Comité de los 100 contra el armamento atómico (1960), pasa siete días en prisión (1961) y crea la Fundación para la Paz Bertrand Russell (1963).` },
+      { year: `1967`, phase: `tardia`, title: `Tribunal sobre Vietnam y Autobiografía`, desc: `Organiza junto a Jean-Paul Sartre el Tribunal Internacional contra los crímenes de guerra en Vietnam e inicia su Autobiografía.` },
+      { year: `1970`, phase: `tardia`, title: `Fallecimiento en Gales`, desc: `Muere el 2 de febrero en Penrhyndeudraeth, Gales, a los 97 años.` }
+    ];
+
+    const PIONEERS = {
+      galileo: {
+        domain: `Física y Astronomía`,
+        name: `Galileo Galilei (1564–1642): el padre de los tiempos modernos`,
+        summary: `Demostró experimentalmente en la torre inclinada de Pisa que todos los cuerpos caen en el vacío con la misma aceleración, refutando a Aristóteles. Construyó un telescopio para mostrar los satélites de Júpiter y defendió el sistema copernicano, por lo que fue condenado por la Inquisición en Roma el 22 de junio de 1633 a abjurar de sus ideas.`,
+        method: `Observación de hechos significativos (péndulo, caída libre) y establecimiento de leyes cuantitativas para predecir hechos futuros.`,
+        dogma: `La autoridad libresca de Aristóteles y la deducción rígida basada en las Escrituras.`,
+        limit: `Mucho de lo que creía era solo aproximado y su teoría sobre las mareas no era correcta, pero dio el primer paso decisivo.`
+      },
+      newton: {
+        domain: `Mecánica celeste y Gravitación`,
+        name: `Sir Isaac Newton (1642–1727): la síntesis clásica`,
+        summary: `Nacido el año de la muerte de Galileo, Newton gozó de aplauso universal en la Inglaterra posterior a la guerra civil, bajo Carlos II y la Royal Society. Pensó la ley de gravitación en 1665 y la maduró durante 21 años hasta publicar sus Principia (1687), unificando planetas, lunas y cometas bajo tres leyes del movimiento.`,
+        method: `Inducción de la ley general a partir de las tres leyes empíricas de Kepler, seguida de deducción matemática.`,
+        dogma: `Los círculos y epiciclos ptolomeicos, así como la teoría cartesiana de los vórtices en Francia.`,
+        limit: `La gravitación quedó aislada de otras ramas de la física durante dos siglos, hasta ser corregida por la relatividad general de Einstein (1915).`
+      },
+      darwin: {
+        domain: `Biología y Ecología`,
+        name: `Charles Darwin: la revolución en las ciencias no matemáticas`,
+        summary: `Tras una juventud poco brillante en Cambridge coleccionando escarabajos, se educó en el crucero del Beagle observando la distribución geográfica de flora y fauna (ecología), como la similitud entre plantas alpinas y polares. Obligó al público y a los biólogos a abandonar la idea de especies fijas.`,
+        method: `Observación paciente, comparación geográfica y acumulación masiva de pruebas empíricas a favor de la evolución.`,
+        dogma: `La inmutabilidad de las especies heredada de Aristóteles y los tipos ideales creados por separado.`,
+        limit: `Su teoría de la herencia fue transformada por Mendel y el mecanismo de «selección natural» dejó de bastar por sí solo en la biología moderna.`
+      },
+      pavlov: {
+        domain: `Fisiología y Conducta`,
+        name: `Iván Pavlov: leyes cualitativas de los reflejos condicionados`,
+        summary: `Estudió el proceso físico-químico del tejido nervioso y demostró cómo reflejos incondicionados se convierten en reflejos condicionados. Atacó por primera vez de manera no teológica el problema de la «conducta consciente», mostrando que la ciencia puede ser rigurosa aun sin ser estrictamente cuantitativa.`,
+        method: `Experimentación controlada de estímulos y respuestas observables en organismos vivos sin apelar a misterios interiores.`,
+        dogma: `La explicación teológica o puramente introspectiva de la conducta consciente.`,
+        limit: `El número de repeticiones para crear un reflejo varía según el animal y el momento; por ello hoy exige leyes cualitativas.`
+      }
+    };
+
+    const KNOWLEDGE_BASE = [
+      {
+        id: `kb-1`,
+        cat: `metodo`,
+        catLabel: `Método y Lógica`,
+        title: `Atomismo lógico`,
+        summary: `Teoría de Russell según la cual el mundo se analiza en hechos atómicos irreductibles afirmados o negados por proposiciones.`,
+        detail: `Solo cuentan las proposiciones verificables empíricamente o por deducción tautológica. Las afirmaciones morales o religiosas escapan a esta verificación empírica.`
+      },
+      {
+        id: `kb-2`,
+        cat: `metodo`,
+        catLabel: `Método y Lógica`,
+        title: `Inducción vs. Deducción dogmática`,
+        summary: `El conflicto de Galileo con la Inquisición fue también un choque entre observar el mundo e inferir desde libros sagrados.`,
+        detail: `La deducción dogmática fracasa si se dudan sus premisas. El método científico induce leyes desde hechos observados y luego deduce consecuencias comprobables.`
+      },
+      {
+        id: `kb-3`,
+        cat: `metodo`,
+        catLabel: `Método y Lógica`,
+        title: `Hecho significativo y experimento`,
+        summary: `No todo hecho sirve igual: el científico simplifica artificialmente las condiciones para aislar una ley natural.`,
+        detail: `Ejemplo: en el vacío una pluma y el plomo caen igual; la resistencia del aire se estudia después. También el hallazgo casual del uranio radiactivo por Becquerel ilustra el hecho significativo.`
+      },
+      {
+        id: `kb-4`,
+        cat: `metodo`,
+        catLabel: `Método y Lógica`,
+        title: `Error probable y aproximaciones`,
+        summary: `Toda medida exacta incluye su margen de error; la ciencia avanza reemplazando leyes por otras ligeramente más precisas.`,
+        detail: `Cuanto menos razón tiene alguien para suponerse en lo cierto, con mayor vehemencia proclama poseer la verdad absoluta (certeza subjetiva inversa a certeza objetiva).`
+      },
+      {
+        id: `kb-5`,
+        cat: `metodo`,
+        catLabel: `Método y Lógica`,
+        title: `Ciencia frente a filosofía`,
+        summary: `«Ciencia es lo que sabemos; filosofía, lo que no sabemos.» La filosofía analiza el conocimiento y formula hipótesis aún sin confirmar.`,
+        detail: `Para Russell, una filosofía consistente debe apoyarse en una amplia base de conocimientos no filosóficos y abandonar la metafísica especulativa.`
+      },
+      {
+        id: `kb-6`,
+        cat: `religion`,
+        catLabel: `Metafísica y Religión`,
+        title: `Metafísica científica vs. Sentido común`,
+        summary: `La física moderna como metafísica disuelve la solidez del mundo en «ondas de probabilidad», mientras la ciencia aplicada triunfa.`,
+        detail: `Orden, unidad y continuidad son invenciones humanas (como catálogos o enciclopedias), aunque útiles en la vida práctica.`
+      },
+      {
+        id: `kb-7`,
+        cat: `religion`,
+        catLabel: `Metafísica y Religión`,
+        title: `Dilema de la creación y termodinámica`,
+        summary: `La decadencia energética del universo (segunda ley de la termodinámica) no permite inferir científicamente un Creador.`,
+        detail: `Si el Creador está sujeto a leyes físicas, tuvo que ser creado; si no lo está, ninguna ley causal física conduce a Él. Las inferencias causales solo valen sobre regularidades observadas.`
+      },
+      {
+        id: `kb-8`,
+        cat: `tecnica`,
+        catLabel: `Técnica y Estadísticas`,
+        title: `Técnica científica vs. tradicional`,
+        summary: `Emplea fuerzas naturales por medios ocultos para el observador sin instrucción, descubiertos mediante investigación deliberada.`,
+        detail: `El molino tradicional es visible a simple vista; la turbina hidráulica, la electricidad y los nitratos sintéticos requieren ciencia especializada.`
+      },
+      {
+        id: `kb-9`,
+        cat: `tecnica`,
+        catLabel: `Técnica y Estadísticas`,
+        title: `Control biológico y nitratos`,
+        summary: `La química agrícola (1 t de nitrógeno alimenta a 34 personas/año) y la entomología económica transforman el alimento mundial.`,
+        detail: `En Hertfordshire, la avispa parásita Encarsia formosa (criada en Cheshunt desde 1926) redujo drásticamente la mosca blanca del tomate.`
+      },
+      {
+        id: `kb-10`,
+        cat: `tecnica`,
+        catLabel: `Técnica y Estadísticas`,
+        title: `Agentes modernos de uniformidad`,
+        summary: `Prensa, cinematógrafo y radio, junto con la educación estatal, vuelven a los ciudadanos menos individuales que en el siglo XIX.`,
+        detail: `La publicidad demuestra que la repetición emocional (jabón B con estrellas de Hollywood) induce más creencia masiva que los datos químicos (jabón A).`
+      },
+      {
+        id: `kb-11`,
+        cat: `sociedad`,
+        catLabel: `Sociedad y Ética`,
+        title: `Sociedad creada artificialmente`,
+        summary: `Organización social planificada deliberadamente con técnica científica en producción, educación y propaganda.`,
+        detail: `Russell prevé la tendencia hacia un Estado mundial organizado para evitar la competencia económica destructiva y la guerra moderna.`
+      },
+      {
+        id: `kb-12`,
+        cat: `sociedad`,
+        catLabel: `Sociedad y Ética`,
+        title: `Impulso-amor vs. Impulso-poder`,
+        summary: `El gran diagnóstico moral del libro: la primacía del poder manipulador amenaza el arte, el amor, el deleite y la verdad.`,
+        detail: `Solo si la técnica científica se acompaña de afecto, deleite y una perspectiva moral amplia podrá servir al bien genuino y no al mero dominio.`
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: `¿Por qué afirma Russell que «la actitud científica es en cierto modo no natural en el hombre»?`,
+        a: `Porque la mayoría de nuestras opiniones son realizaciones de deseos, comparables a los sueños en la teoría freudiana. Incluso un científico riguroso en su laboratorio suele opinar con dogmatismo apasionado sobre política, teología o impuestos cuando no aplica el hábito de la comprobación.`
+      },
+      {
+        q: `¿Qué distingue exactamente a la ciencia de la filosofía según la obra?`,
+        a: `Todo el conocimiento que poseemos es de hechos particulares o conocimiento científico. La filosofía no prueba verdades mediante argumentos deductivos propios ni explica los misterios del universo; su misión es el análisis lógico del conocimiento y el planteamiento de hipótesis generales allí donde aún no hay confirmación empírica («Ciencia es lo que sabemos; filosofía, lo que no sabemos»).`
+      },
+      {
+        q: `¿Por qué considera Russell a Galileo el padre de los tiempos modernos?`,
+        a: `Porque frente a casi dos mil años de sumisión a la autoridad de Aristóteles y las bibliotecas, Galileo unió la observación directa y el experimento con leyes matemáticas cuantitativas capaces de predecir hechos futuros. Aunque su condena de 1633 frenó la ciencia en Italia, su método inauguró la modernidad.`
+      },
+      {
+        q: `¿Confirma la física contemporánea (relatividad, ondas de probabilidad, termodinámica) las creencias religiosas tradicionales?`,
+        a: `Russell sostiene que no. Señala que algunos físicos (como Eddington o Jeans) han intentado llenar el vacío de la ignorancia científica con apologías optimistas o teológicas, pero erigir la fe sobre lo que aún no sabemos es arriesgado porque futuros experimentos pueden explicarlo, y ni la entropía ni la geometría del espacio-tiempo prueban un Creador.`
+      },
+      {
+        q: `¿Qué importancia científica atribuye Russell a los anuncios publicitarios?`,
+        a: `Los considera una de las series más valiosas de experimentos reales sobre psicología de masas. Muestran con evidencia financiera qué produce creencia: la repetición memorable y el impacto emocional (como asociar un jabón a actrices de Hollywood) vencen a los argumentos racionales sobre composición química.`
+      },
+      {
+        q: `¿Propone Russell rechazar el progreso científico para salvar los valores humanos?`,
+        a: `En absoluto. Insiste en que «el conocimiento es bueno, y la ignorancia es mala», y que la ciencia aplicada ha reducido la pobreza, el tifus y las enfermedades. Lo peligroso no es la ciencia ni el poder en sí, sino manejar el poder por amor al poder en lugar de subordinarlo al amor, al arte y al bien genuino.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `Método científico`,
+        q: `¿Cuál es la secuencia esencial del método científico descrita por Russell en el Capítulo I?`,
+        options: [
+          `Partir de axiomas evidentes de libros sagrados y deducir silogismos sin observar la naturaleza.`,
+          `Observar hechos significativos (a menudo aislados en experimentos) y deducir o inducir leyes generales.`,
+          `Acumular hechos raros y curiosos evitando cualquier sistema o generalización.`,
+          `Medir únicamente magnitudes cuantitativas, descartando leyes cualitativas como las de Pavlov.`
+        ],
+        correct: 1,
+        explanation: `Correcto: el método consta de dos períodos esenciales —observación de hechos relevantes y establecimiento de leyes generales—. Además, en el Cap. II Russell aclara que leyes cualitativas como las de Pavlov también son plenamente científicas.`
+      },
+      {
+        topic: `Galileo y la autoridad`,
+        q: `¿Qué doble conflicto encarnó el proceso contra Galileo Galilei culminado en 1633?`,
+        options: [
+          `Una disputa puramente económica por salarios universitarios en Pisa.`,
+          `Un conflicto solo entre astronomía matemática y química árabe.`,
+          `Tanto un choque entre libre pensamiento y fanatismo como entre el espíritu de inducción y la deducción dogmática.`,
+          `Una discusión sobre la validez de los círculos perfectos de Kepler.`
+        ],
+        correct: 2,
+        explanation: `Russell destaca que el conflicto no fue solo ciencia frente a religión, sino el espíritu inductivo que observa el mundo contra el espíritu deductivo que exige premisas intocables en textos sagrados.`
+      },
+      {
+        topic: `Aproximación científica`,
+        q: `Según Russell, ¿cómo se relaciona la certeza subjetiva con la certeza objetiva?`,
+        options: [
+          `Son directamente proporcionales: quien más pruebas tiene grita con mayor vehemencia.`,
+          `Son inversamente proporcionales: cuanto menos razón hay para creerse en lo cierto, mayor vehemencia se emplea.`,
+          `No guardan relación alguna porque la ciencia moderna ya alcanzó la verdad exacta.`,
+          `La certeza subjetiva solo existe en las ciencias físicas exactas.`
+        ],
+        correct: 1,
+        explanation: `En la ciencia exacta todo observador admite su «error probable» (como en las mediciones de Urano en Nature); en cambio, donde no hay verificación posible nadie admite la menor posibilidad de error.`
+      },
+      {
+        topic: `Ciencia y religión`,
+        q: `¿Qué objeción lógica plantea Russell ante el argumento de que el universo en decadencia exige un Creador?`,
+        options: [
+          `Que la segunda ley de la termodinámica solo rige en los seres vivos.`,
+          `Que la creación desde la nada sí ha sido observada en laboratorio por Loeb.`,
+          `Que si el Creador obedece leyes físicas debió ser creado, y si no las obedece, ninguna ley causal física conduce a Él.`,
+          `Que Einstein demostró matemáticamente que el universo es eterno.`
+        ],
+        correct: 2,
+        explanation: `Las inferencias causales científicas solo son válidas cuando proceden de leyes causales observadas, y el dilema lógico sobre si el Creador está sujeto o no a las leyes físicas invalida esa deducción.`
+      },
+      {
+        topic: `Técnica científica`,
+        q: `Según los datos de Nature (1930) citados por Russell, ¿qué ventaja ofrecen los nitratos artificiales frente a abrir nuevas tierras?`,
+        options: [
+          `3 libras gastadas en fertilizantes de nitrógeno producen tanto alimento como 25 libras gastadas en nuevas tierras.`,
+          `25 libras en fertilizantes equivalen apenas a 3 libras en ferrocarriles y riegos.`,
+          `Una tonelada de nitrógeno alimenta a 3 personas al año durante una década.`,
+          `Requieren exclusivamente nitratos orgánicos importados de Chile.`
+        ],
+        correct: 0,
+        explanation: `Una tonelada de nitrógeno produce alimento para 34 personas al año, por lo que £3 en fertilizantes nitrogenados aportan tanto alimento mundial como £25 destinadas a preparar nuevas tierras.`
+      },
+      {
+        topic: `Técnica en la sociedad`,
+        q: `Además de la educación, ¿qué tres grandes fuentes modernas de uniformidad de opinión identifica Russell?`,
+        options: [
+          `El ferrocarril, el telégrafo y el automóvil.`,
+          `La prensa, el cinematógrafo y la radio.`,
+          `Las universidades, los parlamentos y los bancos.`,
+          `La fotografía, el vapor y la electricidad.`
+        ],
+        correct: 1,
+        explanation: `Prensa (concentrada en grandes tiradas por economías de escala), cinematógrafo (Hollywood) y radio homogeneizan las opiniones y reducen el individualismo de siglos anteriores.`
+      },
+      {
+        topic: `Sociedad científica`,
+        q: `¿En qué se diferencia la ética científica proyectada de la ética cristiana tradicional?`,
+        options: [
+          `La ética científica exalta el alma individual por encima de todo interés estatal.`,
+          `La ética cristiana recomienda sacrificar a un inocente por el bien de la mayoría.`,
+          `La ética científica concibe la sociedad como un organismo unitario y puede sacrificar individuos por el bien del todo sin noción de culpa.`,
+          `Ambas prohíben toda forma de intervención educativa en la infancia.`
+        ],
+        correct: 2,
+        explanation: `Russell compara la ética científica con el cuidado del cuerpo humano: si hace falta amputar un miembro por el bien del conjunto, no se exige demostrar que el miembro sea culpable.`
+      },
+      {
+        topic: `Diagnóstico final`,
+        q: `¿Cuál es la condición indispensable para que la sociedad científica no destruya el amor, el arte y la verdad?`,
+        options: [
+          `Abolir la investigación científica y regresar a la vida campesina precientífica.`,
+          `Entregar el monopolio absoluto de las decisiones a los anunciantes comerciales.`,
+          `Acompañar la perspectiva científica con una nueva perspectiva moral que ponga el poder al servicio del bien genuino, el afecto y el deleite.`,
+          `Prohibir a los científicos jóvenes cuestionar las teorías de sus profesores mayores.`
+        ],
+        correct: 2,
+        explanation: `El peligro radica en el poder manejado por amor al poder. Un mundo sin deleite ni afectos pierde valor; la ciencia debe unirse a la vida emocional y moral.`
+      }
+    ];
+
+    // =========================================================
+    // 2. ESTADO PERSISTENTE DE LA APLICACIÓN
+    // =========================================================
+    let appState = {
+      impulseLove: 55,
+      selectedYear: `1931`,
+      timelineFilter: `all`,
+      selectedPioneer: `galileo`,
+      masteredIds: [],
+      quizIndex: 0,
+      quizAnswers: {} // { "0": 1, ... }
+    };
+
+    let methodChartInstance = null;
+    let techChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      updateHeaderProgress();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback in standalone preview without shim host
+      }
+    }
+
+    function updateHeaderProgress() {
+      const masteredCount = Array.isArray(appState.masteredIds) ? appState.masteredIds.length : 0;
+      const answeredCount = appState.quizAnswers ? Object.keys(appState.quizAnswers).length : 0;
+      const el = document.getElementById(`progress-summary`);
+      if (el) {
+        el.textContent = `${masteredCount}/12 conceptos · ${answeredCount}/8 preguntas`;
+      }
+    }
+
+    // =========================================================
+    // 3. SIMULADOR AMOR VS. PODER
+    // =========================================================
+    function setImpulsePreset(loveVal) {
+      const slider = document.getElementById(`impulse-slider`);
+      if (slider) slider.value = loveVal;
+      updateImpulseSimulator(loveVal);
+    }
+
+    function updateImpulseSimulator(rawVal) {
+      const love = Math.max(5, Math.min(95, Number(rawVal) || 55));
+      const power = 100 - love;
+      appState.impulseLove = love;
+
+      const labelEl = document.getElementById(`impulse-label-val`);
+      const meterLove = document.getElementById(`meter-love`);
+      const meterPower = document.getElementById(`meter-power`);
+      if (labelEl) labelEl.textContent = `${love}% amor / ${power}% poder`;
+      if (meterLove) meterLove.style.width = `${love}%`;
+      if (meterPower) meterPower.style.width = `${power}%`;
+
+      const profile = IMPULSE_STATES.find(s => love >= s.minLove) || IMPULSE_STATES[2];
+      const tagEl = document.getElementById(`sim-regime-tag`);
+      const truthEl = document.getElementById(`sim-truth`);
+      const indEl = document.getElementById(`sim-individual`);
+      const riskEl = document.getElementById(`sim-risk`);
+      const diagEl = document.getElementById(`sim-diagnosis`);
+
+      if (tagEl) tagEl.textContent = profile.tag;
+      if (truthEl) truthEl.textContent = profile.truth;
+      if (indEl) indEl.textContent = profile.individual;
+      if (riskEl) riskEl.textContent = profile.risk;
+      if (diagEl) diagEl.textContent = profile.diagnosis;
+
+      persistState();
+    }
+
+    // =========================================================
+    // 4. LÍNEA DE TIEMPO BIOGRÁFICA
+    // =========================================================
+    function filterTimeline(phase, btnEl) {
+      appState.timelineFilter = phase;
+      if (btnEl && btnEl.parentElement) {
+        const siblings = btnEl.parentElement.querySelectorAll(`button`);
+        siblings.forEach(b => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+      renderTimeline();
+      persistState();
+    }
+
+    function selectTimelineYear(year) {
+      appState.selectedYear = year;
+      renderTimeline();
+      persistState();
+    }
+
+    function renderTimeline() {
+      const rail = document.getElementById(`timeline-rail`);
+      const countEl = document.getElementById(`timeline-count`);
+      if (!rail) return;
+
+      const filtered = appState.timelineFilter === `all`
+        ? TIMELINE_DATA
+        : TIMELINE_DATA.filter(item => item.phase === appState.timelineFilter);
+
+      if (countEl) countEl.textContent = `${filtered.length} hitos visibles`;
+
+      let activeItem = filtered.find(i => i.year === appState.selectedYear) || filtered[0];
+      if (activeItem) appState.selectedYear = activeItem.year;
+
+      rail.innerHTML = filtered.map(item => {
+        const isActive = activeItem && item.year === activeItem.year;
+        const hlClass = item.highlight ? ` is-highlight` : ``;
+        return `<button type="button" class="year-chip${hlClass}" aria-pressed="${isActive ? `true` : `false`}" onclick="selectTimelineYear('${item.year}')">${item.year}</button>`;
+      }).join(``);
+
+      if (activeItem) {
+        const yTag = document.getElementById(`tl-year-tag`);
+        const tEl = document.getElementById(`tl-title`);
+        const dEl = document.getElementById(`tl-desc`);
+        if (yTag) yTag.textContent = activeItem.year;
+        if (tEl) tEl.textContent = activeItem.title;
+        if (dEl) dEl.textContent = activeItem.desc;
+      }
+    }
+
+    // =========================================================
+    // 5. PIONEROS DEL MÉTODO CIENTÍFICO
+    // =========================================================
+    function selectPioneer(key, btnEl) {
+      const data = PIONEERS[key] || PIONEERS.galileo;
+      appState.selectedPioneer = key;
+
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`button`).forEach(b => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      } else {
+        const container = document.getElementById(`pioneer-tabs`);
+        if (container) {
+          const btns = container.querySelectorAll(`button`);
+          const mapOrder = [`galileo`, `newton`, `darwin`, `pavlov`];
+          btns.forEach((b, idx) => {
+            b.classList.toggle(`is-active`, mapOrder[idx] === key);
+          });
+        }
+      }
+
+      const dom = document.getElementById(`pio-domain`);
+      const nm = document.getElementById(`pio-name`);
+      const sum = document.getElementById(`pio-summary`);
+      const met = document.getElementById(`pio-method`);
+      const dog = document.getElementById(`pio-dogma`);
+      const lim = document.getElementById(`pio-limit`);
+
+      if (dom) dom.textContent = data.domain;
+      if (nm) nm.textContent = data.name;
+      if (sum) sum.textContent = data.summary;
+      if (met) met.textContent = data.method;
+      if (dog) dog.textContent = data.dogma;
+      if (lim) lim.textContent = data.limit;
+
+      persistState();
+    }
+
+    // =========================================================
+    // 6. GRÁFICOS CON CHART.JS (Aproximación y Técnica)
+    // =========================================================
+    function switchMethodChart(mode, btnEl) {
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`button`).forEach(b => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+      renderMethodChart(mode);
+    }
+
+    function renderMethodChart(mode) {
+      const canvas = document.getElementById(`method-chart`);
+      const caption = document.getElementById(`method-chart-caption`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (methodChartInstance) {
+        methodChartInstance.destroy();
+      }
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c4 = getCssToken(`--data-4`);
+      const gridColor = getCssToken(`--outline-variant`);
+      const inkColor = getCssToken(`--on-surface-variant`);
+
+      if (mode === `urano`) {
+        if (caption) {
+          caption.textContent = `Fuente: Extracto de Nature (7 feb. 1931) citado en el Cap. II. El valor central se mantiene en ~10 h 50 min (650 min) mientras el error probable baja de ±17 min a ±10 min.`;
+        }
+        methodChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [`Lowell y Slipher (1911)`, `L. Campbell (1917)`, `Moore y Menzel (1930)`],
+            datasets: [
+              {
+                label: `Duración medida (minutos)`,
+                data: [650, 649, 650],
+                backgroundColor: c1
+              },
+              {
+                label: `Error probable reportado (± min)`,
+                data: [17, 0, 10],
+                backgroundColor: c2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: `bottom`, labels: { color: inkColor } }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: gridColor },
+                ticks: { color: inkColor }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: inkColor }
+              }
+            }
+          }
+        });
+      } else {
+        if (caption) {
+          caption.textContent = `Modelo conceptual del Cap. II: «La certeza subjetiva es inversamente proporcional a la certeza objetiva». Donde los hechos son verificables se admite el error probable; donde no lo son se afirma certeza absoluta.`;
+        }
+        methodChartInstance = new Chart(canvas, {
+          type: `line`,
+          data: {
+            labels: [`Física experimental`, `Astronomía de medición`, `Psicología conductual`, `Política partidaria`, `Dogma teológico`],
+            datasets: [
+              {
+                label: `Certeza objetiva verificable (escala conceptual)`,
+                data: [92, 85, 62, 22, 8],
+                borderColor: c1,
+                backgroundColor: c1,
+                tension: 0.25,
+                borderWidth: 2.5
+              },
+              {
+                label: `Vehemencia o certeza subjetiva declarada`,
+                data: [15, 20, 42, 82, 98],
+                borderColor: c4,
+                backgroundColor: c4,
+                tension: 0.25,
+                borderWidth: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: `bottom`, labels: { color: inkColor } }
+            },
+            scales: {
+              y: {
+                min: 0,
+                max: 100,
+                grid: { color: gridColor },
+                ticks: { color: inkColor }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: inkColor }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function switchTechChart(mode, btnEl) {
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`button`).forEach(b => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+      renderTechChart(mode);
+    }
+
+    function renderTechChart(mode) {
+      const canvas = document.getElementById(`tech-chart`);
+      const caption = document.getElementById(`tech-chart-caption`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (techChartInstance) {
+        techChartInstance.destroy();
+      }
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c3 = getCssToken(`--data-3`);
+      const gridColor = getCssToken(`--outline-variant`);
+      const inkColor = getCssToken(`--on-surface-variant`);
+
+      if (mode === `poblacion`) {
+        if (caption) {
+          caption.textContent = `Cifras del Cap. VI: Inglaterra pasó de ~5 millones (1700) a ~40 millones (hacia 1931); la población de descendencia europea alcanzó ~725 millones gracias a la sanidad, higiene y técnica productiva.`;
+        }
+        techChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [`Inglaterra (1700)`, `Inglaterra (c. 1931)`, `Descendencia europea total (c. 1931)`],
+            datasets: [{
+              label: `Millones de habitantes`,
+              data: [5, 40, 725],
+              backgroundColor: [c2, c1, c3]
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: gridColor },
+                ticks: { color: inkColor }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: inkColor }
+              }
+            }
+          }
+        });
+      } else {
+        if (caption) {
+          caption.textContent = `Cifras de Nature (11 oct. 1930) en el Cap. VIII: £3 invertidas en fertilizantes nitrogenados aportan el mismo suministro alimentario mundial que £25 invertidas en abrir nuevas tierras.`;
+        }
+        techChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [`Fertilizantes de nitrógeno`, `Abrir nuevas tierras (ferrocarril y riego)`],
+            datasets: [{
+              label: `Costo en £ esterlinas por igual aporte alimentario`,
+              data: [3, 25],
+              backgroundColor: [c3, c2]
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                grid: { color: gridColor },
+                ticks: { color: inkColor }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: inkColor }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================
+    // 7. CALCULADORA AGRÍCOLA DE NITRATOS
+    // =========================================================
+    function updateNitrogenCalc() {
+      const tonsInput = document.getElementById(`nitrogen-tons`);
+      const budgetInput = document.getElementById(`agri-budget`);
+      const peopleEl = document.getElementById(`calc-people`);
+      const landEl = document.getElementById(`calc-land-cost`);
+      const savingsEl = document.getElementById(`calc-savings`);
+
+      const tons = Math.max(0, Number(tonsInput ? tonsInput.value : 10) || 0);
+      const budget = Math.max(0, Number(budgetInput ? budgetInput.value : 30) || 0);
+
+      const fed = Math.round(tons * 34);
+      const landEquivalent = Math.round((budget * 25) / 3);
+
+      if (peopleEl) peopleEl.textContent = `${fed.toLocaleString(`es-ES`)} personas/año`;
+      if (landEl) landEl.textContent = `£${landEquivalent.toLocaleString(`es-ES`)} abriendo tierras`;
+      if (savingsEl) savingsEl.textContent = `88% menos gasto frente a £${landEquivalent.toLocaleString(`es-ES`)}`;
+    }
+
+    // =========================================================
+    // 8. BASE DE CONOCIMIENTO BUSCABLE
+    // =========================================================
+    function toggleMastered(id) {
+      if (!Array.isArray(appState.masteredIds)) appState.masteredIds = [];
+      const idx = appState.masteredIds.indexOf(id);
+      if (idx === -1) {
+        appState.masteredIds.push(id);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      renderKnowledgeBase();
+      updateQuizStats();
+      persistState();
+    }
+
+    function toggleKbDetail(id) {
+      const panel = document.getElementById(`detail-${id}`);
+      const btn = document.getElementById(`btn-detail-${id}`);
+      if (!panel || !btn) return;
+      const isHidden = panel.style.display === `none`;
+      panel.style.display = isHidden ? `block` : `none`;
+      btn.setAttribute(`aria-expanded`, isHidden ? `true` : `false`);
+      btn.textContent = isHidden ? `Ocultar ejemplo y detalle` : `Ver ejemplo y detalle`;
+    }
+
+    function resetKbFilters() {
+      const search = document.getElementById(`kb-search`);
+      const cat = document.getElementById(`kb-category`);
+      if (search) search.value = ``;
+      if (cat) cat.value = `all`;
+      renderKnowledgeBase();
+    }
+
+    function renderKnowledgeBase() {
+      const grid = document.getElementById(`kb-grid`);
+      const empty = document.getElementById(`kb-empty`);
+      const search = document.getElementById(`kb-search`);
+      const cat = document.getElementById(`kb-category`);
+      if (!grid) return;
+
+      const q = (search ? search.value : ``).trim().toLowerCase();
+      const selectedCat = cat ? cat.value : `all`;
+
+      const items = KNOWLEDGE_BASE.filter(item => {
+        const matchesCat = selectedCat === `all` || item.cat === selectedCat;
+        const haystack = `${item.title} ${item.summary} ${item.detail} ${item.catLabel}`.toLowerCase();
+        const matchesQuery = !q || haystack.includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = ``;
+        if (empty) empty.style.display = `block`;
+        return;
+      }
+
+      if (empty) empty.style.display = `none`;
+
+      grid.innerHTML = items.map(item => {
+        const isMastered = Array.isArray(appState.masteredIds) && appState.masteredIds.includes(item.id);
+        return `
+          <article class="kb-card">
+            <div class="kb-card-header">
+              <span class="tag-petrol">${item.catLabel}</span>
+              <button type="button" class="btn btn-secondary${isMastered ? ` is-active` : ``}" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8rem;" aria-pressed="${isMastered ? `true` : `false`}" onclick="toggleMastered('${item.id}')">
+                ${isMastered ? `Dominado` : `Marcar dominado`}
+              </button>
+            </div>
+            <h3>${item.title}</h3>
+            <p style="font-size: 0.94rem;">${item.summary}</p>
+            <div>
+              <button type="button" id="btn-detail-${item.id}" class="btn btn-secondary" style="min-height: 36px; font-size: 0.85rem;" aria-expanded="false" onclick="toggleKbDetail('${item.id}')">
+                Ver ejemplo y detalle
+              </button>
+            </div>
+            <div class="kb-detail" id="detail-${item.id}" style="display: none;">
+              ${item.detail}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================
+    // 9. PREGUNTAS FRECUENTES (FAQ)
+    // =========================================================
+    function toggleFaq(idx) {
+      const panel = document.getElementById(`faq-panel-${idx}`);
+      const btn = document.getElementById(`faq-btn-${idx}`);
+      if (!panel || !btn) return;
+      const open = panel.style.display !== `none`;
+      panel.style.display = open ? `none` : `block`;
+      btn.setAttribute(`aria-expanded`, open ? `false` : `true`);
+      const icon = btn.querySelector(`.faq-symbol`);
+      if (icon) icon.textContent = open ? `+` : `−`;
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById(`faq-list`);
+      if (!list) return;
+      list.innerHTML = FAQS.map((item, idx) => `
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" id="faq-btn-${idx}" aria-expanded="false" onclick="toggleFaq(${idx})">
+            <span>${item.q}</span>
+            <span class="faq-symbol" style="font-family: var(--font-label); color: var(--secondary);">+</span>
+          </button>
+          <div class="faq-panel" id="faq-panel-${idx}" style="display: none;">
+            <p>${item.a}</p>
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    // =========================================================
+    // 10. AUTOEVALUACIÓN INTERACTIVA Y EXPORTACIÓN
+    // =========================================================
+    function answerQuiz(optIdx) {
+      const idx = appState.quizIndex;
+      if (!appState.quizAnswers) appState.quizAnswers = {};
+      appState.quizAnswers[String(idx)] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function moveQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      appState.quizIndex = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para confirmar`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar cuestionario`;
+      }
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizStats() {
+      const answers = appState.quizAnswers || {};
+      const answeredKeys = Object.keys(answers);
+      let correctCount = 0;
+      answeredKeys.forEach(k => {
+        const q = QUIZ_QUESTIONS[Number(k)];
+        if (q && answers[k] === q.correct) correctCount += 1;
+      });
+
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const statAns = document.getElementById(`stat-answered`);
+      const statCor = document.getElementById(`stat-correct`);
+      const statMas = document.getElementById(`stat-mastered`);
+
+      if (scoreBadge) scoreBadge.textContent = `Puntuación: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (statAns) statAns.textContent = `${answeredKeys.length} de ${QUIZ_QUESTIONS.length}`;
+      if (statCor) statCor.textContent = `${correctCount}`;
+      if (statMas) statMas.textContent = `${(appState.masteredIds || []).length} de ${KNOWLEDGE_BASE.length}`;
+    }
+
+    function renderQuiz() {
+      const idx = appState.quizIndex;
+      const item = QUIZ_QUESTIONS[idx];
+      if (!item) return;
+
+      const stepEl = document.getElementById(`quiz-step-label`);
+      const topicEl = document.getElementById(`quiz-topic-label`);
+      const qEl = document.getElementById(`quiz-question`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev`);
+      const nextBtn = document.getElementById(`quiz-next`);
+
+      if (stepEl) stepEl.textContent = `Pregunta ${idx + 1} de ${QUIZ_QUESTIONS.length}`;
+      if (topicEl) topicEl.textContent = item.topic;
+      if (qEl) qEl.textContent = item.q;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+
+      const userChoice = appState.quizAnswers ? appState.quizAnswers[String(idx)] : undefined;
+      const hasAnswered = typeof userChoice === `number`;
+
+      if (optsEl) {
+        optsEl.innerHTML = item.options.map((opt, oIdx) => {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === userChoice) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (hasAnswered) {
+          const isOk = userChoice === item.correct;
+          fbEl.style.display = `block`;
+          fbEl.className = `feedback-banner ${isOk ? `is-ok` : `is-bad`}`;
+          fbEl.innerHTML = `<strong>${isOk ? `Respuesta correcta.` : `Revisa el argumento.`}</strong> ${item.explanation}`;
+        } else {
+          fbEl.style.display = `none`;
+        }
+      }
+
+      updateQuizStats();
+    }
+
+    function exportStudyGuide() {
+      const statusEl = document.getElementById(`export-status`);
+      const lines = [
+        `GUÍA DE ESTUDIO — LA PERSPECTIVA CIENTÍFICA (BERTRAND RUSSELL, 1931)`,
+        `======================================================================`,
+        ``,
+        `1. TESIS CENTRAL: El doble impulso de la ciencia`,
+        `- Impulso-amor (contemplativo): búsqueda de la verdad, deleite, arte.`,
+        `- Impulso-poder (práctico): manipulación técnica e industria.`,
+        `- Simulador actual: ${appState.impulseLove}% amor / ${100 - appState.impulseLove}% poder.`,
+        ``,
+        `2. CONCEPTOS DOMINADOS (${(appState.masteredIds || []).length}/${KNOWLEDGE_BASE.length}):`
+      ];
+
+      KNOWLEDGE_BASE.forEach(item => {
+        const mark = (appState.masteredIds || []).includes(item.id) ? `[X]` : `[ ]`;
+        lines.push(`${mark} ${item.title}: ${item.summary}`);
+      });
+
+      const answers = appState.quizAnswers || {};
+      let correct = 0;
+      Object.keys(answers).forEach(k => {
+        if (QUIZ_QUESTIONS[Number(k)] && answers[k] === QUIZ_QUESTIONS[Number(k)].correct) correct += 1;
+      });
+      lines.push(``, `3. AUTOEVALUACIÓN: ${correct} aciertos de ${Object.keys(answers).length} respondidas (total ${QUIZ_QUESTIONS.length}).`);
+
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `guia-perspectiva-cientifica-russell.txt`
+        });
+        if (statusEl) statusEl.textContent = `Guía exportada como guia-perspectiva-cientifica-russell.txt.`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `guia-perspectiva-cientifica-russell.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = `Descarga iniciada.`;
+      }
+    }
+
+    // =========================================================
+    // 11. ANIMACIONES DE ENTRADA Y ARRANQUE SEGURO
+    // =========================================================
+    function initScrollReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Ignore and use default state
+      }
+
+      const slider = document.getElementById(`impulse-slider`);
+      if (slider) slider.value = appState.impulseLove;
+      updateImpulseSimulator(appState.impulseLove);
+
+      renderTimeline();
+      selectPioneer(appState.selectedPioneer || `galileo`);
+      renderMethodChart(`urano`);
+      renderTechChart(`poblacion`);
+      updateNitrogenCalc();
+      renderKnowledgeBase();
+      renderFaqs();
+      renderQuiz();
+      updateHeaderProgress();
+      initScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
