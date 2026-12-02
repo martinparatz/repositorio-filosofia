@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>La salvación de lo bello — Byung-Chul Han (2015)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Atelier) */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      /* Rules */
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      /* Data series */
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Fonts */
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* Shared semantic tokens */
+      --positive: #3d5a45;
+      --warning: #8a6429;
+      --focus: #111111;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.75rem, 1.5rem + 4.5vw, 5rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      margin: 0;
+      color: var(--on-surface);
+      font-optical-sizing: auto;
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+    }
+    .display em, h2 em, h3 em { font-style: italic; }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: clamp(1.22rem, 1.1rem + 0.5vw, 1.45rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 58ch;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      line-height: 1.4;
+    }
+    .kicker {
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Layout shell */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: 0 var(--space-xl) var(--space-3xl);
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Navigation */
+    .site-header {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-xl) var(--space-md);
+      border-bottom: var(--rule-stone);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .site-mark {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+    .site-mark em { font-style: italic; }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Title block (Gallery margins) */
+    .title-block {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--rule-ink);
+    }
+    .title-block .lede {
+      margin-top: var(--space-lg);
+    }
+
+    /* Ruled top elements (Atelier Treatment 3) */
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+    }
+    .ruled-top .value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .ruled-top .note {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    .divider {
+      border-top: var(--rule-stone);
+      margin: var(--space-xl) 0;
+    }
+
+    /* Grids */
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+    }
+
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+      gap: var(--space-2xl);
+      align-items: start;
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+    .editorial-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .editorial-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Pull quotes & epigraphs */
+    .epigraph {
+      border-left: var(--rule-ink);
+      padding-left: var(--space-md);
+      margin: var(--space-sm) 0;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      line-height: 1.45;
+    }
+    .epigraph-source {
+      display: block;
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Stone inset panels (rare, object-like) */
+    .stone-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .stone-plate {
+      background-color: var(--surface-container);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+
+    /* Exhibition-label captions (Atelier Treatment 5) */
+    figure {
+      margin: 0;
+    }
+    figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+    figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      font-weight: 400;
+      padding: 0.75rem 1.35rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-outline {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn-outline:hover:not(:disabled),
+    .btn-outline[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Links */
+    .inline-link {
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .inline-link:hover {
+      color: var(--secondary);
+      text-decoration-color: var(--secondary);
+    }
+
+    /* Inputs & Range Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-line {
+      font-family: inherit;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      width: 100%;
+    }
+    .input-line:focus {
+      outline: none;
+      box-shadow: 0 2px 0 0 var(--outline);
+    }
+
+    input[type="range"].atelier-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--outline);
+      cursor: pointer;
+      margin: var(--space-md) 0;
+    }
+    input[type="range"].atelier-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      background: var(--on-surface);
+      border: 1px solid var(--on-primary);
+      cursor: pointer;
+    }
+    input[type="range"].atelier-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 0;
+      background: var(--on-surface);
+      border: 1px solid var(--on-primary);
+      cursor: pointer;
+    }
+
+    /* Tables (Atelier: no vertical lines, no zebra fills) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    table.atelier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-sm);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    table.atelier-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.atelier-table td.muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Concept Map SVG */
+    .concept-map-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .svg-frame {
+      width: 100%;
+      background-color: var(--background);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-stone);
+      padding: var(--space-md) 0;
+    }
+    .map-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .map-node rect {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1;
+      transition: fill var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .map-node.is-active rect {
+      fill: var(--primary);
+    }
+    .map-node text {
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+    .map-node.is-active text {
+      fill: var(--on-primary);
+    }
+    .map-node:hover rect {
+      fill: var(--surface-container-low);
+    }
+    .map-node.is-active:hover rect {
+      fill: var(--primary);
+    }
+
+    /* Veil simulator */
+    .veil-stage {
+      position: relative;
+      min-height: 220px;
+      border: var(--rule-stone);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .veil-underlying {
+      position: relative;
+      z-index: 1;
+    }
+    .veil-curtain {
+      position: absolute;
+      inset: 0;
+      background-color: var(--surface-container);
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity var(--dur-micro) linear;
+    }
+    .veil-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    /* Comparator & Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .axis-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .compare-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .compare-col {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .compare-col.is-stone {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    /* Glossary grid */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .glossary-item {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .glossary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .bookmark-btn {
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .bookmark-btn:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .bookmark-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Cases Explorer */
+    .cases-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .cases-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .case-trigger {
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-top: var(--rule-ink);
+      padding: var(--space-sm) var(--space-xs) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .case-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+    .case-trigger[aria-current="true"] {
+      background-color: var(--surface-container);
+    }
+    .tag-taupe {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    /* Quiz */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-2xl);
+      align-items: start;
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-option {
+      text-align: left;
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      min-height: 48px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: flex;
+      gap: var(--space-md);
+      align-items: baseline;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-correct {
+      border-color: var(--positive);
+      background-color: var(--surface-container-low);
+    }
+    .quiz-option.is-wrong {
+      border-color: var(--error);
+      background-color: var(--surface-container-low);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-top: var(--rule-ink);
+      background-color: var(--surface-container-low);
+    }
+    .status-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+    }
+    .status-positive { color: var(--positive); }
+    .status-error { color: var(--error); }
+    .status-warning { color: var(--warning); }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .faq-item {
+      border-top: var(--rule-stone);
+    }
+    .faq-item:last-child {
+      border-bottom: var(--rule-stone);
+    }
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: var(--space-lg) 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 48px;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+    }
+    .faq-btn:hover {
+      color: var(--secondary);
+    }
+    .faq-panel {
+      padding: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+    }
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* Key figures / tabular numbers */
+    .tabular-num {
+      font-family: var(--font-headline);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+    }
+
+    /* Subtle reveal motion */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-reveal {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .compare-columns { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .site-header {
+        padding: var(--space-md);
+      }
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: 0 var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .editorial-split,
+      .concept-map-grid,
+      .cases-layout,
+      .quiz-shell,
+      .compare-columns {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .title-block {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-meta">
+      <a href="#inicio" class="site-mark">La <em>salvación</em> de lo bello</a>
+      <div class="label" style="color: var(--secondary);" id="header-progress-readout">5 EJES · 12 CASOS · 14 TÉRMINOS</div>
+    </div>
+    <nav class="nav-row" aria-label="Navegación principal">
+      <a href="#inicio" class="nav-link active">Inicio</a>
+      <a href="#pulido" class="nav-link">I. Lo Pulido</a>
+      <a href="#encubrimiento" class="nav-link">II. Encubrimiento</a>
+      <a href="#vulneracion" class="nav-link">III. Vulneración</a>
+      <a href="#desastre" class="nav-link">IV. Desastre</a>
+      <a href="#engendrar" class="nav-link">V. Engendrar</a>
+      <a href="#comparador" class="nav-link">Comparador</a>
+      <a href="#glosario" class="nav-link">Glosario</a>
+      <a href="#casos" class="nav-link">Casos</a>
+      <a href="#cuestionario" class="nav-link">Autoevaluación</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+    </nav>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- 1. INICIO Y VISIÓN GENERAL -->
+    <section id="inicio" class="title-block">
+      <div class="label kicker">Byung-Chul Han · Die Errettung des Schönen (2015) · Guía Filosófica Interactiva</div>
+      <h1 class="display" style="margin-top: var(--space-sm);">La <em>salvación</em> de lo bello</h1>
+      <p class="lede">
+        Lo pulido, lo liso y lo impecable definen la seña de identidad de nuestra época: las esculturas bruñidas de Jeff Koons, las pantallas táctiles de los smartphones y la depilación integral encarnan el actual «exceso de positividad». Frente a la estética anestésica del «me gusta», Byung-Chul Han propone rescatar la negatividad, el secreto, la herida y la distancia contemplativa como condiciones de la belleza auténtica.
+      </p>
+
+      <div class="thesis-grid">
+        <article class="ruled-top">
+          <div class="label kicker">01 · Diagnóstico estético</div>
+          <h3 class="value">La dictadura de lo pulido</h3>
+          <p class="note">Lo terso e impecable no daña ni ofrece resistencia. Anula la alteridad de lo puesto enfrente y convierte la obra en un eco narcisista donde el sujeto solo se topa consigo mismo.</p>
+        </article>
+        <article class="ruled-top">
+          <div class="label kicker">02 · Crisis de la mirada</div>
+          <h3 class="value">Transparencia y afectación</h3>
+          <p class="note">La comunicación digital satina el arte y el deseo en estímulos inmediatos sin distancia ni rodeo. Desaparece la opacidad del velo, el silencio del <em>punctum</em> y la duración del recuerdo.</p>
+        </article>
+        <article class="ruled-top">
+          <div class="label kicker">03 · Rescate filosófico</div>
+          <h3 class="value">Belleza como vínculo</h3>
+          <p class="note">Lo bello no es un brillo pasajero de consumo, sino una demora contemplativa y una verdad que acontece como reminiscencia, justicia y fidelidad vinculante en el Eros.</p>
+        </article>
+      </div>
+
+      <!-- Cartografía Conceptual Interactiva -->
+      <div style="margin-top: var(--space-2xl);">
+        <div class="label">Arquitectura conceptual del ensayo</div>
+        <h2 style="margin-top: var(--space-xs);">Dos regímenes de la <em>apariencia</em></h2>
+        <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+          Selecciona cualquier nodo del diagrama para examinar cómo se articulan los conceptos centrales de Han y los filósofos que dialogan en el texto.
+        </p>
+
+        <div class="concept-map-grid">
+          <figure>
+            <div class="svg-frame">
+              <svg viewBox="0 0 640 360" width="100%" height="auto" role="img" aria-label="Diagrama conceptual comparando el régimen de lo pulido frente al régimen de lo bello">
+                <!-- Líneas de conexión -->
+                <line x1="160" y1="68" x2="160" y2="112" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="160" y1="156" x2="160" y2="200" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="160" y1="244" x2="160" y2="288" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                <line x1="480" y1="68" x2="480" y2="112" stroke="var(--outline)" stroke-width="1"/>
+                <line x1="480" y1="156" x2="480" y2="200" stroke="var(--outline)" stroke-width="1"/>
+                <line x1="480" y1="244" x2="480" y2="288" stroke="var(--outline)" stroke-width="1"/>
+
+                <!-- Línea divisoria central -->
+                <line x1="320" y1="20" x2="320" y2="340" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                <text x="160" y="20" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" letter-spacing="0.2em">RÉGIMEN DE LO PULIDO</text>
+                <text x="480" y="20" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" letter-spacing="0.2em">SALVACIÓN DE LO BELLO</text>
+
+                <!-- Columna izquierda: Lo Pulido -->
+                <g class="map-node is-active" data-node="pulido" tabindex="0" role="button" onclick="selectConceptNode('pulido')" onkeydown="handleNodeKey(event, 'pulido')">
+                  <rect x="45" y="34" width="230" height="36"></rect>
+                  <text x="160" y="56" text-anchor="middle">I. LO PULIDO · KOONS / SMARTPHONE</text>
+                </g>
+                <g class="map-node" data-node="transparencia" tabindex="0" role="button" onclick="selectConceptNode('transparencia')" onkeydown="handleNodeKey(event, 'transparencia')">
+                  <rect x="45" y="112" width="230" height="44"></rect>
+                  <text x="160" y="138" text-anchor="middle">PORNOGRAFÍA Y TRANSPARENCIA</text>
+                </g>
+                <g class="map-node" data-node="affectum" tabindex="0" role="button" onclick="selectConceptNode('affectum')" onkeydown="handleNodeKey(event, 'affectum')">
+                  <rect x="45" y="200" width="230" height="44"></rect>
+                  <text x="160" y="226" text-anchor="middle">AFFECTUM E IMPERATIVO TÁCTIL</text>
+                </g>
+                <g class="map-node" data-node="calocracia" tabindex="0" role="button" onclick="selectConceptNode('calocracia')" onkeydown="handleNodeKey(event, 'calocracia')">
+                  <rect x="45" y="288" width="230" height="44"></rect>
+                  <text x="160" y="314" text-anchor="middle">CALOCRACIA Y NARCISISMO NEGATIVO</text>
+                </g>
+
+                <!-- Columna derecha: Lo Bello -->
+                <g class="map-node" data-node="velo" tabindex="0" role="button" onclick="selectConceptNode('velo')" onkeydown="handleNodeKey(event, 'velo')">
+                  <rect x="365" y="34" width="230" height="36"></rect>
+                  <text x="480" y="56" text-anchor="middle">II. EL VELO · BENJAMIN / LA TORÁ</text>
+                </g>
+                <g class="map-node" data-node="punctum" tabindex="0" role="button" onclick="selectConceptNode('punctum')" onkeydown="handleNodeKey(event, 'punctum')">
+                  <rect x="365" y="112" width="230" height="44"></rect>
+                  <text x="480" y="138" text-anchor="middle">III. PUNCTUM Y VULNERACIÓN</text>
+                </g>
+                <g class="map-node" data-node="desastre" tabindex="0" role="button" onclick="selectConceptNode('desastre')" onkeydown="handleNodeKey(event, 'desastre')">
+                  <rect x="365" y="200" width="230" height="44"></rect>
+                  <text x="480" y="226" text-anchor="middle">IV. DES-ASTRUM · ADORNO / BLANCHOT</text>
+                </g>
+                <g class="map-node" data-node="eros" tabindex="0" role="button" onclick="selectConceptNode('eros')" onkeydown="handleNodeKey(event, 'eros')">
+                  <rect x="365" y="288" width="230" height="44"></rect>
+                  <text x="480" y="314" text-anchor="middle">V. EROS, VERDAD Y FIDELIDAD</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption>
+              <span class="label">FIG. 01 · CARTOGRAFÍA CONCEPTUAL</span>
+              Oposición estructural entre la inmanencia del consumo digital y la trascendencia negativa de lo bello.
+            </figcaption>
+          </figure>
+
+          <aside class="stone-panel" id="concept-node-inspector" aria-live="polite">
+            <div class="label kicker" id="node-kicker">I · ESTÉTICA DE LA POSITIVIDAD</div>
+            <h3 style="margin-top: var(--space-xs);" id="node-title">Lo Pulido y el «Me gusta»</h3>
+            <p style="margin-top: var(--space-sm);" id="node-desc">
+              El smartphone recubierto con capas autorrestituibles y las esculturas bruñidas de Jeff Koons encarnan una superficie optimizada sin costuras ni grietas. No exigen juicio ni hermenéutica: solo buscan arrancar un «Wow!» y confirmar al observador en su propia imagen reflejada.
+            </p>
+            <div class="divider" style="margin: var(--space-md) 0;"></div>
+            <div class="label" style="color: var(--on-surface-variant);">Referentes clave</div>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem;" id="node-thinkers">Jeff Koons · LG G Flex · Roland Barthes (DS 19) · Hegel</p>
+            <a href="#pulido" class="btn btn-outline" style="margin-top: var(--space-md);" id="node-jump">Ir al capítulo</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CAPÍTULO I: LO PULIDO Y LO LISO -->
+    <section id="pulido" class="editorial-split reveal-section">
+      <div class="editorial-rail">
+        <div class="label kicker">Capítulo I</div>
+        <h2>Lo <em>pulido</em> y lo liso</h2>
+        <p style="color: var(--on-surface-variant); font-size: 0.96rem;">
+          De la superficie sin costuras de Jeff Koons y el smartphone flexible al cuerpo terso de la depilación y el selfie.
+        </p>
+        <blockquote class="epigraph">
+          «El Balloon Dog no es ningún caballo de Troya. No esconde nada. No hay ninguna interioridad que se oculte tras la superficie pulida.»
+          <span class="epigraph-source">Byung-Chul Han · Cap. Lo pulido</span>
+        </blockquote>
+        <div class="ruled-top">
+          <div class="label kicker">Conceptos del capítulo</div>
+          <p class="note" style="margin-top: var(--space-xs);">
+            Imperativo táctil · Anestetización · Desmitificación · Dataísmo · Narcisismo negativo · Quantified Self.
+          </p>
+        </div>
+      </div>
+
+      <div class="editorial-body">
+        <div>
+          <h3>El arte del «Wow!» frente a la sacudida</h3>
+          <p style="margin-top: var(--space-sm);">
+            Lo pulido, pulcro, liso e impecable refleja un imperativo social general: la actual sociedad positiva. Mientras que en la serie «Muerte y desastre» de Andy Warhol aún persiste la negatividad de la muerte, en las esculturas de Jeff Koons no hay grietas ni costuras. Su lema —«abrazar al observador»— anula la distancia contemplativa y convierte el juicio estético en un simple <em>«me gusta»</em>.
+          </p>
+          <p>
+            Hegel restringía el arte a los «sentidos teóricos» de la vista y el oído, excluyendo el tacto y el gusto por quedar atados a lo meramente material y agradable. Roland Barthes, al analizar el Citroën DS 19 en <em>Mitologías</em>, advirtió que el tacto es el «más desmitificador de los sentidos», frente a la vista que guarda distancia y hace posible la mística. Por eso la pantalla táctil (<em>touchscreen</em>) y las esculturas espejo de Koons secularizan lo que tocan: en presencia de ellas uno no se encuentra con el Otro, sino solo consigo mismo.
+          </p>
+          <p>
+            Frente a esta reacción «anestética» que seda la percepción, Hans-Georg Gadamer sostiene que la negatividad es la herida esencial del arte: la sacudida que derriba al espectador con la apelación rilkeana de <em>«tienes que cambiar tu vida»</em>.
+          </p>
+        </div>
+
+        <div>
+          <h3>Higiene, dataísmo y el cuerpo terso</h3>
+          <p style="margin-top: var(--space-sm);">
+            El imperativo de limpieza que encarna la depilación brasileña sustituye el «ensuciamiento» erótico descrito por Georges Bataille por una pornografía limpia. A la luz de la razón higiénica (como señala Robert Pfaller en <em>Lo santo sucio y la razón pura</em>), todo secreto o ambivalencia resulta repugnante. Solo lo transparente es puro.
+          </p>
+          <p>
+            Así surge el <strong>dataísmo</strong> como una segunda ilustración que reduce la acción autónoma a mera transacción calculable. El primer plano cinematográfico y la adicción al <em>selfie</em> transforman el rostro en pura fachada (<em>faz</em> / <em>face</em>) sin profundidad de campo ni mirada. Lejos de expresar vanidad narcisista, el <em>selfie</em> delata un <strong>narcisismo negativo</strong> nacido del vacío interior y la inconsistencia del yo. A su vez, movimientos como <em>Quantified Self</em> disuelven el cuerpo en series de datos digitales y vigilancia continua.
+          </p>
+        </div>
+
+        <!-- Micro-laboratorio interactivo I -->
+        <div class="stone-panel">
+          <div class="label kicker">Laboratorio interactivo I · Experiencia perceptiva</div>
+          <h3 style="margin-top: var(--space-xs);">Del Objeto resistente al Espejo pulido</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.95rem; color: var(--on-surface-variant);">
+            Desliza el control para observar cómo cambia la relación sujeto-objeto a medida que se elimina la negatividad.
+          </p>
+
+          <div class="field-group" style="margin-top: var(--space-md);">
+            <label for="polish-slider" class="label">Grado de pulimento y positividad: <span id="polish-value-label">50% (Tensión estética)</span></label>
+            <input type="range" id="polish-slider" class="atelier-range" min="0" max="100" value="50" oninput="updatePolishLab(this.value)">
+          </div>
+
+          <div class="compare-columns" style="margin-top: var(--space-md); gap: var(--space-md);">
+            <div class="ruled-top">
+              <div class="label">Reacción del sujeto</div>
+              <div class="value" id="polish-reaction">Asombro y distancia contemplativa</div>
+              <p class="note" id="polish-reaction-note">La mirada se detiene ante una resistencia que interpela al observador.</p>
+            </div>
+            <div class="ruled-top">
+              <div class="label">Estatuto del Otro</div>
+              <div class="value" id="polish-other">Alteridad frente a mí</div>
+              <p class="note" id="polish-other-note">Equilibrio frágil entre el reflejo y el quiebre de lo extraño.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAPÍTULO II: ESTÉTICA DEL ENCUBRIMIENTO -->
+    <section id="encubrimiento" class="editorial-split reveal-section">
+      <div class="editorial-rail">
+        <div class="label kicker">Capítulo II</div>
+        <h2>Estética del <em>encubrimiento</em></h2>
+        <p style="color: var(--on-surface-variant); font-size: 0.96rem;">
+          La opacidad del velo, el secreto hermenéutico de Benjamin y la estrategia erótica de la distracción.
+        </p>
+        <blockquote class="epigraph">
+          «La belleza transparente es un oxímoron. La belleza es necesariamente una apariencia. De ella es propia una opacidad. Opaco significa “sombreado”.»
+          <span class="epigraph-source">Byung-Chul Han · Cap. Estética del encubrimiento</span>
+        </blockquote>
+        <div class="ruled-top">
+          <div class="label kicker">Pensadores clave</div>
+          <p class="note" style="margin-top: var(--space-xs);">
+            Walter Benjamin · J. W. von Goethe · Roland Barthes · San Agustín · Gershom Scholem · Jean Baudrillard.
+          </p>
+        </div>
+      </div>
+
+      <div class="editorial-body">
+        <div>
+          <h3>La indesvelabilidad y la hermenéutica del velo</h3>
+          <p style="margin-top: var(--space-sm);">
+            Lo bello es un escondrijo que exige ocultamiento, retardo y distracción. Frente a la fotografía pornográfica —que Barthes compara con un escaparate iluminado que exhibe un único objeto sin distracciones—, la fotografía erótica de Robert Mapplethorpe desvía la atención hacia la rugosidad del tejido. Lo bello acontece siempre en lo secundario, al lado de lo principal.
+          </p>
+          <p>
+            En <em>Las afinidades electivas</em>, Walter Benjamin recuerda cómo Goethe exhorta en <em>Fausto</em> a aferrarse al vestido: cuando el objeto bello se desvela, se vuelve «infinitamente inaparente». Por ello, la verdadera crítica de arte no consiste en levantar el velo, sino en conocer lo bello <em>como velo</em> y secreto. Esta misma erótica del texto aparece en San Agustín —quien explica la «capa de figuras» metafórica de las Escrituras para suscitar deseo— y en la cábala descrita por Gershom Scholem, donde la Torá es como una amada coqueta que abre una ranura de su cámara oculta, muestra un instante su rostro y vuelve a ocultarse.
+          </p>
+          <p>
+            Las informaciones, por el contrario, no admiten velos ni metáforas: por esencia son pornográficas y transparentes. Jean Baudrillard advierte que, a medida que avanzamos de la seducción —regida por un <em>pathos</em> de la distancia y el secreto— hacia la confesión y el porno anímico, se extingue todo enigma.
+          </p>
+        </div>
+
+        <!-- Micro-laboratorio interactivo II: El Velo -->
+        <div class="stone-panel">
+          <div class="label kicker">Laboratorio interactivo II · Experimento óptico de Benjamin</div>
+          <h3 style="margin-top: var(--space-xs);">La paradoja del desvelamiento</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.95rem; color: var(--on-surface-variant);">
+            Ajusta la transparencia del velo. Observa qué sucede con el aura estética en los dos extremos frente al punto de semiocultamiento.
+          </p>
+
+          <div class="field-group" style="margin-top: var(--space-md);">
+            <label for="veil-slider" class="label">Grado de desvelamiento (transparencia): <span id="veil-pct">38%</span></label>
+            <input type="range" id="veil-slider" class="atelier-range" min="0" max="100" value="38" oninput="updateVeilLab(this.value)">
+          </div>
+
+          <div class="veil-stage" aria-live="polite">
+            <div class="veil-underlying">
+              <div class="label" style="color: var(--secondary);" id="veil-state-kicker">ZONA DEL SECRETO Y LA RANURA</div>
+              <div style="font-family: var(--font-headline); font-size: var(--subhead-size); margin-top: var(--space-xs);" id="veil-state-title">
+                Aparición-desaparición erótica
+              </div>
+              <p style="margin-top: var(--space-xs); font-size: 0.95rem;" id="veil-state-desc">
+                La alternancia rítmica de encubrimiento y desvelamiento mantiene despierta la mirada y preserva la línea de flotación de lo imaginario.
+              </p>
+            </div>
+            <div class="veil-curtain" id="veil-curtain" style="opacity: 0.62;"></div>
+            <svg class="veil-lines" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="30" x2="400" y2="30" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="0" y1="60" x2="400" y2="60" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="0" y1="90" x2="400" y2="90" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="0" y1="120" x2="400" y2="120" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="0" y1="150" x2="400" y2="150" stroke="var(--outline)" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CAPÍTULO III: ESTÉTICA DE LA VULNERACIÓN -->
+    <section id="vulneracion" class="editorial-split reveal-section">
+      <div class="editorial-rail">
+        <div class="label kicker">Capítulo III</div>
+        <h2>Estética de la <em>vulneración</em></h2>
+        <p style="color: var(--on-surface-variant); font-size: 0.96rem;">
+          La herida como momento de verdad del ver, el <em>punctum</em> silencioso de Barthes y el teatro de Botho Strauß.
+        </p>
+        <blockquote class="epigraph">
+          «Sensibilidad es vulnerabilidad. La herida es el momento de verdad que encierra el ver. Sin herida no hay verdad, es más, ni siquiera verdadera percepción.»
+          <span class="epigraph-source">Byung-Chul Han · Cap. Estética de la vulneración</span>
+        </blockquote>
+        <div class="ruled-top">
+          <div class="label kicker">Aporte teórico de Han</div>
+          <p class="note" style="margin-top: var(--space-xs);">
+            Ampliación del binomio <em>studium / punctum</em> de Barthes mediante el concepto de <strong>affectum</strong> digital.
+          </p>
+        </div>
+      </div>
+
+      <div class="editorial-body">
+        <div>
+          <h3>El Desollado, la flecha silenciosa y el affectum</h3>
+          <p style="margin-top: var(--space-sm);">
+            La sociedad positiva inmuniza al sujeto contra el amor costoso y contra la percepción que hiere. Frente a ella, Roland Barthes concibe al sujeto amoroso como «el Desollado», ofrecido en carne viva a las heridas más ligeras. Rilke describe el aprendizaje del ver como algo que penetra hondamente en una zona desconocida del yo, y Jacques Derrida compara el poema con el erizo que se expone al accidente en la autopista: sin herida no hay poesía ni pensamiento.
+          </p>
+          <p>
+            En <em>La cámara lúcida</em>, Barthes opone el <strong>studium</strong> —campo indolente del «me gusta / no me gusta» culturalmente codificado— al <strong>punctum</strong>: la flecha que sale de la escena y punza al observador, abriendo un campo ciego e innombrable. A diferencia del <em>shock</em> estridente de la foto de reportaje, el <em>punctum</em> ama el silencio y madura en la latencia al cerrar los ojos, como evocaba Kafka. Sin embargo, las imágenes digitales imponen un tercer régimen que Han denomina <strong>affectum</strong>: un contagio inmediato sin distancia estética ni silencio, que grita y excita al instante.
+          </p>
+        </div>
+
+        <!-- Tabla comparativa Atelier: Studium / Punctum / Affectum -->
+        <div class="table-wrap">
+          <table class="atelier-table">
+            <thead>
+              <tr>
+                <th>Régimen visual</th>
+                <th>Modo temporal</th>
+                <th>Relación con la distancia</th>
+                <th>Efecto en el sujeto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Studium</strong> (Barthes)</td>
+                <td class="muted">Examen pausado, código cultural</td>
+                <td class="muted">Distancia soberana pero tibia</td>
+                <td>Interés vago; «me gusta / no me gusta» sin riesgo ni pasión.</td>
+              </tr>
+              <tr>
+                <td><strong>Punctum</strong> (Barthes)</td>
+                <td class="muted">Latencia y demora al cerrar los ojos</td>
+                <td class="muted">Campo ciego e innombrable</td>
+                <td>Herida silenciosa; quiebra la soberanía del ojo y revela lo Real.</td>
+              </tr>
+              <tr>
+                <td><strong>Affectum</strong> (Han)</td>
+                <td class="muted">Presente inmediato y acelerado</td>
+                <td class="muted">Anulación total de la distancia</td>
+                <td>Contagio y excitación muda; imposibilita el recogimiento y el duelo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3>El teatro pornográfico de las afectaciones</h3>
+          <p style="margin-top: var(--space-sm);">
+            Esta misma crisis se manifiesta en la escena contemporánea. El dramaturgo Botho Strauß distingue entre el «erotómano», que ama los rodeos, las alusiones y la «energía de enlace dialógico» con el Otro, y los «pornógrafos» que hoy dominan el teatro exponiendo directamente masas de afectaciones. Mientras los sentimientos poseen duración y narratividad —haciendo posible la empatía—, las emociones y afectaciones son impulsivas, instantáneas y monológicas. Frente al nudismo anímico, Strauß reivindica la autotrascendencia nemológica: la actriz que se vacía hasta ser «nadie» (<em>nemo</em>) para abrir espacio al Otro.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CAPÍTULO IV: ESTÉTICA DEL DESASTRE -->
+    <section id="desastre" class="editorial-split reveal-section">
+      <div class="editorial-rail">
+        <div class="label kicker">Capítulo IV</div>
+        <h2>Estética del <em>desastre</em></h2>
+        <p style="color: var(--on-surface-variant); font-size: 0.96rem;">
+          De lo sublime domesticado en Kant al cielo vacío de Blanchot, lo bello natural de Adorno y la calocracia.
+        </p>
+        <blockquote class="epigraph">
+          «Hoy la calocracia, o imperio de la belleza, que absolutiza lo sano y lo pulido, justamente elimina lo bello. Hoy estamos demasiado muertos para vivir y demasiado vivos para morir.»
+          <span class="epigraph-source">Byung-Chul Han · Cap. Estética del desastre</span>
+        </blockquote>
+        <div class="ruled-top">
+          <div class="label kicker">Etimología clave</div>
+          <p class="note" style="margin-top: var(--space-xs);">
+            <strong>Des-astrum</strong>: estar separado de las estrellas; irrupción de un afuera que quebranta la interioridad autoerótica.
+          </p>
+        </div>
+      </div>
+
+      <div class="editorial-body">
+        <div>
+          <h3>Lo sublime, el cielo sin estrellas y el afuera</h3>
+          <p style="margin-top: var(--space-sm);">
+            En Pseudo-Longinos y en Platón, lo bello no se separa de lo sublime: conlleva asombro, horror (<em>ekplettontai</em>) y «dolores oculares». Fue la estética moderna —primero con Edmund Burke, al definir lo bello por la tersura y lo dulce sin resistencia, y luego con Immanuel Kant— la que escindió ambos ámbitos. Aunque Kant atribuye negatividad a lo sublime, el sujeto termina absorbiendo esa conmoción en la superioridad de la razón: su famoso «cielo estrellado» carece de verdadero afuera, de catástrofe. Del mismo modo, el «Argos de mil ojos» de Hegel lo ilumina todo desde la interioridad del espíritu.
+          </p>
+          <p>
+            Frente a esa inmunización, Maurice Blanchot invoca el <strong>desastre</strong> (<em>des-astrum</em>, «sin estrellas»): la escena primordial de un cielo absolutamente vacío que arrebata al niño con una «alegría devastadora» y lo desinterioriza. El desastre puede ser incluso un acontecimiento inaparente —polvo blanco levantado por una gota de lluvia— que expropia al yo autoerótico.
+          </p>
+        </div>
+
+        <div>
+          <h3>Adorno, lo bello natural y la enfermedad curativa</h3>
+          <p style="margin-top: var(--space-sm);">
+            También Theodor W. Adorno rompe el hechizo kantiano: ante la naturaleza, el sujeto no percibe su superioridad sino su finitud, y las lágrimas brotan («¡La lágrima brota, la tierra vuelve a tenerme!»). Para Adorno, <strong>lo bello natural</strong> es la «huella de lo no-idéntico» que se sustrae a toda mercancía y uso. Su coherencia es «antagónica y quebrada», herida por lo terrible, tal como en el «Himno a la belleza» de Baudelaire (donde <em>astres</em> rima con <em>désastres</em> y <em>flambeau</em> con <em>tombeau</em>) o en la primera <em>Elegía de Duino</em> de Rilke: lo bello como ese comienzo de lo terrible que todavía logramos soportar.
+          </p>
+          <p>
+            Han contrapone este <strong>bello natural</strong> —cuya temporalidad es el horizonte utópico del «todavía no»— a <strong>lo bello digital</strong>, que convierte incluso el paisaje en una ventana autorreferencial y en una retina interconectada sin exterioridad. Siguiendo <em>Minima Moralia</em> de Adorno, la belleza actúa como una «enfermedad curativa» que frena la proliferación inerte de lo sano, desarmando la actual <em>calocracia</em> higiénica.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CAPÍTULO V: ENGENDRAR EN LO BELLO -->
+    <section id="engendrar" class="editorial-split reveal-section">
+      <div class="editorial-rail">
+        <div class="label kicker">Capítulo V · Síntesis y salida</div>
+        <h2><em>Engendrar</em> en lo bello</h2>
+        <p style="color: var(--on-surface-variant); font-size: 0.96rem;">
+          Ideal moral, verdad hegeliana, demora festiva, reminiscencia proustiana, justicia lateral y fidelidad amorosa.
+        </p>
+        <blockquote class="epigraph">
+          «La salvación de lo bello es la salvación de lo vinculante.»
+          <span class="epigraph-source">Byung-Chul Han · Cap. Engendrar en lo bello</span>
+        </blockquote>
+        <div class="ruled-top">
+          <div class="label kicker">Núcleo ontológico</div>
+          <p class="note" style="margin-top: var(--space-xs);">
+            <strong>Tokos en kalo</strong> (Platón): ante lo bello, el alma no consume pasivamente, sino que engendra obras, leyes bellas y pensamiento guiado por el Eros.
+          </p>
+        </div>
+      </div>
+
+      <div class="editorial-body">
+        <div>
+          <h3>Carácter, política justa y lateralidad</h3>
+          <p style="margin-top: var(--space-sm);">
+            Kant distingue la «idea normal» de lo bello (un rostro promedio y liso sin rasgo característico) del «ideal de lo bello» como expresión visible de ideas morales. Hoy, como documenta Eva Illouz, esa belleza de carácter cede ante el <em>sexyness</em> comercializado, que disuelve la firmeza y la duración. Carl Schmitt comparaba la tierra firme —donde se graban límites, vecindad y orden— con el mar sin carácter: el orden digital, con redes como Facebook y la economía del <em>sharing</em>, celebra precisamente la lisura sin carácter que facilita la conexión incesante.
+          </p>
+          <p>
+            Frente a la centralidad narcisista del consumidor, Aristóteles vincula la ética feliz con lo bellamente bueno (<em>kalokagathia</em>) y reserva la acción política libre más allá de la mera utilidad. En sintonía, Elaine Scarry y Simone Weil subrayan la raíz común entre belleza y justicia (<em>fairness</em>): ante lo bello, el sujeto renuncia a su posición central y adopta una postura lateral (<em>lateralness</em>), cediendo espacio al Otro.
+          </p>
+        </div>
+
+        <div>
+          <h3>Verdad congregante, fiesta y reminiscencia</h3>
+          <p style="margin-top: var(--space-sm);">
+            En Hegel, la belleza es la manifestación sensible del «concepto», que congrega la dispersión en una unidad libre sin instrumentalizar al objeto. Por ello, ni la belleza ni la verdad pueden reducirse al «amontonamiento» aditivo de datos: el «final de la teoría» proclamado por Chris Anderson en la era del <em>Big Data</em> supone la extinción de la narración.
+          </p>
+          <p>
+            A su vez, Schopenhauer, Nietzsche y Gadamer vinculan lo bello con la suspensión del querer y el tiempo elevado de la fiesta: un demorarse en la presencia de lo Otro que hoy se degrada bajo el imperio del valor especulativo y bursátil. Marcel Proust encarna esta resistencia temporal en la magdalena mojada en tila: la belleza es una «tardana», una «rezagada» (Nietzsche) que no brilla en el instante de consumo, sino como reminiscencia, correspondencia metafórica y reencuentro.
+          </p>
+          <p>
+            Finalmente, Platón en <em>El banquete</em>, Heidegger (el Eros que da alas al pensar y el arte como acontecimiento de la verdad del ser) y Alain Badiou (la «fidelidad» que transforma un encuentro azaroso en duración) convergen en la tesis final de Han: rescatar la belleza frente al régimen del «me gusta» equivale a restaurar lo vinculante.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COMPARADOR INTERACTIVO -->
+    <section id="comparador" class="reveal-section" style="padding-top: var(--space-xl); border-top: var(--rule-ink);">
+      <div class="label kicker">Herramienta interactiva I · Matriz dialéctica</div>
+      <h2 style="margin-top: var(--space-xs);">Lo Pulido frente a Lo <em>Bello</em></h2>
+      <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+        Explora las ocho polaridades estructurales que articulan el ensayo. También puedes activar el modo de predicción para poner a prueba tu criterio filosófico antes de revelar la respuesta de Han.
+      </p>
+
+      <div class="axis-tabs" role="tablist" aria-label="Ejes de comparación" id="comparator-tabs" style="margin-top: var(--space-lg);"></div>
+
+      <div class="card-wrapper">
+        <div class="stone-panel" id="comparator-stage">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <div class="label" style="color: var(--secondary);" id="comp-axis-num">EJE 01 DE 08</div>
+              <h3 id="comp-axis-title" style="margin-top: var(--space-xs);">Temporalidad y ritmo</h3>
+            </div>
+            <button type="button" class="btn btn-outline" id="comp-challenge-btn" onclick="toggleComparatorChallenge()">Modo desafío: ocultar diagnóstico</button>
+          </div>
+
+          <div class="compare-columns" id="comp-columns">
+            <div class="compare-col">
+              <div class="label" style="color: var(--secondary);">Régimen de lo Pulido</div>
+              <h4 style="font-size: var(--subhead-size); margin-top: var(--space-xs);" id="comp-pulido-title">Presente inmediato y acelerado</h4>
+              <p style="margin-top: var(--space-sm);" id="comp-pulido-desc"></p>
+              <div class="label" style="margin-top: var(--space-md); color: var(--on-surface-variant);" id="comp-pulido-ref"></div>
+            </div>
+            <div class="compare-col">
+              <div class="label">Salvación de lo Bello</div>
+              <h4 style="font-size: var(--subhead-size); margin-top: var(--space-xs);" id="comp-bello-title">Demora, latencia y reminiscencia</h4>
+              <p style="margin-top: var(--space-sm);" id="comp-bello-desc"></p>
+              <div class="label" style="margin-top: var(--space-md); color: var(--on-surface-variant);" id="comp-bello-ref"></div>
+            </div>
+          </div>
+
+          <div id="comp-challenge-box" hidden style="margin-top: var(--space-md); border-top: var(--rule-stone); padding-top: var(--space-md);">
+            <div class="label">Pregunta de síntesis sobre este eje</div>
+            <p id="comp-challenge-q" style="margin-top: var(--space-xs);"></p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-outline" onclick="answerComparatorChallenge('pulido')">Corresponde a Lo Pulido</button>
+              <button type="button" class="btn btn-outline" onclick="answerComparatorChallenge('bello')">Corresponde a Lo Bello</button>
+            </div>
+            <p id="comp-challenge-feedback" style="margin-top: var(--space-sm); font-size: 0.95rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. GLOSARIO DINÁMICO -->
+    <section id="glosario" class="reveal-section" style="padding-top: var(--space-xl); border-top: var(--rule-ink);">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md);">
+        <div>
+          <div class="label kicker">Herramienta interactiva II · Léxico filosófico</div>
+          <h2 style="margin-top: var(--space-xs);">Glosario <em>dinámico</em> de conceptos</h2>
+        </div>
+        <div class="label" style="color: var(--secondary);" id="glossary-saved-count">0 TÉRMINOS GUARDADOS PARA REPASO</div>
+      </div>
+
+      <div class="filter-bar" style="margin-top: var(--space-lg); justify-content: space-between;">
+        <div class="field-group" style="flex: 1 1 280px; max-width: 420px;">
+          <label for="glossary-search" class="label">Buscar término, pensador o idea</label>
+          <input type="search" id="glossary-search" class="input-line" oninput="filterGlossary()" autocomplete="off">
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar glosario por tema" id="glossary-cat-buttons">
+          <button type="button" class="btn btn-outline" aria-pressed="true" onclick="setGlossaryCat('todos')">Todos</button>
+          <button type="button" class="btn btn-outline" aria-pressed="false" onclick="setGlossaryCat('digital')">Estética Digital</button>
+          <button type="button" class="btn btn-outline" aria-pressed="false" onclick="setGlossaryCat('velo')">Velo y Herida</button>
+          <button type="button" class="btn btn-outline" aria-pressed="false" onclick="setGlossaryCat('ontologia')">Desastre y Eros</button>
+        </div>
+      </div>
+
+      <div class="glossary-grid" id="glossary-grid"></div>
+      <div id="glossary-empty" class="stone-panel" hidden style="margin-top: var(--space-lg);">
+        <div class="label">Sin coincidencias en el léxico</div>
+        <p style="margin-top: var(--space-xs);">Ningún concepto coincide con el filtro actual. Restablece la búsqueda para explorar los 14 términos del ensayo.</p>
+        <button type="button" class="btn btn-outline" style="margin-top: var(--space-sm);" onclick="resetGlossaryFilters()">Mostrar todos los términos</button>
+      </div>
+    </section>
+
+    <!-- 9. EXPLORADOR DE CASOS Y CITAS -->
+    <section id="casos" class="reveal-section" style="padding-top: var(--space-xl); border-top: var(--rule-ink);">
+      <div class="label kicker">Herramienta interactiva III · Archivo cultural</div>
+      <h2 style="margin-top: var(--space-xs);">Explorador de <em>casos</em> de arte y cultura</h2>
+      <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+        Byung-Chul Han articula su argumento contrastando obras artísticas, objetos industriales y prácticas digitales concretas. Selecciona un caso para analizar su diagnóstico filosófico.
+      </p>
+
+      <div class="filter-bar" style="margin-top: var(--space-lg);" role="group" aria-label="Filtrar casos por ámbito" id="cases-cat-buttons">
+        <button type="button" class="btn btn-outline" aria-pressed="true" onclick="setCasesCategory('todos')">Todos (12)</button>
+        <button type="button" class="btn btn-outline" aria-pressed="false" onclick="setCasesCategory('arte')">Arte y Fotografía</button>
+        <button type="button" class="btn btn-outline" aria-pressed="false" onclick="setCasesCategory('tecnologia')">Tecnología y Datos</button>
+        <button type="button" class="btn btn-outline" aria-pressed="false" onclick="setCasesCategory('cuerpo')">Cuerpo y Sociedad</button>
+        <button type="button" class="btn btn-outline" aria-pressed="false" onclick="setCasesCategory('literatura')">Literatura y Teatro</button>
+      </div>
+
+      <div class="cases-layout">
+        <div class="cases-list" id="cases-list"></div>
+
+        <aside class="stone-plate" id="case-detail-panel" aria-live="polite">
+          <div class="tag-taupe" id="case-detail-cat">ARTE Y FOTOGRAFÍA</div>
+          <h3 id="case-detail-title" style="margin-top: var(--space-xs);">Jeff Koons · Balloon Dog y Balloon Venus</h3>
+          <div class="label" style="margin-top: var(--space-xs); color: var(--on-surface-variant);" id="case-detail-polarity">POLARIDAD: LO PULIDO</div>
+          <p id="case-detail-analysis" style="margin-top: var(--space-md);"></p>
+          <blockquote class="epigraph" id="case-detail-quote" style="margin-top: var(--space-md);"></blockquote>
+          <div class="divider" style="margin: var(--space-md) 0;"></div>
+          <div class="label">Clave filosófica</div>
+          <p id="case-detail-takeaway" style="margin-top: var(--space-xs); font-size: 0.95rem;"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 10. CUESTIONARIO DE AUTOEVALUACIÓN -->
+    <section id="cuestionario" class="reveal-section">
+      <div class="quiz-shell">
+        <div class="editorial-rail">
+          <div class="label kicker">Herramienta interactiva IV · Evaluación</div>
+          <h2>Cuestionario de <em>autoevaluación</em></h2>
+          <p style="color: var(--on-surface-variant); font-size: 0.96rem;">
+            Ocho preguntas de comprensión filosófica basadas exclusivamente en el texto de Byung-Chul Han. Tu progreso se guarda automáticamente.
+          </p>
+
+          <div class="ruled-top" style="margin-top: var(--space-md);">
+            <div class="label">Puntuación actual</div>
+            <div class="tabular-num" id="quiz-score-display">0 / 8</div>
+            <p class="note" id="quiz-progress-text" style="margin-top: var(--space-xs);">0 preguntas respondidas</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-outline" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+            <button type="button" class="btn btn-primary" onclick="exportStudyNotes()">Exportar notas de estudio (.txt)</button>
+          </div>
+          <p id="export-status" class="label" style="color: var(--secondary); min-height: 1.4em;" aria-live="polite"></p>
+        </div>
+
+        <div class="editorial-body">
+          <div class="stone-panel" id="quiz-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md);">
+              <span class="label" style="color: var(--secondary);" id="quiz-q-counter">PREGUNTA 01 DE 08</span>
+              <span class="label" id="quiz-q-topic">LO PULIDO</span>
+            </div>
+            <h3 id="quiz-q-text" style="margin-top: var(--space-sm);"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback" hidden aria-live="polite">
+              <div class="status-line" id="quiz-feedback-status"></div>
+              <p id="quiz-feedback-text" style="font-size: 0.96rem;"></p>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); margin-top: var(--space-lg);">
+              <button type="button" class="btn btn-outline" id="quiz-prev-btn" onclick="stepQuiz(-1)">Anterior</button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Siguiente pregunta</button>
+            </div>
+          </div>
+
+          <div class="stone-plate" id="quiz-summary-panel" hidden>
+            <div class="label kicker">Diagnóstico final</div>
+            <h3 id="quiz-summary-title" style="margin-top: var(--space-xs);">Recorrido completado</h3>
+            <p id="quiz-summary-desc" style="margin-top: var(--space-sm);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="reveal-section" style="padding-top: var(--space-xl); border-top: var(--rule-ink);">
+      <div class="editorial-split" style="border-top: none; padding-top: 0;">
+        <div class="editorial-rail">
+          <div class="label kicker">Síntesis aclaratoria</div>
+          <h2>Preguntas <em>frecuentes</em></h2>
+          <p style="color: var(--on-surface-variant); font-size: 0.96rem;">
+            Dudas fundamentales sobre los argumentos, los autores citados y el contexto biográfico de Byung-Chul Han recogidos en la obra.
+          </p>
+        </div>
+
+        <div class="editorial-body">
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOFÓN -->
+    <footer style="border-top: var(--rule-ink); padding-top: var(--space-lg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-lg); color: var(--on-surface-variant); font-size: 0.92rem;">
+      <div>
+        <div class="label" style="color: var(--on-surface);">Fuente primaria</div>
+        <p style="margin-top: var(--space-xs);">
+          Byung-Chul Han, <em>La salvación de lo bello</em> (<em>Die Errettung des Schönen</em>, 2015), traducción de Alberto Ciria. Interlocutores citados en el texto: T. W. Adorno, H. Arendt, San Agustín, A. Badiou, R. Barthes, G. Bataille, Ch. Baudelaire, J. Baudrillard, W. Benjamin, M. Blanchot, E. Burke, P. Celan, J. Derrida, H.-G. Gadamer, J. W. Goethe, G. W. F. Hegel, M. Heidegger, F. Hölderlin, E. Illouz, F. Kafka, I. Kant, W. Menninghaus, F. Nietzsche, R. Pfaller, Platón, M. Proust, R. M. Rilke, K. Rosenkranz, E. Scarry, C. Schmitt, G. Scholem, A. Schopenhauer, B. Strauß, S. Weil y W. Welsch.
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       DATOS DE LA BASE DE CONOCIMIENTO (ESTRICTO RESPETO AL TEXTO FUENTE)
+       ================================================================ */
+
+    const CONCEPT_NODES = {
+      pulido: {
+        kicker: `I · ESTÉTICA DE LA POSITIVIDAD`,
+        title: `Lo Pulido y el «Me gusta»`,
+        desc: `Las esculturas bruñidas de Jeff Koons, el smartphone autorrestituible LG G Flex y la depilación integral encarnan una superficie sin grietas ni resistencia. Eliminan la negatividad de lo opuesto y reducen la experiencia estética al mero «Wow!» o «me gusta».`,
+        thinkers: `Jeff Koons · LG G Flex · Roland Barthes (Citroën DS 19) · Hegel`,
+        href: `#pulido`
+      },
+      transparencia: {
+        kicker: `I Y II · PORNO Y DATOS`,
+        title: `Transparencia e Información`,
+        desc: `A la luz de la razón higiénica, todo secreto y ambivalencia se perciben como sucios. Los datos y las informaciones carecen de intimidad, doble fondo o metáfora: están entregados a una visibilidad total que destruye la mirada y reduce la acción a transacción.`,
+        thinkers: `Robert Pfaller · Georges Bataille · Jean Baudrillard · Dataísmo`,
+        href: `#encubrimiento`
+      },
+      affectum: {
+        kicker: `III · PERCEPCIÓN DIGITAL`,
+        title: `Affectum e Imperativo Táctil`,
+        desc: `El tacto es el sentido más desmitificador porque suprime la distancia. En la pantalla táctil, la percepción se vuelve contagio inmediato o affectum: excita al instante pero carece de la paciencia del studium y del silencio hiriente del punctum.`,
+        thinkers: `Roland Barthes · Botho Strauß · Hegel · Franz Kafka`,
+        href: `#vulneracion`
+      },
+      calocracia: {
+        kicker: `IV Y V · IMPERIO DE LO SANO`,
+        title: `Calocracia y Narcisismo Negativo`,
+        desc: `La dictadura de lo sano y lo sexy convierte el cuerpo en mercancía de consumo y el rostro en una fachada vacía (selfie) fruto de un vacío interior. Al suprimir la negatividad de la muerte, la vida se anquilosa en supervivencia histérica.`,
+        thinkers: `Theodor W. Adorno · Eva Illouz · Quantified Self · Carl Schmitt`,
+        href: `#desastre`
+      },
+      velo: {
+        kicker: `II · HERMENÉUTICA DEL SECRETO`,
+        title: `Estética del Encubrimiento`,
+        desc: `Lo bello es indesvelable y sombreado. Para Benjamin, la crítica de arte no debe levantar el velo sino conocer lo bello como velo. Como la Torá que abre apenas una ranura y vuelve a ocultarse, la belleza seduce por el rodeo y la distracción.`,
+        thinkers: `Walter Benjamin · J. W. Goethe · Gershom Scholem · San Agustín`,
+        href: `#encubrimiento`
+      },
+      punctum: {
+        kicker: `III · LA HERIDA DEL VER`,
+        title: `Punctum y Vulneración`,
+        desc: `Sin vulnerabilidad no hay verdad ni percepción distinta de lo igual. El punctum es la flecha silenciosa que perfora la foto y desarma la soberanía del ojo; madura en la latencia cuando cerramos los ojos y se opone al ruido afectivo.`,
+        thinkers: `Roland Barthes · Rainer Maria Rilke · Jacques Derrida · Martin Heidegger`,
+        href: `#vulneracion`
+      },
+      desastre: {
+        kicker: `IV · LO SUBLIME Y LO NO-IDÉNTICO`,
+        title: `Estética del Desastre`,
+        desc: `Des-astrum significa estar separado de las estrellas: la irrupción del afuera frente al sujeto autoerótico de Kant. Blanchot recuerda el cielo vacío que vacía al yo; Adorno ve en lo bello natural la huella de lo no-idéntico quebrada por lo terrible.`,
+        thinkers: `Maurice Blanchot · Theodor W. Adorno · Immanuel Kant · Charles Baudelaire`,
+        href: `#desastre`
+      },
+      eros: {
+        kicker: `V · LO VINCULANTE`,
+        title: `Engendrar en lo Bello y Fidelidad`,
+        desc: `Ante lo bello el alma no consume, sino que engendra obras, justicia y pensamiento (tokos en kalo). Demorarse como en la fiesta (Gadamer), recordar como Proust y ceder el centro ante el Otro (Scarry) culminan en la fidelidad vinculante del Eros.`,
+        thinkers: `Platón · Hegel · Marcel Proust · Elaine Scarry · Alain Badiou`,
+        href: `#engendrar`
+      }
+    };
+
+    const COMPARATOR_AXES = [
+      {
+        id: `temporalidad`,
+        label: `Temporalidad`,
+        title: `Temporalidad y ritmo de la experiencia`,
+        pulidoTitle: `Presente inmediato sin historia`,
+        pulidoDesc: `Habita puntos de presente indiferenciados y acelerados. Exige efecto instantáneo («Wow!») y se consume rápido, incompatible con la duración y la latencia.`,
+        pulidoRef: `Informaciones · Cine de cortes rápidos · Moda`,
+        belloTitle: `Demora, fiesta y reminiscencia`,
+        belloDesc: `La belleza es una «rezagada» y «lenta flecha» (Nietzsche). Detiene el transcurso del tiempo en la contemplación (Schopenhauer), la fiesta (Gadamer) y el recuerdo (Proust).`,
+        belloRef: `Proust (magdalena) · Nietzsche · Gadamer · Platón`,
+        challengeQ: `¿Qué régimen se manifiesta siempre posteriormente, a la luz de otra cosa, como reencuentro y reconocimiento tras cerrar los ojos?`,
+        correctPole: `bello`,
+        feedbackOk: `Exacto: para Han, Benjamin y Proust, la belleza es tardana y se sustrae al contacto inmediato; acontece como reminiscencia.`,
+        feedbackErr: `Revisa el eje: el contacto inmediato y la presencia instantánea pertenecen a lo pulido; la reminiscencia y la latencia son propias de lo bello.`
+      },
+      {
+        id: `sentidos`,
+        label: `Sentidos`,
+        title: `Jerarquía sensorial y distancia`,
+        pulidoTitle: `Imperativo táctil y consumo`,
+        pulidoDesc: `Activa el impulso de palpar o lamer (Koons, touchscreen). Para Barthes, el tacto es el sentido más desmitificador porque anula la distancia y vuelve todo consumible.`,
+        pulidoRef: `Tacto y gusto · Pantalla táctil · Citroën DS 19`,
+        belloTitle: `Vista teórica y oído contemplativo`,
+        belloDesc: `Hegel restringe el arte a la vista y el oído porque guardan distancia y abren paso al sentido. La mirada solo permanece despierta en el ritmo de presencia y ausencia.`,
+        belloRef: `Hegel (sentidos teóricos) · Barthes (vista mágica)`,
+        challengeQ: `¿A qué régimen corresponde el acto de pasar la mano por las juntas sin costura y el imperativo táctil que seculariza el objeto?`,
+        correctPole: `pulido`,
+        feedbackOk: `Correcto: Barthes señala que el tacto elimina la distancia mística y desmitifica el objeto haciéndolo consumible.`,
+        feedbackErr: `No es lo bello: la belleza requiere distancia contemplativa; el tacto que anula la distancia caracteriza a lo pulido.`
+      },
+      {
+        id: `alteridad`,
+        label: `Relación con el Otro`,
+        title: `Alteridad frente a mismidad`,
+        pulidoTitle: `Eco narcisista de lo igual`,
+        pulidoDesc: `Al eliminarse la negatividad de lo extraño, el sujeto solo se refleja en superficies espejo (Balloon Dog, smartphone). Solo se toleran diferencias consumibles («diversidad»).`,
+        pulidoRef: `Jeff Koons · Narcisismo negativo · Selfie`,
+        belloTitle: `Irrupción de lo completamente distinto`,
+        belloDesc: `La experiencia estética exige vulnerabilidad ante lo otro que nos sacude («tienes que cambiar tu vida»). Abre el «campo ciego» y la huella de lo no-idéntico.`,
+        belloRef: `Gadamer · Adorno (lo no-idéntico) · Blanchot`,
+        challengeQ: `¿Qué régimen abre un campo de eco donde el observador busca asegurarse de sí mismo sin tropezar con ninguna extrañeza?`,
+        correctPole: `pulido`,
+        feedbackOk: `Correcto: tanto en las esculturas espejo de Koons como en el mundo digital interconectado, el sujeto ya solo se topa consigo mismo.`,
+        feedbackErr: `Fíjate en la cita de Koons: reflejarse para confirmarse a sí mismo define la positividad de lo pulido, no el quiebre de lo bello.`
+      },
+      {
+        id: `velo`,
+        label: `Velo y transparencia`,
+        title: `Ocultamiento frente a hipervisibilidad`,
+        pulidoTitle: `Transparencia pornográfica`,
+        pulidoDesc: `Todo se expone como escaparate sin sombras ni doble fondo. Los datos y la pornografía anímica eliminan la metáfora, la vergüenza y el secreto.`,
+        pulidoRef: `Dataísmo · Pornografía · Escaparate`,
+        belloTitle: `Opacidad y hermenéutica del velo`,
+        belloDesc: `La belleza es sombreada e indesvelable. Como el vestido en Fausto o la Torá que abre apenas una ranura, la distracción y el encubrimiento sostienen el deseo.`,
+        belloRef: `Benjamin · Goethe · La Torá · San Agustín`,
+        challengeQ: `¿Qué régimen sostiene que cuando un objeto bello se desvela por completo se vuelve «infinitamente inaparente»?`,
+        correctPole: `bello`,
+        feedbackOk: `Exacto: Walter Benjamin afirma que la crítica debe conocer lo bello como velo y secreto, pues el desvelamiento total lo destruye.`,
+        feedbackErr: `Incorrecto: la exigencia de desvelamiento total pertenece a la transparencia pornográfica; el velo esencial define a lo bello.`
+      },
+      {
+        id: `herida`,
+        label: `Herida y afectación`,
+        title: `Negatividad frente a anestesia`,
+        pulidoTitle: `Anestesia y affectum`,
+        pulidoDesc: `Seda la percepción eliminando dolor y culpa. El medio digital funciona por afectaciones súbitas e impulsivas que gritan y excitan sin narrar.`,
+        pulidoRef: `Affectum · Teatro pornográfico · Reality shows`,
+        belloTitle: `Punctum y desollamiento`,
+        belloDesc: `La herida es el momento de verdad del ver (Rilke, Derrida). El punctum perfora silenciosamente al observador; lo terrible subyace como matriz de lo bello.`,
+        belloRef: `Barthes (Desollado / Punctum) · Rilke · Derrida`,
+        challengeQ: `¿Cuál de los dos regímenes produce excitaciones mudas e instantáneas que impiden cerrar los ojos ante la pantalla?`,
+        correctPole: `pulido`,
+        feedbackOk: `Correcto: el affectum del medio digital es contagio inmediato que impide el silencio elocuente del punctum.`,
+        feedbackErr: `En realidad corresponde al régimen de lo pulido y digital: el punctum es quien permite cerrar los ojos y madura en silencio.`
+      },
+      {
+        id: `subjetividad`,
+        label: `Subjetividad`,
+        title: `Posición del yo frente al mundo`,
+        pulidoTitle: `Centralidad consumista o autoerótica`,
+        pulidoDesc: `Bien sea el sujeto kantiano refugiado en su razón frente a lo sublime, o el consumidor actual en el centro narcisista, el yo nunca se expone ni se pierde.`,
+        pulidoRef: `Kant (interioridad) · Consumidor · Selfie`,
+        belloTitle: `Desinteriorización y lateralidad`,
+        belloDesc: `Ante el cielo vacío (Blanchot) o la naturaleza (Adorno), el yo sale de sí mismo entre lágrimas. Éticamente, adopta una postura lateral cediendo el centro al Otro.`,
+        belloRef: `Blanchot · Adorno · Simone Weil · Elaine Scarry`,
+        challengeQ: `¿Qué régimen describe Simone Weil cuando afirma que la belleza exige «renunciar a nuestra figurada posición como centro»?`,
+        correctPole: `bello`,
+        feedbackOk: `Exacto: la lateralidad (lateralness) des-narcisifica al sujeto y enlaza la experiencia estética con la justicia ética.`,
+        feedbackErr: `Esa retirada voluntaria del yo en beneficio del Otro es propia de la salvación de lo bello, opuesta a la centralidad consumista.`
+      },
+      {
+        id: `saber`,
+        label: `Verdad y datos`,
+        title: `Concepto narrativo frente a amontonamiento`,
+        pulidoTitle: `Big Data e Internet de las cosas`,
+        pulidoDesc: `Adición horizontal y ruidosa de informaciones sin dramaturgia ni teoría. Se limita a contar y calcular transacciones, sin generar sentido.`,
+        pulidoRef: `Chris Anderson · Big Data · Segunda ilustración`,
+        belloTitle: `Concepto congregante y metáfora`,
+        belloDesc: `Para Hegel, la verdad y la belleza reducen la entropía congregando la dispersión en una unidad libre. Para Proust, la verdad nace al enlazar objetos mediante metáfora.`,
+        belloRef: `Hegel (concepto) · Proust (metáfora) · Heidegger`,
+        challengeQ: `¿Dónde sitúa Han la afirmación de que «los datos son meramente aditivos» y que «la adición se opone a la narración»?`,
+        correctPole: `pulido`,
+        feedbackOk: `Correcto: el reemplazo de la teoría y la narración por acumulación de datos caracteriza al orden digital liso y sin verdad.`,
+        feedbackErr: `Los datos aditivos sin narración ni verticalidad pertenecen al polo digital/pulido, frente al concepto y la metáfora de lo bello.`
+      },
+      {
+        id: `politica`,
+        label: `Ética y política`,
+        title: `Carácter, justicia y vínculo`,
+        pulidoTitle: `Mar sin carácter y valor bursátil`,
+        pulidoDesc: `La política se reduce a trabajo servil bajo imperativos del sistema; Facebook premia la lisura sin carácter; el arte se somete a especulación financiera.`,
+        pulidoRef: `Facebook · Calocracia neoliberal · Bolsa`,
+        belloTitle: `Kalokagathia, juego limpio y fidelidad`,
+        belloDesc: `Lo bello es un lujo libre de coerción (Kant, Aristóteles), hermano de la justicia (fairness) y sostenido por la fidelidad del Eros que transforma el azar en duración vinculante.`,
+        belloRef: `Aristóteles · Kant · Carl Schmitt · Alain Badiou`,
+        challengeQ: `¿Qué régimen define el ideal de Alain Badiou de pasar de un encuentro azaroso a una construcción sólida y duradera?`,
+        correctPole: `bello`,
+        feedbackOk: `Exacto: la «fidelidad» en Badiou expresa lo vinculante del Eros y la duración, antídoto contra la volatilidad del consumo.`,
+        feedbackErr: `La fidelidad y lo vinculante pertenecen al rescate de lo bello; la volatilidad y el agrado pasajero pertenecen a lo pulido.`
+      }
+    ];
+
+    const GLOSSARY_TERMS = [
+      {
+        term: `Lo pulido (das Glatte)`,
+        cat: `digital`,
+        thinker: `Byung-Chul Han`,
+        def: `Cualidad estética y social definitoria del presente (smartphones, Koons, depilación). No daña, no ofrece resistencia y elimina toda negatividad para acelerar el consumo, la comunicación y el capital.`
+      },
+      {
+        term: `Calocracia`,
+        cat: `digital`,
+        thinker: `Byung-Chul Han / Adorno`,
+        def: `Imperio contemporáneo de la belleza higiénica y saludable (bótox, cirugías, culto a lo sano) que, al negar la enfermedad, la fragilidad y la muerte, paradójicamente elimina lo bello y vuelve inerte la vida.`
+      },
+      {
+        term: `Narcisismo negativo`,
+        cat: `digital`,
+        thinker: `Byung-Chul Han`,
+        def: `Motor real de la adicción al selfie. No nace de un yo estable enamorado de sí mismo, sino de un vacío interior y de una profunda inseguridad que intenta producirse en vano mediante fachadas vacías.`
+      },
+      {
+        term: `Dataísmo`,
+        cat: `digital`,
+        thinker: `Byung-Chul Han`,
+        def: `Segunda ilustración que disuelve la acción libre y el cuerpo humano (Quantified Self) en flujos transparentes, calculables y transaccionales de datos, sustituyendo la narración y la teoría por la mera adición.`
+      },
+      {
+        term: `Imperativo táctil`,
+        cat: `digital`,
+        thinker: `Han / Roland Barthes`,
+        def: `Impulso que despiertan las superficies lisas y sin junturas (Balloon Dog, DS 19, pantallas táctiles) de tocarlas o lamerlas, anulando la distancia contemplativa y desmitificando el objeto.`
+      },
+      {
+        term: `Affectum`,
+        cat: `velo`,
+        thinker: `Byung-Chul Han`,
+        def: `Concepto con el que Han amplía el par studium/punctum de Barthes para describir la imagen digital: un contagio o afectación inmediata entre ojo e imagen sin distancia estética, silencio ni latencia.`
+      },
+      {
+        term: `Studium y Punctum`,
+        cat: `velo`,
+        thinker: `Roland Barthes`,
+        def: `En fotografía, el studium es el interés vago y codificado del «me gusta / no me gusta». El punctum es la flecha silenciosa e innombrable que hiere al observador, abre un campo ciego y madura al cerrar los ojos.`
+      },
+      {
+        term: `Belleza como velo`,
+        cat: `velo`,
+        thinker: `Walter Benjamin / Goethe`,
+        def: `Tesis según la cual la ocultación y la opacidad («sombreado») son esenciales a lo bello. Al desvelarse del todo, el objeto se vuelve «infinitamente inaparente»; la crítica debe conocer lo bello como secreto.`
+      },
+      {
+        term: `Erotómano vs. Pornógrafo`,
+        cat: `velo`,
+        thinker: `Botho Strauß`,
+        def: `El erotómano ama el rodeo, la alusión y la energía de enlace dialógico con el Otro; el pornógrafo expone directamente el asunto y carga el escenario de afectaciones impulsivas sin narración.`
+      },
+      {
+        term: `Des-astrum (Desastre)`,
+        cat: `ontologia`,
+        thinker: `Maurice Blanchot`,
+        def: `Etimológicamente «sin estrellas». Designa la irrupción de un afuera atópico que quebranta la interioridad autoerótica del sujeto (frente al cielo ordenado de Kant), produciendo una enajenación dichosa.`
+      },
+      {
+        term: `Lo bello natural`,
+        cat: `ontologia`,
+        thinker: `Theodor W. Adorno`,
+        def: `No es un paisaje bonito para fotografiar, sino la «huella de lo no-idéntico» y clave de lo que aún no existe. Rechaza el uso y el consumo y solo se abre al dolor y a una percepción silenciosa.`
+      },
+      {
+        term: `Kalokagathia y Lateralness`,
+        cat: `ontologia`,
+        thinker: `Aristóteles / Elaine Scarry / S. Weil`,
+        def: `Vínculo originario entre belleza y bondad/justicia (fairness). Ante lo bello, el sujeto abandona su centralidad narcisista y adopta una posición lateral (lateralness), cediendo espacio al Otro.`
+      },
+      {
+        term: `Tokos en kalo (Engendrar en lo bello)`,
+        cat: `ontologia`,
+        thinker: `Platón / Martin Heidegger`,
+        def: `En El banquete, actitud activa y generadora frente a lo bello: el Eros despierta en el alma la fuerza para engendrar obras poéticas, leyes justas y pensamiento más allá del consumo pasivo.`
+      },
+      {
+        term: `Fidelidad`,
+        cat: `ontologia`,
+        thinker: `Alain Badiou`,
+        def: `Pasaje de un encuentro azaroso a una duración comprometida y necesaria. Para Han, encarna lo vinculante que salva a lo bello de la volatilidad y del agrado pasajero.`
+      }
+    ];
+
+    const CASES_DATA = [
+      {
+        id: `koons`,
+        cat: `arte`,
+        catLabel: `Arte y Fotografía`,
+        title: `Jeff Koons · Balloon Dog y Balloon Venus`,
+        polarity: `Polaridad: Lo Pulido (Exceso de positividad)`,
+        analysis: `Las esculturas de acero pulido como espejo eliminan costuras, grietas o interioridad. Koons propone una «religión del consumo» y una dimensión soteriológica sin dolor: en lugar de un redentor herido, Balloon Venus da a luz un champán Dom Pérignon, y el observador solo debe exclamar «Wow!» mientras se contempla reflejado.`,
+        quote: `«El arte de Jeff Koons es un arte de las superficies pulidas e impecables y de efecto inmediato. No ofrece nada que interpretar, que descifrar ni que pensar.»`,
+        takeaway: `Su lema «abrazar al observador» destruye la distancia contemplativa que exige todo juicio estético.`
+      },
+      {
+        id: `warhol`,
+        cat: `arte`,
+        catLabel: `Arte y Fotografía`,
+        title: `Andy Warhol · Serie «Muerte y desastre»`,
+        polarity: `Polaridad: Transición (Superficie con negatividad)`,
+        analysis: `Aunque Warhol se declaraba partidario de la superficie bella y satinada, Han distingue su obra de la de Koons: en Warhol sigue grabada la negatividad de la muerte, la catástrofe y el quiebre, de modo que su superficie no es totalmente pulida ni complaciente.`,
+        quote: `«Aunque Andy Warhol también se declaraba partidario de la superficie bella y satinada, sin embargo, en su arte todavía está grabada la negatividad de la muerte y el desastre.»`,
+        takeaway: `Incluso en el arte pop, la presencia de la muerte impide el triunfo total del «me gusta».`
+      },
+      {
+        id: `mapplethorpe`,
+        cat: `arte`,
+        catLabel: `Arte y Fotografía`,
+        title: `Robert Mapplethorpe · El tejido del slip`,
+        polarity: `Polaridad: Lo Bello (Encubrimiento y punctum)`,
+        analysis: `Citado a través de Barthes, Mapplethorpe logra transformar grandes planos sexuales de lo pornográfico en erótico fotografiando muy de cerca las mallas de la tela. Al desviar la mirada hacia una textura secundaria, rompe la foto «unaria» e introduce distracción.`,
+        quote: `«Mapplethorpe hace pasar sus grandes planos de sexos de lo pornográfico a lo erótico fotografiando de muy cerca las mallas del slip: la foto ya no es unaria, puesto que me intereso por la rugosidad del tejido.»`,
+        takeaway: `Lo bello y lo erótico acontecen al lado de lo principal, mediante la fisura, el desvío y el retardo.`
+      },
+      {
+        id: `gflex`,
+        cat: `tecnologia`,
+        catLabel: `Tecnología y Datos`,
+        title: `Smartphone LG G Flex (capa autorrestituible)`,
+        polarity: `Polaridad: Lo Pulido (Invulnerabilidad)`,
+        analysis: `Este modelo encarna literalmente la estética de lo pulido: su recubrimiento artificial hace desaparecer todo rasguño al poco tiempo, volviéndolo invulnerable al daño, y su curvatura dúctil se amolda sin resistencia al rostro y al glúteo. Lo mismo ocurre en su comunicación digital hecha de deferencias y «me gusta».`,
+        quote: `«Esta capacidad de amoldarse y esta falta de resistencia son rasgos esenciales de la estética de lo pulido.»`,
+        takeaway: `El dispositivo digital suprime el rasguño material y la fricción comunicativa del Otro.`
+      },
+      {
+        id: `ds19`,
+        cat: `tecnologia`,
+        catLabel: `Tecnología y Datos`,
+        title: `Citroën DS 19 y la pantalla táctil`,
+        polarity: `Polaridad: Lo Pulido (Desmitificación táctil)`,
+        analysis: `Roland Barthes observó cómo el público pasaba la mano con furia por las canaletas del DS 19 sin costuras visibles, como una pompa de jabón ingrávida. Han proyecta esta intuición al touchscreen contemporáneo: el tacto elimina la distancia de la vista y vuelve consumible el mundo.`,
+        quote: `«Por eso la pulida pantalla táctil, o touchscreen, es un lugar de desmistificación y de consumo total. Engendra lo que a uno le gusta.»`,
+        takeaway: `Frente a la vista que contempla a distancia, tocar seculariza y disuelve la mística.`
+      },
+      {
+        id: `bigdata`,
+        cat: `tecnologia`,
+        catLabel: `Tecnología y Datos`,
+        title: `Big Data y el «final de la teoría» (Chris Anderson)`,
+        polarity: `Polaridad: Lo Pulido (Amontonamiento horizontal)`,
+        analysis: `La sustitución completa de la teoría por datos masivos equivale, en términos de Hegel, a sustituir el «concepto» congregante por un «amontonamiento» ruidoso. El «internet de las cosas» conecta objetos sin narrar nada: solo cuenta y acumula puntos horizontales.`,
+        quote: `«Los datos son meramente aditivos. La adición se opone a la narración. A la verdad le es inherente una verticalidad.»`,
+        takeaway: `La información útil no genera verdad ni saber, porque carece de resistencia y de estructura narrativa.`
+      },
+      {
+        id: `selfie`,
+        cat: `cuerpo`,
+        catLabel: `Cuerpo y Sociedad`,
+        title: `El Selfie, el primer plano y Quantified Self`,
+        polarity: `Polaridad: Lo Pulido (Narcisismo negativo)`,
+        analysis: `Filmado o fotografiado sin profundidad de campo, el rostro se aplana en fachada (face) sin mirada interior. La adicción al selfie delata un yo vacío que intenta en vano producirse. Paralelamente, Quantified Self convierte el cuerpo en pantalla de vigilancia de datos.`,
+        quote: `«Lo que genera la adicción al selfie no es un autoenamoramiento o una vanidad narcisistas, sino un vacío interior. Nos hallamos ante un narcisismo negativo.»`,
+        takeaway: `El cuerpo transparente deja de ser escenario narrativo para fragmentarse en órganos parciales o cifras.`
+      },
+      {
+        id: `depilacion`,
+        cat: `cuerpo`,
+        catLabel: `Cuerpo y Sociedad`,
+        title: `Depilación brasileña e imperativo higiénico`,
+        polarity: `Polaridad: Lo Pulido (Pornografía limpia)`,
+        analysis: `Según Bataille, la esencia del erotismo es la transgresión y el «ensuciamiento»; por tanto, la obsesión higiénica de la piel totalmente depilada instaura una pornografía limpia e inodora. Como nota Pfaller, nuestra cultura siente asco ante cualquier negatividad, secreto o ambivalencia.`,
+        quote: `«El erotismo sucio deja paso a la pornografía limpia. Precisamente la piel depilada otorga al cuerpo una pulidez pornográfica.»`,
+        takeaway: `La higiene absoluta expulsa tanto lo sucio como el misterio erótico y el asco existencial.`
+      },
+      {
+        id: `facebook`,
+        cat: `cuerpo`,
+        catLabel: `Cuerpo y Sociedad`,
+        title: `Facebook, Sharing y el mar sin carácter`,
+        polarity: `Polaridad: Lo Pulido (Lisura sin carácter)`,
+        analysis: `Carl Schmitt mostraba que en la tierra firme se graban límites, vecindad y carácter (diarassein: grabar), mientras en el mar no queda huella fija. El orden digital es un mar sin carácter donde la economía del sharing reemplaza la propiedad por acceso y Facebook premia la falta de firmeza para multiplicar friends.`,
+        quote: `«Cuanto menos carácter y menos forma se tiene, cuanto más liso y pulido y más escurridizo se es, tantos más friends tiene uno.»`,
+        takeaway: `Un carácter firme y vinculante resulta un obstáculo para los circuitos acelerados de conexión.`
+      },
+      {
+        id: `proust`,
+        cat: `literatura`,
+        catLabel: `Literatura y Teatro`,
+        title: `La magdalena de Marcel Proust`,
+        polarity: `Polaridad: Lo Bello (Reminiscencia y duración)`,
+        analysis: `El sabor de la magdalena mojada en tila condensa el tiempo en un «cristal temporal» que funde pasado y presente frente al «desfile cinematográfico de las cosas». Proust muestra que la belleza y la verdad nacen al encerrar dos sensaciones distintas en los anillos de una metáfora.`,
+        quote: `«A la belleza no se la encuentra en un contacto inmediato. Más bien acontece como reencuentro y reconocimiento.»`,
+        takeaway: `Las correspondencias secretas a lo largo del tiempo protegen lo bello frente a la fugacidad del consumo.`
+      },
+      {
+        id: `tora`,
+        cat: `literatura`,
+        catLabel: `Literatura y Teatro`,
+        title: `La Torá coqueta y el vestido en Fausto`,
+        polarity: `Polaridad: Lo Bello (Hermenéutica del velo)`,
+        analysis: `En el Zohar (citado por Gershom Scholem), la Torá es una amada oculta en su palacio que solo abre una pequeña ranura para su amado y enseguida vuelve a esconderse. De modo afín, Goethe hace exclamar en Fausto «No sueltes el vestido»: lo divino reside en el envoltorio.`,
+        quote: `«El velo es más esencial que el objeto velado.»`,
+        takeaway: `La técnica del encubrimiento convierte la interpretación en una aventura erótica y no en extracción de datos.`
+      },
+      {
+        id: `strauss`,
+        cat: `literatura`,
+        catLabel: `Literatura y Teatro`,
+        title: `Botho Strauß y la actriz Jutta Lampe`,
+        polarity: `Polaridad: Lo Bello (Enlace dialógico frente a afectación)`,
+        analysis: `Strauß abandonó el teatro al ver que los «pornógrafos» desplazaron al «erotómano». Frente a la escena cargada de afectaciones monológicas y nudismo psíquico, exalta en Jutta Lampe la brusca modulación vocal movida por el deseo de enlazar con el Otro y la disciplina del juego riguroso que convierte al actor en «nadie».`,
+        quote: `«Los sentimientos son narrativos. Las emociones son impulsivas. Y los sentimientos son los únicos que tienen acceso a lo dialógico, al otro.»`,
+        takeaway: `Solo la distancia objetiva del juego y el sentimiento narrativo permiten la seducción y el diálogo real.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `LO PULIDO`,
+        q: `¿En qué se diferencia la superficie satinada de Jeff Koons de la de Andy Warhol según Byung-Chul Han?`,
+        options: [
+          `Warhol rechaza por completo las superficies brillantes y trabaja solo con texturas rugosas.`,
+          `En Warhol todavía permanece grabada la negatividad de la muerte y el desastre, mientras que en Koons no hay quiebra ni costura.`,
+          `Koons introduce un mensaje político crítico tras el espejo del Balloon Dog, ausente en Warhol.`,
+          `Warhol exige un «Wow!» inmediato y Koons una interpretación hermenéutica compleja.`
+        ],
+        correct: 1,
+        feedback: `Correcto: aunque Warhol defendía la superficie satinada, su serie «Muerte y desastre» aún se nutre de la negatividad. En Jeff Koons todo fluye sin grietas ni herida para abrazar al observador.`
+      },
+      {
+        topic: `SENTIDOS Y TÁCTIL`,
+        q: `¿Por qué retoma Han la observación de Roland Barthes sobre el tacto frente a la vista en el análisis del Citroën DS 19 y del smartphone?`,
+        options: [
+          `Porque el tacto es el más mágico de los sentidos y crea distancia contemplativa.`,
+          `Porque Hegel consideraba el tacto y el olfato como los únicos sentidos teóricos del arte.`,
+          `Porque el tacto es el más desmitificador de los sentidos: elimina la distancia y convierte todo en degustable y consumible.`,
+          `Porque las pantallas táctiles devuelven la interioridad oculta al objeto.`
+        ],
+        correct: 2,
+        feedback: `Exacto: Barthes señala que la vista guarda distancia (haciendo posible la mística), mientras el tacto la anula y seculariza lo que toca. Por ello la pantalla táctil es un espacio de consumo total.`
+      },
+      {
+        topic: `EL CUERPO TERSO`,
+        q: `Según el ensayo, ¿qué provoca realmente la adicción contemporánea al selfie?`,
+        options: [
+          `Un exceso de amor propio y una vanidad narcisista estable que se basta a sí misma.`,
+          `Un vacío interior e inseguridad del yo ante la falta de consistencia estable (narcisismo negativo).`,
+          `El deseo de recuperar la profundidad de campo fotográfica descrita por Walter Benjamin.`,
+          `Una estrategia de resistencia contra la cuantificación digital del cuerpo.`
+        ],
+        correct: 1,
+        feedback: `Correcto: Han precisa que no hay un yo estable que se ame a sí mismo, sino un «narcisismo negativo» en el que el sujeto vacío intenta en vano producirse mediante fachadas sin mirada.`
+      },
+      {
+        topic: `ENCUBRIMIENTO`,
+        q: `¿Qué exige Walter Benjamin de la verdadera crítica de arte en su lectura de Goethe?`,
+        options: [
+          `Levantar por completo el velo de la obra para alcanzar su verdad transparente.`,
+          `Reducir la obra a información directa para evitar toda ambigüedad metafórica.`,
+          `No levantar el velo, sino conocer lo bello precisamente como velo y secreto.`,
+          `Sustituir la opacidad del vestido por el primer plano pornográfico.`
+        ],
+        correct: 2,
+        feedback: `Exacto: para Benjamin, cuando el objeto bello se desvela se vuelve «infinitamente inaparente». Solo conocemos lo bello en su estatuto de secreto y envoltorio.`
+      },
+      {
+        topic: `VULNERACIÓN`,
+        q: `¿Qué añade el concepto de «affectum» propuesto por Han al par «studium / punctum» de Roland Barthes?`,
+        options: [
+          `Designa la paciencia intelectual necesaria para descifrar códigos culturales en una foto.`,
+          `Describe el contagio inmediato de las imágenes digitales, que excitan al instante sin distancia estética ni el silencio del punctum.`,
+          `Es sinónimo de la latencia que madura cuando el espectador cierra los ojos.`,
+          `Representa el dolor existencial ante el cadáver putrefacto analizado por Rosenkranz.`
+        ],
+        correct: 1,
+        feedback: `Correcto: el medio digital es un medio de afectaciones más rápidas que los sentimientos narrativos; grita y excita al contacto inmediato, impidiendo tanto la paciencia del studium como la herida silenciosa del punctum.`
+      },
+      {
+        topic: `DESASTRE`,
+        q: `¿Por qué afirma Han que el «cielo estrellado» de Immanuel Kant no conoce el «desastre»?`,
+        options: [
+          `Porque Kant rechaza la existencia de fenómenos naturales violentos en la Crítica del juicio.`,
+          `Porque en Kant lo sublime termina absorbido en la interioridad autoerótica de la razón, inmunizando al sujeto contra el afuera.`,
+          `Porque Kant identifica lo bello directamente con la tersura dulce de Edmund Burke.`,
+          `Porque el término des-astrum fue acuñado por Kant para designar la ley moral.`
+        ],
+        correct: 1,
+        feedback: `Exacto: aunque lo sublime conmociona inicialmente, en Kant el sujeto se refugia en la superioridad de la razón; en cambio, el des-astrum de Blanchot («sin estrellas») irrumpe como un afuera que desinterioriza al yo.`
+      },
+      {
+        topic: `POLÍTICA DE LO BELLO`,
+        q: `¿Qué actitud ética exige lo bello según Simone Weil y Elaine Scarry?`,
+        options: [
+          `La centralidad narcisista del consumidor frente al objeto de deseo.`,
+          `La lateralidad (lateralness): retirarse y ceder nuestra figurada posición central en beneficio del Otro.`,
+          `La subordinación del carácter moral al atractivo sexual (sexyness).`,
+          `La multiplicación de conexiones superficiales sin límites ni firmeza.`
+        ],
+        correct: 1,
+        feedback: `Correcto: Scarry y Weil muestran que la belleza des-narcisifica al sujeto y lo sitúa en una posición lateral, enlazando la pulcritud estética con el juego limpio ético (fairness) y la justicia.`
+      },
+      {
+        topic: `ENGENDRAR EN LO BELLO`,
+        q: `¿Cuál es la conclusión última de Han al integrar a Platón (tokos en kalo), Proust y Alain Badiou?`,
+        options: [
+          `Que la estética moderna debe abandonar toda idea de verdad para centrarse en el valor expositivo del museo.`,
+          `Que los datos masivos (Big Data) constituyen la forma contemporánea de la reminiscencia.`,
+          `Que la salvación de lo bello es la salvación de lo vinculante, la duración y la fidelidad frente a la volatilidad del consumo.`,
+          `Que el arte debe someterse a los imperativos del mercado para sobrevivir en la sociedad transparente.`
+        ],
+        correct: 2,
+        feedback: `Exacto: frente a la estetización pasajera del «me gusta», rescatar lo bello como acontecimiento de la verdad y obra del Eros significa restaurar la duración, la fidelidad y lo vinculante.`
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: `¿Por qué sostiene Byung-Chul Han que lo pulido no daña y qué relación tiene con el «me gusta»?`,
+        a: `Para Han, lo pulido, liso e impecable (las esculturas de Jeff Koons, el smartphone, la piel depilada) encarna la sociedad positiva actual. Al eliminar toda aspereza, grieta o resistencia, anula la alteridad de lo opuesto y ya no provoca juicio ni conmoción: solo busca agradar y arrancar un «me gusta» inmediato o un «Wow!» sin pensamiento.`
+      },
+      {
+        q: `¿En qué se diferencia la belleza clásica/contemplativa de la experiencia digital del «affectum»?`,
+        a: `La belleza auténtica requiere distancia contemplativa, demora, rodeo y una negatividad que puede herir (como el punctum silencioso de Barthes, que madura cuando cerramos los ojos). En cambio, el affectum digital opera como contagio inmediato entre imagen y ojo: grita, excita al instante y acelera la comunicación sin dejar espacio al silencio ni al relato.`
+      },
+      {
+        q: `¿Por qué la transparencia total destruye lo bello y lo erótico?`,
+        a: `Porque la belleza es esencialmente apariencia, opacidad («sombreado») y secreto. Siguiendo a Walter Benjamin, a Goethe, a San Agustín y a Barthes, lo bello habita en el velo, en la ranura que se abre y vuelve a cerrarse, y en el desvío hacia lo secundario. Cuando algo se desvela por completo como un escaparate o un dato transparente, pierde el aura y se vuelve pornográfico e «infinitamente inaparente».`
+      },
+      {
+        q: `¿Qué critica Han de la estética moderna de Burke y Kant frente a Adorno y Blanchot?`,
+        a: `Aunque Burke libera lo bello de toda resistencia asociándolo a lo terso y dulce, y Kant concibe un juicio desinteresado, ambos mantienen intacta una subjetividad autoerótica: en Kant incluso lo sublime termina confirmando la superioridad interior de la razón. Han reivindica el desastre (des-astrum) de Blanchot y lo bello natural de Adorno («huella de lo no-idéntico»), que sacan al yo de sí mismo y lo confrontan con su finitud.`
+      },
+      {
+        q: `¿Qué papel cumple la memoria y la metáfora en «La salvación de lo bello»?`,
+        a: `Frente al consumo —que necesita novedades fugaces y un tiempo hecho añicos—, la belleza acontece como reminiscencia (Platón) y reencuentro lento (Nietzsche). Apoyándose en la magdalena de Marcel Proust, Han recuerda que la belleza narra estableciendo correspondencias metafóricas a lo largo del tiempo, exactamente lo contrario de la adición horizontal de datos del Big Data.`
+      },
+      {
+        q: `¿Cómo conecta el ensayo la estética con la ética y la política?`,
+        a: `Históricamente, lo bello (to kalon) se enlazaba con el carácter moral, la justicia (fairness) y la vida política libre de mera utilidad (kalokagathia en Aristóteles). Siguiendo a Elaine Scarry y Simone Weil, la belleza nos enseña a ceder nuestra posición central en favor del Otro (lateralidad). Hoy, al reducirse lo bello a sexyness comercial y a especulación bursátil, desaparecen tanto la firmeza de carácter como la capacidad de vinculación.`
+      },
+      {
+        q: `¿Qué datos biográficos de Byung-Chul Han contextualizan esta obra?`,
+        a: `Nacido en Seúl (Corea del Sur) en 1959, Han estudió primero metalurgia antes de trasladarse a Alemania en los años ochenta para estudiar filosofía (doctorándose sobre Heidegger en Friburgo en 1994), literatura alemana y teología católica. Profesor en la Universidad de las Artes de Berlín (UdK), es autor de ensayos como La sociedad del cansancio y La sociedad de la transparencia, cuya crítica a la apertura totalitaria y la positividad culmina estéticamente en La salvación de lo bello (2015).`
+      }
+    ];
+
+    /* ================================================================
+       ESTADO PERSISTENTE (notebookAppApi)
+       ================================================================ */
+    const DEFAULT_STATE = {
+      activeNode: `pulido`,
+      polishLevel: 50,
+      veilLevel: 38,
+      activeAxisIdx: 0,
+      challengeMode: false,
+      glossaryCat: `todos`,
+      glossarySearch: ``,
+      bookmarkedTerms: [],
+      casesCat: `todos`,
+      activeCaseId: `koons`,
+      quizIdx: 0,
+      quizAnswers: {},
+      openFaqIdx: 0
+    };
+
+    let appState = cloneDefaultState();
+
+    function cloneDefaultState() {
+      return {
+        activeNode: DEFAULT_STATE.activeNode,
+        polishLevel: DEFAULT_STATE.polishLevel,
+        veilLevel: DEFAULT_STATE.veilLevel,
+        activeAxisIdx: DEFAULT_STATE.activeAxisIdx,
+        challengeMode: DEFAULT_STATE.challengeMode,
+        glossaryCat: DEFAULT_STATE.glossaryCat,
+        glossarySearch: DEFAULT_STATE.glossarySearch,
+        bookmarkedTerms: [],
+        casesCat: DEFAULT_STATE.casesCat,
+        activeCaseId: DEFAULT_STATE.activeCaseId,
+        quizIdx: DEFAULT_STATE.quizIdx,
+        quizAnswers: {},
+        openFaqIdx: DEFAULT_STATE.openFaqIdx
+      };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Fallback silencioso si el host no está disponible */
+      }
+    }
+
+    /* ================================================================
+       CARTOGRAFÍA CONCEPTUAL INTERACTIVA
+       ================================================================ */
+    function selectConceptNode(nodeKey) {
+      const data = CONCEPT_NODES[nodeKey];
+      if (!data) return;
+      appState.activeNode = nodeKey;
+
+      const nodes = document.querySelectorAll(`.map-node`);
+      nodes.forEach((n) => {
+        if (n.getAttribute(`data-node`) === nodeKey) {
+          n.classList.add(`is-active`);
+        } else {
+          n.classList.remove(`is-active`);
+        }
+      });
+
+      const kickerEl = document.getElementById(`node-kicker`);
+      const titleEl = document.getElementById(`node-title`);
+      const descEl = document.getElementById(`node-desc`);
+      const thinkersEl = document.getElementById(`node-thinkers`);
+      const jumpEl = document.getElementById(`node-jump`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (thinkersEl) thinkersEl.textContent = data.thinkers;
+      if (jumpEl) jumpEl.setAttribute(`href`, data.href);
+
+      persistState();
+    }
+
+    function handleNodeKey(event, nodeKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectConceptNode(nodeKey);
+      }
+    }
+
+    /* ================================================================
+       LABORATORIO I: DE OBJETO RESISTENTE A ESPEJO PULIDO
+       ================================================================ */
+    function updatePolishLab(val) {
+      const num = Number(val);
+      appState.polishLevel = num;
+
+      const valLabel = document.getElementById(`polish-value-label`);
+      const reactEl = document.getElementById(`polish-reaction`);
+      const reactNoteEl = document.getElementById(`polish-reaction-note`);
+      const otherEl = document.getElementById(`polish-other`);
+      const otherNoteEl = document.getElementById(`polish-other-note`);
+
+      if (num < 34) {
+        if (valLabel) valLabel.textContent = `${num}% (Negatividad / Obra resistente)`;
+        if (reactEl) reactEl.textContent = `Sacudida y juicio estético`;
+        if (reactNoteEl) reactNoteEl.textContent = `Según Gadamer, la obra confronta al espectador y lo interpela: «tienes que cambiar tu vida».`;
+        if (otherEl) otherEl.textContent = `Alteridad irreducible`;
+        if (otherNoteEl) otherNoteEl.textContent = `La vista teórica guarda distancia; el objeto permanece opaco y no se deja consumir.`;
+      } else if (num < 70) {
+        if (valLabel) valLabel.textContent = `${num}% (Tensión de la superficie)`;
+        if (reactEl) reactEl.textContent = `Contemplación en vilo`;
+        if (reactNoteEl) reactNoteEl.textContent = `Como en la serie «Muerte y desastre» de Warhol, la superficie satinada aún guarda huella de quiebre.`;
+        if (otherEl) otherEl.textContent = `Fricción latente`;
+        if (otherNoteEl) otherNoteEl.textContent = `Persiste una resistencia que frena la aceleración comunicativa del intercambio liso.`;
+      } else {
+        if (valLabel) valLabel.textContent = `${num}% (Pulimento total / Positividad)`;
+        if (reactEl) reactEl.textContent = `«Wow!» y «Me gusta» táctil`;
+        if (reactNoteEl) reactNoteEl.textContent = `Como ante el Balloon Dog o la pantalla táctil, se anula toda distancia hermenéutica.`;
+        if (otherEl) otherEl.textContent = `Espejo autoerótico`;
+        if (otherNoteEl) otherNoteEl.textContent = `El sujeto solo se encuentra con su reflejo; el Otro desaparece bajo la complacencia.`;
+      }
+
+      persistState();
+    }
+
+    /* ================================================================
+       LABORATORIO II: EL VELO Y LA TRANSPARENCIA
+       ================================================================ */
+    function updateVeilLab(val) {
+      const pct = Number(val);
+      appState.veilLevel = pct;
+
+      const pctEl = document.getElementById(`veil-pct`);
+      const curtainEl = document.getElementById(`veil-curtain`);
+      const kickerEl = document.getElementById(`veil-state-kicker`);
+      const titleEl = document.getElementById(`veil-state-title`);
+      const descEl = document.getElementById(`veil-state-desc`);
+
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (curtainEl) {
+        const opacity = Math.max(0, Math.min(1, 1 - pct / 100));
+        curtainEl.style.opacity = String(opacity.toFixed(2));
+      }
+
+      if (pct <= 15) {
+        if (kickerEl) kickerEl.textContent = `OCULTAMIENTO ABSOLUTO`;
+        if (titleEl) titleEl.textContent = `Cámara cerrada sin ranura`;
+        if (descEl) descEl.textContent = `El secreto permanece encerrado en su urna sin ofrecer todavía el destello momentáneo que despierta al amado.`;
+      } else if (pct <= 65) {
+        if (kickerEl) kickerEl.textContent = `ZONA DEL SECRETO Y LA RANURA`;
+        if (titleEl) titleEl.textContent = `Aparición-desaparición erótica`;
+        if (descEl) descEl.textContent = `Como la Torá que abre una estrecha ranura o el tejido en Mapplethorpe, el semiocultamiento enciende el deseo y sostiene lo imaginario.`;
+      } else {
+        if (kickerEl) kickerEl.textContent = `DESVELAMIENTO PORNOGRÁFICO`;
+        if (titleEl) titleEl.textContent = `Objeto «infinitamente inaparente»`;
+        if (descEl) descEl.textContent = `Benjamin y Baudrillard coinciden: la visibilidad total del escaparate y del dato destruye el enigma, desencanta la mirada y aniquila la seducción.`;
+      }
+
+      persistState();
+    }
+
+    /* ================================================================
+       COMPARADOR INTERACTIVO: LO PULIDO VS. LO BELLO
+       ================================================================ */
+    function renderComparatorTabs() {
+      const container = document.getElementById(`comparator-tabs`);
+      if (!container) return;
+      let html = ``;
+      COMPARATOR_AXES.forEach((axis, idx) => {
+        const active = idx === appState.activeAxisIdx;
+        html += `<button type="button" role="tab" aria-selected="${active ? `true` : `false`}" aria-pressed="${active ? `true` : `false`}" class="btn btn-outline" onclick="selectComparatorAxis(${idx})">${axis.label}</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function selectComparatorAxis(idx) {
+      if (idx < 0 || idx >= COMPARATOR_AXES.length) return;
+      appState.activeAxisIdx = idx;
+      renderComparatorTabs();
+      renderComparatorStage();
+      persistState();
+    }
+
+    function renderComparatorStage() {
+      const axis = COMPARATOR_AXES[appState.activeAxisIdx];
+      if (!axis) return;
+
+      const numEl = document.getElementById(`comp-axis-num`);
+      const titleEl = document.getElementById(`comp-axis-title`);
+      const pTitleEl = document.getElementById(`comp-pulido-title`);
+      const pDescEl = document.getElementById(`comp-pulido-desc`);
+      const pRefEl = document.getElementById(`comp-pulido-ref`);
+      const bTitleEl = document.getElementById(`comp-bello-title`);
+      const bDescEl = document.getElementById(`comp-bello-desc`);
+      const bRefEl = document.getElementById(`comp-bello-ref`);
+      const colsEl = document.getElementById(`comp-columns`);
+      const challBtn = document.getElementById(`comp-challenge-btn`);
+      const challBox = document.getElementById(`comp-challenge-box`);
+      const challQ = document.getElementById(`comp-challenge-q`);
+      const challFb = document.getElementById(`comp-challenge-feedback`);
+
+      if (numEl) numEl.textContent = `EJE 0${appState.activeAxisIdx + 1} DE 08`;
+      if (titleEl) titleEl.textContent = axis.title;
+      if (pTitleEl) pTitleEl.textContent = axis.pulidoTitle;
+      if (pDescEl) pDescEl.textContent = axis.pulidoDesc;
+      if (pRefEl) pRefEl.textContent = axis.pulidoRef;
+      if (bTitleEl) bTitleEl.textContent = axis.belloTitle;
+      if (bDescEl) bDescEl.textContent = axis.belloDesc;
+      if (bRefEl) bRefEl.textContent = axis.belloRef;
+
+      if (challQ) challQ.textContent = axis.challengeQ;
+      if (challFb) {
+        challFb.textContent = ``;
+        challFb.className = ``;
+      }
+
+      if (appState.challengeMode) {
+        if (colsEl) colsEl.style.opacity = `0.15`;
+        if (challBox) challBox.hidden = false;
+        if (challBtn) challBtn.textContent = `Mostrar diagnóstico completo`;
+      } else {
+        if (colsEl) colsEl.style.opacity = `1`;
+        if (challBox) challBox.hidden = true;
+        if (challBtn) challBtn.textContent = `Modo desafío: ocultar diagnóstico`;
+      }
+    }
+
+    function toggleComparatorChallenge() {
+      appState.challengeMode = !appState.challengeMode;
+      renderComparatorStage();
+      persistState();
+    }
+
+    function answerComparatorChallenge(choice) {
+      const axis = COMPARATOR_AXES[appState.activeAxisIdx];
+      if (!axis) return;
+      const colsEl = document.getElementById(`comp-columns`);
+      const fbEl = document.getElementById(`comp-challenge-feedback`);
+      if (colsEl) colsEl.style.opacity = `1`;
+      if (!fbEl) return;
+
+      if (choice === axis.correctPole) {
+        fbEl.className = `status-positive`;
+        fbEl.textContent = axis.feedbackOk;
+      } else {
+        fbEl.className = `status-error`;
+        fbEl.textContent = axis.feedbackErr;
+      }
+    }
+
+    /* ================================================================
+       GLOSARIO DINÁMICO DE TÉRMINOS
+       ================================================================ */
+    function renderGlossary() {
+      const grid = document.getElementById(`glossary-grid`);
+      const emptyBox = document.getElementById(`glossary-empty`);
+      const countEl = document.getElementById(`glossary-saved-count`);
+      if (!grid) return;
+
+      const q = (appState.glossarySearch || ``).trim().toLowerCase();
+      const cat = appState.glossaryCat || `todos`;
+
+      const filtered = GLOSSARY_TERMS.filter((item) => {
+        const matchCat = cat === `todos` || item.cat === cat;
+        const haystack = `${item.term} ${item.thinker} ${item.def}`.toLowerCase();
+        const matchQ = !q || haystack.indexOf(q) !== -1;
+        return matchCat && matchQ;
+      });
+
+      if (countEl) {
+        const n = appState.bookmarkedTerms.length;
+        countEl.textContent = `${n} ${n === 1 ? `TÉRMINO GUARDADO` : `TÉRMINOS GUARDADOS`} PARA REPASO`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = ``;
+        if (emptyBox) emptyBox.hidden = false;
+        return;
+      }
+
+      if (emptyBox) emptyBox.hidden = true;
+      let html = ``;
+      filtered.forEach((item) => {
+        const saved = appState.bookmarkedTerms.indexOf(item.term) !== -1;
+        const safeArg = item.term.replace(/`/g, ``);
+        html += `
+          <article class="glossary-item">
+            <div class="glossary-header">
+              <span class="tag-taupe">${item.thinker}</span>
+              <button type="button" class="bookmark-btn" aria-pressed="${saved ? `true` : `false`}" onclick="toggleBookmarkTerm(\`${safeArg}\`)">
+                ${saved ? `Guardado` : `Guardar`}
+              </button>
+            </div>
+            <h3 style="margin-top: var(--space-xs);">${item.term}</h3>
+            <p style="font-size: 0.96rem; color: var(--on-surface-variant);">${item.def}</p>
+          </article>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    function filterGlossary() {
+      const input = document.getElementById(`glossary-search`);
+      appState.glossarySearch = input ? input.value : ``;
+      renderGlossary();
+      persistState();
+    }
+
+    function setGlossaryCat(cat) {
+      appState.glossaryCat = cat;
+      const btns = document.querySelectorAll(`#glossary-cat-buttons button`);
+      const map = { todos: 0, digital: 1, velo: 2, ontologia: 3 };
+      btns.forEach((btn, idx) => {
+        btn.setAttribute(`aria-pressed`, map[cat] === idx ? `true` : `false`);
+      });
+      renderGlossary();
+      persistState();
+    }
+
+    function toggleBookmarkTerm(termName) {
+      const idx = appState.bookmarkedTerms.indexOf(termName);
+      if (idx === -1) {
+        appState.bookmarkedTerms.push(termName);
+      } else {
+        appState.bookmarkedTerms.splice(idx, 1);
+      }
+      renderGlossary();
+      persistState();
+    }
+
+    function resetGlossaryFilters() {
+      const input = document.getElementById(`glossary-search`);
+      if (input) input.value = ``;
+      appState.glossarySearch = ``;
+      setGlossaryCat(`todos`);
+    }
+
+    /* ================================================================
+       EXPLORADOR DE CASOS DE ARTE Y CULTURA
+       ================================================================ */
+    function setCasesCategory(cat) {
+      appState.casesCat = cat;
+      const btns = document.querySelectorAll(`#cases-cat-buttons button`);
+      const map = { todos: 0, arte: 1, tecnologia: 2, cuerpo: 3, literatura: 4 };
+      btns.forEach((btn, idx) => {
+        btn.setAttribute(`aria-pressed`, map[cat] === idx ? `true` : `false`);
+      });
+
+      const filtered = CASES_DATA.filter((c) => cat === `todos` || c.cat === cat);
+      if (filtered.length > 0 && !filtered.some((c) => c.id === appState.activeCaseId)) {
+        appState.activeCaseId = filtered[0].id;
+      }
+
+      renderCases();
+      persistState();
+    }
+
+    function selectCase(caseId) {
+      appState.activeCaseId = caseId;
+      renderCases();
+      persistState();
+    }
+
+    function renderCases() {
+      const listEl = document.getElementById(`cases-list`);
+      if (!listEl) return;
+      const cat = appState.casesCat || `todos`;
+      const filtered = CASES_DATA.filter((c) => cat === `todos` || c.cat === cat);
+
+      let html = ``;
+      filtered.forEach((c) => {
+        const isCurrent = c.id === appState.activeCaseId;
+        html += `
+          <button type="button" class="case-trigger" aria-current="${isCurrent ? `true` : `false`}" onclick="selectCase('${c.id}')">
+            <span class="tag-taupe">${c.catLabel}</span>
+            <span style="font-family: var(--font-headline); font-size: 1.15rem; line-height: 1.25; color: var(--on-surface);">${c.title}</span>
+          </button>
+        `;
+      });
+      listEl.innerHTML = html;
+
+      const active = CASES_DATA.find((c) => c.id === appState.activeCaseId) || filtered[0];
+      if (!active) return;
+
+      const catEl = document.getElementById(`case-detail-cat`);
+      const titleEl = document.getElementById(`case-detail-title`);
+      const polEl = document.getElementById(`case-detail-polarity`);
+      const anaEl = document.getElementById(`case-detail-analysis`);
+      const quoEl = document.getElementById(`case-detail-quote`);
+      const takEl = document.getElementById(`case-detail-takeaway`);
+
+      if (catEl) catEl.textContent = active.catLabel;
+      if (titleEl) titleEl.textContent = active.title;
+      if (polEl) polEl.textContent = active.polarity;
+      if (anaEl) anaEl.textContent = active.analysis;
+      if (quoEl) quoEl.textContent = active.quote;
+      if (takEl) takEl.textContent = active.takeaway;
+    }
+
+    /* ================================================================
+       CUESTIONARIO DE AUTOEVALUACIÓN
+       ================================================================ */
+    function renderQuiz() {
+      const idx = appState.quizIdx;
+      const qObj = QUIZ_QUESTIONS[idx];
+      if (!qObj) return;
+
+      const counterEl = document.getElementById(`quiz-q-counter`);
+      const topicEl = document.getElementById(`quiz-q-topic`);
+      const textEl = document.getElementById(`quiz-q-text`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbBox = document.getElementById(`quiz-feedback`);
+      const fbStatus = document.getElementById(`quiz-feedback-status`);
+      const fbText = document.getElementById(`quiz-feedback-text`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const scoreEl = document.getElementById(`quiz-score-display`);
+      const progEl = document.getElementById(`quiz-progress-text`);
+      const sumPanel = document.getElementById(`quiz-summary-panel`);
+      const sumTitle = document.getElementById(`quiz-summary-title`);
+      const sumDesc = document.getElementById(`quiz-summary-desc`);
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach((k) => {
+        const qIndex = Number(k);
+        if (QUIZ_QUESTIONS[qIndex] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qIndex].correct) {
+          correctCount += 1;
+        }
+      });
+
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (progEl) progEl.textContent = `${answeredCount} de ${QUIZ_QUESTIONS.length} preguntas respondidas`;
+
+      if (counterEl) counterEl.textContent = `PREGUNTA 0${idx + 1} DE 0${QUIZ_QUESTIONS.length}`;
+      if (topicEl) topicEl.textContent = qObj.topic;
+      if (textEl) textEl.textContent = qObj.q;
+
+      const chosen = appState.quizAnswers[String(idx)];
+      const hasAnswered = typeof chosen === `number`;
+
+      if (optsEl) {
+        let html = ``;
+        const letters = [`A`, `B`, `C`, `D`];
+        qObj.options.forEach((optText, oIdx) => {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (oIdx === qObj.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          html += `
+            <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuizQuestion(${oIdx})">
+              <span class="label" style="color: var(--secondary);">${letters[oIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+        optsEl.innerHTML = html;
+      }
+
+      if (fbBox && fbStatus && fbText) {
+        if (hasAnswered) {
+          fbBox.hidden = false;
+          if (chosen === qObj.correct) {
+            fbStatus.textContent = `Respuesta correcta`;
+            fbStatus.className = `status-line status-positive`;
+          } else {
+            fbStatus.textContent = `Respuesta por revisar`;
+            fbStatus.className = `status-line status-error`;
+          }
+          fbText.textContent = qObj.feedback;
+        } else {
+          fbBox.hidden = true;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `Última pregunta` : `Siguiente pregunta`;
+      }
+
+      if (sumPanel && sumTitle && sumDesc) {
+        if (answeredCount === QUIZ_QUESTIONS.length) {
+          sumPanel.hidden = false;
+          sumTitle.textContent = `Evaluación completada: ${correctCount} de ${QUIZ_QUESTIONS.length} aciertos`;
+          if (correctCount >= 7) {
+            sumDesc.textContent = `Dominio sólido de las tesis de Han: distingues con precisión la positividad de lo pulido frente a la herida del punctum, el encubrimiento de Benjamin, el desastre de Blanchot y el Eros vinculante.`;
+          } else if (correctCount >= 4) {
+            sumDesc.textContent = `Buena comprensión general del ensayo. Te recomendamos repasar el comparador dialéctico y los términos guardados en el glosario para afianzar las distinciones entre Kant, Adorno, Barthes y Badiou.`;
+          } else {
+            sumDesc.textContent = `Conviene volver sobre los cinco capítulos y el explorador de casos (en especial Koons, Barthes y Benjamin) para afianzar el contraste entre transparencia digital y belleza contemplativa.`;
+          }
+        } else {
+          sumPanel.hidden = true;
+        }
+      }
+    }
+
+    function answerQuizQuestion(optionIdx) {
+      const key = String(appState.quizIdx);
+      if (typeof appState.quizAnswers[key] === `number`) return;
+      appState.quizAnswers[key] = optionIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.quizIdx + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      appState.quizIdx = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para confirmar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      appState.quizIdx = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function exportStudyNotes() {
+      const statusEl = document.getElementById(`export-status`);
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach((k) => {
+        const qIndex = Number(k);
+        if (QUIZ_QUESTIONS[qIndex] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qIndex].correct) {
+          correctCount += 1;
+        }
+      });
+
+      const lines = [
+        `LA SALVACIÓN DE LO BELLO (2015) — BYUNG-CHUL HAN`,
+        `Notas de estudio exportadas`,
+        `==================================================`,
+        `Autoevaluación: ${correctCount}/${QUIZ_QUESTIONS.length} aciertos (${answeredCount} respondidas)`,
+        ``,
+        `TÉRMINOS GUARDADOS EN EL GLOSARIO (${appState.bookmarkedTerms.length}):`
+      ];
+
+      if (appState.bookmarkedTerms.length === 0) {
+        lines.push(`- Ningún término marcado aún.`);
+      } else {
+        appState.bookmarkedTerms.forEach((termName) => {
+          const found = GLOSSARY_TERMS.find((t) => t.term === termName);
+          if (found) {
+            lines.push(`* ${found.term} (${found.thinker}): ${found.def}`);
+          }
+        });
+      }
+
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `notas-salvacion-de-lo-bello.txt`
+        });
+        if (statusEl) statusEl.textContent = `Archivo descargado: notas-salvacion-de-lo-bello.txt`;
+      } else {
+        if (statusEl) statusEl.textContent = `Resumen preparado (${appState.bookmarkedTerms.length} términos guardados).`;
+      }
+    }
+
+    /* ================================================================
+       PREGUNTAS FRECUENTES (FAQ)
+       ================================================================ */
+    function renderFaq() {
+      const list = document.getElementById(`faq-list`);
+      if (!list) return;
+      let html = ``;
+      FAQ_ITEMS.forEach((item, idx) => {
+        const isOpen = appState.openFaqIdx === idx;
+        html += `
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleFaq(${idx})">
+              <span>${item.q}</span>
+              <span class="label" style="color: var(--secondary); flex-shrink: 0;">${isOpen ? `−` : `+`}</span>
+            </button>
+            <div class="faq-panel" ${isOpen ? `` : `hidden`}>
+              <p>${item.a}</p>
+            </div>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+    }
+
+    function toggleFaq(idx) {
+      appState.openFaqIdx = appState.openFaqIdx === idx ? -1 : idx;
+      renderFaq();
+      persistState();
+    }
+
+    /* ================================================================
+       NAVEGACIÓN ACTIVA Y ANIMACIÓN DE APARICIÓN SUAVE
+       ================================================================ */
+    function setupObservers() {
+      const navLinks = document.querySelectorAll(`.nav-link`);
+      const sections = document.querySelectorAll(`main > section[id]`);
+
+      if (`IntersectionObserver` in window) {
+        const revealSections = document.querySelectorAll(`.reveal-section`);
+        revealSections.forEach((sec) => sec.classList.add(`will-reveal`));
+
+        const revealObs = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              entry.target.classList.remove(`will-reveal`);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        revealSections.forEach((sec) => revealObs.observe(sec));
+
+        const navObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute(`id`);
+              navLinks.forEach((lnk) => {
+                if (lnk.getAttribute(`href`) === `#${id}`) {
+                  lnk.classList.add(`active`);
+                } else {
+                  lnk.classList.remove(`active`);
+                }
+              });
+            }
+          });
+        }, { rootMargin: `-20% 0px -65% 0px`, threshold: 0 });
+
+        sections.forEach((sec) => navObs.observe(sec));
+      }
+    }
+
+    /* ================================================================
+       INICIALIZACIÓN Y SINCRONIZACIÓN DE ESTADO
+       ================================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeNode === `string` && CONCEPT_NODES[saved.activeNode]) appState.activeNode = saved.activeNode;
+            if (typeof saved.polishLevel === `number`) appState.polishLevel = saved.polishLevel;
+            if (typeof saved.veilLevel === `number`) appState.veilLevel = saved.veilLevel;
+            if (typeof saved.activeAxisIdx === `number`) appState.activeAxisIdx = saved.activeAxisIdx;
+            if (typeof saved.challengeMode === `boolean`) appState.challengeMode = saved.challengeMode;
+            if (typeof saved.glossaryCat === `string`) appState.glossaryCat = saved.glossaryCat;
+            if (typeof saved.glossarySearch === `string`) appState.glossarySearch = saved.glossarySearch;
+            if (Array.isArray(saved.bookmarkedTerms)) appState.bookmarkedTerms = saved.bookmarkedTerms;
+            if (typeof saved.casesCat === `string`) appState.casesCat = saved.casesCat;
+            if (typeof saved.activeCaseId === `string`) appState.activeCaseId = saved.activeCaseId;
+            if (typeof saved.quizIdx === `number`) appState.quizIdx = saved.quizIdx;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.openFaqIdx === `number`) appState.openFaqIdx = saved.openFaqIdx;
+          }
+        }
+      } catch (e) {
+        /* Continuar con estado por defecto */
+      }
+
+      /* Sincronizar controles iniciales */
+      const polishSlider = document.getElementById(`polish-slider`);
+      if (polishSlider) polishSlider.value = String(appState.polishLevel);
+      updatePolishLab(appState.polishLevel);
+
+      const veilSlider = document.getElementById(`veil-slider`);
+      if (veilSlider) veilSlider.value = String(appState.veilLevel);
+      updateVeilLab(appState.veilLevel);
+
+      selectConceptNode(appState.activeNode);
+
+      renderComparatorTabs();
+      renderComparatorStage();
+
+      const glossaryInput = document.getElementById(`glossary-search`);
+      if (glossaryInput) glossaryInput.value = appState.glossarySearch;
+      setGlossaryCat(appState.glossaryCat);
+
+      setCasesCategory(appState.casesCat);
+      renderQuiz();
+      renderFaq();
+      setupObservers();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

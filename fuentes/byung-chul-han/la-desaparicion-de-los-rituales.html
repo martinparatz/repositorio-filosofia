@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>La desaparición de los rituales — Topología interactiva del presente</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln style tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell — overflow-x: clip preserves position: sticky */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      overflow-x: clip;
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-style: normal;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    blockquote.han-quote {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      max-width: 65ch;
+    }
+    blockquote.han-quote p {
+      margin: 0 0 var(--space-xs);
+      font-style: italic;
+      color: var(--on-surface);
+    }
+    blockquote.han-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Kiln defining treatments */
+    .title-block {
+      position: relative;
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-bottom: var(--rule-linen);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      user-select: none;
+      justify-self: end;
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-lg);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    /* Chapter quick index (in-page anchor navigation) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--rule-linen);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Buttons & controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 2.75rem;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-sumi);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .tag-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    /* Major sections */
+    .essay-section {
+      padding: var(--space-3xl) 0 var(--space-2xl);
+      border-bottom: var(--rule-linen);
+    }
+    .essay-section:last-of-type {
+      border-bottom: none;
+    }
+    .section-header {
+      margin-bottom: var(--space-xl);
+      max-width: 72ch;
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling Topology ═══════════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-2xl);
+      align-items: start;
+      margin-top: var(--space-xl);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 18vh 0 24vh;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .step {
+      min-height: 62vh;
+      display: grid;
+      align-content: center;
+    }
+
+    .step-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      opacity: 0.48;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      background: var(--surface-container);
+    }
+    .step-card h3 {
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+    .step-card p {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .step-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    /* Topology Stage inside pinned figure */
+    .topo-frame {
+      background: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .topo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .topo-svg-wrap {
+      width: 100%;
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .topo-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      display: block;
+    }
+    .topo-caption {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+    .topo-pole {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-left: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .topo-pole.is-neoliberal {
+      border-left-color: var(--tertiary);
+    }
+    .topo-pole strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin-top: var(--space-xs);
+    }
+    .topo-pole span.pole-desc {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .topo-nav-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .topo-step-btn {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0 var(--space-sm);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .topo-step-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .topo-step-btn.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Section II: Temporal Simulator */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 2.75rem;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="range"].is-cinnabar {
+      accent-color: var(--tertiary);
+    }
+    .temporal-viz-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 210px;
+    }
+    .temporal-viz-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-cell {
+      background: var(--background);
+      border-top: var(--rule-sumi);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .metric-cell .m-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .metric-cell .m-note {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Concept Switcher (Arendt / Kierkegaard / Barthes) */
+    .contrast-switcher {
+      margin-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+    }
+    .contrast-cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    /* Interactive Section III: Scenic Distance vs Pornographic Transparency */
+    .lens-shell {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .domain-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .lens-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .lens-column {
+      background: var(--background);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border-left: 2px solid var(--secondary);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .lens-column.pole-transparent {
+      border-left-color: var(--tertiary);
+    }
+    .lens-column h4 {
+      font-size: 1.25rem;
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+    .lens-bar-track {
+      height: 0.5rem;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .lens-bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Interactive Section IV: Profanation Matrix & War Schematic */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .mutation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .mutation-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mutation-card h3 {
+      font-size: 1.3rem;
+    }
+    .mutation-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-size: 0.93rem;
+    }
+    .pair-line strong {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .pair-line.ritual strong { color: var(--secondary); }
+    .pair-line.modern strong { color: var(--tertiary); }
+
+    .war-lab {
+      margin-top: var(--space-2xl);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .war-svg-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 250px;
+      display: grid;
+      place-items: center;
+    }
+    .war-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Section V: Empire of Signs & Threshold Notebook (Persisted) */
+    .ceremony-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .ceremony-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .ceremony-btn {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-md);
+      height: auto;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .ceremony-btn:hover {
+      background: var(--surface-container);
+    }
+    .ceremony-btn[aria-pressed="true"] {
+      background: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+    }
+
+    /* Personal Notebook / Practice Tracker (State Persisted) */
+    .notebook-shell {
+      margin-top: var(--space-2xl);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+    }
+    .notebook-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .practice-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .practice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 2.75rem;
+    }
+    .practice-item input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: 0.15rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .practice-item.is-checked {
+      background: var(--surface-container);
+      border-left: 2px solid var(--secondary);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-block label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .field-block input[type="text"],
+    .field-block select,
+    .field-block textarea {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      min-height: 2.75rem;
+    }
+    .field-block select {
+      padding-right: var(--space-xl);
+    }
+    .field-block textarea {
+      min-height: 5.5rem;
+      resize: vertical;
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .status-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+    .status-msg.is-error {
+      color: var(--error);
+    }
+
+    .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .entry-card {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .empty-state {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+    }
+
+    /* Thinkers Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+    }
+    table.thinkers-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.thinkers-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    table.thinkers-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    table.thinkers-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    .colophon {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal for non-pinned cards */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* SVG classes using tokens */
+    .svg-ink { stroke: var(--on-surface); fill: none; }
+    .svg-ink-fill { fill: var(--on-surface); }
+    .svg-moss { stroke: var(--secondary); fill: none; }
+    .svg-moss-fill { fill: var(--secondary); }
+    .svg-cinnabar { stroke: var(--tertiary); fill: none; }
+    .svg-cinnabar-fill { fill: var(--tertiary); }
+    .svg-linen { stroke: var(--outline-variant); fill: none; }
+    .svg-washi-fill { fill: var(--surface-container-low); stroke: var(--on-surface); }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .svg-title {
+      font-family: var(--font-headline);
+      font-size: 14px;
+      fill: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .scrolly,
+      .split-grid,
+      .war-lab,
+      .ceremony-grid,
+      .notebook-grid,
+      .lens-stage,
+      .contrast-cards,
+      .topo-caption {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 48vh;
+        top: var(--space-sm);
+        z-index: 2;
+      }
+      .steps {
+        padding: var(--space-lg) 0 var(--space-xl);
+      }
+      .step {
+        min-height: auto;
+      }
+      .metrics-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .title-block {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- ══ PORTADA MONOGRÁFICA ══════════════════════════════════════════════ -->
+    <header class="title-block">
+      <div>
+        <div class="label">Ensayo interactivo · Byung-Chul Han</div>
+        <h1 class="display" style="margin-top: var(--space-sm);">La desaparición de los rituales</h1>
+        <p class="subhead-moss">Una topología del presente: de la comunidad simbólica a la presión para producir</p>
+        <p class="lede">
+          Los rituales no funcionan aquí como objeto de añoranza, sino como un fondo de contraste para trazar con nitidez los contornos de nuestra sociedad. Frente al imperativo neoliberal de fluidez, producción y transparencia, las formas simbólicas revelan por contraste las patologías del presente: la erosión de la comunidad, el narcisismo colectivo y la pérdida del hogar en el tiempo.
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="Sello editorial: Topología 2019">Topología · 2019</div>
+    </header>
+
+    <section aria-label="Tesis fundamentales del ensayo">
+      <div class="kpi-grid">
+        <article class="washi-card">
+          <div class="label">Etimología · Symbolon</div>
+          <div class="value">Comunidad sin comunicación</div>
+          <div class="note">La <em>tessera hospitalis</em> (tablilla partida de arcilla) sella la hospitalidad y junta (<em>symbállein</em>) a quienes se reconocen sin necesidad de explicarse.</div>
+        </article>
+        <article class="washi-card">
+          <div class="label">Diagnóstico del presente</div>
+          <div class="value">Comunicación sin comunidad</div>
+          <div class="note">El flujo digital de datos e informaciones carece de fuerza simbólica: acelera el intercambio, pero aísla a cada ego en su cámara de eco.</div>
+        </article>
+        <article class="washi-card">
+          <div class="label">Psicopolítica neoliberal</div>
+          <div class="value">Sujeto del rendimiento</div>
+          <div class="note">El individuo se explota voluntariamente bajo el lema de la autenticidad y la optimización, acumulando libido del yo hasta el <em>burnout</em>.</div>
+        </article>
+      </div>
+    </section>
+
+    <nav class="toc-strip" aria-label="Recorrido por capítulos">
+      <a class="toc-link" href="#sec-topologia">I. Topología del contraste</a>
+      <a class="toc-link" href="#sec-tiempo">II. Percepción simbólica vs. serial</a>
+      <a class="toc-link" href="#sec-escena">III. Autenticidad y pornografía</a>
+      <a class="toc-link" href="#sec-profanacion">IV. Fiesta, juego, guerra y dataísmo</a>
+      <a class="toc-link" href="#sec-signos">V. Imperio de los signos y umbrales</a>
+      <a class="toc-link" href="#sec-pensadores">VI. Constelación de autores</a>
+    </nav>
+
+    <!-- ══ SECCIÓN I: SCROLLYTELLING TOPOLÓGICO ════════════════════════════ -->
+    <section class="essay-section" id="sec-topologia">
+      <div class="section-header">
+        <div class="label">Sección I · Anatomía genealógica</div>
+        <h2 class="section-title">De la morada simbólica al flujo sin cierre: ocho desplazamientos</h2>
+        <p class="subhead-moss">Desplácese por los ocho hitos del libro para observar cómo muta la estructura del mundo cuando la forma ritual cede ante la producción.</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic" aria-label="Diagrama topológico evolutivo entre el Orden Ritual y el Régimen Neoliberal">
+          <div class="topo-frame">
+            <div class="topo-header">
+              <span class="label" id="topoBadge">Hito 1 / 8 · Presión para producir</span>
+              <div class="topo-nav-dots" id="topoDots" role="group" aria-label="Saltar a un hito topológico"></div>
+            </div>
+
+            <div class="topo-svg-wrap">
+              <svg id="topoSvg" viewBox="0 0 520 300" role="img" aria-labelledby="topoSvgTitle">
+                <title id="topoSvgTitle">Diagrama topológico de los rituales frente a la producción neoliberal</title>
+                <!-- Fondo estructural -->
+                <line x1="260" y1="22" x2="260" y2="278" class="svg-linen" stroke-dasharray="3 4"/>
+                <text x="130" y="24" text-anchor="middle" class="svg-label">Orden Ritual · Hogar</text>
+                <text x="390" y="24" text-anchor="middle" class="svg-label">Régimen de Producción</text>
+
+                <!-- Polo izquierdo: Estructura simbólica (anillos, umbral, symbolon) -->
+                <g id="svgRitualGroup">
+                  <circle cx="130" cy="150" r="88" class="svg-linen" stroke-width="1"/>
+                  <circle cx="130" cy="150" r="64" class="svg-moss" stroke-width="1.5"/>
+                  <circle cx="130" cy="150" r="38" class="svg-ink" stroke-width="1.5"/>
+                  <!-- Tessera hospitalis (dos mitades unidas) -->
+                  <path id="svgSymbolonLeft" d="M 108 134 L 129 134 L 125 150 L 132 166 L 108 166 Z" class="svg-washi-fill" stroke-width="1.5"/>
+                  <path id="svgSymbolonRight" d="M 131 134 L 152 134 L 152 166 L 134 166 L 127 150 Z" class="svg-washi-fill" stroke-width="1.5"/>
+                  <!-- Ejes de resonancia (vertical, horizontal, diagonal) -->
+                  <line id="svgResVert" x1="130" y1="54" x2="130" y2="246" class="svg-moss" stroke-width="1.2" opacity="0.35"/>
+                  <line id="svgResHoriz" x1="34" y1="150" x2="226" y2="150" class="svg-moss" stroke-width="1.2" opacity="0.35"/>
+                  <line id="svgResDiag" x1="62" y1="82" x2="198" y2="218" class="svg-moss" stroke-width="1.2" opacity="0.25"/>
+                  <text id="svgLeftTag" x="130" y="264" text-anchor="middle" class="svg-title">Symbolon · Cierre</text>
+                </g>
+
+                <!-- Polo derecho: Flujo serial, cámaras de eco, dataísmo -->
+                <g id="svgNeoGroup">
+                  <!-- Flujo rectilíneo sin fin -->
+                  <line x1="292" y1="90" x2="494" y2="90" class="svg-cinnabar" stroke-width="1.5"/>
+                  <line x1="292" y1="150" x2="494" y2="150" class="svg-cinnabar" stroke-width="1.5"/>
+                  <line x1="292" y1="210" x2="494" y2="210" class="svg-cinnabar" stroke-width="1.5"/>
+                  <!-- Nodos seriales fragmentados ("y... y... y...") -->
+                  <g id="svgSerialNodes">
+                    <rect x="304" y="84" width="12" height="12" class="svg-cinnabar-fill" opacity="0.8"/>
+                    <rect x="342" y="84" width="12" height="12" class="svg-cinnabar-fill" opacity="0.65"/>
+                    <rect x="380" y="84" width="12" height="12" class="svg-cinnabar-fill" opacity="0.9"/>
+                    <rect x="418" y="84" width="12" height="12" class="svg-cinnabar-fill" opacity="0.5"/>
+                    <rect x="456" y="84" width="12" height="12" class="svg-cinnabar-fill" opacity="0.85"/>
+                  </g>
+                  <!-- Cámara de eco del yo -->
+                  <circle id="svgEchoOuter" cx="390" cy="150" r="34" class="svg-cinnabar" stroke-width="1.2" stroke-dasharray="2 3"/>
+                  <circle id="svgEchoInner" cx="390" cy="150" r="14" class="svg-cinnabar-fill" opacity="0.85"/>
+                  <text id="svgRightTag" x="390" y="264" text-anchor="middle" class="svg-title">Flujo Serial · Ego</text>
+                </g>
+
+                <!-- Puente de desplazamiento topológico -->
+                <g id="svgVector">
+                  <line x1="218" y1="150" x2="302" y2="150" class="svg-ink" stroke-width="2"/>
+                  <polygon points="302,145 312,150 302,155" class="svg-ink-fill"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="topo-caption">
+              <div class="topo-pole">
+                <span class="label">Polo Ritual</span>
+                <strong id="topoLeftTitle">Instalación en un hogar</strong>
+                <span class="pole-desc" id="topoLeftDesc">El rito hace habitable el tiempo como una morada en el espacio.</span>
+              </div>
+              <div class="topo-pole is-neoliberal">
+                <span class="label" style="color: var(--tertiary);">Polo Neoliberal</span>
+                <strong id="topoRightTitle">Aceleración y pérdida de duración</strong>
+                <span class="pole-desc" id="topoRightDesc">La actualización constante disuelve el asidero y vuelve fugaz la vida.</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="scrollySteps"></div>
+      </div>
+    </section>
+
+    <!-- ══ SECCIÓN II: PERCEPCIÓN SIMBÓLICA VS. SERIAL ═════════════════════ -->
+    <section class="essay-section" id="sec-tiempo">
+      <div class="section-header">
+        <div class="label">Sección II · Capítulos 1 y 3</div>
+        <h2 class="section-title">El tiempo habitable frente a la atención bulímica del «update»</h2>
+        <p class="subhead-moss">Para Hannah Arendt, la durabilidad de la silla y la mesa estabiliza la vida humana; el smartphone, en cambio, carece de mismidad y no permite demorarse.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose">
+          <p>
+            Los rituales son en el tiempo lo que una vivienda es en el espacio: <strong>técnicas simbólicas de instalación en un hogar</strong>. Transforman el mero «estar en el mundo» en un «estar en casa». En su novela <em>Ciudadela</em>, Antoine de Saint-Exupéry describe el tiempo ritual como una construcción que permite ir de fiesta en fiesta sin sentir que la vida se escurre como un puñado de arena.
+          </p>
+          <p>
+            Bajo la actual presión para producir, ese armazón se desintegra. La <strong>percepción simbólica</strong> —intensiva, capaz de captar lo duradero mediante el re-conocimiento— es desplazada por la <strong>percepción serial</strong>, que se apresura de una sensación a otra sin concluir jamás nada. En el consumo mediático toma la forma del <em>binge watching</em> o visionado bulímico; en la vida cotidiana, el aprendizaje vitalicio y el constante <em>update</em> destruyen la experiencia de la duración.
+          </p>
+          <blockquote class="han-quote">
+            <p>«La esperanza es un vestido nuevo, flamante, sin ningún pliegue ni arruga… El recuerdo es un vestido desechado… La repetición es un vestido indestructible que se acomoda perfecta y delicadamente a tu talle, sin presionarte lo más mínimo.»</p>
+            <cite>Søren Kierkegaard, La repetición (citado por Byung-Chul Han)</cite>
+          </blockquote>
+          <p>
+            Frente a la rutina banalizada que nace de buscar novedades continuas, la repetición ritual genera intensidad en lo discreto —el «pan de cada día»— y educa la atención profunda (<em>relegere</em>). La sociedad ritual forma una caja de resonancia con ejes verticales, horizontales y diagonales (Hartmut Rosa), mientras el narcisismo digital encapsula al yo en cámaras de eco donde la resonancia cae a cero y brota la depresión.
+          </p>
+        </div>
+
+        <div class="lab-panel" aria-label="Simulador de arquitectura temporal">
+          <div>
+            <div class="label">Laboratorio temporal · Tipología de Han</div>
+            <h3 style="font-size: 1.4rem; margin-top: var(--space-xs);">Arquitectura de la duración frente al flujo serial</h3>
+            <p class="muted" style="font-size: 0.92rem; margin: var(--space-xs) 0 0;">
+              Ajuste la tensión entre repetición simbólica y presión de novedad, o cargue tres escenarios extraídos del libro.
+            </p>
+          </div>
+
+          <div class="preset-row" role="group" aria-label="Escenarios del libro">
+            <button type="button" class="btn btn-secondary" onclick="applyTimePreset('aldea')">Aldea de Péter Nádas</button>
+            <button type="button" class="btn btn-secondary" onclick="applyTimePreset('misa')">Misa de Peter Handke</button>
+            <button type="button" class="btn btn-secondary" onclick="applyTimePreset('update')">Régimen del «update»</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="sliderRepeticion">Fuerza de repetición ritual y cierre</label>
+              <span class="readout" id="valRepeticion">72%</span>
+            </div>
+            <input type="range" id="sliderRepeticion" min="0" max="100" value="72" oninput="updateTimeLab()">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="sliderNovedad">Presión de producción y novedad serial</label>
+              <span class="readout" id="valNovedad" style="color: var(--tertiary);">28%</span>
+            </div>
+            <input type="range" id="sliderNovedad" class="is-cinnabar" min="0" max="100" value="28" oninput="updateTimeLab()">
+          </div>
+
+          <div class="temporal-viz-box">
+            <svg id="timeSvg" viewBox="0 0 460 175" role="img" aria-label="Representación visual de la estructura temporal resultante"></svg>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-cell">
+              <div class="label">Régimen temporal</div>
+              <div class="m-val" id="metricRegime">Morada habitable</div>
+              <div class="m-note" id="metricRegimeNote">Umbrales definidos y atención profunda (<em>relegere</em>).</div>
+            </div>
+            <div class="metric-cell">
+              <div class="label">Eje de resonancia</div>
+              <div class="m-val" id="metricResonance">Alta consonancia</div>
+              <div class="m-note" id="metricResonanceNote">Vínculo con cosas duraderas y comunidad corporal.</div>
+            </div>
+            <div class="metric-cell">
+              <div class="label">Riesgo psíquico</div>
+              <div class="m-val" id="metricRisk">Exoneración del yo</div>
+              <div class="m-note" id="metricRiskNote">El rito vacía la interioridad de carga narcisista.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Micro-comparador conceptual -->
+      <div class="contrast-switcher">
+        <div class="label">Contrastes estructurales del capítulo 1</div>
+        <div class="preset-row" style="margin-top: var(--space-sm);" role="group" aria-label="Seleccionar par conceptual">
+          <button type="button" class="btn btn-secondary btn-tab" id="tab-cosa" aria-pressed="true" onclick="selectContrast('cosa')">La mesa (Arendt) vs. el smartphone</button>
+          <button type="button" class="btn btn-secondary btn-tab" id="tab-libido" aria-pressed="false" onclick="selectContrast('libido')">Trabajo vs. Rendimiento</button>
+          <button type="button" class="btn btn-secondary btn-tab" id="tab-afecto" aria-pressed="false" onclick="selectContrast('afecto')">Duelo colectivo vs. Pasión digital</button>
+        </div>
+        <div class="contrast-cards" id="contrastOutput"></div>
+      </div>
+    </section>
+
+    <!-- ══ SECCIÓN III: AUTENTICIDAD Y PORNOGRAFÍA ══════════════════════════ -->
+    <section class="essay-section" id="sec-escena">
+      <div class="section-header">
+        <div class="label">Sección III · Capítulos 2 y 10</div>
+        <h2 class="section-title">Del teatro de las formas a la exposición pornográfica de la intimidad</h2>
+        <p class="subhead-moss">Cuando desaparecen los gestos rituales y la distancia escénica, la esfera pública se disuelve en un mercado donde cada individuo se desnuda y «se da tono».</p>
+      </div>
+
+      <div class="prose">
+        <p>
+          Frente a la defensa moral que Charles Taylor hace de la autenticidad, Han demuestra que el culto a «ser fiel a uno mismo» se ha convertido en el motor de la explotación neoliberal: el individuo se autoexplota creyendo realizarse. En el siglo XVIII, estudiado por Richard Sennett y Johan Huizinga, el espacio público era un escenario donde el cuerpo y el rostro —adornados con pelucas, peinados escénicos (<em>pouf au sentiment</em>) y pecas de belleza (<em>mouche</em>)— jugaban con las apariencias sin exhibir estados anímicos privados.
+        </p>
+        <p>
+          Hoy impera un <strong>nudismo anímico</strong>. Los tatuajes pierden su vínculo totémico para volverse carteleras publicitarias de «clones tatuados»; el arte abandona el velo mágico para volverse discurso «protestante» y transparente; y la seducción —un duelo ritual de esgrima descrito por Kierkegaard y basado en el secreto y la <em>extimidad</em>— sucumbe ante la pornografía y la «carografía», donde todo se muestra sin tapujos como mercancía de rendimiento inmediato.
+        </p>
+      </div>
+
+      <div class="lens-shell">
+        <div class="label">Óptica cultural · Velo ritual frente a transparencia total</div>
+        <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Explore cinco ámbitos transformados por la presión para exhibirse</h3>
+
+        <div class="domain-buttons" role="group" aria-label="Ámbitos culturales">
+          <button type="button" class="btn btn-secondary btn-tab" id="dom-rostro" aria-pressed="true" onclick="selectDomain('rostro')">Rostro y espacio público</button>
+          <button type="button" class="btn btn-secondary btn-tab" id="dom-cuerpo" aria-pressed="false" onclick="selectDomain('cuerpo')">Cuerpo, moda y tatuaje</button>
+          <button type="button" class="btn btn-secondary btn-tab" id="dom-arte" aria-pressed="false" onclick="selectDomain('arte')">Arte y lenguaje</button>
+          <button type="button" class="btn btn-secondary btn-tab" id="dom-seduccion" aria-pressed="false" onclick="selectDomain('seduccion')">Seducción y eros</button>
+          <button type="button" class="btn btn-secondary btn-tab" id="dom-lectura" aria-pressed="false" onclick="selectDomain('lectura')">Lectura y sentido</button>
+        </div>
+
+        <div class="control-group" style="max-width: 520px;">
+          <div class="control-header">
+            <label for="sliderTransparency">Grado de transparencia y desnudamiento</label>
+            <span class="readout" id="valTransparency">50% · Transición crítica</span>
+          </div>
+          <input type="range" id="sliderTransparency" class="is-cinnabar" min="0" max="100" value="50" oninput="updateLens()">
+          <div class="lens-bar-track" aria-hidden="true">
+            <div class="lens-bar-fill" id="lensBarFill" style="width: 50%;"></div>
+          </div>
+        </div>
+
+        <div class="lens-stage" id="lensStage"></div>
+      </div>
+    </section>
+
+    <!-- ══ SECCIÓN IV: FIESTA, JUEGO, GUERRA Y DATAÍSMO ═════════════════════ -->
+    <section class="essay-section" id="sec-profanacion">
+      <div class="section-header">
+        <div class="label">Sección IV · Capítulos 4, 5, 6, 8 y 9</div>
+        <h2 class="section-title">La profanación de la fiesta, el juego soberano, el combate y el pensamiento</h2>
+        <p class="subhead-moss">Cuando la producción coloniza toda la existencia, el descanso se degrada en pausa laboral, el combate caballeresco en cálculo de drones y el mito agonal en dataísmo.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar mutaciones históricas">
+        <button type="button" class="btn btn-secondary btn-tab" id="mut-all" aria-pressed="true" onclick="filterMutations('all')">Todas las mutaciones (6)</button>
+        <button type="button" class="btn btn-secondary btn-tab" id="mut-tiempo" aria-pressed="false" onclick="filterMutations('tiempo')">Fiesta y trabajo</button>
+        <button type="button" class="btn btn-secondary btn-tab" id="mut-soberania" aria-pressed="false" onclick="filterMutations('soberania')">Juego y muerte</button>
+        <button type="button" class="btn btn-secondary btn-tab" id="mut-saber" aria-pressed="false" onclick="filterMutations('saber')">Guerra y saber</button>
+      </div>
+
+      <div class="mutation-grid" id="mutationGrid"></div>
+
+      <!-- Esquema interactivo: Del duelo ritual a la guerra de drones -->
+      <div class="war-lab">
+        <div>
+          <div class="label">Capítulo 8 · El medio es el mensaje (McLuhan / Schmitt)</div>
+          <h3 style="font-size: 1.45rem; margin-top: var(--space-xs);">Del duelo simétrico a la caza por metadatos</h3>
+          <p id="warProse" style="margin-top: var(--space-sm); color: var(--on-surface);">
+            En la guerra arcaica descrita por Johan Huizinga y en el duelo moderno, el campo de batalla se delimita como un escenario y se guarda estricta simetría de armas. El adversario es reconocido como igual (<em>iustus hostis</em>).
+          </p>
+          <div class="preset-row" style="margin-top: var(--space-md);" role="group" aria-label="Alternar modo de conflicto">
+            <button type="button" class="btn btn-secondary btn-tab" id="war-duelo" aria-pressed="true" onclick="setWarMode('duelo')">Duelo ritual (iustus hostis)</button>
+            <button type="button" class="btn btn-secondary btn-tab" id="war-dron" aria-pressed="false" onclick="setWarMode('dron')">Guerra de drones (dataísmo)</button>
+          </div>
+          <div class="washi-card" style="margin-top: var(--space-md); background: var(--background);" id="warCallout"></div>
+        </div>
+
+        <div class="war-svg-box">
+          <svg id="warSvg" viewBox="0 0 420 230" role="img" aria-label="Esquema espacial comparativo entre duelo simétrico y guerra de drones"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECCIÓN V: IMPERIO DE LOS SIGNOS Y CUADERNO DE UMBRALES ══════════ -->
+    <section class="essay-section" id="sec-signos">
+      <div class="section-header">
+        <div class="label">Sección V · Capítulo 7 y Epílogo práctico</div>
+        <h2 class="section-title">El imperio de los signos: vaciar el yo mediante la bella forma</h2>
+        <p class="subhead-moss">Frente al imperio actual de las almas que se desnudan, Roland Barthes y Alexandre Kojève imaginan una cultura regida por la pasión por las reglas y el lujo del significante.</p>
+      </div>
+
+      <div class="prose">
+        <p>
+          En la sociedad ritual japonesa leída por Barthes, las formas externas no esconden una interioridad psicológica que deba confesarse: uno es por entero forma y cortesía. El <strong>exceso de significante</strong> —un envoltorio fastuoso para una cosa fútil, un <em>haiku</em> que no comunica verdades profundas, una reverencia que reúne al que da y al que recibe en una misma línea rasa— anula la avidez del ego. Frente a una moral amorfa que no impide el embrutecimiento cotidiano, Han propone defender una <strong>ética de las bellas formas</strong>.
+        </p>
+      </div>
+
+      <div class="ceremony-grid">
+        <div class="ceremony-list" role="group" aria-label="Figuras del Imperio de los signos">
+          <button type="button" class="ceremony-btn" id="cer-te" aria-pressed="true" onclick="selectCeremony('te')">1. La ceremonia del té y el silencio</button>
+          <button type="button" class="ceremony-btn" id="cer-paquete" aria-pressed="false" onclick="selectCeremony('paquete')">2. El paquete japonés y el signo vacío</button>
+          <button type="button" class="ceremony-btn" id="cer-haiku" aria-pressed="false" onclick="selectCeremony('haiku')">3. El haiku y la agudeza poética</button>
+          <button type="button" class="ceremony-btn" id="cer-cortesia" aria-pressed="false" onclick="selectCeremony('cortesia')">4. La cortesía sin corazón ni psicología</button>
+        </div>
+
+        <article class="washi-card" id="ceremonyDetail" style="min-height: 230px;"></article>
+      </div>
+
+      <!-- Cuaderno interactivo con persistencia real via notebookAppApi -->
+      <div class="notebook-shell" id="cuaderno-umbrales">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md);">
+          <div>
+            <div class="label">Práctica de cierre · Registro personal persistente</div>
+            <h3 style="font-size: 1.5rem; margin-top: var(--space-xs);">Cuaderno de umbrales y ritos cotidianos</h3>
+          </div>
+          <span class="tag" id="practiceCountTag">0 de 5 prácticas activas</span>
+        </div>
+        <p class="muted" style="max-width: 65ch; margin: var(--space-sm) 0 0;">
+          Marque las formas de desaceleración y cierre inspiradas en el ensayo que desea observar, o anote un umbral propio para darle forma duradera. Sus anotaciones se conservan en el cuaderno entre sesiones.
+        </p>
+
+        <div class="notebook-grid">
+          <div>
+            <div class="label" style="margin-bottom: var(--space-sm);">Gestos de instalación en el tiempo</div>
+            <div class="practice-checklist" id="practiceList"></div>
+          </div>
+
+          <div>
+            <form class="form-stack" onsubmit="handleAddNote(event)">
+              <div class="field-block">
+                <label for="noteTitle">Nombre del umbral o rito de cierre</label>
+                <input type="text" id="noteTitle" maxlength="90" placeholder="Ej.: Lectura vespertina sin teléfono">
+              </div>
+              <div class="field-block">
+                <label for="noteAxis">Eje filosófico de Han</label>
+                <select id="noteAxis">
+                  <option value="Cierre y umbral">Ritos de cierre y umbrales</option>
+                  <option value="Silencio sabático">Reposo sabático (menucha) y silencio</option>
+                  <option value="Cortesía y forma">Ética de las bellas formas y cortesía</option>
+                  <option value="Juego y gratuidad">Juego soberano sin utilidad</option>
+                  <option value="Atención profunda">Atención profunda (relegere) y cosa duradera</option>
+                </select>
+              </div>
+              <div class="field-block">
+                <label for="noteBody">Descripción de la forma simbólica</label>
+                <textarea id="noteBody" maxlength="320" placeholder="Ej.: Apagar las pantallas al caer la tarde para marcar el paso entre el tiempo laboral y la morada."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Registrar umbral</button>
+                <button type="button" class="btn btn-secondary" onclick="exportNotebook()">Exportar cuaderno</button>
+                <button type="button" class="btn btn-secondary" id="resetBtn" onclick="resetNotebook(this)">Reiniciar</button>
+              </div>
+              <div class="status-msg" id="notebookStatus" aria-live="polite"></div>
+            </form>
+
+            <div class="entries-list" id="notesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECCIÓN VI: CONSTELACIÓN DE PENSADORES ══════════════════════════ -->
+    <section class="essay-section" id="sec-pensadores">
+      <div class="section-header">
+        <div class="label">Sección VI · Referencias filosóficas del libro</div>
+        <h2 class="section-title">Diálogo con los pensadores convocados por Byung-Chul Han</h2>
+        <p class="subhead-moss">Filtre por concepto o autor para explorar las fuentes con las que Han construye su genealogía del ritual.</p>
+      </div>
+
+      <div class="field-block" style="max-width: 360px;">
+        <label for="thinkerFilter">Filtrar por pensador, obra o concepto clave</label>
+        <input type="text" id="thinkerFilter" oninput="renderThinkers()" placeholder="Ej.: Barthes, silencio, duelo, juego…">
+      </div>
+
+      <div class="table-wrap">
+        <table class="thinkers-table">
+          <thead>
+            <tr>
+              <th>Autor</th>
+              <th>Obra citada en el ensayo</th>
+              <th>Concepto articulado por Han</th>
+            </tr>
+          </thead>
+          <tbody id="thinkersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <div>
+        <strong>Fuente del artefacto:</strong> Elaborado íntegramente a partir de los capítulos y notas de <em>La desaparición de los rituales. Una topología del presente</em> de Byung-Chul Han (Herder, 2019; traducción de Alberto Ciria).
+      </div>
+      <div class="label">Archivo monográfico · Kiln</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ══ DATOS ESTRUCTURADOS DESDE LA FUENTE ═══════════════════════════════ */
+    const STEPS = [
+      {
+        badge: `Hito 1 / 8 · Presión para producir`,
+        title: `Del symbolon hospitalario al ruido de la comunicación`,
+        body: `En la antigua Grecia, la tessera hospitalis era una tablilla de arcilla partida en dos: al juntarse (symbállein), permitía reconocerse sin explicaciones. Los ritos generan una «comunidad sin comunicación». Hoy predomina una «comunicación sin comunidad», donde producir (producere) equivale a exhibirse y «darse tono» en redes que amplifican el eco del yo.`,
+        tags: [`Tessera hospitalis`, `Hegel y Gadamer`, `Hartmut Rosa`],
+        leftTitle: `Comunidad sin comunicación`,
+        leftDesc: `El símbolo junta y estabiliza una alianza duradera con ejes de resonancia.`,
+        rightTitle: `Comunicación sin comunidad`,
+        rightDesc: `Datos aditivos e inestables que aíslan en cámaras de eco y conducen al burnout.`,
+        state: { split: 0, resOpacity: 0.9, echoScale: 0.65, serialOpacity: 0.35, arrowDir: 1 }
+      },
+      {
+        badge: `Hito 2 / 8 · Percepción y duración`,
+        title: `De la atención profunda (relegere) al visionado bulímico`,
+        body: `Hannah Arendt señala que las cosas duraderas —la misma silla y la misma mesa— estabilizan la vida humana. El smartphone carece de esa mismidad: su trepidante alternancia impide demorarse. La percepción simbólica e intensiva es reemplazada por la percepción serial y extensiva, fuente del déficit de atención.`,
+        tags: [`Hannah Arendt`, `Søren Kierkegaard`, `Peter Handke`],
+        leftTitle: `Repetición que recuerda hacia delante`,
+        leftDesc: `Aprender de memoria (par cœur) estabiliza el corazón y hace habitable el tiempo.`,
+        rightTitle: `Percepción serial y rutina`,
+        rightDesc: `El constante «update» y el binge watching destruyen toda finalización.`,
+        state: { split: 15, resOpacity: 0.75, echoScale: 0.75, serialOpacity: 0.55, arrowDir: 1 }
+      },
+      {
+        badge: `Hito 3 / 8 · Presión para ser auténtico`,
+        title: `Del teatro de las formas al nudismo anímico`,
+        body: `En el siglo XVIII el cuerpo y el espacio público eran un teatro adornado con pelucas y pecas de belleza (mouche). Bajo el culto neoliberal a la autenticidad —que Han opone a la lectura moral de Charles Taylor—, la sociedad se vuelve íntima y pornográfica: los tatuajes ya no sellan pactos tribales, sino la singularidad mercantil de «clones tatuados».`,
+        tags: [`Richard Sennett`, `Charles Taylor`, `Robert Pfaller`],
+        leftTitle: `Distancia escénica y bella apariencia`,
+        leftDesc: `Las formas externas de cortesía mueven al espíritu y salvan de la tragedia (Alain).`,
+        rightTitle: `Culto narcisista al yo`,
+        rightDesc: `La psicología devora lo público y vuelve transparente y profano al arte.`,
+        state: { split: 30, resOpacity: 0.55, echoScale: 0.95, serialOpacity: 0.7, arrowDir: 1 }
+      },
+      {
+        badge: `Hito 4 / 8 · Ritos de cierre`,
+        title: `De la aldea del peral silvestre al rizoma global`,
+        body: `Péter Nádas retrata una aldea cerrada donde todos escuchan en silencio bajo un viejo peral silvestre. Los ritos de paso (rites de passage) marcan umbrales entre infancia, madurez y vejez. La globalización neoliberal arrasa los umbrales para acelerar mercancías, sustituyendo el verbo «ser» del lugar por la conjunción aditiva «y… y… y…» del hipermercado.`,
+        tags: [`Péter Nádas`, `Deleuze y Guattari`, `Hans-Georg Gadamer`],
+        leftTitle: `Umbrales y tiempo propio`,
+        leftDesc: `El cierre cultural incluye lo foráneo («heterogeneidad dentro de sí mismo», Hegel).`,
+        rightTitle: `No-lugar y proliferación`,
+        rightDesc: `Sin umbrales ni cierres, la vida se reduce a enlaces y clics interminables.`,
+        state: { split: 45, resOpacity: 0.4, echoScale: 1.05, serialOpacity: 0.85, arrowDir: 1 }
+      },
+      {
+        badge: `Hito 5 / 8 · Fiesta y religión`,
+        title: `De la menucha sabática a la «enfermedad del ocio»`,
+        body: `Para Raschi y Franz Rosenzweig, el descanso del séptimo día (menucha) no sigue al trabajo: culmina la creación e impone silencio (myein = cerrar ojos y boca). El capitalismo no narra, solo cuenta; reduce el tiempo festivo a pausas para reponer fuerzas o a «eventos» azarosos sin vínculo, provocando la leisure sickness cuando cesa la producción.`,
+        tags: [`Franz Rosenzweig`, `Émile Durkheim`, `Giorgio Agamben`],
+        leftTitle: `Tiempo detenido de la fiesta`,
+        leftDesc: `La scholé y el templo congregan en la escucha silenciosa y la intensidad contemplativa.`,
+        rightTitle: `Evento consumista y tiempo libre`,
+        rightDesc: `El turista recorre no-lugares donde el reposo es solo una forma vacía de trabajo.`,
+        state: { split: 60, resOpacity: 0.3, echoScale: 1.15, serialOpacity: 0.95, arrowDir: 1 }
+      },
+      {
+        badge: `Hito 6 / 8 · Juego a vida o muerte y fin de la historia`,
+        title: `De la soberanía del jugador al esclavo de la supervivencia`,
+        body: `Georges Bataille distingue el juego fuerte —que pone la vida en juego más allá de toda utilidad, como en el Maha Makkam de Calicut— del juego débil subordinado al descanso. En la dialéctica de Hegel, el esclavo elige sobrevivir y trabajar por miedo a la muerte. Frente al imperio de la mera supervivencia, Paul Lafargue reivindica el derecho a la pereza y Michel Foucault concibe el arte de vivir como matar la psicología.`,
+        tags: [`Georges Bataille`, `Paul Lafargue`, `Michel Foucault`],
+        leftTitle: `Soberanía e intercambio simbólico`,
+        leftDesc: `La muerte forma parte de la intensidad festiva y del riesgo libre.`,
+        rightTitle: `Mera vida y miedo a la muerte`,
+        rightDesc: `El capital acumula tiempo para conjurar la muerte, reduciendo la vida a rendimiento.`,
+        state: { split: 72, resOpacity: 0.2, echoScale: 1.25, serialOpacity: 1, arrowDir: 1 }
+      },
+      {
+        badge: `Hito 7 / 8 · Imperio de los signos`,
+        title: `El giro hacia la forma: el regalo suspendido y el haiku`,
+        body: `Tras visitar Japón, Alexandre Kojève corrige su idea del final de la historia: no el regreso animal del estilo americano, sino una formalización ritual de la vida. Roland Barthes lo llama el «imperio de los signos»: paquetes lujosos para objetos fútiles, haikus sin mensaje utilitario y ceremonias del té donde las reglas reemplazan a la psicología.`,
+        tags: [`Roland Barthes`, `Alexandre Kojève`, `Jean Baudrillard`],
+        leftTitle: `Pasión por las reglas y el significante`,
+        leftDesc: `El ceremonial vacía el yo y funda una ética de las bellas formas sin avaricia.`,
+        rightTitle: `Imperio de las almas y moral amorfa`,
+        rightDesc: `Mucho discurso moralizante coexiste con la descortesía y el embrutecimiento.`,
+        state: { split: 10, resOpacity: 0.85, echoScale: 0.55, serialOpacity: 0.3, arrowDir: -1 }
+      },
+      {
+        badge: `Hito 8 / 8 · Del duelo al dataísmo y la pornografía`,
+        title: `Matanza por metadatos, cálculo sin Eros y carografía`,
+        body: `La guerra de drones anula la simetría del duelo caballeresco (Clausewitz, Schmitt) y mata a distancia según metadatos. El giro dataísta destrona al sujeto kantiano de la Ilustración: los algoritmos numeran pero no narran, expulsando al Eros del pensar. Finalmente, la pornografía disuelve el misterio de la seducción en transparencia y producción maquinal de carne.`,
+        tags: [`Carl Schmitt`, `Immanuel Kant`, `Jean Baudrillard`],
+        leftTitle: `Enigma, seducción y reciprocidad`,
+        leftDesc: `El secreto, la ambigüedad poética y la mirada mutua sostienen el juego erótico y mental.`,
+        rightTitle: `Transparencia dataísta y carografía`,
+        rightDesc: `Todo se vuelve dato calculable y sexo exhibido sin velo: exceso de positividad.`,
+        state: { split: 82, resOpacity: 0.15, echoScale: 1.35, serialOpacity: 1, arrowDir: 1 }
+      }
+    ];
+
+    const CONTRASTS = {
+      cosa: {
+        ritualLabel: `Cosa duradera · Hannah Arendt`,
+        ritualTitle: `La mesa y la silla en su mismidad`,
+        ritualText: `Su objetividad brinda a la desgarradora mutación de la vida natural una identidad estabilizante. En el marco ritual las cosas no se consumen ni se gastan, sino que se usan con trato pulcro hasta hacerse antiguas.`,
+        modernLabel: `Aparato inquieto · Presente digital`,
+        modernTitle: `El smartphone como trasto adictivo`,
+        modernText: `Carece de mismidad estabilizadora y de durabilidad. Sus contenidos mediáticos acaparan la atención en trepidante alternancia, nos meten presión y no permiten demorarse en ellos.`
+      },
+      libido: {
+        ritualLabel: `Trabajo · Libido del objeto`,
+        ritualTitle: `El trabajo con límite y objeto externo`,
+        modernLabel: `Rendimiento · Libido del yo`,
+        ritualText: `El trabajo tiene comienzo y final, seguido de descanso; quien es absorbido por la libido del objeto no se «da tono» ante los demás ni gira obsesivamente en torno a su propia imagen.`,
+        modernTitle: `Autoexplotación y «darse tono»`,
+        modernText: `En el rendimiento el yo no solo produce un objeto, sino que se produce a sí mismo. Como advierte Freud, la acumulación fatal de libido del yo desemboca en pulsión de muerte, depresión o burnout.`
+      },
+      afecto: {
+        ritualLabel: `Sentimiento colectivo · Roland Barthes`,
+        ritualTitle: `El rito funerario como barniz protector`,
+        ritualText: `En el duelo ritual, el sujeto no es el individuo aislado sino la comunidad. La ceremonia protege como una casa y aísla la piel de las atroces quemaduras de la pérdida.`,
+        modernLabel: `Pasión transitoria · Redes sociales`,
+        modernText: `Desaparecen los sentimientos comunitarios capaces de durar. Predominan pasiones pasajeras y descargas emocionales inmediatas (como en Twitter) que desplazan a la razón política.`
+      }
+    };
+
+    const DOMAINS = {
+      rostro: {
+        kicker: `Rostro y esfera pública`,
+        ritualTitle: `El rostro como escenario (siglo XVIII)`,
+        ritualDesc: `Con pecas de belleza (mouche), el rostro representaba caracteres teatrales: en el rabillo del ojo significaba pasión; en el labio inferior, franqueza. Se jugaba con la apariencia manteniendo distancia escénica.`,
+        modernTitle: `La faz o «face» en Facebook`,
+        modernDesc: `Se demuele la distancia escénica constitutiva de lo público. Cada uno transporta su espacio privado a todas partes y exhibe sus estados psíquicos en una comunicación pasional sin distancias.`
+      },
+      cuerpo: {
+        kicker: `Cuerpo, moda y tatuaje`,
+        ritualTitle: `Maniquí ceremonial y alianza totémica`,
+        ritualDesc: `En la sociedad ritual el cuerpo es un escenario adornado (peluca, kimono, vestido teatral) o una pantalla de símbolos que sellan la alianza entre individuo y comunidad.`,
+        modernTitle: `Cartelera publicitaria y «clones tatuados»`,
+        modernDesc: `La moda actual enseña más carne que formas; los tatuajes carecen de fuerza simbólica comunitaria y solo anuncian la singularidad narcisista del consumidor.`
+      },
+      arte: {
+        kicker: `Arte, magia y lenguaje`,
+        ritualTitle: `Significantes mágicos y polisemia`,
+        ritualDesc: `Condensación, ambigüedad y formas fastuosas que sugieren significación sin agotarse en un mensaje unívoco. El arte seduce desde el exterior misterioso de sus formas.`,
+        modernTitle: `Desencantamiento protestante y discurso`,
+        modernDesc: `El imperativo de transparencia sustituye la magia por contenidos discursivos simplificados. Las formas pierden elocuencia y el arte se vuelve plano e informativo.`
+      },
+      seduccion: {
+        kicker: `Seducción, poder y eros`,
+        ritualTitle: `Esgrima ritual y extimidad`,
+        ritualDesc: `En el Diario de un seductor de Kierkegaard el sexo está ausente: la seducción es un combate litúrgico con miradas de soslayo, reglas recíprocas (Foucault) y fantasía imaginativa sobre lo distinto.`,
+        modernTitle: `Eyaculación producida y carografía`,
+        modernDesc: `El principio de rendimiento convierte el cuerpo en máquina sexual: todo debe exhibirse («pro-ducirse») y satisfacerse al instante. El exceso de visibilidad en la época postsexual mata al eros.`
+      },
+      lectura: {
+        kicker: `Lectura, poema y chiste`,
+        ritualTitle: `El poema y la agudeza como lujo formal`,
+        ritualDesc: `Los poemas no persiguen una verdad final ni producen sentido utilitario. En el chiste, el lenguaje elude el significado y se lanza a una «delirante contigüidad» (Baudrillard).`,
+        modernTitle: `Lectura striptease e higiene lingüística`,
+        modernDesc: `Como la novela negra o la escucha «In your face», la lectura persigue el desvelamiento inmediato de un dato final; la corrección política y la pornografía proscriben la ambigüedad.`
+      }
+    };
+
+    const MUTATIONS = [
+      {
+        cat: `tiempo`,
+        tag: `Capítulo 4 · Fiesta y religión`,
+        title: `Del Sabbat (menucha) a la «enfermedad del ocio»`,
+        ritual: `El reposo sabático no sucede al trabajo: culmina la creación (Raschi) e impone un silencio compartido (Rosenzweig). La fiesta es tiempo detenido que reúne intensidad vital y contemplación.`,
+        modern: `Al subordinarse a la producción, el reposo se degrada en pausa para recuperar fuerzas o en un tiempo libre vacío que enferma (leisure sickness) porque no sabe dejar de rendir.`
+      },
+      {
+        cat: `tiempo`,
+        tag: `Capítulo 4 · Lugar y vínculo`,
+        title: `Del peregrino en el templo al turista en el museo`,
+        ritual: `El lugar congrega y «translumina lo reunido» (Heidegger). Peregrinar liga al hombre con una narrativa comunitaria (Pascua, Navidad) y con el relegere de la atención profunda.`,
+        modern: `El capitalismo no narra, solo cuenta. El turista circula sin paz por no-lugares convertidos en atracciones de consumo («haber visto»), incapaces de permitir una estancia.`
+      },
+      {
+        cat: `soberania`,
+        tag: `Capítulo 5 · Juego a vida o muerte`,
+        title: `Del guerrero soberano al siervo de la supervivencia`,
+        ritual: `En el Maha Makkam de Calicut o en el cine de Werner Schroeter, el juego fuerte derrocha energía por encima de toda utilidad, aceptando el intercambio simbólico con la muerte (Baudrillard).`,
+        modern: `El soldado asalariado y el sujeto del rendimiento temen la muerte y sacralizan la mera supervivencia («por conservar la vida, perder la razón de vivir», Juvenal).`
+      },
+      {
+        cat: `soberania`,
+        tag: `Capítulo 6 · Final de la historia`,
+        title: `Del primado del trabajo al Japón ceremonial de Kojève`,
+        ritual: `Paul Lafargue opone los «derechos a la pereza» de la Antigüedad al culto burgués al trabajo; Kojève descubre en Japón una poshistoria de valores formalizados y «grados de la apariencia» (Nietzsche).`,
+        modern: `Hegel y Marx elevan el trabajo a motor exclusivo de la historia, mientras la primera poshistoria occidental imagina el regreso del hombre a una animalidad consumista.`
+      },
+      {
+        cat: `saber`,
+        tag: `Capítulo 8 · Del duelo a la guerra de drones`,
+        title: `Del iustus hostis al asesinato por metadatos`,
+        ritual: `La guerra arcaica (Huizinga) y el duelo exigen simetría de armas, tribunal de honor y reconocimiento mutuo del enemigo como igual (Clausewitz, Schmitt). Incluso la caza respetaba la mirada del animal.`,
+        modern: `Los pilotos de drones operan por turnos tras una pantalla, reciben una scorecard de rendimiento y ejecutan objetivos como criminales reducidos a metadatos.`
+      },
+      {
+        cat: `saber`,
+        tag: `Capítulo 9 · Del mito al dataísmo`,
+        title: `Del enigma agonal y el Eros pensante al cálculo`,
+        ritual: `La filosofía nace en duelos de enigmas sacros (Heráclito, Zenón, Platón); pensar requiere Eros para adentrarse en lo intransitado (Heidegger) y conservar la soberanía del juego.`,
+        modern: `El giro dataísta reemplaza al sujeto autónomo de Kant: el hombre abdica ante el big data. Los algoritmos numeran pero no narran; transparencia equivale a vigilancia total.`
+      }
+    ];
+
+    const CEREMONIES = {
+      te: {
+        kicker: `Ceremonia del té · Vaciarse de psicología`,
+        title: `Claridad gráfica del gesto frente al ruido comunicativo`,
+        quote: `«Ninguna psicología, ningún alma desconciertan los movimientos manuales y corporales bien hechos. Impera un silencio ritual.»`,
+        body: `En la ceremonia del té, los participantes se sumen en gestos codificados con minucia. No se transmite información ni se confiesan estados anímicos: el silencio compartido produce una intensa compañía que revierte la comunicación sin comunidad.`
+      },
+      paquete: {
+        kicker: `El paquete japonés · Liturgia del vacío`,
+        title: `Desproporción entre la futilidad de la cosa y el lujo del envoltorio`,
+        quote: `«Lo que los japoneses transportan, con una energía de hormiga, son, en suma, signos vacíos.» — Roland Barthes`,
+        body: `En el régimen capitalista, el embalaje es extrínseco y solo estorba para llegar rápido al producto. En el paquete japonés, el significante (la envoltura) resplandece por sí mismo y desvía la mirada del contenido fútil, poniendo fin a la economía de la mercancía.`
+      },
+      haiku: {
+        kicker: `El haiku y la agudeza · Insurrección del lenguaje`,
+        title: `«La vieja charca. La rana salta adentro… chapoteo del agua» (Bashō)`,
+        quote: `«El haiku no es un pensamiento rico reducido a una forma breve, sino un acontecimiento breve que encuentra de golpe su forma justa.»`,
+        body: `A diferencia del lenguaje informativo que «trabaja» para producir significados unívocos, el haiku y el chiste liberan al significante. Su belleza surge de someterse a reglas estrictas que detienen la prisa del sentido.`
+      },
+      cortesia: {
+        kicker: `Cortesía sin corazón · Pasión por las reglas`,
+        title: `Una misma línea rasa reúne al que da, al que recibe y al regalo`,
+        quote: `«El regalo está solo: nada lo toca, ni la generosidad ni el reconocimiento, el alma no lo contamina.» — Roland Barthes`,
+        body: `Frente a la moral contemporánea —que descalifica los modales como hipocresía mientras la sociedad se embrutece—, la cortesía ritual anula la avidez y el cálculo del ego. Cuando el cuerpo adopta la bella forma externa, el espíritu la obedece.`
+      }
+    };
+
+    const THINKERS = [
+      { author: `Hannah Arendt`, work: `La condición humana`, concept: `La durabilidad de las cosas (la mesa, la silla) estabiliza la vida humana frente al cambio natural.` },
+      { author: `Antoine de Saint-Exupéry`, work: `Ciudadela`, concept: `Los ritos son en el tiempo lo que la morada es en el espacio: hacen habitable el transcurso.` },
+      { author: `Søren Kierkegaard`, work: `La repetición / Diario de un seductor`, concept: `La repetición como «vestido indestructible» que recuerda hacia delante; la seducción como esgrima sin sexo.` },
+      { author: `Hartmut Rosa`, work: `Resonanz`, concept: `Los rituales trazan ejes de resonancia verticales, horizontales y diagonales; sin resonancia brota la depresión.` },
+      { author: `Roland Barthes`, work: `El imperio de los signos / Lo neutro`, concept: `La ceremonia protege el duelo como un barniz; Japón como liturgia de signos vacíos sin psicología.` },
+      { author: `Richard Sennett`, work: `El declive del hombre público`, concept: `La tiranía de la intimidad destruye la distancia teatral de lo público y alimenta la persistencia narcisista.` },
+      { author: `Charles Taylor`, work: `La ética de la autenticidad`, concept: `Contraste polémico de Han: la autenticidad no funda un horizonte común, sino que sirve a la autoexplotación neoliberal.` },
+      { author: `Péter Nádas`, work: `Cuidadosa ubicación / La propia muerte`, concept: `La aldea cerrada del peral silvestre como comunidad en silencio ritual y fusión cíclica de muerte y nacimiento.` },
+      { author: `Gilles Deleuze y Félix Guattari`, work: `Mil mesetas`, concept: `El rizoma («y… y… y…») frente al árbol («ser»); Han critica la proliferación aditiva de la hipercultura.` },
+      { author: `Franz Rosenzweig`, work: `La estrella de la redención`, concept: `El sabbat como fiesta de la creación que hace callar la lengua para aprender a oír en común.` },
+      { author: `Georges Bataille`, work: `La felicidad, el erotismo y la literatura`, concept: `Juego fuerte (soberanía y derroche, Maha Makkam) frente al juego débil sometido al trabajo.` },
+      { author: `Paul Lafargue`, work: `El derecho a la pereza`, concept: `Refutación del derecho burgués al trabajo y defensa del ocio clásico como madre de las artes.` },
+      { author: `Alexandre Kojève`, work: `Introducción a la lectura de Hegel / Überlebensformen`, concept: `El trabajo como motor histórico y la poshistoria japonesa definida por formas rituales estéticas.` },
+      { author: `Johan Huizinga`, work: `Homo ludens`, concept: `Carácter agonal y lúdico de la guerra arcaica, la moda del XVIII y los orígenes de la filosofía.` },
+      { author: `Carl Schmitt`, work: `El nomos de la tierra`, concept: `El reconocimiento del enemigo como iustus hostis frente a la criminalización técnica desde el aire.` },
+      { author: `Jean Baudrillard`, work: `El intercambio simbólico y la muerte / De la seducción`, concept: `Pasión por las reglas, intercambio simbólico con la muerte y crítica a la pornografía como producción forzada.` },
+      { author: `Michel Foucault`, work: `Ästhetik der Existenz`, concept: `El poder como juego estratégico recíproco y el arte de vivir como «matar la psicología».` },
+      { author: `Immanuel Kant`, work: `Crítica de la razón pura / Crítica del juicio`, concept: `El giro copernicano del sujeto autónomo (destronado por el dataísmo) y la agudeza como «lujo de las cabezas».` }
+    ];
+
+    const DEFAULT_PRACTICES = [
+      { id: `p1`, text: `Instituir un umbral sin pantallas al terminar la jornada laboral para distinguir el trabajo de la morada.` },
+      { id: `p2`, text: `Demorarse en un objeto duradero o en una lectura poética sin exigirles utilidad ni rendimiento.` },
+      { id: `p3`, text: `Reservar un tiempo de silencio compartido (menucha) frente al imperativo de comunicar y opinar.` },
+      { id: `p4`, text: `Cultivar un gesto de cortesía formal que exonere al yo de exhibir su estado anímico.` },
+      { id: `p5`, text: `Convertir una reunión en fiesta detenida, sin prisa de evento ni registro fotográfico narcisista.` }
+    ];
+
+    /* ══ ESTADO PERSISTENTE (notebookAppApi) ═══════════════════════════════ */
+    let appState = {
+      checkedPractices: [],
+      notes: []
+    };
+
+    /* ══ SECCIÓN I: SCROLLYTELLING ENGINE ══════════════════════════════════ */
+    let currentStep = 0;
+
+    function buildScrolly() {
+      const stepsEl = document.getElementById(`scrollySteps`);
+      const dotsEl = document.getElementById(`topoDots`);
+      if (!stepsEl || !dotsEl) return;
+
+      stepsEl.innerHTML = ``;
+      dotsEl.innerHTML = ``;
+
+      STEPS.forEach((s, i) => {
+        const tagsHtml = s.tags.map((t) => `<span class="tag">${t}</span>`).join(``);
+        stepsEl.insertAdjacentHTML(`beforeend`,
+          `<article class="step" data-step="${i}">` +
+            `<div class="step-card">` +
+              `<div class="label">${s.badge}</div>` +
+              `<h3>${s.title}</h3>` +
+              `<p>${s.body}</p>` +
+              `<div class="step-meta">${tagsHtml}</div>` +
+            `</div>` +
+          `</article>`
+        );
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `topo-step-btn`;
+        btn.textContent = String(i + 1);
+        btn.setAttribute(`aria-label`, `Ver hito ${i + 1}: ${s.title}`);
+        btn.onclick = function () {
+          activateStep(i);
+          const target = document.querySelector(`.scrolly .step[data-step="${i}"]`);
+          if (target) target.scrollIntoView({ behavior: `smooth`, block: `center` });
+        };
+        dotsEl.appendChild(btn);
+      });
+    }
+
+    function renderGraphic(i) {
+      const s = STEPS[i];
+      if (!s) return;
+      currentStep = i;
+
+      const badge = document.getElementById(`topoBadge`);
+      const leftTitle = document.getElementById(`topoLeftTitle`);
+      const leftDesc = document.getElementById(`topoLeftDesc`);
+      const rightTitle = document.getElementById(`topoRightTitle`);
+      const rightDesc = document.getElementById(`topoRightDesc`);
+
+      if (badge) badge.textContent = s.badge;
+      if (leftTitle) leftTitle.textContent = s.leftTitle;
+      if (leftDesc) leftDesc.textContent = s.leftDesc;
+      if (rightTitle) rightTitle.textContent = s.rightTitle;
+      if (rightDesc) rightDesc.textContent = s.rightDesc;
+
+      const symL = document.getElementById(`svgSymbolonLeft`);
+      const symR = document.getElementById(`svgSymbolonRight`);
+      const resV = document.getElementById(`svgResVert`);
+      const resH = document.getElementById(`svgResHoriz`);
+      const resD = document.getElementById(`svgResDiag`);
+      const echoO = document.getElementById(`svgEchoOuter`);
+      const echoI = document.getElementById(`svgEchoInner`);
+      const serial = document.getElementById(`svgSerialNodes`);
+      const vec = document.getElementById(`svgVector`);
+
+      const st = s.state;
+      if (symL) symL.setAttribute(`transform`, `translate(${-st.split * 0.25}, 0)`);
+      if (symR) symR.setAttribute(`transform`, `translate(${st.split * 0.25}, 0)`);
+      if (resV) resV.setAttribute(`opacity`, String(st.resOpacity));
+      if (resH) resH.setAttribute(`opacity`, String(st.resOpacity));
+      if (resD) resD.setAttribute(`opacity`, String(Math.max(0.15, st.resOpacity - 0.15)));
+      if (echoO) echoO.setAttribute(`transform`, `translate(390 150) scale(${st.echoScale}) translate(-390 -150)`);
+      if (echoI) echoI.setAttribute(`transform`, `translate(390 150) scale(${st.echoScale}) translate(-390 -150)`);
+      if (serial) serial.setAttribute(`opacity`, String(st.serialOpacity));
+      if (vec) {
+        if (st.arrowDir < 0) {
+          vec.setAttribute(`transform`, `translate(520 0) scale(-1 1)`);
+        } else {
+          vec.removeAttribute(`transform`);
+        }
+      }
+
+      const dotBtns = document.querySelectorAll(`.topo-step-btn`);
+      dotBtns.forEach((b, idx) => {
+        b.classList.toggle(`is-current`, idx === i);
+      });
+    }
+
+    function activateStep(i) {
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      nodes.forEach((n) => n.classList.remove(`is-active`));
+      if (nodes[i]) nodes[i].classList.add(`is-active`);
+      renderGraphic(i);
+    }
+
+    function initScrollyEngine() {
+      buildScrolly();
+      activateStep(0);
+
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      if (window.scrollama && nodes.length) {
+        const sc = window.scrollama();
+        sc.setup({ step: `.scrolly .step`, offset: 0.55 })
+          .onStepEnter(function (resp) {
+            activateStep(resp.index);
+          });
+        window.addEventListener(`resize`, sc.resize);
+      } else if (nodes.length) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) activateStep(Number(e.target.dataset.step));
+          });
+        }, { rootMargin: `-42% 0px -42% 0px`, threshold: 0 });
+        nodes.forEach((n) => io.observe(n));
+      }
+    }
+
+    /* ══ SECCIÓN II: SIMULADOR TEMPORAL Y CONTRASTES ═══════════════════════ */
+    function applyTimePreset(key) {
+      const sRep = document.getElementById(`sliderRepeticion`);
+      const sNov = document.getElementById(`sliderNovedad`);
+      if (!sRep || !sNov) return;
+
+      if (key === `aldea`) {
+        sRep.value = `92`;
+        sNov.value = `10`;
+      } else if (key === `misa`) {
+        sRep.value = `84`;
+        sNov.value = `16`;
+      } else {
+        sRep.value = `14`;
+        sNov.value = `92`;
+      }
+      updateTimeLab();
+    }
+
+    function updateTimeLab() {
+      const sRep = document.getElementById(`sliderRepeticion`);
+      const sNov = document.getElementById(`sliderNovedad`);
+      const valRep = document.getElementById(`valRepeticion`);
+      const valNov = document.getElementById(`valNovedad`);
+      const svg = document.getElementById(`timeSvg`);
+      if (!sRep || !sNov || !svg) return;
+
+      const rep = Number(sRep.value);
+      const nov = Number(sNov.value);
+      if (valRep) valRep.textContent = `${rep}%`;
+      if (valNov) valNov.textContent = `${nov}%`;
+
+      const balance = rep - nov;
+      const mReg = document.getElementById(`metricRegime`);
+      const mRegN = document.getElementById(`metricRegimeNote`);
+      const mRes = document.getElementById(`metricResonance`);
+      const mResN = document.getElementById(`metricResonanceNote`);
+      const mRisk = document.getElementById(`metricRisk`);
+      const mRiskN = document.getElementById(`metricRiskNote`);
+
+      if (balance >= 25) {
+        if (mReg) mReg.textContent = `Morada habitable`;
+        if (mRegN) mRegN.textContent = `La repetición construye umbrales y otorga permanencia al tiempo.`;
+        if (mRes) mRes.textContent = `Alta resonancia`;
+        if (mResN) mResN.textContent = `Ejes vertical, horizontal y diagonal activos con cosas y comunidad.`;
+        if (mRisk) mRisk.textContent = `Exoneración del yo`;
+        if (mRiskN) mRiskN.textContent = `El rito vacía el alma de interioridad y protege contra la depresión.`;
+      } else if (balance >= -20) {
+        if (mReg) mReg.textContent = `Umbral en erosión`;
+        if (mRegN) mRegN.textContent = `Los ritos persisten como decorado mientras avanza el hábito serial.`;
+        if (mRes) mRes.textContent = `Resonancia intermitente`;
+        if (mResN) mResN.textContent = `Tensión entre la cosa duradera y la mercancía emocional.`;
+        if (mRisk) mRisk.textContent = `Desasosiego latente`;
+        if (mRiskN) mRiskN.textContent = `La presión para «darse tono» comienza a saturar el tiempo libre.`;
+      } else {
+        if (mReg) mReg.textContent = `Flujo inconsistente`;
+        if (mRegN) mRegN.textContent = `Sucesión puntual sin cierre: actualización perpetua y atención plana.`;
+        if (mRes) mRes.textContent = `Resonancia cero`;
+        if (mResN) mResN.textContent = `Cámaras de eco digitales que solo amplifican la voz del propio ego.`;
+        if (mRisk) mRisk.textContent = `Burnout y depresión`;
+        if (mRiskN) mRiskN.textContent = `Autoexplotación voluntaria y sensación de vacío tras lo nuevo.`;
+      }
+
+      /* Dibujar arquitectura SVG en tiempo real: pilares rituales vs ticks seriales */
+      const archCount = Math.max(0, Math.round(rep / 18));
+      const tickCount = Math.max(2, Math.round(nov / 4.5));
+      let inner = `<line x1="20" y1="142" x2="440" y2="142" class="svg-ink" stroke-width="1"/>`;
+
+      if (archCount > 0) {
+        const span = 380 / archCount;
+        for (let idx = 0; idx < archCount; idx++) {
+          const x = 40 + idx * span;
+          const w = Math.max(24, span - 14);
+          inner += `<path d="M ${x} 142 L ${x} 66 Q ${x + w / 2} 34 ${x + w} 66 L ${x + w} 142" class="svg-moss" stroke-width="1.6"/>`;
+          inner += `<circle cx="${x + w / 2}" cy="96" r="4" class="svg-moss-fill"/>`;
+        }
+      }
+
+      const stepX = 400 / tickCount;
+      for (let t = 0; t < tickCount; t++) {
+        const tx = 30 + t * stepX;
+        const h = 14 + ((t * 17 + nov) % 42);
+        const y = 142 - h;
+        inner += `<line x1="${tx}" y1="142" x2="${tx}" y2="${y}" class="svg-cinnabar" stroke-width="1.4" opacity="${Math.min(0.95, 0.25 + nov / 120)}"/>`;
+      }
+
+      inner += `<text x="24" y="22" class="svg-label">Pilares rituales (umbrales): ${archCount} · Impulsos seriales («y… y…»): ${tickCount}</text>`;
+      svg.innerHTML = inner;
+    }
+
+    function selectContrast(key) {
+      const data = CONTRASTS[key];
+      const out = document.getElementById(`contrastOutput`);
+      if (!data || !out) return;
+
+      [`cosa`, `libido`, `afecto`].forEach((k) => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(k === key));
+      });
+
+      out.innerHTML =
+        `<article class="washi-card">` +
+          `<div class="label">${data.ritualLabel}</div>` +
+          `<h4 style="font-size: 1.25rem; margin: var(--space-xs) 0 var(--space-sm);">${data.ritualTitle}</h4>` +
+          `<p style="margin: 0;">${data.ritualText}</p>` +
+        `</article>` +
+        `<article class="washi-card" style="border-left-color: var(--tertiary);">` +
+          `<div class="label" style="color: var(--tertiary);">${data.modernLabel}</div>` +
+          `<h4 style="font-size: 1.25rem; margin: var(--space-xs) 0 var(--space-sm);">${data.modernTitle}</h4>` +
+          `<p style="margin: 0;">${data.modernText}</p>` +
+        `</article>`;
+    }
+
+    /* ══ SECCIÓN III: ÓPTICA DE DISTANCIA ESCÉNICA VS TRANSPARENCIA ════════ */
+    let activeDomain = `rostro`;
+
+    function selectDomain(key) {
+      if (!DOMAINS[key]) return;
+      activeDomain = key;
+      Object.keys(DOMAINS).forEach((k) => {
+        const btn = document.getElementById(`dom-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(k === key));
+      });
+      updateLens();
+    }
+
+    function updateLens() {
+      const slider = document.getElementById(`sliderTransparency`);
+      const valEl = document.getElementById(`valTransparency`);
+      const fill = document.getElementById(`lensBarFill`);
+      const stage = document.getElementById(`lensStage`);
+      if (!slider || !stage) return;
+
+      const t = Number(slider.value);
+      let phase = `Equilibrio en disputa`;
+      if (t < 30) phase = `Dominio de la forma y el velo`;
+      else if (t > 70) phase = `Exposición pornográfica total`;
+
+      if (valEl) valEl.textContent = `${t}% · ${phase}`;
+      if (fill) fill.style.width = `${t}%`;
+
+      const d = DOMAINS[activeDomain];
+      const ritualOpacity = Math.max(0.45, 1 - t / 180);
+      const transOpacity = Math.max(0.45, 0.45 + t / 180);
+
+      stage.innerHTML =
+        `<article class="lens-column" style="opacity: ${ritualOpacity.toFixed(2)};">` +
+          `<div class="label">${d.kicker} · Forma ritual</div>` +
+          `<h4>${d.ritualTitle}</h4>` +
+          `<p style="margin: 0;">${d.ritualDesc}</p>` +
+        `</article>` +
+        `<article class="lens-column pole-transparent" style="opacity: ${transOpacity.toFixed(2)};">` +
+          `<div class="label" style="color: var(--tertiary);">${d.kicker} · Transparencia</div>` +
+          `<h4>${d.modernTitle}</h4>` +
+          `<p style="margin: 0;">${d.modernDesc}</p>` +
+        `</article>`;
+    }
+
+    /* ══ SECCIÓN IV: MATRIZ DE PROFANACIÓN Y GUERRA DE DRONES ══════════════ */
+    function filterMutations(cat) {
+      const grid = document.getElementById(`mutationGrid`);
+      if (!grid) return;
+
+      [`all`, `tiempo`, `soberania`, `saber`].forEach((c) => {
+        const btn = document.getElementById(`mut-${c}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(c === cat));
+      });
+
+      const list = cat === `all` ? MUTATIONS : MUTATIONS.filter((m) => m.cat === cat);
+      grid.innerHTML = list.map((m) =>
+        `<article class="mutation-card">` +
+          `<div class="label">${m.tag}</div>` +
+          `<h3>${m.title}</h3>` +
+          `<div class="mutation-pair">` +
+            `<div class="pair-line ritual"><strong>Orden ritual:</strong> ${m.ritual}</div>` +
+            `<div class="pair-line modern"><strong>Régimen de producción:</strong> ${m.modern}</div>` +
+          `</div>` +
+        `</article>`
+      ).join(``);
+    }
+
+    function setWarMode(mode) {
+      const btnDuelo = document.getElementById(`war-duelo`);
+      const btnDron = document.getElementById(`war-dron`);
+      const prose = document.getElementById(`warProse`);
+      const callout = document.getElementById(`warCallout`);
+      const svg = document.getElementById(`warSvg`);
+      if (!svg) return;
+
+      if (btnDuelo) btnDuelo.setAttribute(`aria-pressed`, String(mode === `duelo`));
+      if (btnDron) btnDron.setAttribute(`aria-pressed`, String(mode === `dron`));
+
+      if (mode === `duelo`) {
+        if (prose) prose.textContent = `En la guerra arcaica (Huizinga) y en el duelo moderno, el combate se inscribe en un campo jalonado con ramas de avellano y sujeto a estrictas reglas. Ambos duelistas comparten el mismo riesgo y se reconocen como iguales (iustus hostis).`;
+        if (callout) callout.innerHTML = `<div class="label">Simetría y honor (Clausewitz)</div><p style="margin: var(--space-xs) 0 0;">La guerra sigue siendo «política con otros medios»: tras el combate ritual queda espacio para la paz y el respeto mutuo.</p>`;
+        svg.innerHTML =
+          `<rect x="30" y="34" width="360" height="162" class="svg-linen" stroke-dasharray="4 4"/>` +
+          `<text x="210" y="24" text-anchor="middle" class="svg-label">Escenario delimitado · Simetría frontal</text>` +
+          `<circle cx="115" cy="115" r="18" class="svg-washi-fill" stroke-width="1.5"/>` +
+          `<circle cx="305" cy="115" r="18" class="svg-washi-fill" stroke-width="1.5"/>` +
+          `<line x1="133" y1="115" x2="287" y2="115" class="svg-moss" stroke-width="1.6"/>` +
+          `<text x="115" y="154" text-anchor="middle" class="svg-title">Duelista A</text>` +
+          `<text x="305" y="154" text-anchor="middle" class="svg-title">Duelista B</text>` +
+          `<text x="210" y="106" text-anchor="middle" class="svg-label">Mirada mutua · Armas idénticas</text>`;
+      } else {
+        if (prose) prose.textContent = `Con la guerra aérea y los drones desaparece la relación dual cara a cara. El atacante opera oculto tras una pantalla en turnos de trabajo, cobra una scorecard por bajas y mata según metadatos algorítmicos.`;
+        if (callout) callout.innerHTML = `<div class="label" style="color: var(--tertiary);">Asimetría dataísta (Carl Schmitt)</div><p style="margin: var(--space-xs) 0 0;">El adversario es degradado a criminal y disuelto en suma de datos. La superioridad técnica se confunde con superioridad moral.</p>`;
+        svg.innerHTML =
+          `<text x="210" y="24" text-anchor="middle" class="svg-label">Asimetría vertical · Sin rostro ni combate</text>` +
+          `<rect x="44" y="54" width="84" height="54" class="svg-washi-fill" stroke-width="1.5"/>` +
+          `<text x="86" y="84" text-anchor="middle" class="svg-label">Operador · Turno</text>` +
+          `<polygon points="210,46 244,64 210,82 176,64" class="svg-cinnabar" stroke-width="1.6"/>` +
+          `<text x="210" y="38" text-anchor="middle" class="svg-label">Dron</text>` +
+          `<line x1="128" y1="74" x2="176" y2="64" class="svg-linen" stroke-dasharray="3 3"/>` +
+          `<line x1="210" y1="82" x2="320" y2="172" class="svg-cinnabar" stroke-width="1.8" stroke-dasharray="5 3"/>` +
+          `<rect x="292" y="164" width="56" height="32" class="svg-cinnabar" stroke-width="1.4"/>` +
+          `<text x="320" y="184" text-anchor="middle" class="svg-label">Metadatos</text>` +
+          `<text x="86" y="132" text-anchor="middle" class="svg-label">Scorecard de rendimiento</text>`;
+      }
+    }
+
+    /* ══ SECCIÓN V: IMPERIO DE LOS SIGNOS Y CUADERNO PERSISTENTE ═══════════ */
+    function selectCeremony(key) {
+      const data = CEREMONIES[key];
+      const box = document.getElementById(`ceremonyDetail`);
+      if (!data || !box) return;
+
+      Object.keys(CEREMONIES).forEach((k) => {
+        const btn = document.getElementById(`cer-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(k === key));
+      });
+
+      box.innerHTML =
+        `<div class="label">${data.kicker}</div>` +
+        `<h3 style="font-size: 1.45rem; margin: var(--space-xs) 0 var(--space-md);">${data.title}</h3>` +
+        `<p style="font-style: italic; color: var(--secondary); margin: 0 0 var(--space-md);">${data.quote}</p>` +
+        `<p style="margin: 0;">${data.body}</p>`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          setStatus(`No se pudo sincronizar el cuaderno con el entorno.`, true);
+        }
+      }
+    }
+
+    function setStatus(msg, isError) {
+      const el = document.getElementById(`notebookStatus`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle(`is-error`, Boolean(isError));
+    }
+
+    function renderNotebook() {
+      const listEl = document.getElementById(`practiceList`);
+      const notesEl = document.getElementById(`notesList`);
+      const countEl = document.getElementById(`practiceCountTag`);
+
+      if (countEl) {
+        countEl.textContent = `${appState.checkedPractices.length} de ${DEFAULT_PRACTICES.length} prácticas activas`;
+      }
+
+      if (listEl) {
+        listEl.innerHTML = ``;
+        DEFAULT_PRACTICES.forEach((p) => {
+          const checked = appState.checkedPractices.includes(p.id);
+          const label = document.createElement(`label`);
+          label.className = `practice-item${checked ? ` is-checked` : ``}`;
+
+          const cb = document.createElement(`input`);
+          cb.type = `checkbox`;
+          cb.checked = checked;
+          cb.onchange = function () {
+            togglePractice(p.id);
+          };
+
+          const span = document.createElement(`span`);
+          span.textContent = p.text;
+
+          label.appendChild(cb);
+          label.appendChild(span);
+          listEl.appendChild(label);
+        });
+      }
+
+      if (notesEl) {
+        notesEl.innerHTML = ``;
+        if (!appState.notes.length) {
+          notesEl.innerHTML =
+            `<div class="empty-state">` +
+              `<strong>Cuaderno sin umbrales propios todavía.</strong>` +
+              `<p style="margin: var(--space-xs) 0 0;">Registre arriba un rito de cierre cotidiano o marque las prácticas sugeridas para conservar su propio mapa de resistencia frente a la aceleración.</p>` +
+            `</div>`;
+        } else {
+          appState.notes.forEach((n, idx) => {
+            const card = document.createElement(`article`);
+            card.className = `entry-card`;
+
+            const bodyDiv = document.createElement(`div`);
+            const tag = document.createElement(`div`);
+            tag.className = `label`;
+            tag.textContent = n.axis;
+
+            const title = document.createElement(`strong`);
+            title.style.display = `block`;
+            title.style.marginTop = `var(--space-xs)`;
+            title.style.fontFamily = `var(--font-headline)`;
+            title.style.fontSize = `1.125rem`;
+            title.textContent = n.title;
+
+            const desc = document.createElement(`p`);
+            desc.style.margin = `var(--space-xs) 0 0`;
+            desc.style.fontSize = `0.94rem`;
+            desc.textContent = n.body;
+
+            bodyDiv.appendChild(tag);
+            bodyDiv.appendChild(title);
+            bodyDiv.appendChild(desc);
+
+            const delBtn = document.createElement(`button`);
+            delBtn.type = `button`;
+            delBtn.className = `btn btn-secondary`;
+            delBtn.textContent = `Quitar`;
+            delBtn.setAttribute(`aria-label`, `Quitar umbral ${n.title}`);
+            delBtn.onclick = function () {
+              deleteNote(idx);
+            };
+
+            card.appendChild(bodyDiv);
+            card.appendChild(delBtn);
+            notesEl.appendChild(card);
+          });
+        }
+      }
+    }
+
+    async function togglePractice(id) {
+      const idx = appState.checkedPractices.indexOf(id);
+      if (idx >= 0) {
+        appState.checkedPractices.splice(idx, 1);
+      } else {
+        appState.checkedPractices.push(id);
+      }
+      renderNotebook();
+      await persistState();
+      setStatus(`Práctica actualizada en el cuaderno.`, false);
+    }
+
+    async function handleAddNote(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById(`noteTitle`);
+      const axisSelect = document.getElementById(`noteAxis`);
+      const bodyInput = document.getElementById(`noteBody`);
+      if (!titleInput || !axisSelect || !bodyInput) return;
+
+      const title = titleInput.value.trim();
+      const body = bodyInput.value.trim();
+      if (title.length < 3) {
+        setStatus(`Escriba un título de al menos 3 caracteres para registrar el umbral.`, true);
+        titleInput.focus();
+        return;
+      }
+      if (body.length < 8) {
+        setStatus(`Describa brevemente la forma simbólica (mínimo 8 caracteres).`, true);
+        bodyInput.focus();
+        return;
+      }
+
+      appState.notes.unshift({
+        title: title,
+        axis: axisSelect.value,
+        body: body
+      });
+
+      titleInput.value = ``;
+      bodyInput.value = ``;
+      renderNotebook();
+      await persistState();
+      setStatus(`Umbral guardado en su cuaderno personal.`, false);
+    }
+
+    async function deleteNote(idx) {
+      appState.notes.splice(idx, 1);
+      renderNotebook();
+      await persistState();
+      setStatus(`Umbral eliminado del cuaderno.`, false);
+    }
+
+    async function resetNotebook(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        setStatus(`Pulse de nuevo «Confirmar reinicio» para vaciar el cuaderno.`, true);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar`;
+      appState = { checkedPractices: [], notes: [] };
+      renderNotebook();
+      await persistState();
+      setStatus(`Cuaderno reiniciado.`, false);
+    }
+
+    function exportNotebook() {
+      const lines = [
+        `CUADERNO DE UMBRALES Y RITOS DE CIERRE`,
+        `Basado en «La desaparición de los rituales» de Byung-Chul Han`,
+        ``,
+        `PRÁCTICAS ACTIVAS (${appState.checkedPractices.length}/${DEFAULT_PRACTICES.length}):`
+      ];
+      DEFAULT_PRACTICES.forEach((p) => {
+        const mark = appState.checkedPractices.includes(p.id) ? `[x]` : `[ ]`;
+        lines.push(`${mark} ${p.text}`);
+      });
+      lines.push(``);
+      lines.push(`UMBRALES PERSONALES (${appState.notes.length}):`);
+      if (!appState.notes.length) {
+        lines.push(`(Sin anotaciones registradas)`);
+      } else {
+        appState.notes.forEach((n, i) => {
+          lines.push(`${i + 1}. [${n.axis}] ${n.title} — ${n.body}`);
+        });
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `cuaderno_rituales_han.txt`
+        });
+        setStatus(`Cuaderno exportado como cuaderno_rituales_han.txt.`, false);
+      } else {
+        setStatus(`Resumen listo en memoria (${appState.notes.length} umbrales registrados).`, false);
+      }
+    }
+
+    /* ══ SECCIÓN VI: CONSTELACIÓN DE PENSADORES ════════════════════════════ */
+    function renderThinkers() {
+      const input = document.getElementById(`thinkerFilter`);
+      const tbody = document.getElementById(`thinkersBody`);
+      if (!tbody) return;
+
+      const q = input ? input.value.trim().toLowerCase() : ``;
+      const filtered = q
+        ? THINKERS.filter((t) =>
+            t.author.toLowerCase().includes(q) ||
+            t.work.toLowerCase().includes(q) ||
+            t.concept.toLowerCase().includes(q)
+          )
+        : THINKERS;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="3" class="muted">No hay pensadores que coincidan con «${q}». Pruebe otro término o limpie el filtro.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((t) =>
+        `<tr>` +
+          `<td><strong>${t.author}</strong></td>` +
+          `<td class="muted"><em>${t.work}</em></td>` +
+          `<td>${t.concept}</td>` +
+        `</tr>`
+      ).join(``);
+    }
+
+    /* ══ ARRANQUE DE LA APLICACIÓN ═════════════════════════════════════════ */
+    async function initApp() {
+      initScrollyEngine();
+      updateTimeLab();
+      selectContrast(`cosa`);
+      selectDomain(`rostro`);
+      filterMutations(`all`);
+      setWarMode(`duelo`);
+      selectCeremony(`te`);
+      renderThinkers();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              checkedPractices: Array.isArray(saved.checkedPractices) ? saved.checkedPractices : [],
+              notes: Array.isArray(saved.notes) ? saved.notes : []
+            };
+          }
+        } catch (err) {
+          /* Iniciar en estado vacío si no hay datos previos */
+        }
+      }
+
+      renderNotebook();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

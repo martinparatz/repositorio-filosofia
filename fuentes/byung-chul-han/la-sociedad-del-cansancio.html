@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>La sociedad del cansancio — Base de conocimientos interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --error-container: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --border-subtle: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --positive-container: #e4f1eb;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.3rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.18vw, 1.1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li + li {
+      margin-top: var(--space-sm);
+    }
+
+    /* Dossier bar & pills */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-pill--dark {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.32rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 62ch;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Hero / Header */
+    .hero-section {
+      padding-top: var(--space-sm);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .hero-summary {
+      margin-top: var(--space-md);
+      color: var(--on-surface);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--secondary);
+      border: var(--card-border);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Cards & Aside Boxes */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card--compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .kpi-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Navigation Bar & Concept Search */
+    .nav-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .nav-link-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .search-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .concept-chip-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .concept-chip-card a {
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-top: auto;
+    }
+
+    /* Section Architecture */
+    .chapter-section {
+      scroll-margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .chapter-prose {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .keypoints-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .keypoints-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .keypoints-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      margin: 0;
+    }
+    .quote-band {
+      border-left: 3px solid var(--primary-container);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .quote-band blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .quote-band figcaption {
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .example-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .example-box h4 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Expandable Theoretical Deepening (Accordion) */
+    .deep-dive {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .deep-dive-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .deep-dive-trigger:hover {
+      background: var(--surface-container-high);
+    }
+    .deep-dive-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .deep-dive-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+      color: var(--secondary);
+    }
+    .deep-dive-trigger[aria-expanded="true"] .deep-dive-chevron {
+      transform: rotate(180deg);
+    }
+    .deep-dive-panel {
+      padding: var(--space-lg);
+      border-top: var(--border-subtle);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .deep-dive-panel[hidden] {
+      display: none;
+    }
+
+    /* Interactive Paradigm Comparator */
+    .comparator-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .axis-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .axis-btn:hover {
+      background: var(--surface-container);
+    }
+    .axis-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .compare-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .compare-card--past {
+      border-top: 3px solid var(--on-surface-variant);
+    }
+    .compare-card--present {
+      border-top: 3px solid var(--data-4);
+    }
+    .compare-card--horizon {
+      border-top: 3px solid var(--positive);
+    }
+    .compare-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .compare-card--present .compare-kicker {
+      color: var(--data-4);
+    }
+    .compare-card--horizon .compare-kicker {
+      color: var(--positive);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--border-subtle);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Author & Interlocutor Matrix */
+    .author-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .author-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .author-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .author-btn:hover {
+      background: var(--surface-container);
+    }
+    .author-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .author-btn[aria-pressed="true"] .author-role {
+      color: var(--primary-container);
+    }
+    .author-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .author-role {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .author-detail {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Diagnostic / Self-Assessment Quiz */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-subtle);
+    }
+    .quiz-score-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-items {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-item {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--background);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.35;
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option--correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-option--wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .quiz-feedback--correct {
+      background: var(--positive-container);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback--wrong {
+      background: var(--error-container);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Checklist & Mastery */
+    .mastery-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-subtle);
+    }
+    .mastery-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mastery-btn[aria-pressed="true"] {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container Query Card Adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 560px) {
+      .adaptive-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 559px) {
+      .adaptive-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .chapter-layout,
+      .compare-grid,
+      .author-explorer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .search-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .quiz-shell {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- PÁGINA DE INICIO / PORTADA DEL DOSSIER -->
+    <header class="hero-section" id="inicio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Base de conocimientos</span>
+          <span class="dossier-meta">Byung-Chul Han · Die Müdigkeitsgesellschaft (2010)</span>
+        </div>
+        <span class="dossier-meta" id="reading-progress-badge">0 / 5 bloques revisados</span>
+      </div>
+
+      <h1>La sociedad del cansancio</h1>
+      <p class="standfirst">Del sujeto disciplinario de la obediencia al sujeto de rendimiento autoexplotado: anatomía filosófica del agotamiento contemporáneo y la promesa de un cansancio curativo.</p>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-summary">
+            En este ensayo breve y decisivo, el filósofo coreano-alemán Byung-Chul Han describe un cambio silencioso de paradigma en Occidente. Hemos abandonado la sociedad disciplinaria descrita por Michel Foucault —regida por la prohibición, el muro y el mandato del <em>«no»</em>— para habitar una sociedad del rendimiento gobernada por el exceso de positividad y el imperativo ilimitado del <em>«Yes, we can»</em>.
+          </p>
+          <p class="hero-summary">
+            Cuando desaparece la coacción externa, el individuo se convierte en emprendedor de sí mismo y en su propio verdugo. Sin un tirano al que oponerse, la hiperactividad desemboca en infartos psíquicos como la depresión, el TDAH o el síndrome de desgaste ocupacional (SDO). Frente a esta violencia neuronal, Han propone recuperar la potencia negativa de detenerse, el aburrimiento profundo y la <em>vita contemplativa</em>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#comparador">Explorar el cambio de paradigma</a>
+            <a class="btn btn-secondary" href="#cuestionario">Ir al cuestionario de autoevaluación</a>
+          </div>
+        </div>
+
+        <aside class="aside-box" aria-label="Ficha de la obra y el autor">
+          <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-pill dossier-pill--dark">Ficha del ensayo</span>
+          </div>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+            <strong>Autor:</strong> Byung-Chul Han (Seúl, 1959). Estudió metalurgia en Corea y filosofía, literatura alemana y teología católica en Friburgo y Múnich; doctorado sobre Martin Heidegger (1994) y profesor en Berlín (UdK).
+          </p>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+            <strong>Figura mitológica inaugural:</strong> El Prometeo cansado. El águila que devora su hígado en constante regeneración es su propio <em>alter ego</em>; el dolor es el cansancio infinito de la autoexplotación.
+          </p>
+          <p style="font-size: 0.9375rem;">
+            <strong>Giro de Kafka:</strong> «Los dioses se cansaron; se cansaron las águilas; la herida se cerró de cansancio». El ensayo desemboca en un cansancio curativo nacido del amable desarme del Yo.
+          </p>
+        </aside>
+      </div>
+
+      <div class="card-grid" style="margin-top: var(--space-xl);">
+        <article class="figure-card figure-card--compact">
+          <div class="kpi-label">Patología dominante</div>
+          <div class="kpi-value">Neuronal</div>
+          <p class="kpi-note">Depresión, TDAH, TLP y SDO sustituyen a las épocas bacterial y viral como infartos del exceso de positividad.</p>
+        </article>
+        <article class="figure-card figure-card--compact">
+          <div class="kpi-label">Verbo modal del s. XXI</div>
+          <div class="kpi-value">Können (Poder)</div>
+          <p class="kpi-note">El «poder hacer» ilimitado desplaza al deber y la prohibición, fundiendo libertad y autoexplotación.</p>
+        </article>
+        <article class="figure-card figure-card--compact">
+          <div class="kpi-label">Horizonte curativo</div>
+          <div class="kpi-value">Potencia negativa</div>
+          <p class="kpi-note">Capacidad soberana del «no-…», el aburrimiento profundo y el cansancio del nosotros descrito por Handke.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN POR SECCIONES Y BUSCADOR DE CONCEPTOS -->
+    <nav class="nav-panel" aria-label="Navegación de secciones y buscador conceptual">
+      <div>
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-pill">Mapa del sitio</span>
+          <span class="dossier-meta">Navegación directa por capítulos y módulos interactivos</span>
+        </div>
+        <div class="nav-links">
+          <a class="nav-link" href="#violencia-neuronal"><span class="nav-link-code">01</span> Violencia neuronal</a>
+          <a class="nav-link" href="#sociedad-rendimiento"><span class="nav-link-code">02</span> Disciplina vs. Rendimiento</a>
+          <a class="nav-link" href="#aburrimiento-profundo"><span class="nav-link-code">03</span> Aburrimiento y Vita Contemplativa</a>
+          <a class="nav-link" href="#caso-bartleby"><span class="nav-link-code">04</span> El caso Bartleby</a>
+          <a class="nav-link" href="#sociedad-cansancio"><span class="nav-link-code">05</span> Dos tipos de cansancio</a>
+          <a class="nav-link" href="#comparador"><span class="nav-link-code">A</span> Comparador</a>
+          <a class="nav-link" href="#dialogos"><span class="nav-link-code">B</span> Autores dialogados</a>
+          <a class="nav-link" href="#cuestionario"><span class="nav-link-code">C</span> Autoevaluación</a>
+          <a class="nav-link" href="#faq"><span class="nav-link-code">D</span> Preguntas frecuentes</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="search-row">
+          <div class="field-group">
+            <label class="field-label" for="concept-search">Buscar concepto, síntoma o autor en la obra</label>
+            <input
+              id="concept-search"
+              class="text-input"
+              type="search"
+              placeholder="Ej.: Prometeo, multitasking, Agamben, Handke, SDO, Sabbath..."
+              oninput="filterConcepts(this.value)"
+            >
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="clearConceptSearch()">Limpiar filtro</button>
+        </div>
+        <div id="concept-results" class="search-results" aria-live="polite"></div>
+      </div>
+    </nav>
+
+    <!-- SECCIÓN 01: LA VIOLENCIA NEURONAL -->
+    <section class="chapter-section" id="violencia-neuronal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-pill">Capítulo I</span>
+          <span class="dossier-meta">Cambio de época patológica</span>
+        </div>
+        <span class="tag-chip">Exceso de positividad</span>
+      </div>
+
+      <h2>La violencia neuronal: infartos de lo idéntico</h2>
+      <p class="standfirst">El siglo XXI abandona la lógica inmunológica de defensa frente al extraño; sus enfermedades no son infecciones, sino colapsos por saturación.</p>
+
+      <div class="chapter-layout">
+        <div class="chapter-prose">
+          <p>
+            Toda época posee sus enfermedades emblemáticas. La época bacterial concluyó con el descubrimiento de los antibióticos, y la época viral quedó atrás gracias a la técnica inmunológica. Desde un punto de vista patológico, el comienzo del siglo XXI no es bacterial ni viral, sino <strong>neuronal</strong>: depresión, trastorno por déficit de atención con hiperactividad (TDAH), trastorno límite de la personalidad (TLP) y síndrome de desgaste ocupacional (SDO).
+          </p>
+          <p>
+            Estas patologías no obedecen a la negatividad de un agente extraño que penetra desde afuera, sino a un <strong>exceso de positividad</strong> generado por la superproducción, el superrendimiento y la supercomunicación. El yo se funde por sobrecalentamiento ante la sobreabundancia de lo idéntico. Mientras la violencia clásica de la negatividad era privativa y exclusiva, la violencia neuronal es <strong>saturativa, exhaustiva e inmanente al sistema</strong>, lo que la vuelve invisible a toda defensa inmunológica.
+          </p>
+
+          <figure class="quote-band">
+            <blockquote>«La violencia de la positividad no es privativa, sino saturativa; no es exclusiva, sino exhaustiva. Por ello, es inaccesible a una percepción inmediata.»</blockquote>
+            <figcaption>Byung-Chul Han · La violencia neuronal</figcaption>
+          </figure>
+
+          <div class="example-box">
+            <h4>Ejemplos en el texto: de la Medusa al turista</h4>
+            <p>
+              Han ilustra la radical otredad inmunológica con la figura de la <strong>Medusa</strong>, a quien no se podía mirar sin perecer, y con la Guerra Fría (división estricta entre adentro/afuera y amigo/enemigo). En la sociedad globalizada contemporánea, en cambio, la otredad se disuelve en simple «diferencia» consumible: lo extraño se convierte en lo exótico recorrido por el turista o el consumidor, sin aguijón ni amenaza inmunitaria.
+            </p>
+          </div>
+        </div>
+
+        <aside class="keypoints-card">
+          <h3>Puntos clave del capítulo</h3>
+          <ul class="keypoints-list">
+            <li>
+              <span class="index-num">01</span>
+              <div><strong>Fin del paradigma inmunitario:</strong> El esquema propio/extraño se opone a la globalización y a la hibridación cultural actuales.</div>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <div><strong>Rechazo no inmunológico:</strong> El agotamiento y la asfixia ante la sobreabundancia son una abreacción digestivo-neuronal frente a lo idéntico, sin formación de anticuerpos.</div>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <div><strong>El «hiper» de la hiperactividad:</strong> No es una categoría inmunitaria, sino una masificación de la positividad que colapsa al sujeto.</div>
+            </li>
+            <li>
+              <span class="index-num">04</span>
+              <div><strong>Terror de la inmanencia:</strong> Al no haber un enemigo externo claro, la violencia neuronal emerge desde dentro del propio sistema permisivo y pacífico.</div>
+            </li>
+          </ul>
+          <div class="mastery-bar">
+            <span class="dossier-meta">Progreso de lectura</span>
+            <button type="button" class="mastery-btn" data-module="m1" aria-pressed="false" onclick="toggleModuleMastery('m1', this)">Marcar como revisado</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="deep-dive">
+        <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="dd-1" onclick="toggleDeepDive('dd-1', this)">
+          <span class="deep-dive-title-wrap">
+            <span class="tag-chip">Profundización teórica</span>
+            <span>Crítica a Roberto Esposito (Immunitas) y a Jean Baudrillard (violencia viral)</span>
+          </span>
+          <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div id="dd-1" class="deep-dive-panel" hidden>
+          <p>
+            <strong>Frente a Roberto Esposito:</strong> En <em>Immunitas</em>, Esposito agrupa epidemias, barreras contra la inmigración y virus informáticos bajo un mismo horizonte de «inmunización». Han objeta que cuando un paradigma se convierte en objeto explícito de discurso suele estar hundiéndose: hoy los inmigrantes son percibidos como una carga antes que como un «otro» amenazante, y los virus informáticos carecen de la virulencia social extrema de antaño.
+          </p>
+          <p>
+            <strong>Frente a Jean Baudrillard:</strong> Baudrillard intuyó la «obesidad de los sistemas» y escribió «el que vive por lo mismo perecerá por lo mismo», pero describió esa violencia de lo idéntico con metáforas inmunológicas y víricas (genealogía del enemigo: lobo → rata → escarabajo → virus terrorista). Para Han, la violencia neuronal no presupone enemistad ni singularidades sublevadas contra lo global: habita el espacio pacífico de lo idéntico.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: MÁS ALLÁ DE LA SOCIEDAD DISCIPLINARIA -->
+    <section class="chapter-section" id="sociedad-rendimiento">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-pill">Capítulo II</span>
+          <span class="dossier-meta">De Foucault al sujeto de rendimiento</span>
+        </div>
+        <span class="tag-chip">Autoexplotación</span>
+      </div>
+
+      <h2>Más allá de la sociedad disciplinaria</h2>
+      <p class="standfirst">El sujeto de rendimiento ya no obedece a un amo externo: se explota voluntariamente a sí mismo bajo el sentimiento de libertad.</p>
+
+      <div class="chapter-layout">
+        <div class="chapter-prose">
+          <p>
+            La sociedad disciplinaria descrita por Michel Foucault —construida sobre hospitales, psiquiátricos, cárceles, cuarteles y fábricas— ha sido reemplazada por una topología distinta: gimnasios, torres de oficinas, bancos, aviones, grandes centros comerciales y laboratorios genéticos. Quienes la habitan ya no son «sujetos de obediencia», sino <strong>«sujetos de rendimiento»</strong>, emprendedores de sí mismos.
+          </p>
+          <p>
+            Mientras el mundo disciplinario estaba regido por la negatividad de la prohibición (<em>Nicht-Dürfen</em>, no-poder) y la obligación (<em>Sollen</em>, deber), la sociedad del rendimiento se define por el verbo modal positivo <strong>poder sin límites</strong> (<em>Können</em>) y su lema colectivo <em>«Yes, we can»</em>. No hay ruptura en el afán productivo: superado cierto umbral, la prohibición bloquea el crecimiento, de modo que el poder positivo resulta mucho más eficiente que el deber y asimila la disciplina previa.
+          </p>
+
+          <figure class="quote-band">
+            <blockquote>«La sociedad disciplinaria todavía la rige el no. Su negatividad genera locos y criminales. La sociedad de rendimiento, por el contrario, produce depresivos y fracasados.»</blockquote>
+            <figcaption>Byung-Chul Han · Más allá de la sociedad disciplinaria</figcaption>
+          </figure>
+
+          <div class="example-box">
+            <h4>Ejemplos en el texto: Prometeo y la imposibilidad de indignarse</h4>
+            <p>
+              Han señala que hoy carecemos de un tirano o rey frente al cual rebelarnos diciendo «No» —por ello obras como <em>Indignaos</em> de Stéphane Hessel pierden eficacia—. Como en su lectura del mito de <strong>Prometeo</strong>, víctima y verdugo, explotador y explotado coinciden en la misma persona. El ejecutivo mejor pagado trabaja como un esclavo aplazando indefinidamente el ocio.
+            </p>
+          </div>
+        </div>
+
+        <aside class="keypoints-card">
+          <h3>Puntos clave del capítulo</h3>
+          <ul class="keypoints-list">
+            <li>
+              <span class="index-num">01</span>
+              <div><strong>Libertad paradójica:</strong> Suprimir el dominio externo hace que libertad y coacción coincidan en la «libre obligación» de rendir al máximo.</div>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <div><strong>Depresión como guerra interior:</strong> El lamento «Nada es posible» solo brota en una sociedad que cree que «Nada es imposible».</div>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <div><strong>El último hombre de Nietzsche:</strong> Lejos del superhombre soberano, el sujeto actual solo trabaja y eleva la salud biológica a diosa.</div>
+            </li>
+            <li>
+              <span class="index-num">04</span>
+              <div><strong>Trabajo desnudo y nuda vida:</strong> Sin creencias ni narrativas duraderas que liberen del miedo a la muerte, el individuo hiperactivo intenta conservar sana una vida totalmente efímera.</div>
+            </li>
+          </ul>
+          <div class="mastery-bar">
+            <span class="dossier-meta">Progreso de lectura</span>
+            <button type="button" class="mastery-btn" data-module="m2" aria-pressed="false" onclick="toggleModuleMastery('m2', this)">Marcar como revisado</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="deep-dive">
+        <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="dd-2" onclick="toggleDeepDive('dd-2', this)">
+          <span class="deep-dive-title-wrap">
+            <span class="tag-chip">Profundización teórica</span>
+            <span>Debate con Alain Ehrenberg (depresión) y Hannah Arendt (<em>animal laborans</em> y <em>Homo sacer</em>)</span>
+          </span>
+          <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div id="dd-2" class="deep-dive-panel" hidden>
+          <p>
+            <strong>Contra Alain Ehrenberg:</strong> En <em>La fatiga de ser uno mismo</em>, Ehrenberg atribuye la depresión a la exigencia de iniciativa personal y de «devenir uno mismo». Han replica que olvida la presión sistémica por el rendimiento y la fragmentación de vínculos: el SDO no revela un sí mismo agotado, sino un alma quemada por el imperativo del rendimiento.
+          </p>
+          <p>
+            <strong>Contra Hannah Arendt:</strong> En <em>La condición humana</em>, Arendt sostiene que el <em>animal laborans</em> moderno abandona su ego para sumergirse pasivamente en el proceso vital de la especie. Han corrige este diagnóstico: el sujeto tardomoderno está sobrecargado de ego, hiperactivo e hiperneurótico. Reinterpreta además el <em>Homo sacer</em> de Giorgio Agamben: todos nos volvemos <em>homini sacri</em> de una nuda vida ya no aniquilable, sino sagrada e inaniquilable, conservada a toda costa, mientras los afectados por depresión o SDO muestran la apatía extrema del <em>Muselmann</em> (aunque bien nutridos). Irónicamente, Arendt cierra su libro citando a Catón (vía Cicerón), quien elogiaba en realidad la <em>vita contemplativa</em>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: EL ABURRIMIENTO PROFUNDO Y LA VITA CONTEMPLATIVA -->
+    <section class="chapter-section" id="aburrimiento-profundo">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-pill">Capítulos III – V</span>
+          <span class="dossier-meta">Economía de la atención y pedagogía del mirar</span>
+        </div>
+        <span class="tag-chip">Potencia negativa</span>
+      </div>
+
+      <h2>El aburrimiento profundo y la <em>vita contemplativa</em></h2>
+      <p class="standfirst">La hiperactividad y el <em>multitasking</em> representan una regresión a la selva; solo la capacidad de decir «no» y demorarse funda cultura.</p>
+
+      <div class="chapter-layout">
+        <div class="chapter-prose">
+          <p>
+            La saturación de estímulos transforma la economía de la atención. El <em>multitasking</em> no es una hazaña evolutiva de la civilización digital, sino una <strong>regresión</strong>: es la técnica de supervivencia del animal salvaje en la selva, obligado a vigilar simultáneamente a sus depredadores, su alimento, sus crías y sus parejas sexuales, incapaz de inmersión contemplativa.
+          </p>
+          <p>
+            Los grandes logros culturales de la humanidad —entre ellos la filosofía— requieren una <strong>atención profunda y contemplativa</strong>, hoy desplazada por la hiperatención dispersa. Como recordaba Walter Benjamin, el aburrimiento profundo es «el pájaro de sueño que incuba el huevo de la experiencia»: sin relajación espiritual se pierde el «don de la escucha» y la pura agitación solo acelera lo ya existente.
+          </p>
+          <p>
+            Por ello, en <em>Pedagogía del mirar</em>, Han recupera a Friedrich Nietzsche: aprender a mirar exige acostumbrar el ojo a la calma y resistir los impulsos inmediatos. La hiperactividad es, paradójicamente, una <strong>hiperpasividad</strong> en la que el sujeto queda indefenso ante cualquier estímulo. Frente a la potencia positiva de hacer, urge cultivar la <strong>potencia negativa</strong> (<em>nicht-zu</em>, «no-…»): la facultad soberana de detenerse y decir No.
+          </p>
+
+          <div class="example-box">
+            <h4>Ejemplos en el texto: de caminar a la danza y el paisaje de Cézanne</h4>
+            <p>
+              Quien no tolera el aburrimiento al caminar solo acelera el paso y corre; quien tolera el hastío profundo puede inventar un movimiento por completo nuevo, como la <strong>danza</strong>, ajena al principio de rendimiento. Asimismo, el pintor <strong>Paul Cézanne</strong> —maestro de la mirada pausada— afirmaba poder «ver el olor de las cosas» y permanecer inmóvil ante el paisaje hasta sentir: «el paisaje se piensa en mí, yo soy su conciencia».
+            </p>
+          </div>
+        </div>
+
+        <aside class="keypoints-card">
+          <h3>Puntos clave de los capítulos</h3>
+          <ul class="keypoints-list">
+            <li>
+              <span class="index-num">01</span>
+              <div><strong>Hiperatención vs. Contemplación:</strong> El cambio constante de foco entre tareas y videojuegos imita la vigilancia animal y clausura el asombro.</div>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <div><strong>Diferencia entre potencia negativa e impotencia:</strong> La impotencia es mera incapacidad de hacer; la potencia negativa es decisión soberana de no actuar (como en la meditación zen).</div>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <div><strong>Pérdida de interrupciones:</strong> Sin «entre-tiempos» ni vacilación, la acción decae en trabajo mecánico y el pensamiento se vuelve mero cálculo.</div>
+            </li>
+            <li>
+              <span class="index-num">04</span>
+              <div><strong>Filosofía como juego:</strong> Han sugiere relajar la filosofía en juego productivo («jugar más y trabajar menos»), recordando inventos chinos surgidos al margen de la noción occidental de genialidad.</div>
+            </li>
+          </ul>
+          <div class="mastery-bar">
+            <span class="dossier-meta">Progreso de lectura</span>
+            <button type="button" class="mastery-btn" data-module="m3" aria-pressed="false" onclick="toggleModuleMastery('m3', this)">Marcar como revisado</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="deep-dive">
+        <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="dd-3" onclick="toggleDeepDive('dd-3', this)">
+          <span class="deep-dive-title-wrap">
+            <span class="tag-chip">Profundización teórica</span>
+            <span>La rabia frente al enfado, la estupidez de la máquina y la cita de Nietzsche</span>
+          </span>
+          <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div id="dd-3" class="deep-dive-panel" hidden>
+          <p>
+            <strong>Rabia vs. enfado:</strong> En la aceleración actual olvidamos la <em>rabia</em>, que requiere detenerse e interrumpir el presente para negar un estado de cosas en su conjunto (análoga al miedo existencial que quebranta el <em>Dasein</em>, frente al simple temor dirigido a un objeto). Hoy solo queda el <em>enfado</em> enervado, incapaz de abrir un estado nuevo. Contrariamente a Agamben, el exceso de positividad absorbe todo «estado de excepción» y totaliza el estado normal.
+          </p>
+          <p>
+            <strong>Máquinas positivas:</strong> Citando a Nietzsche («Los activos ruedan, como rueda una piedra, conforme a la estupidez de la mecánica»), Han observa que el ordenador calcula más rápido que el cerebro precisamente porque carece de otredad y negatividad: es una máquina positiva autista incapaz de vacilar. Sin fortalecimiento del elemento contemplativo, la civilización desemboca en una «nueva barbarie».
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: EL CASO BARTLEBY -->
+    <section class="chapter-section" id="caso-bartleby">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-pill">Capítulo VI</span>
+          <span class="dossier-meta">Lectura patológica de Herman Melville</span>
+        </div>
+        <span class="tag-chip">Sujeto de obediencia</span>
+      </div>
+
+      <h2>El caso Bartleby: agotamiento en la ciudad de los muros</h2>
+      <p class="standfirst">Frente a las lecturas mesiánicas, Han ve en el escribiente de Wall Street una historia de neurastenia disciplinaria, no de depresión por rendimiento.</p>
+
+      <div class="chapter-layout">
+        <div class="chapter-prose">
+          <p>
+            El célebre relato de Herman Melville <em>Bartleby, el escribiente</em> («una historia de Wall Street») retrata un mundo laboral inhumano rodeado de muros negros (<em>dead wall</em>) y coronado por la prisión llamada <em>Tombs</em>. Todo en su arquitectura pertenece aún a la <strong>sociedad disciplinaria</strong>: sus compañeros exhiben neurosis laborales (la hiperactividad fogosa de Turkey y la ambición con trastorno digestivo psicosomático de Nippers), mientras Bartleby se queda mudo y petrificado.
+          </p>
+          <p>
+            Para Han, la fórmula <em>«Preferiría no hacerlo»</em> (<em>I would prefer not to</em>) no encarna una potencia negativa soberana ni un gesto espiritual de resistencia. Expresa más bien la <strong>apatía y falta de iniciativa de la neurastenia</strong>. Como copista dedicado a una transcripción monótona sin margen de acción propia, Bartleby sigue siendo un sujeto de obediencia: no padece el superagotamiento del Yo ni el miedo al fracaso propios de la sociedad del rendimiento tardomoderna.
+          </p>
+
+          <figure class="quote-band">
+            <blockquote>«Esta “historia de Wall Street” no es ninguna historia de la “des-creación”, sino una historia del agotamiento. La exclamación con la que concluye el relato es al mismo tiempo lamento y acusación: “¡Oh, Bartleby, oh, Humanidad!”.»</blockquote>
+            <figcaption>Byung-Chul Han · El caso Bartleby</figcaption>
+          </figure>
+
+          <div class="example-box">
+            <h4>Ejemplos en el texto: las cartas muertas y el artista del hambre de Kafka</h4>
+            <p>
+              El epílogo de Melville revela que Bartleby trabajó en la oficina de cartas «muertas» (<em>Dead Letter Office</em>): «Con mensajes de vida, estas cartas se apresuran hacia la muerte». Su existencia es un negativo ser para la muerte. Han contrasta esta figura con «Un artista del hambre» de Franz Kafka, cuya muerte ignorada abre paso a una joven pantera desbordante de vitalidad feroz.
+            </p>
+          </div>
+        </div>
+
+        <aside class="keypoints-card">
+          <h3>Puntos clave del capítulo</h3>
+          <ul class="keypoints-list">
+            <li>
+              <span class="index-num">01</span>
+              <div><strong>Arquitectura disciplinaria:</strong> La palabra «muro» (<em>wall</em>) y la prisión <em>Tombs</em> anclan el relato en una época anterior a la positividad ilimitada.</div>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <div><strong>Sin proyecto del Yo:</strong> Bartleby no se reprocha ni se autoagrede ante la presión de «devenir sí mismo»; simplemente se extingue.</div>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <div><strong>Lectura patológica:</strong> Sus ojos turbios (<em>dim eyes</em>) y su negativa mecánica a ir a Correos desmienten la pureza metafísica atribuida por otros intérpretes.</div>
+            </li>
+          </ul>
+          <div class="mastery-bar">
+            <span class="dossier-meta">Progreso de lectura</span>
+            <button type="button" class="mastery-btn" data-module="m4" aria-pressed="false" onclick="toggleModuleMastery('m4', this)">Marcar como revisado</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="deep-dive">
+        <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="dd-4" onclick="toggleDeepDive('dd-4', this)">
+          <span class="deep-dive-title-wrap">
+            <span class="tag-chip">Profundización teórica</span>
+            <span>Refutación de la lectura ontoteológica de Giorgio Agamben y de Gilles Deleuze</span>
+          </span>
+          <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div id="dd-4" class="deep-dive-panel" hidden>
+          <p>
+            <strong>Frente a Agamben y Deleuze:</strong> Mientras Deleuze ve en Bartleby al médico de una América enferma y Agamben lo eleva a tablilla en blanco, ser de pura potencia y ángel anunciador de una «des-creación» mesiánica (interpretando el cielo y el pequeño césped de las <em>Tombs</em> como signos salvíficos), Han objeta que tal lectura ignora los hechos narrativos y el giro psíquico actual.
+          </p>
+          <p>
+            Bartleby rechaza explícitamente hacer recados de mensajería (no es ningún ángel mensajero) y el pequeño trozo de césped encarcelado acentúa, por contraste, la desesperanza del imperio de la muerte. Ni siquiera el grotesco <em>Mr. Cutlets</em> («el señor Chuleta») ni la ironía del abogado («Con reyes y consejeros») abren una esperanza mesiánica.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: LA SOCIEDAD DEL CANSANCIO -->
+    <section class="chapter-section" id="sociedad-cansancio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-pill">Capítulo VII</span>
+          <span class="dossier-meta">Dopaje vs. Cansancio elocuente en Peter Handke</span>
+        </div>
+        <span class="tag-chip">Cansancio del nosotros</span>
+      </div>
+
+      <h2>La sociedad del cansancio: del aislamiento a la cordialidad</h2>
+      <p class="standfirst">Frente al cansancio mudo y violento de la máquina de rendimiento dopada, existe un cansancio fundamental que desarma al Yo y abre paso al mundo.</p>
+
+      <div class="chapter-layout">
+        <div class="chapter-prose">
+          <p>
+            La sociedad del rendimiento tiende a transformarse en una <strong>sociedad de dopaje</strong> (hoy rebautizado como <em>Neuro-Enhancement</em>): el ser humano entero queda reducido a una «máquina de rendimiento» cuyo fin es el funcionamiento sin alteraciones, legitimando drogas inteligentes para rendir más sin pausa. El reverso de esta sobreabundancia es un agotamiento excesivo que provoca el infarto del alma.
+          </p>
+          <p>
+            Apoyándose en el <em>Ensayo sobre el cansancio</em> de Peter Handke, Han distingue radicalmente dos experiencias. El cansancio del rendimiento es un <strong>cansancio a solas</strong> (<em>Alleinmüdigkeit</em>): aísla, separa, quema la capacidad de hablar, deforma al otro y destruye toda comunidad porque solo el Yo ocupa el campo visual.
+          </p>
+          <p>
+            En contraste, Handke describe un <strong>cansancio elocuente y fundamental</strong> («cansancio que reconcilia» o <strong>cansancio del nosotros</strong>). En él se produce un «Más del Yo aminorado»: al aflojarse el constreñimiento egológico, el peso del Ser pasa del Yo al mundo. Uno vuelve a ver y ser visto, a tocar y ser tocado; el cansancio inspira el no-hacer sosegado, devuelve el asombro y permite decir: <em>«Te estoy cansado»</em>.
+          </p>
+
+          <figure class="quote-band">
+            <blockquote>«La inspiración del cansado dice menos lo que hay que hacer que lo que hay que dejar.»</blockquote>
+            <figcaption>Peter Handke citado por Byung-Chul Han · La sociedad del cansancio</figcaption>
+          </figure>
+
+          <div class="example-box">
+            <h4>Ejemplos en el texto: los muchachos de Linares y el bodegón holandés</h4>
+            <p>
+              Handke opone la mano que trabaja y coge a la <strong>mano juguetona</strong> de los muchachos de Linares al caer la tarde («ningún afán ya, las manos no cogen nada, tan solo juegan»). Para figurar esa comunidad cordial sin parentesco ni jerarquía, evoca los bodegones holandeses del siglo XVII donde un escarabajo, un caracol, una abeja y una mariposa coinciden unidos por un cordial «y».
+            </p>
+          </div>
+        </div>
+
+        <aside class="keypoints-card">
+          <h3>Puntos clave del capítulo</h3>
+          <ul class="keypoints-list">
+            <li>
+              <span class="index-num">01</span>
+              <div><strong>Rendimiento sin rendimiento:</strong> El neurodopaje reduce la complejidad vital a pura función operativa, agravando la violencia de lo positivo.</div>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <div><strong>Cansancio a solas:</strong> Cansancio de la potencia positiva que incapacita, enmudece y aniquila el mundo.</div>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <div><strong>Cansancio despierto y curativo:</strong> Cansancio de la potencia negativa que abre un «entre» de paz y permite percibir formas lentas y duraderas.</div>
+            </li>
+            <li>
+              <span class="index-num">04</span>
+              <div><strong>El otro Orfeo:</strong> El cansado fundamental amansa la violencia y reúne a los solitarios distraídos bajo un compás común.</div>
+            </li>
+          </ul>
+          <div class="mastery-bar">
+            <span class="dossier-meta">Progreso de lectura</span>
+            <button type="button" class="mastery-btn" data-module="m5" aria-pressed="false" onclick="toggleModuleMastery('m5', this)">Marcar como revisado</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="deep-dive">
+        <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="dd-5" onclick="toggleDeepDive('dd-5', this)">
+          <span class="deep-dive-title-wrap">
+            <span class="tag-chip">Profundización teórica</span>
+            <span>El <em>Sabbath</em> como «entre-tiempo», la «comunidad de Pentecostés» y Maurice Blanchot</span>
+          </span>
+          <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div id="dd-5" class="deep-dive-panel" hidden>
+          <p>
+            <strong>El Sabbath y el entre-tiempo:</strong> Han vincula el cansancio fundamental con el séptimo día sagrado. El <em>Sabbath</em> significa originariamente «finalizar con»: es un día del «no-…» (<em>nicht-zu</em>), libre de todo «para-qué» (<em>um-zu</em>) y del cuidado y trabajo heideggerianos. Es un tiempo de juego y paz en el que se hace posible el uso de lo inutilizable.
+          </p>
+          <p>
+            <strong>Sociedad venidera:</strong> Handke imagina a la comunidad de Pentecostés recibiendo el Espíritu «cansada sin excepción». Si esa comunidad —bajo el epígrafe de Maurice Blanchot: «El cansancio tiene un gran corazón»— prefigurara el porvenir, entonces la expresión «sociedad del cansancio» nombraría una sociedad futura liberada de la histeria del rendimiento.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO INTERACTIVO A: COMPARADOR PARADIGMÁTICO -->
+    <section class="chapter-section" id="comparador">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">A</span>
+          <span class="dossier-pill">Laboratorio comparativo</span>
+          <span class="dossier-meta">Análisis estructural de oposiciones</span>
+        </div>
+      </div>
+
+      <h2>Comparador paradigmático: del siglo XX al siglo XXI</h2>
+      <p class="standfirst">Selecciona una dimensión analítica para contrastar el paradigma disciplinario-inmunológico, la sociedad del rendimiento y la salida contemplativa propuesta en el libro.</p>
+
+      <div class="comparator-controls" role="group" aria-label="Dimensiones de comparación">
+        <button type="button" class="axis-btn" data-axis="patologia" aria-pressed="true" onclick="selectAxis('patologia')">1. Patología y violencia</button>
+        <button type="button" class="axis-btn" data-axis="sujeto" aria-pressed="false" onclick="selectAxis('sujeto')">2. Sujeto y espacios</button>
+        <button type="button" class="axis-btn" data-axis="modalidad" aria-pressed="false" onclick="selectAxis('modalidad')">3. Verbo modal y poder</button>
+        <button type="button" class="axis-btn" data-axis="atencion" aria-pressed="false" onclick="selectAxis('atencion')">4. Atención y tiempo</button>
+        <button type="button" class="axis-btn" data-axis="cansancio" aria-pressed="false" onclick="selectAxis('cansancio')">5. Dos cansancios</button>
+      </div>
+
+      <div id="compare-cards-container" class="compare-grid" aria-live="polite"></div>
+
+      <div class="table-wrap" style="margin-top: var(--space-md);">
+        <table>
+          <thead>
+            <tr>
+              <th>Eje de análisis</th>
+              <th>Siglo XX (Disciplinario / Inmunológico)</th>
+              <th>Siglo XXI (Rendimiento / Neuronal)</th>
+              <th>Horizonte alternativo (Han / Handke)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Categoría dominante</strong></td>
+              <td>Otredad y extrañeza (dialéctica negativa)</td>
+              <td>Diferencia e idéntico (exceso positivo)</td>
+              <td>El «entre» y cordialidad sin dominio</td>
+            </tr>
+            <tr>
+              <td><strong>Enfermedades emblema</strong></td>
+              <td>Infecciones bacterianas y virales</td>
+              <td>Depresión, TDAH, TLP y SDO</td>
+              <td>Cansancio curativo que cierra heridas</td>
+            </tr>
+            <tr>
+              <td><strong>Imperativo psíquico</strong></td>
+              <td>«No debes» / Prohibición (<em>Nicht-Dürfen</em>)</td>
+              <td>«Sí podemos» / Poder ilimitado (<em>Können</em>)</td>
+              <td>Potencia negativa del «no-…» (<em>nicht-zu</em>)</td>
+            </tr>
+            <tr>
+              <td><strong>Figura arquetípica</strong></td>
+              <td>Sujeto de obediencia / Bartleby</td>
+              <td>Sujeto de rendimiento / Prometeo autoexplotado</td>
+              <td>Maestro contemplativo (Cézanne) / Mano juguetona</td>
+            </tr>
+            <tr>
+              <td><strong>Efecto social</strong></td>
+              <td>Locos y criminales</td>
+              <td>Depresivos y fracasados</td>
+              <td>Comunidad que escucha / <em>Sabbath</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MÓDULO INTERACTIVO B: MAPA DE AUTORES DIALOGADOS -->
+    <section class="chapter-section" id="dialogos">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">B</span>
+          <span class="dossier-pill">Interlocutores del ensayo</span>
+          <span class="dossier-meta">Cómo dialoga y debate Han con cada pensador y obra</span>
+        </div>
+      </div>
+
+      <h2>Mapa de diálogos filosóficos y literarios</h2>
+      <p class="standfirst">Pulsa sobre un pensador o escritor citado en la obra para inspeccionar su tesis original y la posición exacta que adopta Byung-Chul Han.</p>
+
+      <div class="author-explorer">
+        <div class="author-list" role="group" aria-label="Autores citados en La sociedad del cansancio">
+          <button type="button" class="author-btn" data-author="foucault" aria-pressed="true" onclick="selectAuthor('foucault')">
+            <span class="author-name">Michel Foucault</span>
+            <span class="author-role">Poder disciplinario</span>
+          </button>
+          <button type="button" class="author-btn" data-author="handke" aria-pressed="false" onclick="selectAuthor('handke')">
+            <span class="author-name">Peter Handke</span>
+            <span class="author-role">Ensayo sobre el cansancio</span>
+          </button>
+          <button type="button" class="author-btn" data-author="nietzsche" aria-pressed="false" onclick="selectAuthor('nietzsche')">
+            <span class="author-name">Friedrich Nietzsche</span>
+            <span class="author-role">Pedagogía del mirar</span>
+          </button>
+          <button type="button" class="author-btn" data-author="arendt" aria-pressed="false" onclick="selectAuthor('arendt')">
+            <span class="author-name">Hannah Arendt</span>
+            <span class="author-role">Vita activa</span>
+          </button>
+          <button type="button" class="author-btn" data-author="agamben" aria-pressed="false" onclick="selectAuthor('agamben')">
+            <span class="author-name">Giorgio Agamben</span>
+            <span class="author-role">Homo sacer y Bartleby</span>
+          </button>
+          <button type="button" class="author-btn" data-author="baudrillard" aria-pressed="false" onclick="selectAuthor('baudrillard')">
+            <span class="author-name">Jean Baudrillard</span>
+            <span class="author-role">Violencia de lo mismo</span>
+          </button>
+          <button type="button" class="author-btn" data-author="esposito" aria-pressed="false" onclick="selectAuthor('esposito')">
+            <span class="author-name">Roberto Esposito</span>
+            <span class="author-role">Immunitas</span>
+          </button>
+          <button type="button" class="author-btn" data-author="ehrenberg" aria-pressed="false" onclick="selectAuthor('ehrenberg')">
+            <span class="author-name">Alain Ehrenberg</span>
+            <span class="author-role">Fatiga de ser uno mismo</span>
+          </button>
+          <button type="button" class="author-btn" data-author="benjamin" aria-pressed="false" onclick="selectAuthor('benjamin')">
+            <span class="author-name">Walter Benjamin</span>
+            <span class="author-role">Aburrimiento profundo</span>
+          </button>
+          <button type="button" class="author-btn" data-author="kafka" aria-pressed="false" onclick="selectAuthor('kafka')">
+            <span class="author-name">Franz Kafka</span>
+            <span class="author-role">Prometeo y ayunador</span>
+          </button>
+        </div>
+
+        <article id="author-detail-panel" class="author-detail card-wrapper" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- MÓDULO INTERACTIVO C: CUESTIONARIO DE AUTOEVALUACIÓN -->
+    <section class="chapter-section" id="cuestionario">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">C</span>
+          <span class="dossier-pill">Autoevaluación</span>
+          <span class="dossier-meta">8 preguntas razonadas sobre el libro</span>
+        </div>
+      </div>
+
+      <h2>Cuestionario de comprensión filosófica</h2>
+      <p class="standfirst">Pon a prueba tu dominio de los conceptos centrales de <em>La sociedad del cansancio</em>. Cada respuesta ofrece explicación inmediata basada en el texto.</p>
+
+      <div class="quiz-shell">
+        <div class="quiz-header">
+          <div>
+            <div class="kpi-label">Puntuación actual</div>
+            <div class="kpi-value" id="quiz-score-display">0 / 8 aciertos</div>
+          </div>
+          <div class="quiz-score-box">
+            <span class="dossier-meta" id="quiz-answered-display">0 de 8 respondidas</span>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuizProgress(this)">Reiniciar respuestas</button>
+          </div>
+        </div>
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <div id="quiz-container" class="quiz-items"></div>
+      </div>
+    </section>
+
+    <!-- MÓDULO D: PREGUNTAS FRECUENTES (FAQ) -->
+    <section class="chapter-section" id="faq">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">D</span>
+          <span class="dossier-pill">Preguntas frecuentes</span>
+          <span class="dossier-meta">Dudas habituales sobre la obra</span>
+        </div>
+      </div>
+
+      <h2>Preguntas frecuentes (FAQ)</h2>
+      <p class="standfirst">Respuestas directas a las cuestiones esenciales que plantea el ensayo de Byung-Chul Han.</p>
+
+      <div class="faq-list">
+        <div class="deep-dive">
+          <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="faq-1" onclick="toggleDeepDive('faq-1', this)">
+            <span>1. ¿Por qué afirma Han que ya no vivimos en una época inmunológica?</span>
+            <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-1" class="deep-dive-panel" hidden>
+            <p>Porque la reacción inmunológica exige «otredad» y «extrañeza» en sentido fuerte: un enemigo externo contra el que levantar fronteras. En la sociedad globalizada del siglo XXI, la otredad desaparece y da paso a la «diferencia» consumible (lo exótico) y a la sobreabundancia de lo idéntico. Las enfermedades neuronales como la depresión o el TDAH no son infecciones externas, sino infartos causados por el exceso de positividad.</p>
+          </div>
+        </div>
+
+        <div class="deep-dive">
+          <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="faq-2" onclick="toggleDeepDive('faq-2', this)">
+            <span>2. ¿Por qué la autoexplotación es más eficaz que la explotación externa?</span>
+            <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-2" class="deep-dive-panel" hidden>
+            <p>Porque va acompañada de un sentimiento de libertad. Al no existir un amo o tirano externo que obligue mediante prohibiciones, el sujeto decide voluntariamente optimizarse y exigirse hasta el agotamiento. Al coincidir explotador y explotado en la misma persona, desaparece también el punto de apoyo para la resistencia o la rebelión.</p>
+          </div>
+        </div>
+
+        <div class="deep-dive">
+          <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="faq-3" onclick="toggleDeepDive('faq-3', this)">
+            <span>3. ¿Por qué el <em>multitasking</em> no supone un progreso civilizatorio?</span>
+            <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-3" class="deep-dive-panel" hidden>
+            <p>Porque reproduce la atención amplia pero superficial del animal salvaje en la selva, que mientras come debe vigilar enemigos, crías y parejas sexuales sin poder sumergirse en nada. Los logros culturales y filosóficos nacen de la atención profunda y del aburrimiento profundo, no de la dispersión constante.</p>
+          </div>
+        </div>
+
+        <div class="deep-dive">
+          <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="faq-4" onclick="toggleDeepDive('faq-4', this)">
+            <span>4. ¿Qué es la «potencia negativa» y en qué se distingue de la impotencia?</span>
+            <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-4" class="deep-dive-panel" hidden>
+            <p>La impotencia es simplemente la incapacidad de hacer algo (el reverso pasivo de la potencia positiva). La potencia negativa («no-…», <em>nicht-zu</em>), en cambio, es un ejercicio sumamente activo y soberano: la capacidad de detenerse, vacilar, decir «No» y no reaccionar mecánicamente ante cada impulso, como ocurre en la contemplación o la meditación zen.</p>
+          </div>
+        </div>
+
+        <div class="deep-dive">
+          <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="faq-5" onclick="toggleDeepDive('faq-5', this)">
+            <span>5. ¿Qué lugar ocupa el personaje de Bartleby en el argumento de Han?</span>
+            <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-5" class="deep-dive-panel" hidden>
+            <p>Bartleby sirve para marcar la frontera histórica entre épocas y refutar lecturas mesiánicas como la de Agamben. Al vivir rodeado de muros y realizar un trabajo mecánico de copista sin iniciativa propia, Bartleby representa al sujeto de obediencia de la sociedad disciplinaria vencido por la neurastenia y la apatía, aún ajeno a la depresión por exceso de positividad del siglo XXI.</p>
+          </div>
+        </div>
+
+        <div class="deep-dive">
+          <button type="button" class="deep-dive-trigger" aria-expanded="false" aria-controls="faq-6" onclick="toggleDeepDive('faq-6', this)">
+            <span>6. ¿Cómo puede un cansancio ser «curativo» en lugar de destructivo?</span>
+            <svg class="deep-dive-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-6" class="deep-dive-panel" hidden>
+            <p>Mientras el «cansancio a solas» del rendimiento agota al Yo, lo enmudece y destruye los vínculos, el «cansancio fundamental» o «cansancio del nosotros» (tomado de Peter Handke y evocado en el «Prometeo» de Kafka) desarma amablemente al Yo. Al disminuir la presión egológica, abre un espacio de paz («entre-tiempo»), cordialidad, juego y asombro compartido con el mundo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE FUENTES -->
+    <footer class="sources-footer">
+      <p>
+        <strong>Fuente primaria:</strong> Byung-Chul Han, <em>La sociedad del cansancio</em> (<em>Die Müdigkeitsgesellschaft</em>, 2010), traducción de Arantzazu Saratxaga Arregi.
+      </p>
+      <p>
+        <strong>Obras y autores dialogados en el texto:</strong> Franz Kafka («Prometeo», «Un artista del hambre»), Roberto Esposito (<em>Immunitas</em>), Jean Baudrillard (<em>La transparencia del mal</em>, <em>La agonía del poder</em>, <em>Der Geist des Terrorismus</em>), Michel Foucault, Alain Ehrenberg (<em>La fatiga de ser uno mismo</em>), Hannah Arendt (<em>La condición humana</em>), Giorgio Agamben (<em>Homo sacer</em>, «Bartleby o De la contingencia»), Friedrich Nietzsche (<em>El ocaso de los ídolos</em>, <em>Humano, demasiado humano</em>, <em>Así habló Zaratustra</em>), Walter Benjamin («El narrador», <em>Libro de los pasajes</em>), Maurice Merleau-Ponty (sobre Paul Cézanne), Herman Melville («Bartleby, el escribiente»), Peter Handke (<em>Ensayo sobre el cansancio</em>) y Maurice Blanchot.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CONCEPTS_INDEX = [
+      {
+        term: `Violencia neuronal`,
+        section: `#violencia-neuronal`,
+        label: `01 · Violencia neuronal`,
+        summary: `Violencia saturativa e inmanente causada por el exceso de positividad y lo idéntico; produce infartos psíquicos (depresión, TDAH, TLP, SDO).`
+      },
+      {
+        term: `Prometeo cansado`,
+        section: `#inicio`,
+        label: `Portada · Prólogo`,
+        summary: `Figura originaria de la autoexplotación: el águila es el propio alter ego de Prometeo y el dolor del hígado es el cansancio infinito.`
+      },
+      {
+        term: `Sociedad del rendimiento (Können)`,
+        section: `#sociedad-rendimiento`,
+        label: `02 · Disciplina vs. Rendimiento`,
+        summary: `Sucede a la sociedad disciplinaria de Foucault; sustituida la prohibición por el verbo modal positivo «poder» («Yes, we can»), genera depresivos y fracasados.`
+      },
+      {
+        term: `Autoexplotación y libertad paradójica`,
+        section: `#sociedad-rendimiento`,
+        label: `02 · Disciplina vs. Rendimiento`,
+        summary: `Coincidencia de libertad y coacción: víctima y verdugo son la misma persona, lo que hace innecesario un tirano externo.`
+      },
+      {
+        term: `Nuda vida y Homo sacer`,
+        section: `#sociedad-rendimiento`,
+        label: `02 · Disciplina vs. Rendimiento`,
+        summary: `Sin horizonte narrativo ni creencias, la salud se eleva a diosa y todos nos volvemos homini sacri que deben conservarse sanos mediante trabajo desnudo.`
+      },
+      {
+        term: `Multitasking e hiperatención`,
+        section: `#aburrimiento-profundo`,
+        label: `03 · Aburrimiento y Vita Contemplativa`,
+        summary: `Regresión a la atención amplia pero superficial del animal salvaje en la selva, incapaz de inmersión contemplativa.`
+      },
+      {
+        term: `Aburrimiento profundo`,
+        section: `#aburrimiento-profundo`,
+        label: `03 · Aburrimiento y Vita Contemplativa`,
+        summary: `«Pájaro de sueño que incuba el huevo de la experiencia» (Walter Benjamin); matriz de la creatividad y de movimientos nuevos como la danza.`
+      },
+      {
+        term: `Potencia negativa (nicht-zu)`,
+        section: `#aburrimiento-profundo`,
+        label: `03 · Aburrimiento y Vita Contemplativa`,
+        summary: `Capacidad activa y soberana de no hacer, vacilar y decir No (pedagogía del mirar de Nietzsche y meditación zen), distinta de la mera impotencia.`
+      },
+      {
+        term: `Bartleby y Dead Letter Office`,
+        section: `#caso-bartleby`,
+        label: `04 · El caso Bartleby`,
+        summary: `Sujeto de obediencia atrapado entre muros disciplinarios; su «Preferiría no hacerlo» expresa apatía neurasténica y agotamiento, no potencia mesiánica.`
+      },
+      {
+        term: `Neuro-Enhancement (Dopaje)`,
+        section: `#sociedad-cansancio`,
+        label: `05 · Dos tipos de cansancio`,
+        summary: `Uso de nootrópicos y drogas inteligentes que convierte al ser humano entero en una máquina de rendimiento sin alteraciones.`
+      },
+      {
+        term: `Cansancio a solas vs. Cansancio del nosotros`,
+        section: `#sociedad-cansancio`,
+        label: `05 · Dos tipos de cansancio`,
+        summary: `Distinción de Peter Handke entre el cansancio mudo que aísla y el cansancio elocuente que aminora al Yo, reconcilia y funda comunidad.`
+      },
+      {
+        term: `Sabbath y entre-tiempo`,
+        section: `#sociedad-cansancio`,
+        label: `05 · Dos tipos de cansancio`,
+        summary: `Día del «no-…», libre de utilidad (um-zu), dedicado al juego, la paz y el desarme del Yo.`
+      }
+    ];
+
+    const COMPARATOR_DATA = {
+      patologia: {
+        pastTitle: `Época inmunológica y viral`,
+        pastBody: `Regida por la división estricta entre adentro y afuera, amigo y enemigo, lo propio y lo extraño. Las amenazas (bacterias, virus, la Medusa) penetran desde el exterior y activan defensas inmunitarias.`,
+        pastNote: `Dialéctica de la negatividad (vacunación: pequeña autoviolencia frente a lo otro).`,
+        presentTitle: `Época neuronal de lo idéntico`,
+        presentBody: `La otredad desaparece bajo la globalización y se reduce a «diferencia» consumible o exótica. Las enfermedades emblemáticas (depresión, TDAH, TLP, SDO) son infartos causados por exceso de positividad.`,
+        presentNote: `Violencia saturativa, exhaustiva e inmanente al sistema; no genera anticuerpos.`,
+        horizonTitle: `Amable desarme del Yo`,
+        horizonBody: `Reconocimiento de los límites del principio de rendimiento frente al colapso psíquico. Kafka imagina un cansancio curativo en el que la herida del Prometeo autoexplotado finalmente se cierra.`,
+        horizonNote: `Superar la obsesión por conservar la mera nuda vida mediante la serenidad.`
+      },
+      sujeto: {
+        pastTitle: `Sujeto de obediencia y muros`,
+        pastBody: `Topología foucaultiana de hospitales, psiquiátricos, cárceles, cuarteles y fábricas. El poder delimita lo normal y lo anormal mediante fronteras arquitectónicas visibles (como los muros de Bartleby).`,
+        pastNote: `Genera locos y criminales frente a la norma disciplinaria.`,
+        presentTitle: `Sujeto de rendimiento sin muros`,
+        presentBody: `Gimnasios, torres de oficinas, bancos, aviones, centros comerciales y laboratorios genéticos. El individuo es «emprendedor de sí mismo» y lleva consigo su propio campo de trabajos forzados.`,
+        presentNote: `Genera depresivos y fracasados: prisionero y celador coinciden en la misma persona.`,
+        horizonTitle: `Comunidad de Pentecostés y juego`,
+        horizonBody: `Espacio de vecindad sin parentesco ni jerarquía funcional, ilustrado en la mano juguetona de los muchachos de Linares y en la coexistencia cordial del bodegón holandés del siglo XVII.`,
+        horizonNote: `Filosofía como juego productivo: jugar más y trabajar menos.`
+      },
+      modalidad: {
+        pastTitle: `No-poder (Nicht-Dürfen) y Deber (Sollen)`,
+        pastBody: `La sociedad disciplinaria está gobernada por la negatividad de la prohibición, el mandato y la ley. La resistencia es posible porque existe un dominio externo identificable al que oponerse.`,
+        pastNote: `A partir de cierto nivel productivo, la prohibición bloquea el crecimiento.`,
+        presentTitle: `Poder ilimitado (Können): «Yes, we can»`,
+        presentBody: `Proyectos, iniciativas y motivación sustituyen al mandato. La libertad obligada de maximizar el rendimiento convierte la ausencia de amo externo en una autoexplotación más eficiente y silenciosa.`,
+        presentNote: `Cuando «nada es imposible», la impotencia desemboca en «nada es posible».`,
+        horizonTitle: `Potencia negativa del «no-…» (nicht-zu)`,
+        horizonBody: `Facultad soberana de no hacer, vacilar e interrumpir la mecánica productiva. No es impotencia (no poder hacer), sino libertad de decir «No» frente a los impulsos atosigantes.`,
+        horizonNote: `Pedagogía del mirar (Nietzsche) y vacío activo de la meditación zen.`
+      },
+      atencion: {
+        pastTitle: `Atención profunda y narración`,
+        pastBody: `Cultura sostenida por el asombro, el «don de la escucha» y una temporalidad con pausas y técnicas tanáticas narrativas que otorgaban sensación de duración frente a la fugacidad.`,
+        pastNote: `La lentitud y el rodeo permitían gestar formas duraderas.`,
+        presentTitle: `Hiperatención, multitasking y aceleración`,
+        presentBody: `Exceso de estímulos que fragmenta la percepción. El multitasking imita la vigilancia superficial del animal salvaje; la aceleración suprime todo «entre-tiempo» y convierte el pensamiento en cálculo.`,
+        presentNote: `La rabia transformadora desaparece sustituida por el enfado enervado.`,
+        horizonTitle: `Aburrimiento profundo y Sabbath`,
+        horizonBody: `El aburrimiento profundo («pájaro de sueño», Benjamin) permite inventar la danza frente al caminar acelerado. El séptimo día sagrado abre un entre-tiempo libre de utilidad (um-zu).`,
+        horizonNote: `«Ver el olor de las cosas» mediante la mirada larga y pausada (Cézanne).`
+      },
+      cansancio: {
+        pastTitle: `Neurastenia disciplinaria (Bartleby)`,
+        pastBody: `En la oficina de Wall Street, el escribiente padece una apatía extrema derivada de la transcripción mecánica sin iniciativa. Su fórmula no es resistencia contemplativa, sino extinción silenciosa.`,
+        pastNote: `Aún carece de autoreproche y autoagresión tardomoderna.`,
+        presentTitle: `Cansancio a solas (Alleinmüdigkeit)`,
+        presentBody: `Agravado por el dopaje cerebral (Neuro-Enhancement), el agotamiento contemporáneo separa a las personas, quema el lenguaje, deforma la mirada hacia el otro y llena el campo visual con un Yo asfixiado.`,
+        presentNote: `Cansancio mudo y violento que destruye la comunidad y el mundo.`,
+        horizonTitle: `Cansancio del nosotros (Handke)`,
+        horizonBody: `«Más del Yo aminorado»: devuelve el habla («Te estoy cansado»), restaura la dualidad de tocar y ser tocado, despierta el asombro y amansa toda violencia como un «Otro Orfeo».`,
+        horizonNote: `«El cansancio tiene un gran corazón» (Maurice Blanchot).`
+      }
+    };
+
+    const AUTHORS_DATA = {
+      foucault: {
+        name: `Michel Foucault`,
+        works: `Teoría de la sociedad disciplinaria`,
+        thesis: `Analizó el poder moderno a través de instituciones de encierro (hospitales, psiquiátricos, cárceles, cuarteles y fábricas) que moldean «sujetos de obediencia» mediante la norma y la prohibición.`,
+        hanCritique: `Han sostiene que la sociedad disciplinaria ya no describe el siglo XXI. Hoy vivimos en una sociedad de rendimiento (gimnasios, oficinas, bancos) donde el sujeto ya no obedece a un mandato externo, sino que se autoexplota bajo el verbo positivo «poder».`
+      },
+      handke: {
+        name: `Peter Handke`,
+        works: `Ensayo sobre el cansancio`,
+        thesis: `Distingue entre un «cansancio que separa» —mudo, violento, que quema el alma— y un «cansancio fundamental» o «cansancio del nosotros», elocuente, cordial, que abre el Yo al mundo y al juego.`,
+        hanCritique: `Han adopta a Handke como guía constructiva para cerrar su libro: frente al cansancio a solas de la autoexplotación, el cansancio que inspira el «no-hacer» esboza la utopía de una futura sociedad pacificada y contemplativa.`
+      },
+      nietzsche: {
+        name: `Friedrich Nietzsche`,
+        works: `El ocaso de los ídolos · Humano, demasiado humano · Así habló Zaratustra`,
+        thesis: `Propone aprender a mirar con calma para no reaccionar de inmediato a cada impulso, advierte que la falta de sosiego lleva a una «nueva barbarie» y describe al «último hombre» que idolatra la salud.`,
+        hanCritique: `Han utiliza a Nietzsche en dos frentes: para refutar a Ehrenberg (no somos el superhombre soberano, sino el último hombre trabajador) y para fundamentar su «pedagogía del mirar» basada en la potencia negativa de decir No.`
+      },
+      arendt: {
+        name: `Hannah Arendt`,
+        works: `La condición humana`,
+        thesis: `Reivindica la vita activa (y la acción heroica ligada a la natalidad) frente a la vita contemplativa, diagnosticando que la modernidad degrada al ser humano a un animal laborans pasivo disuelto en la especie.`,
+        hanCritique: `Han objeta que el animal laborans tardomoderno no es pasivo ni renuncia a su ego: es hiperactivo, hiperneurótico y rebosa de ego. Además, muestra que al citar a Catón al final de su obra, Arendt elogia sin advertirlo la vita contemplativa.`
+      },
+      agamben: {
+        name: `Giorgio Agamben`,
+        works: `Homo sacer · Bartleby o De la contingencia`,
+        thesis: `Define el estado de excepción vuelto norma y al Homo sacer como vida nuda aniquilable; lee a Bartleby en clave ontoteológica como «hoja en blanco» y mensajero angelical de una «des-creación» mesiánica.`,
+        hanCritique: `Han invierte ambas tesis: hoy no reina el estado de excepción sino la totalización positivista de la normalidad, y nuestros homini sacri son vidas sagradas conservadas sanas a toda costa. En Bartleby ve patología neurasténica y agotamiento disciplinario, no mesianismo.`
+      },
+      baudrillard: {
+        name: `Jean Baudrillard`,
+        works: `La transparencia del mal · La agonía del poder · Der Geist des Terrorismus`,
+        thesis: `Detecta «la obesidad de los sistemas» y advierte que «el que vive por lo mismo perecerá por lo mismo», describiendo la violencia contemporánea como vírica y al enemigo en cuatro fases (lobo, rata, escarabajo, virus).`,
+        hanCritique: `Han reconoce su intuición sobre el exceso de lo idéntico, pero critica su inconsistencia teórica: emplea categorías inmunológicas («vírico», «metástasis», «enemistad») para un fenómeno saturativo que carece de negatividad y de enemigo externo.`
+      },
+      esposito: {
+        name: `Roberto Esposito`,
+        works: `Immunitas. Protección y negación de la vida`,
+        thesis: `Propone la «inmunización» como categoría transversal para explicar la lucha contra epidemias, las barreras migratorias y la defensa frente a virus informáticos como respuestas protectoras ante el peligro.`,
+        hanCritique: `Han replica que Esposito aplica un modelo del pasado: los inmigrantes se ven hoy como carga más que como amenaza empática, y el auge del discurso inmunológico señala precisamente el hundimiento de ese paradigma ante la disolución global de fronteras.`
+      },
+      ehrenberg: {
+        name: `Alain Ehrenberg`,
+        works: `La fatiga de ser uno mismo. Depresión y sociedad`,
+        thesis: `Sitúa el auge de la depresión en el paso de la norma disciplinaria a la exigencia de iniciativa personal: el individuo deprimido estaría cansado del esfuerzo de tener que «devenir él mismo».`,
+        hanCritique: `Han considera reduccionista limitar la depresión a la economía del sí mismo. Lo que enferma no es la responsabilidad, sino el imperativo del rendimiento y la atomización social sin vínculos, que provocan el síndrome de desgaste del alma.`
+      },
+      benjamin: {
+        name: `Walter Benjamin`,
+        works: `El narrador · Libro de los pasajes`,
+        thesis: `Define el aburrimiento profundo como «el pájaro de sueño que incuba el huevo de la experiencia», lamentando la desaparición de la «comunidad que escucha» y de los nidos del sosiego.`,
+        hanCritique: `Han retoma la metáfora de Benjamin para demostrar que la hiperatención y la intolerancia al hastío bloquean todo proceso creativo genuino, reduciendo la vida a una agitación que solo reproduce y acelera lo existente.`
+      },
+      kafka: {
+        name: `Franz Kafka`,
+        works: `Prometeo · Un artista del hambre`,
+        thesis: `En «Prometeo», imagina que dioses y águilas se cansan y la herida se cierra de cansancio; en «Un artista del hambre», la muerte del ayunador da paso a la vitalidad feroz de la pantera joven.`,
+        hanCritique: `Han utiliza el relato de Prometeo en el prólogo como emblema del cansancio curativo que cierra heridas al desarmar al Yo, y contrasta el final vitalista de la pantera de Kafka con la sombría historia del agotamiento en Bartleby.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        question: `1. Según Han, ¿qué caracteriza a las enfermedades emblemáticas del siglo XXI (depresión, TDAH, TLP y SDO)?`,
+        options: [
+          `Son infecciones virales provocadas por el contacto con un otro extraño.`,
+          `Son infartos psíquicos ocasionados por un exceso de positividad y sobreabundancia de lo idéntico.`,
+          `Son respuestas inmunológicas saludables frente a la globalización.`,
+          `Son consecuencias exclusivas de la prohibición disciplinaria en las fábricas.`
+        ],
+        correct: 1,
+        explanation: `Correcto en el Capítulo I: el siglo XXI es neuronal, no bacterial ni viral. Sus patologías nacen del exceso de positividad y se sustraen de toda técnica inmunológica.`
+      },
+      {
+        id: `q2`,
+        question: `2. ¿Qué error teórico señala Han en la teoría de la violencia de Jean Baudrillard?`,
+        options: [
+          `Que Baudrillard niega que exista sobreinformación en los sistemas actuales.`,
+          `Que Baudrillard confunde la sociedad disciplinaria con la edad media.`,
+          `Que describe la violencia de lo idéntico (exceso de positividad) utilizando claves inmunológicas y metáforas víricas.`,
+          `Que reduce toda violencia al comportamiento de los animales salvajes.`
+        ],
+        correct: 2,
+        explanation: `Capítulo I: Han señala que Baudrillard acierta al hablar de «obesidad de los sistemas», pero falla al explicar la violencia de lo idéntico mediante el esquema vírico e inmunitario de la enemistad.`
+      },
+      {
+        id: `q3`,
+        question: `3. ¿Qué verbo modal define a la sociedad del rendimiento frente a la sociedad disciplinaria de Foucault?`,
+        options: [
+          `El «poder» positivo sin límites (Können), expresado en «Yes, we can».`,
+          `El «no-poder» de la prohibición (Nicht-Dürfen).`,
+          `El «deber» estricto del mandato externo (Sollen).`,
+          `La impotencia absoluta ante el tirano.`
+        ],
+        correct: 0,
+        explanation: `Capítulo II: mientras la sociedad disciplinaria se rige por el no-poder y el deber (generando locos y criminales), la sociedad del rendimiento se rige por el poder hacer ilimitado (produciendo depresivos y fracasados).`
+      },
+      {
+        id: `q4`,
+        question: `4. ¿Por qué afirma Han que el animal laborans tardomoderno contradice el diagnóstico de Hannah Arendt?`,
+        options: [
+          `Porque ya no trabaja y ha recuperado por completo el ocio contemplativo.`,
+          `Porque no renuncia a su ego para fundirse pasivamente en la especie, sino que está sobrecargado de ego, hiperactivo e hiperneurótico.`,
+          `Porque ha sustituido el trabajo físico por la acción heroica política.`,
+          `Porque ha eliminado toda preocupación por mantener la salud biológica.`
+        ],
+        correct: 1,
+        explanation: `Capítulo IV: lejos de la serenidad pasiva de la especie animal descrita por Arendt, el sujeto tardomoderno de rendimiento rebosa ego y sufre una agitación nerviosa ante la falta de Ser.`
+      },
+      {
+        id: `q5`,
+        question: `5. ¿A qué compara Han la técnica atencional del multitasking en el capítulo «El aburrimiento profundo»?`,
+        options: [
+          `A la máxima conquista cognitiva de la evolución humana.`,
+          `A la mirada pausada de Paul Cézanne frente al paisaje.`,
+          `A una regresión a la vigilancia amplia y superficial del animal salvaje en la selva.`,
+          `A la experiencia del Sabbath y del entre-tiempo.`
+        ],
+        correct: 2,
+        explanation: `Capítulo III: el animal salvaje debe repartir su atención entre alimento, enemigos, crías y pareja; por ello el multitasking y la hiperatención alejan al ser humano de la inmersión contemplativa.`
+      },
+      {
+        id: `q6`,
+        question: `6. En la «Pedagogía del mirar», ¿qué distingue a la potencia negativa (nicht-zu) de la mera impotencia?`,
+        options: [
+          `La potencia negativa es la incapacidad física de actuar tras agotarse.`,
+          `La potencia negativa es una capacidad activa y soberana de no hacer, vacilar y decir No.`,
+          `La potencia negativa solo la poseen los ordenadores al calcular datos.`,
+          `No existe diferencia alguna entre potencia negativa e impotencia.`
+        ],
+        correct: 1,
+        explanation: `Capítulo V: la impotencia es lo opuesto a la potencia positiva; la potencia negativa excede la positividad porque permite detenerse y resistir los impulsos atosigantes.`
+      },
+      {
+        id: `q7`,
+        question: `7. ¿Cómo interpreta Han la fórmula «Preferiría no hacerlo» de Bartleby frente a Giorgio Agamben?`,
+        options: [
+          `Como una epifanía mesiánica de pura potencia angelical.`,
+          `Como un síntoma de apatía y neurastenia de un sujeto de obediencia en la sociedad disciplinaria de los muros.`,
+          `Como un ejemplo perfecto de depresión causada por el exceso de positividad digital.`,
+          `Como un himno a la vida activa y al emprendimiento personal.`
+        ],
+        correct: 1,
+        explanation: `Capítulo VI: Bartleby trabaja en un bufete rodeado de muros realizando transcripciones mecánicas sin iniciativa; su fórmula refleja agotamiento neurasténico y un negativo ser para la muerte (Dead Letter Office).`
+      },
+      {
+        id: `q8`,
+        question: `8. Según la lectura que hace Han de Peter Handke, ¿qué caracteriza al «cansancio del nosotros» frente al «cansancio a solas»?`,
+        options: [
+          `Enmudece al individuo, destruye la comunidad y exige dopaje cerebral.`,
+          `Aumenta la presión egológica para rendir más en solitario.`,
+          `Aminorando el Yo, devuelve el habla, la cordialidad, el juego y la apertura al mundo.`,
+          `Es una infección biológica que requiere aislamiento inmunológico.`
+        ],
+        correct: 2,
+        explanation: `Capítulo VII: frente al cansancio a solas que aísla y quema el lenguaje, el cansancio fundamental («Te estoy cansado») afloja al Yo y funda una comunidad cordial sin dominio.`
+      }
+    ];
+
+    const APP_STATE = {
+      activeAxis: `patologia`,
+      activeAuthor: `foucault`,
+      quizAnswers: {},
+      masteredModules: {},
+      searchQuery: ``
+    };
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeAxis: APP_STATE.activeAxis,
+            activeAuthor: APP_STATE.activeAuthor,
+            quizAnswers: APP_STATE.quizAnswers,
+            masteredModules: APP_STATE.masteredModules
+          });
+        } catch (err) {
+          // Silently ignore if outside host persistence
+        }
+      }
+    }
+
+    function filterConcepts(query) {
+      APP_STATE.searchQuery = (query || ``).trim();
+      const container = document.getElementById(`concept-results`);
+      if (!container) return;
+
+      const normalized = APP_STATE.searchQuery.toLowerCase();
+      const matches = normalized
+        ? CONCEPTS_INDEX.filter(function (item) {
+            return (
+              item.term.toLowerCase().includes(normalized) ||
+              item.summary.toLowerCase().includes(normalized) ||
+              item.label.toLowerCase().includes(normalized)
+            );
+          })
+        : CONCEPTS_INDEX.slice(0, 4);
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="concept-chip-card"><strong>Sin coincidencias directas</strong><p style="font-size:0.875rem; margin:0;">No hay fichas con «${escapeHtml(APP_STATE.searchQuery)}». Prueba con términos como «Prometeo», «Können», «Agamben» o «Handke».</p></div>`;
+        return;
+      }
+
+      container.innerHTML = matches
+        .map(function (item) {
+          return `
+            <div class="concept-chip-card">
+              <span class="dossier-meta">${escapeHtml(item.label)}</span>
+              <strong>${escapeHtml(item.term)}</strong>
+              <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">${escapeHtml(item.summary)}</p>
+              <a href="${escapeHtml(item.section)}">Ir a la sección</a>
+            </div>
+          `;
+        })
+        .join(``);
+    }
+
+    function clearConceptSearch() {
+      const input = document.getElementById(`concept-search`);
+      if (input) {
+        input.value = ``;
+        input.focus();
+      }
+      filterConcepts(``);
+    }
+
+    function toggleDeepDive(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      if (!panel || !btn) return;
+      const isExpanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, String(!isExpanded));
+      panel.hidden = isExpanded;
+    }
+
+    function selectAxis(axisKey) {
+      if (!COMPARATOR_DATA[axisKey]) return;
+      APP_STATE.activeAxis = axisKey;
+
+      const buttons = document.querySelectorAll(`.axis-btn`);
+      buttons.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, String(btn.dataset.axis === axisKey));
+      });
+
+      const container = document.getElementById(`compare-cards-container`);
+      if (!container) return;
+      const data = COMPARATOR_DATA[axisKey];
+
+      container.innerHTML = `
+        <article class="compare-card compare-card--past">
+          <span class="compare-kicker">Siglo XX · Negatividad</span>
+          <h3>${escapeHtml(data.pastTitle)}</h3>
+          <p style="font-size:0.95rem;">${escapeHtml(data.pastBody)}</p>
+          <p class="kpi-note"><strong>Clave:</strong> ${escapeHtml(data.pastNote)}</p>
+        </article>
+        <article class="compare-card compare-card--present">
+          <span class="compare-kicker">Siglo XXI · Positividad</span>
+          <h3>${escapeHtml(data.presentTitle)}</h3>
+          <p style="font-size:0.95rem;">${escapeHtml(data.presentBody)}</p>
+          <p class="kpi-note"><strong>Clave:</strong> ${escapeHtml(data.presentNote)}</p>
+        </article>
+        <article class="compare-card compare-card--horizon">
+          <span class="compare-kicker">Salida · Potencia negativa</span>
+          <h3>${escapeHtml(data.horizonTitle)}</h3>
+          <p style="font-size:0.95rem;">${escapeHtml(data.horizonBody)}</p>
+          <p class="kpi-note"><strong>Clave:</strong> ${escapeHtml(data.horizonNote)}</p>
+        </article>
+      `;
+
+      persistAppState();
+    }
+
+    function selectAuthor(authorKey) {
+      if (!AUTHORS_DATA[authorKey]) return;
+      APP_STATE.activeAuthor = authorKey;
+
+      const buttons = document.querySelectorAll(`.author-btn`);
+      buttons.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, String(btn.dataset.author === authorKey));
+      });
+
+      const panel = document.getElementById(`author-detail-panel`);
+      if (!panel) return;
+      const item = AUTHORS_DATA[authorKey];
+
+      panel.innerHTML = `
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">${escapeHtml(item.name)}</span>
+          <span class="dossier-meta">${escapeHtml(item.works)}</span>
+        </div>
+        <div class="adaptive-split">
+          <div class="figure-card figure-card--compact" style="background: var(--background);">
+            <div class="kpi-label" style="margin-bottom: var(--space-xs);">Tesis del autor citado</div>
+            <p style="font-size: 0.95rem; margin: 0;">${escapeHtml(item.thesis)}</p>
+          </div>
+          <div class="figure-card figure-card--compact" style="background: var(--surface-container); border-top: 2px solid var(--secondary);">
+            <div class="kpi-label" style="margin-bottom: var(--space-xs);">Posición y lectura de Han</div>
+            <p style="font-size: 0.95rem; margin: 0;">${escapeHtml(item.hanCritique)}</p>
+          </div>
+        </div>
+      `;
+
+      persistAppState();
+    }
+
+    function toggleModuleMastery(moduleId, btn) {
+      if (!btn) return;
+      const current = Boolean(APP_STATE.masteredModules[moduleId]);
+      APP_STATE.masteredModules[moduleId] = !current;
+      updateMasteryUI();
+      persistAppState();
+    }
+
+    function updateMasteryUI() {
+      const buttons = document.querySelectorAll(`.mastery-btn`);
+      let count = 0;
+      buttons.forEach(function (btn) {
+        const id = btn.dataset.module;
+        const done = Boolean(APP_STATE.masteredModules[id]);
+        if (done) count += 1;
+        btn.setAttribute(`aria-pressed`, String(done));
+        btn.textContent = done ? `Revisado ✓` : `Marcar como revisado`;
+      });
+
+      const badge = document.getElementById(`reading-progress-badge`);
+      if (badge) {
+        badge.textContent = `${count} / 5 bloques revisados`;
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function (q, qIndex) {
+        const chosen = APP_STATE.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const isCorrect = isAnswered && chosen === q.correct;
+
+        const optionsHtml = q.options
+          .map(function (optText, optIdx) {
+            let cls = `quiz-option`;
+            if (isAnswered) {
+              if (optIdx === q.correct) {
+                cls += ` quiz-option--correct`;
+              } else if (optIdx === chosen) {
+                cls += ` quiz-option--wrong`;
+              }
+            }
+            const letter = String.fromCharCode(65 + optIdx);
+            return `
+              <button
+                type="button"
+                class="${cls}"
+                ${isAnswered ? `disabled` : ``}
+                onclick="answerQuiz('${q.id}', ${optIdx})"
+              >
+                <span class="index-num">${letter}</span>
+                <span>${escapeHtml(optText)}</span>
+              </button>
+            `;
+          })
+          .join(``);
+
+        const feedbackHtml = isAnswered
+          ? `<div class="quiz-feedback ${isCorrect ? `quiz-feedback--correct` : `quiz-feedback--wrong`}">
+              <strong>${isCorrect ? `Respuesta correcta.` : `Respuesta imprecisa.`}</strong> ${escapeHtml(q.explanation)}
+            </div>`
+          : ``;
+
+        return `
+          <article class="quiz-item" aria-label="Pregunta ${qIndex + 1}">
+            <h3 class="quiz-q-title">${escapeHtml(q.question)}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      updateQuizScoreUI();
+    }
+
+    function answerQuiz(questionId, optionIndex) {
+      if (typeof APP_STATE.quizAnswers[questionId] === `number`) return;
+      const resetBtn = document.getElementById(`quiz-reset-btn`);
+      if (resetBtn && resetBtn.dataset.armed === `true`) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Reiniciar respuestas`;
+      }
+      APP_STATE.quizAnswers[questionId] = optionIndex;
+      renderQuiz();
+      persistAppState();
+    }
+
+    function updateQuizScoreUI() {
+      let answered = 0;
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        const ans = APP_STATE.quizAnswers[q.id];
+        if (typeof ans === `number`) {
+          answered += 1;
+          if (ans === q.correct) score += 1;
+        }
+      });
+
+      const scoreEl = document.getElementById(`quiz-score-display`);
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} aciertos`;
+
+      const answeredEl = document.getElementById(`quiz-answered-display`);
+      if (answeredEl) answeredEl.textContent = `${answered} de ${QUIZ_QUESTIONS.length} respondidas`;
+
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      if (fillEl) {
+        const pct = Math.round((answered / QUIZ_QUESTIONS.length) * 100);
+        fillEl.style.width = `${pct}%`;
+      }
+    }
+
+    function resetQuizProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar respuestas`;
+      APP_STATE.quizAnswers = {};
+      renderQuiz();
+      persistAppState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeAxis && COMPARATOR_DATA[saved.activeAxis]) {
+              APP_STATE.activeAxis = saved.activeAxis;
+            }
+            if (saved.activeAuthor && AUTHORS_DATA[saved.activeAuthor]) {
+              APP_STATE.activeAuthor = saved.activeAuthor;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              APP_STATE.quizAnswers = saved.quizAnswers;
+            }
+            if (saved.masteredModules && typeof saved.masteredModules === `object`) {
+              APP_STATE.masteredModules = saved.masteredModules;
+            }
+          }
+        } catch (err) {
+          // Fall back to default state
+        }
+      }
+
+      filterConcepts(``);
+      selectAxis(APP_STATE.activeAxis);
+      selectAuthor(APP_STATE.activeAuthor);
+      updateMasteryUI();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

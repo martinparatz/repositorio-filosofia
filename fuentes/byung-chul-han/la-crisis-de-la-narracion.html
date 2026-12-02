@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>La crisis de la narración — Análisis interactivo de Byung-Chul Han</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #7a0b30;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --error-container: #f7dedc;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Semantic */
+      --positive: #15693b;
+      --positive-container: #dff0e6;
+      --warning: #8a5300;
+
+      /* Focus ring */
+      --focus: #990f3d;
+
+      /* Fonts */
+      --font-headline: 'Bitter', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+      top: var(--space-md);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.13;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.18;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lede {
+      font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Labels & Tags (Broadsheet) */
+    .section-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+    .panel-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-xl);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+    .masthead-edition {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Ruled Columns (Broadsheet Treatment 3) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .columns-3 > * {
+      border-left: var(--rule-column);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .columns-3 > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns-3 > :last-child {
+      padding-right: 0;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .kpi-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Section Structure */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin-top: var(--space-sm);
+    }
+
+    /* Editorial Layout Helpers */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col p {
+      max-width: 65ch;
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-lg) 0;
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Figures & Diagrams */
+    .figure-frame {
+      margin: var(--space-xl) 0 0 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-column);
+      padding: var(--space-lg) 0;
+    }
+    .figure-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-sub {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+      max-width: 68ch;
+    }
+    .figure-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .figure-svg {
+      width: 100%;
+      height: auto;
+      min-width: 580px;
+      display: block;
+    }
+    .figure-caption {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+
+    /* Buttons (Broadsheet: square, claret primary, newsprint secondary) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-active {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+    .btn-active:hover:not(:disabled) {
+      background-color: var(--outline);
+    }
+
+    /* Interactive Workbench Panel (rare filled newsprint object) */
+    .workbench {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .workbench-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Scenario Comparator */
+    .scenario-result {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-ink);
+    }
+    .scenario-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-xs);
+    }
+    .scenario-meta {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .triad-col-head {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .triad-narracion { color: var(--primary); }
+    .triad-informacion { color: var(--on-surface); }
+    .triad-storyselling { color: var(--on-surface-variant); }
+
+    /* Broadsheet Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-xl);
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      text-align: left;
+      min-width: 640px;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    table.broadsheet-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      font-size: 0.96875rem;
+      line-height: 1.5;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table td:first-child {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--primary);
+      width: 18%;
+    }
+
+    /* Concept Cards Grid & Search */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      width: 100%;
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl) var(--space-xl);
+    }
+    .concept-card {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      container-type: inline-size;
+    }
+    .concept-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .concept-status {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--positive);
+    }
+    .concept-summary {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .concept-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .concept-detail {
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      margin-top: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .concept-detail[hidden] {
+      display: none;
+    }
+    .detail-block-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .empty-state {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-xl) 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* Genealogy Timeline Stepper */
+    .timeline-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-lg);
+    }
+    .timeline-step-btn {
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md) var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-step-btn:first-child {
+      border-left: 0;
+    }
+    .timeline-step-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .timeline-step-btn.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .step-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+    .timeline-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--rule-column);
+      align-items: start;
+    }
+    .timeline-aside {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+    .timeline-controls {
+      display: flex;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Interactive Quiz */
+    .quiz-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-xl);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .quiz-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .quiz-dot.is-current {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .quiz-dot.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .quiz-dot.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+    .quiz-option {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+    .quiz-option.opt-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-option.opt-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      min-width: 1.5rem;
+      color: var(--primary);
+      padding-top: 0.15rem;
+    }
+    .quiz-feedback {
+      border-left: 3px solid var(--primary);
+      background: var(--background);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-feedback.fb-correct {
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.fb-wrong {
+      border-left-color: var(--error);
+    }
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: var(--rule-ink);
+    }
+    .faq-item {
+      border-bottom: var(--rule-column);
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 52px;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.3;
+    }
+    .faq-trigger:hover {
+      color: var(--primary);
+    }
+    .faq-panel {
+      padding: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-section);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .split-editorial,
+      .timeline-stage,
+      .concept-grid,
+      .columns-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns-3 > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns-3 > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .timeline-aside {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+      .timeline-nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .timeline-step-btn:nth-child(4) {
+        border-left: 0;
+      }
+      .timeline-step-btn:nth-child(n+4) {
+        border-top: var(--rule-column);
+      }
+      .filter-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .timeline-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .timeline-step-btn {
+        border-left: 0;
+        border-top: var(--rule-column);
+      }
+      .timeline-step-btn:nth-child(1),
+      .timeline-step-btn:nth-child(2) {
+        border-top: 0;
+      }
+      .timeline-step-btn:nth-child(even) {
+        border-left: var(--rule-column);
+      }
+      .quiz-box,
+      .workbench {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span class="masthead-edition">Ensayo filosófico interactivo · Byung-Chul Han (2023)</span>
+        <nav class="masthead-nav" aria-label="Secciones de la plataforma">
+          <a href="#panorama">Panorama</a>
+          <a href="#contraste">Contraste</a>
+          <a href="#ejes">Conceptos</a>
+          <a href="#genealogia">Genealogía</a>
+          <a href="#curacion">Curación</a>
+          <a href="#cuestionario">Cuestionario</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+
+      <h1>La crisis de la narración: del fuego compartido al tsunami informativo</h1>
+      <p class="lede">
+        Una plataforma de conocimiento interactiva sobre el diagnóstico de Byung-Chul Han: por qué la moda comercial del <em>storytelling</em> no restaura el sentido perdido, cómo la digitalización atomiza el tiempo y de qué modo el contar historias funda comunidades y cura el alma.
+      </p>
+
+      <div class="columns" aria-label="Cuatro tesis estructurales de la obra">
+        <div>
+          <span class="tag">Eje ontológico</span>
+          <div class="kpi-value">Ser frente a contingencia</div>
+          <p class="kpi-note">La narración convierte lo azaroso en necesario; la información, en cambio, agrava la desorientación y carece de firmeza ontológica.</p>
+        </div>
+        <div>
+          <span class="tag">Eje económico</span>
+          <div class="kpi-value">Storytelling = Storyselling</div>
+          <p class="kpi-note">El capitalismo convierte el relato en mercancía emocional y transforma la comunidad en una <em>community</em> de consumidores solitarios.</p>
+        </div>
+        <div>
+          <span class="tag">Eje temporal</span>
+          <div class="kpi-value">Agenda frente a fiesta</div>
+          <p class="kpi-note">Sin metanarraciones ni rituales, el calendario pierde su carácter festivo y se reduce a trabajo, producción y consumo inmediato.</p>
+        </div>
+        <div>
+          <span class="tag">Eje terapéutico</span>
+          <div class="kpi-value">Escucha frente a algoritmo</div>
+          <p class="kpi-note">Narrar y escuchar con atención deshacen los bloqueos existenciales; las plataformas digitales sustituyen el rostro por la pantalla plana.</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <!-- 01. PANORAMA -->
+      <section id="panorama" class="section-open">
+        <div class="section-header">
+          <span class="section-label">01 · Tesis central</span>
+          <h2>Vivimos en una era posnarrativa que invoca narrativas para ocultar su vacío</h2>
+        </div>
+
+        <div class="split-editorial">
+          <div class="prose-col">
+            <p>
+              Hoy todo el mundo habla de «narrativas» y hace furor la moda del <em>storytelling</em>, entendida como estrategia para transmitir mensajes emocionalmente. Sin embargo, Byung-Chul Han advierte que esta demanda clamorosa e inflacionaria revela precisamente una disfunción profunda: una crisis de la narración misma.
+            </p>
+            <p>
+              En las épocas en que las narraciones acomodaban a las personas en el ser —cuando asignaban un lugar en el mundo, brindaban sostén y hacían de la existencia un hogar—, nadie hablaba de <em>storytelling</em>. Una vez que percibimos las narrativas en su artificiosidad, las sentimos contingentes e intercambiables: pierden su fuerza gravitatoria, su misterio y su capacidad vinculante.
+            </p>
+            <p>
+              Narración e información son fuerzas opuestas. La sociedad hiperinformada acumula datos a toda velocidad, pero carece de dirección —el significado original de «sentido»—. En lugar de congregarnos alrededor de un fuego común, la pantalla digital aísla a los individuos como consumidores consagrados al instante.
+            </p>
+          </div>
+
+          <div>
+            <div class="pull-quote">
+              <blockquote>
+                «Ningún storytelling podrá volver a encender un fuego de campamento, en torno del cual se congreguen personas para contarse historias. Hace tiempo que se apagó el fuego de campamento. Lo reemplaza la pantalla digital.»
+              </blockquote>
+              <cite>Byung-Chul Han — Prólogo de «La crisis de la narración»</cite>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-frame">
+          <figcaption style="border-top: 0; padding-top: 0; margin-top: 0;">
+            <div class="figure-title">Dos arquitecturas del tiempo: continuo narrativo frente a paroxismo de lo actual</div>
+            <p class="figure-sub">
+              Mientras la narración teje un arco que acopla el pasado con el presente y abre el futuro mediante la esperanza, la información trocea la duración en una sucesión aditiva de instantes sin comienzo ni desenlace.
+            </p>
+          </figcaption>
+          <div class="figure-svg-wrap">
+            <svg class="figure-svg" viewBox="0 0 820 250" role="img" aria-label="Esquema comparativo entre el tiempo narrativo continuo y el tiempo informativo fragmentado en instantes">
+              <!-- Track 1: Tiempo narrativo -->
+              <text x="12" y="28" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="700" letter-spacing="1">TIEMPO NARRATIVO · CONTINUO CON SENTIDO Y DESENLACE</text>
+              <line x1="20" y1="68" x2="780" y2="68" stroke="var(--data-1)" stroke-width="2.5" />
+              <circle cx="95" cy="68" r="6" fill="var(--data-1)" />
+              <circle cx="405" cy="68" r="7" fill="var(--background)" stroke="var(--data-1)" stroke-width="2.5" />
+              <circle cx="715" cy="68" r="6" fill="var(--data-1)" />
+              <polygon points="788,68 776,62 776,74" fill="var(--data-1)" />
+
+              <text x="95" y="52" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="700">Pasado salvado</text>
+              <text x="95" y="92" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">Memoria selectiva, aura</text>
+              <text x="95" y="108" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">y experiencia transmitida</text>
+
+              <text x="405" y="52" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="700">Presente habitado</text>
+              <text x="405" y="92" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">Tiempo festivo, ritual,</text>
+              <text x="405" y="108" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">demora contemplativa</text>
+
+              <text x="715" y="52" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="700">Futuro abierto</text>
+              <text x="715" y="92" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">Horizonte, esperanza,</text>
+              <text x="715" y="108" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">proyecto común</text>
+
+              <!-- Divider -->
+              <line x1="12" y1="136" x2="808" y2="136" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+
+              <!-- Track 2: Tiempo informativo -->
+              <text x="12" y="162" fill="var(--data-2)" font-family="var(--font-label)" font-size="12" font-weight="700" letter-spacing="1">TIEMPO INFORMATIVO DIGITAL · SUCESIÓN ADITIVA DE INSTANTES</text>
+              <rect x="20" y="184" width="68" height="22" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <text x="54" y="199" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">SNAP</text>
+
+              <rect x="108" y="184" width="76" height="22" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <text x="146" y="199" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">STORY 24H</text>
+
+              <rect x="204" y="184" width="68" height="22" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <text x="238" y="199" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">POST</text>
+
+              <rect x="292" y="184" width="68" height="22" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <text x="326" y="199" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">LIKE</text>
+
+              <rect x="380" y="184" width="76" height="22" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <text x="418" y="199" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">SELFI</text>
+
+              <rect x="476" y="184" width="82" height="22" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <text x="517" y="199" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">MÉTRICA</text>
+
+              <rect x="578" y="184" width="96" height="22" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <text x="626" y="199" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">ACTUALIZAR</text>
+
+              <text x="700" y="199" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12" font-style="italic">… sin fin ni cohesión</text>
+
+              <text x="12" y="232" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">
+                La presión por actualizar desestabiliza la existencia: la vida tropieza de una crisis a otra y degenera en mera supervivencia.
+              </text>
+            </svg>
+          </div>
+          <div class="figure-caption">
+            Fuente: Síntesis elaborada a partir de los capítulos «De la narración a la información» y «La vida narrada» (Byung-Chul Han, 2023).
+          </div>
+        </figure>
+      </section>
+
+      <!-- 02. CONTRASTE DINÁMICO -->
+      <section id="contraste" class="section-open">
+        <div class="section-header">
+          <span class="section-label">02 · Anatomía comparada</span>
+          <h2>Narración, información y storyselling ante la experiencia humana</h2>
+          <p class="section-intro">
+            Selecciona una situación concreta documentada en la obra para observar cómo cambia radicalmente según la atraviese la narración tradicional, el régimen de la información o el <em>storyselling</em> comercial.
+          </p>
+        </div>
+
+        <div class="workbench" role="region" aria-label="Comparador interactivo de escenarios">
+          <span class="panel-tag">Explorador de escenarios</span>
+          <div class="workbench-controls" style="margin-top: var(--space-sm);" id="scenario-buttons">
+            <button type="button" class="btn btn-primary" onclick="selectScenario(0)" id="sc-btn-0">1. Desayuno y recuerdo</button>
+            <button type="button" class="btn" onclick="selectScenario(1)" id="sc-btn-1">2. Calendario y fiesta</button>
+            <button type="button" class="btn" onclick="selectScenario(2)" id="sc-btn-2">3. Muerte y duelo</button>
+            <button type="button" class="btn" onclick="selectScenario(3)" id="sc-btn-3">4. Autoconocimiento</button>
+            <button type="button" class="btn" onclick="selectScenario(4)" id="sc-btn-4">5. Acción política</button>
+          </div>
+
+          <div class="scenario-result" id="scenario-display" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th scope="col">Dimensión</th>
+                <th scope="col">Narración tradicional</th>
+                <th scope="col">Información / Era digital</th>
+                <th scope="col">Storytelling (Storyselling)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Temporalidad</td>
+                <td>Crea un continuo temporal con comienzo, umbral y final; salva el pasado y abre el futuro.</td>
+                <td>Solo vive en el instante en que es nueva; trocea el tiempo en una suma monótona de presentes.</td>
+                <td>Efímera y desechable; diseñada para captar atención rápida y estimular el consumo inmediato.</td>
+              </tr>
+              <tr>
+                <td>Vínculo social</td>
+                <td>Funda una comunidad estable de oyentes atentos en torno al fuego o al árbol compartido.</td>
+                <td>Aísla a los individuos frente a pantallas táctiles; genera comunicación sin comunidad.</td>
+                <td>Construye una <em>community</em> mercantilizada de consumidores solitarios y autorreferenciales.</td>
+              </tr>
+              <tr>
+                <td>Explicación y misterio</td>
+                <td>Retiene explicaciones (Heródoto); preserva la lejanía, el velo y el aura de lo enigmático.</td>
+                <td>Exige transparencia total y explicaciones inmediatas; elimina la distancia y desencanta el mundo.</td>
+                <td>Simula intimidad o autenticidad para agregar valor comercial a un producto o candidato.</td>
+              </tr>
+              <tr>
+                <td>Modo de atención</td>
+                <td>Requiere ocio, paciencia, relajación profunda (tedio) y olvido de sí al escuchar.</td>
+                <td>Fomenta la hiperactividad, la curiosidad nerviosa y la mirada fragmentada por estímulos.</td>
+                <td>Apela directamente al sistema límbico y pulsional para eludir la reflexión crítica consciente.</td>
+              </tr>
+              <tr>
+                <td>Base ontológica</td>
+                <td>Cimenta en el ser; transforma lo contingente y azaroso en destino y necesidad.</td>
+                <td>Cosmología de la contingencia (Luhmann); vuelve la realidad inconsistente y desnuda.</td>
+                <td>Somete el relato a la lógica neoliberal de optimización, rentabilidad y autoexhibición.</td>
+              </tr>
+              <tr>
+                <td>Figura emblemática</td>
+                <td>El narrador sabio (Benjamin), Proust, la pequeña Momo, la aldea bajo el peral.</td>
+                <td>El reportero (Villemessant), el <em>phono sapiens</em>, el <em>Quantified Self</em>, la caja negra algorítmica.</td>
+                <td>El director de producto, el entrenador de motivación (<em>Anomalisa</em>), la marca con «propósito».</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 03. BASE DE CONOCIMIENTOS -->
+      <section id="ejes" class="section-open">
+        <div class="section-header">
+          <span class="section-label">03 · Base de conocimientos</span>
+          <h2>Ocho ejes conceptuales de «La crisis de la narración»</h2>
+          <p class="section-intro">
+            Filtra por área temática o busca un concepto, pensador o ejemplo literario. Expande cada ficha para leer el análisis fundamentado en el ensayo y registra tu recorrido de lectura.
+          </p>
+        </div>
+
+        <div class="workbench">
+          <div class="filter-bar">
+            <div class="field-group">
+              <label for="concept-search" class="field-label">Buscar concepto, autor o caso</label>
+              <input type="search" id="concept-search" class="text-input" placeholder="Ej.: Benjamin, aura, storyselling, Conrad, Momo, selfi…" oninput="handleConceptSearch(this.value)">
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filtrar conceptos por eje">
+              <button type="button" class="btn btn-primary" onclick="setConceptCategory('all')" id="cat-btn-all">Todos</button>
+              <button type="button" class="btn" onclick="setConceptCategory('Tiempo y Ser')" id="cat-btn-tiempo">Tiempo y Ser</button>
+              <button type="button" class="btn" onclick="setConceptCategory('Era Digital')" id="cat-btn-digital">Era Digital</button>
+              <button type="button" class="btn" onclick="setConceptCategory('Comunidad y Política')" id="cat-btn-comunidad">Comunidad</button>
+              <button type="button" class="btn" onclick="setConceptCategory('Aura y Curación')" id="cat-btn-curacion">Aura y Curación</button>
+            </div>
+          </div>
+
+          <div class="progress-strip">
+            <span id="study-progress-text">Recorrido de estudio: 0 de 8 conceptos marcados</span>
+            <button type="button" class="btn" onclick="resetStudyProgress(this)" id="reset-study-btn">Reiniciar progreso de fichas</button>
+          </div>
+        </div>
+
+        <div id="concept-grid" class="concept-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- 04. GENEALOGÍA -->
+      <section id="genealogia" class="section-open">
+        <div class="section-header">
+          <span class="section-label">04 · Genealogía de la crisis</span>
+          <h2>Del fuego mítico al régimen de la información: seis etapas</h2>
+          <p class="section-intro">
+            Han rastrea los antecedentes históricos de la crisis narrativa desde las tradiciones orales hasta la caja negra algorítmica. Recorre cada etapa paso a paso.
+          </p>
+        </div>
+
+        <div class="timeline-nav" role="tablist" aria-label="Etapas históricas de la crisis narrativa">
+          <button type="button" class="timeline-step-btn is-active" onclick="selectTimelineStep(0)" id="tl-btn-0" role="tab" aria-selected="true">
+            <span class="step-num">Etapa 01</span>
+            <span class="step-name">Fuego mítico y tradición</span>
+          </button>
+          <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(1)" id="tl-btn-1" role="tab" aria-selected="false">
+            <span class="step-num">Etapa 02</span>
+            <span class="step-name">Auge de la novela</span>
+          </button>
+          <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(2)" id="tl-btn-2" role="tab" aria-selected="false">
+            <span class="step-num">Etapa 03</span>
+            <span class="step-name">Prensa y nueva barbarie</span>
+          </button>
+          <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(3)" id="tl-btn-3" role="tab" aria-selected="false">
+            <span class="step-num">Etapa 04</span>
+            <span class="step-name">Experiencia de shock</span>
+          </button>
+          <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(4)" id="tl-btn-4" role="tab" aria-selected="false">
+            <span class="step-num">Etapa 05</span>
+            <span class="step-name">Era posnarrativa</span>
+          </button>
+          <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(5)" id="tl-btn-5" role="tab" aria-selected="false">
+            <span class="step-num">Etapa 06</span>
+            <span class="step-name">Inconsciente digital</span>
+          </button>
+        </div>
+
+        <div class="timeline-stage" id="timeline-stage" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- 05. FUNCIÓN CURATIVA -->
+      <section id="curacion" class="section-open">
+        <div class="section-header">
+          <span class="section-label">05 · Narración y escucha</span>
+          <h2>La fuerza terapéutica de contar historias y demorarse en el otro</h2>
+          <p class="section-intro">
+            Frente a la lógica de la eficiencia y al aislamiento de las pantallas, el ensayo cierra reivindicando la narración, la escucha cordial y el contacto como prácticas primordiales de curación.
+          </p>
+        </div>
+
+        <div class="columns-3">
+          <div>
+            <span class="tag">01 · Corriente sanadora</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Deshacer el bloqueo del dolor</h3>
+            <p>
+              Walter Benjamin evoca la escena primordial de la madre sentada junto al niño enfermo contándole cuentos: su voz y el movimiento expresivo de sus manos disuelven las tensiones hasta que la corriente de la narración revienta el dique del dolor.
+            </p>
+            <p>
+              En sintonía con Freud y con la cita de Isak Dinesen recogida por Hannah Arendt —«todas las penas se pueden sobrellevar metiéndolas en una historia»—, el relato eleva el sufrimiento por encima de la pura facticidad opresiva y permite que el paciente libere su historia bloqueada.
+            </p>
+          </div>
+
+          <div>
+            <span class="tag">02 · Escucha activa</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">La lección de la pequeña Momo</h3>
+            <p>
+              En la novela de Michael Ende, Momo es rica únicamente en tiempo. Su silencio atento y su mirada amistosa crean un espacio de resonancia en el que al interlocutor se le ocurren ideas insospechadas, e incluso un canario mudo vuelve a cantar tras una semana de ser escuchado.
+            </p>
+            <p>
+              Para Han, escuchar no es pasividad: interpela al otro en su alteridad. Hoy, ni siquiera los médicos tienen paciencia para escuchar al paciente; la eficiencia expulsa el espíritu narrador.
+            </p>
+          </div>
+
+          <div>
+            <span class="tag">03 · Narración táctil</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">El contacto frente a la hiperconexión</h3>
+            <p>
+              El médico Viktor von Weizsäcker describe cómo la caricia de una hermana pequeña calma el dolor de su hermano antes que cualquier saber técnico: el contacto es una narración táctil que infunde confianza primordial.
+            </p>
+            <p>
+              En la sociedad digital crece la «pobreza en contacto». Con el <em>smartphone</em> todo parece disponible y consumible, privando al otro de su alteridad. La paradoja de la interconexión es que nos encierra en el ego y nos vuelve depresivos y solitarios: estar interconectado no equivale a crear lazos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. CUESTIONARIO -->
+      <section id="cuestionario" class="section-open">
+        <div class="section-header">
+          <span class="section-label">06 · Comprobación de lectura</span>
+          <h2>Cuestionario de diagnóstico sobre «La crisis de la narración»</h2>
+          <p class="section-intro">
+            Responde seis preguntas fundamentadas en los conceptos y ejemplos del libro. Recibirás retroalimentación inmediata y tu puntuación quedará guardada en la sesión.
+          </p>
+        </div>
+
+        <div class="quiz-box" id="quiz-container">
+          <div class="quiz-topbar">
+            <div>
+              <span class="panel-tag" id="quiz-progress-label">Pregunta 1 de 6 · Puntuación: 0 / 6</span>
+            </div>
+            <div class="quiz-dots" id="quiz-dots" role="navigation" aria-label="Navegación de preguntas">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div id="quiz-body" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="quiz-footer">
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn" onclick="prevQuizQuestion()" id="quiz-prev-btn">Anterior</button>
+              <button type="button" class="btn btn-primary" onclick="nextQuizQuestion()" id="quiz-next-btn">Siguiente</button>
+            </div>
+            <button type="button" class="btn" onclick="resetQuiz(this)" id="quiz-reset-btn">Reiniciar cuestionario</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. FAQ -->
+      <section id="faq" class="section-open">
+        <div class="section-header">
+          <span class="section-label">07 · Preguntas frecuentes</span>
+          <h2>Cuestiones clave para profundizar en el ensayo</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p style="max-width: 78ch;">
+        <strong>Fuentes y atribuciones:</strong> Todo el contenido, ejemplos y citas de esta plataforma proceden exclusivamente de los extractos de <em>La crisis de la narración</em> (título original: <em>Die Krise der Narration</em>, 2023) de Byung-Chul Han, en traducción de Alberto Ciria. Entre los autores y obras dialogados por Han en los pasajes analizados figuran Walter Benjamin (<em>El narrador</em>, <em>Experiencia y pobreza</em>, <em>El libro de los pasajes</em>, <em>Infancia en Berlín hacia 1900</em>), Marcel Proust (<em>En busca del tiempo perdido</em>), Martin Heidegger (<em>Ser y tiempo</em>), Jean-Paul Sartre (<em>La náusea</em>), Peter Handke, Paul Maar, Hannah Arendt, Sigmund Freud, Jacques Lacan, Jean Baudrillard, Immanuel Kant, Novalis, Gershom Scholem, Péter Nádas, Michael Ende, Viktor von Weizsäcker, Paul Virilio y Chris Anderson.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA (All strings in backticks to avoid quote/apostrophe syntax issues)
+       ========================================================================= */
+    const SCENARIOS = [
+      {
+        title: `1. Un desayuno familiar y un tarro de mermelada`,
+        context: `Basado en el relato de Paul Maar sobre Conrad y su familia, y en la memoria involuntaria de Marcel Proust.`,
+        narracion: `El padre sostiene el tarro de mermelada de fresa, se ensimisma y dice: «Esto me recuerda a mi abuelo…». El objeto cotidiano tensa un arco narrativo que enlaza la infancia con el presente y reúne a la familia como comunidad de oyentes sin prisa.`,
+        informacion: `Como Conrad antes de visitar a la señorita Muhse, el mundo se reduce a hechos externos y enumeración mecánica: «Ayer tuve matemáticas, luego biología, después hice los deberes». Sin interioridad ni pausa ociosa, solo se intercambian datos cronológicos.`,
+        storyselling: `Una marca de mermeladas explota la nostalgia familiar en un anuncio emotivo para asociar el envase con «recuerdos auténticos de infancia». La historia no une a personas reales alrededor de la mesa, sino que eleva el precio simbólico de una mercancía.`
+      },
+      {
+        title: `2. El calendario anual y los días de la semana`,
+        context: `Basado en el análisis del tiempo festivo en el «Prólogo» y en «La vida desnuda».`,
+        narracion: `Las festividades religiosas (Pascua, Pentecostés, Navidad) funcionan como clímax y estaciones de una metanarración que fundamenta la vida en el ser. Incluso los días de la semana (miércoles de Mercurio, jueves de Júpiter) poseen sentido narrativo.`,
+        informacion: `El calendario se vacía en una agenda de productividad y tiempo libre. Sin narración no hay sentimiento de festividad; como siente Roquentin en «La náusea», los días se añaden en suma interminable y monótona: lunes, martes, miércoles; 1924, 1925, 1926.`,
+        storyselling: `En la era posnarrativa, las fiestas dejan de ser apogeos de una historia compartida y se comercializan como «eventos», promociones estacionales y espectáculos diseñados para acelerar el consumo.`
+      },
+      {
+        title: `3. La experiencia de la muerte y el duelo`,
+        context: `Basado en el contraste entre Heidegger («Ser y tiempo»), las «stories» digitales y los «funeral selfies».`,
+        narracion: `En las tradiciones previas o en la asunción existencial del propio destino, la muerte integra la existencia entera desde el nacimiento hasta el final en una unidad viviente con sentido o promesa de redención.`,
+        informacion: `El «phono sapiens» consagrado a instantáneas efímeras expulsa la muerte de su horizonte. Los «funeral selfies» —sonreír junto al ataúd para conseguir «likes»— demuestran que incluso la muerte se convierte en estímulo visual fugaz.`,
+        storyselling: `El duelo o el miedo a la finitud se gestionan mediante narrativas privadas de autooptimización o consumo terapéutico rápido, evitando la confrontación silenciosa con la pérdida que antes sostenía la comunidad.`
+      },
+      {
+        title: `4. El conocimiento de sí mismo y la biografía`,
+        context: `Basado en «La vida narrada»: autobiografía frente a «Quantified Self» y «Toda tu historia» (Black Mirror).`,
+        narracion: `El yo no es una cantidad, sino una calidad. La narración autobiográfica exige distancia, selección y reflexión posterior: saber olvidar y dejar huecos para que emerja un sentido verdadero de lo vivido.`,
+        informacion: `El movimiento «Quantified Self» busca el «autoconocimiento mediante cifras» registrando ritmo cardíaco, sueño, pasos y estados de ánimo con sensores. Produce gráficas atractivas, pero las cifras no narran quién soy; «narrativas numéricas» es un oxímoron.`,
+        storyselling: `Las redes sociales venden las «stories» de 24 horas y los «selfis» como expresión libre de la propia vida. En realidad, son autorretratos publicitarios que reproducen la forma vacía del yo y alimentan el banco de datos de las plataformas.`
+      },
+      {
+        title: `5. La acción política y el horizonte común`,
+        context: `Basado en «Comunidad narrativa» y «Storyselling» (Hannah Arendt, Kant, Novalis).`,
+        narracion: `Según Arendt, actuar y hablar producen una historia con coherencia narrativa. Las grandes narraciones políticas —como el universalismo hospitalario de Kant— esbozan un mundo posible, abren el futuro y generan un «nosotros» transformador.`,
+        informacion: `Reducida a resolver problemas inmediatos y atrapada en el tsunami de datos y micro-singularidades, la política pierde su visión de futuro y va tropezando de una crisis a la siguiente sin alternativa.`,
+        storyselling: `Los políticos descubren que «las historias venden» mejor que los argumentos. Instrumentalizan el «storytelling» para seducir al sistema límbico y acaparar atención emocional, sustituyendo el proyecto colectivo por mercadotecnia electoral.`
+      }
+    ];
+
+    const CONCEPTS = [
+      {
+        id: `c1`,
+        category: `Tiempo y Ser`,
+        title: `Narración frente a información`,
+        summary: `Mientras la narración retiene explicaciones y perdura como una semilla milenaria, la información se agota en el instante en que resulta nueva.`,
+        analysis: `Siguiendo a Niklas Luhmann y Walter Benjamin, Han sostiene que ser e información se excluyen. La información es aditiva, acumulativa y obedece a la cosmología de la contingencia: cuanto más informados estamos, más desorientados andamos. La narración, en cambio, enlaza acontecimientos en un continuo temporal y transforma lo azaroso en necesario.`,
+        example: `Benjamin cita el relato de Heródoto sobre el rey egipcio Psaménito, quien calló ante la esclavitud de su hija y la ejecución de su hijo, pero rompió a llorar al ver a un anciano siervo. Porque Heródoto omite explicar el motivo, la historia conserva su fuerza germinativa tras milenios, como semillas guardadas al vacío en las pirámides.`,
+        takeaway: `La explicación y la narración se excluyen: un mundo completamente explicado y disponible se vuelve inenarrable.`
+      },
+      {
+        id: `c2`,
+        category: `Era Digital`,
+        title: `Storytelling como Storyselling`,
+        summary: `El auge comercial del storytelling no restaura la narración; la somete al consumo y convierte la comunidad en una clientela.`,
+        analysis: `Las emociones responden más a las historias que a los datos fríos porque actúan sobre el sistema límbico en un nivel previo a la reflexión crítica. El capitalismo aprovecha este mecanismo para asociar mercancías con vivencias especiales («emotions sell»). Así, consumimos narrativas antes que valores de uso.`,
+        example: `Incluso el sello moral Fairtrade o las historias comarcales de un territorio se mercantilizan para revalorizar productos y halagar el ego del consumidor privilegiado, sin construir ningún «nosotros» político capaz de transformar la realidad.`,
+        takeaway: `El storytelling conoce una única forma de vida —la consumista— y vuelve ciegos ante proyectos alternativos de existencia.`
+      },
+      {
+        id: `c3`,
+        category: `Tiempo y Ser`,
+        title: `Tiempo festivo, agenda y vida desnuda`,
+        summary: `Sin un horizonte narrativo que articule la duración, la vida queda expuesta a la pura facticidad y a la histeria por la supervivencia.`,
+        analysis: `En la novela «La náusea» de Sartre, Antoine Roquentin experimenta asco ante la presencia desnuda e insensata de las cosas y advierte el dilema «vivir o narrar». En la Modernidad tardía digital, el dilema muta en «vivir o postear»: la obsesión por optimizar la salud y exhibirse en redes intenta tapar el vacío interior.`,
+        example: `Frente a la atrofia temporal moderna, Marcel Proust prolonga el tiempo mediante la memoria («unos zancos vivos») y Martin Heidegger contrapone en «Ser y tiempo» el despliegue unitario entre nacimiento y muerte frente a las «realidades momentáneas».`,
+        takeaway: `Quien se limita a resolver problemas o acumular instantes no tiene futuro: solo la narración abre el porvenir.`
+      },
+      {
+        id: `c4`,
+        category: `Era Digital`,
+        title: `El Phono Sapiens y la memoria selectiva`,
+        summary: `Deslizar el dedo y publicar historias de 24 horas sustituye la memoria narrativa —que necesita olvido y huecos— por un protocolo continuo de datos.`,
+        analysis: `Las plataformas como Snapchat, Instagram, TikTok o Facebook se sitúan en el punto cero de la narración: trabajan por mera adición (polisíndeton), nunca por síntesis reflexiva. El smartphone actúa como un panóptico digital donde el usuario cree jugar mientras entrega su vida convertida en datos explotables.`,
+        example: `En el episodio «Toda tu historia» de la serie «Black Mirror», un implante tras la oreja permite reproducir íntegramente todo lo visto. Cuando nada puede olvidarse ni ocultarse, desaparece el recuerdo auténtico, por lo que el protagonista acaba arrancándose el implante con una cuchilla.`,
+        takeaway: `Quien quiere narrar o recordar debe poder olvidar y omitir; la transparencia total destruye tanto el recuerdo como la narración.`
+      },
+      {
+        id: `c5`,
+        category: `Era Digital`,
+        title: `Inconsciente digital, Big Data y fin de la teoría`,
+        summary: `Los macrodatos detectan correlaciones, pero solo la teoría como narración aporta comprensión conceptual y espíritu.`,
+        analysis: `Frente a Chris Anderson («El final de la teoría» en Wired), quien proclamó que con suficientes datos las cifras hablan solas y vuelven superfluos los modelos, Han replica que la correlación es la forma más primitiva de saber. El Data Mining opera como una cámara lenta digital que accede a un «inconsciente digital» preconsciente para la psicopolítica.`,
+        example: `De los mitos de Platón («Fedón») y la moral de Kant hasta el psicoanálisis de Freud y «La gaya ciencia» de Nietzsche, toda gran filosofía y teoría han sido narraciones audaces que proponen un nuevo orden de cosas. La inteligencia artificial calcula, pero no puede sentir pasión ni narrar.`,
+        takeaway: `El fin de la teoría significa la despedida del espíritu; la pornografía de la transparencia (Baudrillard) disuelve el velo que hace elocuente al mundo.`
+      },
+      {
+        id: `c6`,
+        category: `Aura y Curación`,
+        title: `Desencantamiento del mundo y pérdida del aura`,
+        summary: `El aura brota de la lejanía y de la mirada que despierta en las cosas; reducir el mundo a causalidad e información lo vuelve mudo.`,
+        analysis: `Para Benjamin y Proust, las cosas conservan algo de la mirada amorosa puesta en ellas, tejiendo un velo aureolar. En los niños —que se transforman en fantasmas tras la cortina o en ídolos bajo la mesa— sobrevive esa intimidad mágica con el mundo. Hoy, en cambio, buscan informaciones como si fueran huevos de Pascua digitales.`,
+        example: `En el cuento de Paul Maar, Conrad solo enumera hechos y clasifica ratones en roedores hasta que la señorita Muhse lo arroja por escaleras infinitas y criaturas enigmáticas. Al volver asombrado junto a sus padres desayunando, exclama: «¡No os podéis imaginar lo que me ha sucedido…!» y entra al fin en la comunidad narrativa.`,
+        takeaway: `Como responde Paul Virilio ante un mundo cubierto de diminutas cámaras sin puntos ciegos: si todo fuera visible, «soñaríamos con que somos ciegos».`
+      },
+      {
+        id: `c7`,
+        category: `Comunidad y Política`,
+        title: `Comunidad narrativa frente a neoliberalismo`,
+        summary: `La verdadera comunidad narrativa reposa en un silencio compartido que el ruido comunicativo del rendimiento y el ego ha hecho enmudecer.`,
+        analysis: `El régimen neoliberal convierte a cada individuo en empresario y sacerdote de sí mismo, destruyendo la solidaridad y generando una «comunicación sin comunidad». Ante el vértigo de la contingencia surgen también narrativas regresivas (nacionalismos, populismos, teorías conspirativas) que ofrecen cierres identitarios excluyentes.`,
+        example: `En «Cuidadosa ubicación», Péter Nádas recuerda la aldea que se reunía en silencio bajo un gran peral silvestre para cantar una única gran historia común. Frente a los tribalismos excluyentes, Han rescata el universalismo inclusivo de la hospitalidad en Kant y la «familia universal» poética de Novalis.`,
+        takeaway: `La acción política genuina exige coherencia narrativa; sin relatos comunitarios inclusivos, la sociedad se fragmenta en egos aislados.`
+      },
+      {
+        id: `c8`,
+        category: `Aura y Curación`,
+        title: `Del shock al like y la desaparición de la mirada`,
+        summary: `La pantalla táctil protege de la sacudida de lo real borrando el rostro del otro y reduciendo la experiencia estética al consumo sedante.`,
+        analysis: `Baudelaire afrontó el shock de la metrópoli moderna perdiendo su aureola en el asfalto, y el cine exigió a la conciencia actuar como escudo (Freud). Hoy la corteza psíquica se ha insensibilizado: la pantalla digital funciona como una visera que aplana la realidad hasta volverla consumible con un dedo.`,
+        example: `Siguiendo a Lacan, en todo cuadro auténtico asoma una mirada que me interpela, mientras que la imagen en el smartphone carece de mirada y alimenta un espejo narcisista. El artista emblemático ya no es Baudelaire, sino Jeff Koons —cuyo lema es «abrazar al observador»—, y el consumo audiovisual pasa del shock al maratón de series (Binge Watching).`,
+        takeaway: `La pérdida de la mirada del otro —sustituida por el reflejo del ego— erosiona el orden simbólico que sostiene a la comunidad.`
+      }
+    ];
+
+    const TIMELINE_STEPS = [
+      {
+        num: `Etapa 01`,
+        title: `Comunidad mítica, ritual y fuego compartido`,
+        period: `Mundo premoderno y tradición oral`,
+        description: `Las grandes narraciones religiosas y míticas fundamentaban la existencia en el ser, integrando cada día del calendario y cada rito en un orden conclusivo. La sabiduría se transmitía de generación en generación como un anillo o como el consejo del anciano moribundo que revela un tesoro escondido en el viñedo: el fruto de la laboriosidad.`,
+        asideLabel: `Parábola jasídica (Gershom Scholem)`,
+        asideText: `El Baal Shem encendía un fuego en el bosque y meditaba; la generación siguiente olvidó hacer fuego pero conservó las plegarias; la tercera solo recordaba el lugar del bosque; la cuarta, ya en un trono dorado, solo sabía contar la historia de todo ello, y contarla bastaba. Hoy corremos el riesgo de perder incluso esa última capacidad.`
+      },
+      {
+        num: `Etapa 02`,
+        title: `El florecimiento de la novela y el individuo aislado`,
+        period: `Comienzos de la Modernidad`,
+        description: `Walter Benjamin identifica en el auge del género novelesco el primer síntoma de decadencia de la narración. A diferencia del narrador oral —que habla desde una comunidad y transmite sabiduría práctica—, la novela nace en la soledad del individuo y expresa la «profunda desorientación del vivo».`,
+        asideLabel: `Cambio de registro`,
+        asideText: `La narración describe lo prodigioso con sobriedad sin agobiar con análisis psicológicos; la novela, en cambio, se interna en interpretaciones individuales y subjetivas.`
+      },
+      {
+        num: `Etapa 03`,
+        title: `La prensa capitalista y la nueva barbarie`,
+        period: `Siglo XIX y vanguardias del XX`,
+        description: `Con el dominio burgués, la prensa difunde la información inmediata: como explicaba Hippolyte de Villemessant en «Le Figaro», a los lectores les importa más una techumbre ardiendo en el Barrio Latino que una revolución en Madrid. La lejanía desaparece en favor de lo inmediato.`,
+        asideLabel: `Ambivalencia de la Modernidad`,
+        asideText: `En «Experiencia y pobreza», Benjamin llega a vislumbrar una «nueva barbarie» positiva en artistas que hacen tabla rasa —la arquitectura de cristal sin secretos de Paul Scheerbart o la ligereza del ratón Mickey—, conservando aún el pathos revolucionario de empezar de cero.`
+      },
+      {
+        num: `Etapa 04`,
+        title: `La experiencia de shock y la pérdida de la aureola`,
+        period: `Metrópoli moderna y cine clásico`,
+        description: `Al cruzar a toda prisa el caos del bulevar, el poeta de Baudelaire deja caer su aureola al barro del asfalto. El cine traslada la realidad del lienzo contemplativo a la pantalla de choque, obligando a la conciencia a mantenerse en guardia constante para amortiguar los estímulos (Freud).`,
+        asideLabel: `Consecuencia psíquica`,
+        asideText: `Cuanto más eficazmente bloquea la conciencia el impacto del shock, menos penetran las impresiones: las experiencias profundas son sustituidas por meras vivencias atenuadas.`
+      },
+      {
+        num: `Etapa 05`,
+        title: `La Modernidad tardía y el giro al «storytelling»`,
+        period: `Neoliberalismo contemporáneo`,
+        description: `Agotada la fe moderna en el progreso y en «empezar desde cero», la Modernidad tardía cae en la falta de alternativas y la condescendencia del «me gusta». Ante la contingencia generalizada brotan populismos, nacionalismos y teorías conspirativas que prometen un cierre identitario rápido, mientras el marketing convierte todo relato en «storyselling».`,
+        asideLabel: `Síntoma patológico`,
+        asideText: `El filme «Anomalisa» de Charlie Kaufman ilustra ese infierno de lo igual donde se invoca sin cesar la autenticidad mientras los individuos hablan como muñecos con piezas bucales prefabricadas.`
+      },
+      {
+        num: `Etapa 06`,
+        title: `Digitalización total y el «phono sapiens»`,
+        period: `Era de las plataformas y la IA`,
+        description: `La propia realidad adopta forma de dato. El «phono sapiens» fragmenta su biografía en «snaps», «selfis» y «stories» de 24 horas; el «Quantified Self» sustituye la narración por gráficas biométricas, y el poder inteligente seduce a través de la libertad comunicativa para alimentar la caja negra algorítmica.`,
+        asideLabel: `Del shock al like`,
+        asideText: `El ruido del bosque digital de páginas ahuyenta al «ave de ensueño» del tedio e impide la demora contemplativa necesaria tanto para narrar como para escuchar.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `Según Walter Benjamin y Byung-Chul Han, ¿por qué la historia de Heródoto sobre la derrota del rey egipcio Psaménito conserva intacta su fuerza narrativa tras milenios?`,
+        options: [
+          `Porque ofrece un análisis psicológico minucioso de los motivos del monarca.`,
+          `Porque renuncia a toda explicación y mantiene en reserva la razón de su llanto tardío.`,
+          `Porque fue documentada con precisión cronológica inmediata tras la batalla.`,
+          `Porque apela al sistema límbico del lector mediante estrategias de storyselling.`
+        ],
+        correct: 1,
+        explanation: `Lo esencial de la verdadera narración es omitir la explicación. Como señala Benjamin, la sobriedad del relato de Heródoto conserva su tensión como una semilla guardada al vacío, mientras que la información se agota en cuanto explica lo ocurrido.`
+      },
+      {
+        question: `¿Cuál es la diferencia fundamental entre la «comunidad narrativa» tradicional y la «community» creada por el storytelling contemporáneo?`,
+        options: [
+          `La community digital fomenta una empatía más duradera gracias a los botones de «me gusta».`,
+          `La comunidad narrativa exige comunicación incesante y publicación constante de vivencias.`,
+          `La comunidad narrativa crea lazos desde la escucha y valores compartidos, mientras la community es una comunidad mercantilizada de consumidores solitarios.`,
+          `No existe diferencia estructural: ambas cumplen la misma función cohesiva en la sociedad.`
+        ],
+        correct: 2,
+        explanation: `Han subraya que ningún storytelling puede volver a encender el fuego de campamento: la «community» comercial consta de consumidores aislados frente a pantallas, incapaces de constituir un «nosotros» político o comunitario.`
+      },
+      {
+        question: `¿Por qué califica Han de oxímoron el término «narrativas numéricas» al analizar el movimiento del Quantified Self (yo cuantificado)?`,
+        options: [
+          `Porque las cifras reflejan exclusivamente datos prerreflexivos y medibles, pero no narran quién es el sujeto.`,
+          `Porque los sensores biométricos todavía no tienen suficiente precisión matemática.`,
+          `Porque las gráficas digitales solo pueden leerse en orden cronológico inverso.`,
+          `Porque la narración auténtica exige utilizar únicamente estadísticas colectivas y no individuales.`
+        ],
+        correct: 0,
+        explanation: `El yo es una calidad, no una cantidad. El autoconocimiento mediante cifras es una quimera porque la vida no puede narrarse como eventos cuantificables; conocerse exige un trabajo consciente de rememoración y narración.`
+      },
+      {
+        question: `En el cuento de Paul Maar citado por Han, ¿qué desencadena el «giro a lo narrativo» en el joven Conrad?`,
+        options: [
+          `Aprender las reglas técnicas del storytelling para redactar informes escolares más persuasivos.`,
+          `Vivir una aventura inexplicable y enigmática en la casa de la señorita Muhse que desborda los meros hechos objetivos.`,
+          `Memorizar la clasificación científica completa de los roedores junto a su hermana pequeña.`,
+          `Registrar diariamente sus actividades en un ordenador para optimizar su tiempo libre.`
+        ],
+        correct: 1,
+        explanation: `Mientras el mundo de Conrad constaba solo de hechos explicables, apenas podía enumerarlos. Al quedar expuesto a lo inexplicable y mágico en la casa de la señorita Muhse, el asombro hace que necesite narrarlo a su familia.`
+      },
+      {
+        question: `En el capítulo «Del shock al like», ¿cómo transforma la pantalla táctil del smartphone la relación con la realidad descrita por Lacan y Baudelaire?`,
+        options: [
+          `Intensifica la experiencia traumática de shock urbano hasta niveles insoportables.`,
+          `Devuelve al rostro del otro su lejanía sagrada y su aura contemplativa.`,
+          `Actúa como una visera plana que borra la mirada del otro y vuelve lo real consumible sin resistencia.`,
+          `Recupera el orden simbólico comunitario por encima de lo imaginario.`
+        ],
+        correct: 2,
+        explanation: `Para Lacan, en el cuadro auténtico asoma una mirada que nos interpela. La imagen en la pantalla digital carece de mirada: permite tocar o deslizar a las personas con el dedo, consolidando un espejo narcisista que expulsa lo distinto.`
+      },
+      {
+        question: `En el ensayo de Péter Nádas («Cuidadosa ubicación») comentado por Han, ¿qué rasgo paradójico define a la comunidad narrativa reunida bajo el gran peral silvestre?`,
+        options: [
+          `Es una «comunidad sin comunicación», sostenida por el silencio compartido y la contemplación ritual de una historia común.`,
+          `Es una asamblea hiperactiva dedicada a debatir opiniones contrapuestas y noticias recientes.`,
+          `Es una comunidad basada en el aislamiento novelesco de cada lector en su alcoba.`,
+          `Es una red de intercambio acelerado de anécdotas personales para ganar prestigio.`
+        ],
+        correct: 0,
+        explanation: `Han contrapone la «comunidad sin comunicación» de la aldea —unida por un silencio tácito y una historia común— a nuestra sociedad de la información, que sufre una «comunicación sin comunidad».`
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: `¿Significa la «crisis de la narración» que hoy se cuentan menos relatos en los medios y redes?`,
+        a: `No en cantidad superficial, sino en profundidad y fuerza vinculante. Lo paradójico, según Han, es que el uso inflacionario del término «narrativas» y el furor del storytelling delatan precisamente la pérdida de la narración auténtica. Las «stories» de Instagram o Facebook no son narraciones con extensión temporal ni memoria, sino informaciones visuales efímeras de 24 horas que funcionan como autoexhibición publicitaria.`
+      },
+      {
+        q: `¿Por qué proliferan las teorías conspirativas y los discursos identitarios en plena sociedad de la información?`,
+        a: `Han explica que el tsunami informativo y la apertura sin fronteras de la Modernidad tardía agravan la sensación de que todo es contingente y arbitrario. Frente a esa desorientación crece la necesidad de formas conclusivas que ofrezcan sentido e identidad. Las narrativas populistas, nacionalistas y conspiranoicas aprovechan esa sed terapéutica de simplificación, aunque carecen de fuerza de cohesión estable en la era posnarrativa.`
+      },
+      {
+        q: `¿En qué se distingue la memoria humana de un banco de datos digital?`,
+        a: `La memoria humana procede selectivamente: entrelaza acontecimientos elegidos, dilata o acorta el tiempo y requiere forzosamente huecos y capacidad de olvido. Las plataformas digitales, en cambio, buscan protocolizar la vida sin dejar lagunas mediante adición y acumulación de datos. Como muestra el episodio «Toda tu historia» de Black Mirror, si todo lo vivido pudiera reproducirse íntegramente sin distancia, ya no habría recuerdo sino mero informe.`
+      },
+      {
+        q: `¿Por qué afirma Byung-Chul Han que la información en cuanto tal es «pornográfica»?`,
+        a: `Retomando a Jean Baudrillard, Han señala que hoy impera una «fría obscenidad de la transparencia» donde ya nada conserva secreto ni envoltura. La narración se basa en el velo, el encubrimiento y el juego dialéctico entre luz y sombra, proximidad y lejanía (como el erotismo que se demora en los detalles). La información carece de velo: expone las cosas sin distancia y las vuelve enteramente disponibles.`
+      },
+      {
+        q: `¿Puede el Big Data o la inteligencia artificial reemplazar a las teorías filosóficas y científicas?`,
+        a: `No. Frente al optimismo tecnocrático de Chris Anderson («cuando hay suficientes datos, las cifras hablan por sí solas»), Han argumenta que los macrodatos solo detectan correlaciones —la forma más primitiva de conocimiento— sin explicar el porqué ni generar comprensión conceptual. La inteligencia artificial computa sin conceptos y sin pasión; solo el espíritu humano narra y funda nuevos órdenes de sentido, como hicieron Platón, Descartes, Kant, Freud o Nietzsche.`
+      },
+      {
+        q: `¿Qué relación existe entre el aburrimiento (tedio) y la capacidad de narrar?`,
+        a: `Walter Benjamin definía el tedio como el «ave de ensueño que incuba el huevo de la experiencia». Para narrar y para escuchar con atención hace falta un estado de profunda relajación espiritual y ocio desinteresado. El ruido del bosque digital de páginas y la hiperactividad que huye del aburrimiento ahuyentan esa relajación, fragmentan la atención e impiden la demora contemplativa.`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (Persisted via window.notebookAppApi)
+       ========================================================================= */
+    let appState = {
+      scenarioIndex: 0,
+      conceptCategory: `all`,
+      conceptQuery: ``,
+      expandedConcepts: {},
+      studiedConcepts: {},
+      timelineIndex: 0,
+      quizCurrent: 0,
+      quizAnswers: {},
+      openFaqs: {}
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fail in standalone preview
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              scenarioIndex: typeof saved.scenarioIndex === `number` ? saved.scenarioIndex : 0,
+              conceptCategory: typeof saved.conceptCategory === `string` ? saved.conceptCategory : `all`,
+              conceptQuery: typeof saved.conceptQuery === `string` ? saved.conceptQuery : ``,
+              expandedConcepts: saved.expandedConcepts && typeof saved.expandedConcepts === `object` ? saved.expandedConcepts : {},
+              studiedConcepts: saved.studiedConcepts && typeof saved.studiedConcepts === `object` ? saved.studiedConcepts : {},
+              timelineIndex: typeof saved.timelineIndex === `number` ? saved.timelineIndex : 0,
+              quizCurrent: typeof saved.quizCurrent === `number` ? saved.quizCurrent : 0,
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+              openFaqs: saved.openFaqs && typeof saved.openFaqs === `object` ? saved.openFaqs : {}
+            };
+          }
+        }
+      } catch (e) {
+        // Ignore if shim unavailable
+      }
+    }
+
+    /* =========================================================================
+       SCENARIO COMPARATOR
+       ========================================================================= */
+    function renderScenario() {
+      const idx = Math.max(0, Math.min(SCENARIOS.length - 1, appState.scenarioIndex));
+      const sc = SCENARIOS[idx];
+
+      for (let i = 0; i < SCENARIOS.length; i++) {
+        const btn = document.getElementById(`sc-btn-` + i);
+        if (btn) {
+          if (i === idx) {
+            btn.classList.add(`btn-primary`);
+          } else {
+            btn.classList.remove(`btn-primary`);
+          }
+        }
+      }
+
+      const display = document.getElementById(`scenario-display`);
+      if (!display) return;
+
+      display.innerHTML = `
+        <h3 class="scenario-title">${escapeHtml(sc.title)}</h3>
+        <p class="scenario-meta">${escapeHtml(sc.context)}</p>
+        <div class="columns-3">
+          <div>
+            <span class="triad-col-head triad-narracion">A · Narración tradicional</span>
+            <p>${escapeHtml(sc.narracion)}</p>
+          </div>
+          <div>
+            <span class="triad-col-head triad-informacion">B · Régimen de la información</span>
+            <p>${escapeHtml(sc.informacion)}</p>
+          </div>
+          <div>
+            <span class="triad-col-head triad-storyselling">C · Storyselling comercial</span>
+            <p>${escapeHtml(sc.storyselling)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectScenario(idx) {
+      appState.scenarioIndex = idx;
+      renderScenario();
+      persistState();
+    }
+
+    /* =========================================================================
+       CONCEPT CARDS (Search, Filter, Expand, Study Progress)
+       ========================================================================= */
+    function renderConcepts() {
+      const catButtons = [
+        { id: `cat-btn-all`, val: `all` },
+        { id: `cat-btn-tiempo`, val: `Tiempo y Ser` },
+        { id: `cat-btn-digital`, val: `Era Digital` },
+        { id: `cat-btn-comunidad`, val: `Comunidad y Política` },
+        { id: `cat-btn-curacion`, val: `Aura y Curación` }
+      ];
+      catButtons.forEach(function (item) {
+        const btn = document.getElementById(item.id);
+        if (btn) {
+          if (appState.conceptCategory === item.val) {
+            btn.classList.add(`btn-primary`);
+          } else {
+            btn.classList.remove(`btn-primary`);
+          }
+        }
+      });
+
+      const searchEl = document.getElementById(`concept-search`);
+      if (searchEl && searchEl.value !== appState.conceptQuery) {
+        searchEl.value = appState.conceptQuery;
+      }
+
+      const studiedCount = Object.keys(appState.studiedConcepts).filter(function (k) {
+        return appState.studiedConcepts[k] === true;
+      }).length;
+      const progressText = document.getElementById(`study-progress-text`);
+      if (progressText) {
+        progressText.textContent = `Recorrido de estudio: ${studiedCount} de ${CONCEPTS.length} conceptos marcados`;
+      }
+
+      const q = appState.conceptQuery.trim().toLowerCase();
+      const filtered = CONCEPTS.filter(function (c) {
+        const matchCat = appState.conceptCategory === `all` || c.category === appState.conceptCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = `${c.title} ${c.category} ${c.summary} ${c.analysis} ${c.example} ${c.takeaway}`.toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+
+      const grid = document.getElementById(`concept-grid`);
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3>Ningún concepto coincide con «${escapeHtml(appState.conceptQuery)}»</h3>
+            <p class="concept-summary">No se encontraron fichas en la categoría actual con ese término de búsqueda.</p>
+            <button type="button" class="btn btn-primary" onclick="clearConceptFilters()">Restablecer filtros y búsqueda</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (c) {
+        const isExpanded = Boolean(appState.expandedConcepts[c.id]);
+        const isStudied = Boolean(appState.studiedConcepts[c.id]);
+        return `
+          <article class="concept-card" id="card-${c.id}">
+            <div class="concept-head">
+              <span class="tag">${escapeHtml(c.category)}</span>
+              ${isStudied ? `<span class="concept-status">Estudiado</span>` : ``}
+            </div>
+            <h3>${escapeHtml(c.title)}</h3>
+            <p class="concept-summary">${escapeHtml(c.summary)}</p>
+            <div class="concept-actions">
+              <button type="button" class="btn" aria-expanded="${isExpanded ? `true` : `false`}" onclick="toggleConceptExpand('${c.id}')">
+                ${isExpanded ? `Ocultar análisis` : `Leer análisis completo`}
+              </button>
+              <button type="button" class="btn ${isStudied ? `btn-active` : ``}" onclick="toggleConceptStudied('${c.id}')">
+                ${isStudied ? `Marcado como estudiado` : `Marcar como estudiado`}
+              </button>
+            </div>
+            <div class="concept-detail" ${isExpanded ? `` : `hidden`}>
+              <div>
+                <span class="detail-block-label">Desarrollo en la obra</span>
+                <p>${escapeHtml(c.analysis)}</p>
+              </div>
+              <div>
+                <span class="detail-block-label">Referencia y ejemplo clave</span>
+                <p>${escapeHtml(c.example)}</p>
+              </div>
+              <div>
+                <span class="detail-block-label">Síntesis crítica</span>
+                <p><strong>${escapeHtml(c.takeaway)}</strong></p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function setConceptCategory(cat) {
+      appState.conceptCategory = cat;
+      renderConcepts();
+      persistState();
+    }
+
+    function handleConceptSearch(val) {
+      appState.conceptQuery = val;
+      renderConcepts();
+      persistState();
+    }
+
+    function clearConceptFilters() {
+      appState.conceptCategory = `all`;
+      appState.conceptQuery = ``;
+      const searchEl = document.getElementById(`concept-search`);
+      if (searchEl) searchEl.value = ``;
+      renderConcepts();
+      persistState();
+    }
+
+    function toggleConceptExpand(id) {
+      appState.expandedConcepts[id] = !appState.expandedConcepts[id];
+      renderConcepts();
+      persistState();
+    }
+
+    function toggleConceptStudied(id) {
+      appState.studiedConcepts[id] = !appState.studiedConcepts[id];
+      renderConcepts();
+      persistState();
+    }
+
+    function resetStudyProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio de fichas`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar progreso de fichas`;
+      appState.studiedConcepts = {};
+      appState.expandedConcepts = {};
+      renderConcepts();
+      persistState();
+    }
+
+    /* =========================================================================
+       GENEALOGY TIMELINE
+       ========================================================================= */
+    function renderTimeline() {
+      const idx = Math.max(0, Math.min(TIMELINE_STEPS.length - 1, appState.timelineIndex));
+      const step = TIMELINE_STEPS[idx];
+
+      for (let i = 0; i < TIMELINE_STEPS.length; i++) {
+        const btn = document.getElementById(`tl-btn-` + i);
+        if (btn) {
+          if (i === idx) {
+            btn.classList.add(`is-active`);
+            btn.setAttribute(`aria-selected`, `true`);
+          } else {
+            btn.classList.remove(`is-active`);
+            btn.setAttribute(`aria-selected`, `false`);
+          }
+        }
+      }
+
+      const stage = document.getElementById(`timeline-stage`);
+      if (!stage) return;
+
+      stage.innerHTML = `
+        <div>
+          <span class="tag">${escapeHtml(step.period)}</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">${escapeHtml(step.num)} · ${escapeHtml(step.title)}</h3>
+          <p>${escapeHtml(step.description)}</p>
+          <div class="timeline-controls">
+            <button type="button" class="btn" onclick="selectTimelineStep(${idx - 1})" ${idx === 0 ? `disabled` : ``}>Etapa anterior</button>
+            <button type="button" class="btn btn-primary" onclick="selectTimelineStep(${idx + 1})" ${idx === TIMELINE_STEPS.length - 1 ? `disabled` : ``}>Siguiente etapa</button>
+          </div>
+        </div>
+        <aside class="timeline-aside">
+          <span class="section-label">${escapeHtml(step.asideLabel)}</span>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">${escapeHtml(step.asideText)}</p>
+        </aside>
+      `;
+    }
+
+    function selectTimelineStep(idx) {
+      if (idx < 0 || idx >= TIMELINE_STEPS.length) return;
+      appState.timelineIndex = idx;
+      renderTimeline();
+      persistState();
+    }
+
+    /* =========================================================================
+       INTERACTIVE QUIZ
+       ========================================================================= */
+    function renderQuiz() {
+      const idx = Math.max(0, Math.min(QUIZ_QUESTIONS.length - 1, appState.quizCurrent));
+      const qObj = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[idx];
+      const hasAnswered = typeof chosen === `number`;
+
+      let score = 0;
+      let answeredCount = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof appState.quizAnswers[i] === `number`) {
+          answeredCount++;
+          if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+            score++;
+          }
+        }
+      }
+
+      const progressLabel = document.getElementById(`quiz-progress-label`);
+      if (progressLabel) {
+        progressLabel.textContent = `Pregunta ${idx + 1} de ${QUIZ_QUESTIONS.length} · Puntuación: ${score} / ${QUIZ_QUESTIONS.length}`;
+      }
+
+      const dotsWrap = document.getElementById(`quiz-dots`);
+      if (dotsWrap) {
+        dotsWrap.innerHTML = QUIZ_QUESTIONS.map(function (item, i) {
+          const ans = appState.quizAnswers[i];
+          let cls = `quiz-dot`;
+          if (i === idx) cls += ` is-current`;
+          else if (typeof ans === `number`) {
+            cls += ans === item.correct ? ` is-correct` : ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="goToQuizQuestion(${i})" aria-label="Ir a la pregunta ${i + 1}">${i + 1}</button>`;
+        }).join(``);
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const body = document.getElementById(`quiz-body`);
+      if (body) {
+        const optionsHtml = qObj.options.map(function (optText, optIdx) {
+          let optCls = `quiz-option`;
+          if (hasAnswered) {
+            if (optIdx === qObj.correct) optCls += ` opt-correct`;
+            else if (optIdx === chosen) optCls += ` opt-wrong`;
+          }
+          return `
+            <button type="button" class="${optCls}" onclick="answerQuiz(${idx}, ${optIdx})" ${hasAnswered ? `disabled` : ``}>
+              <span class="opt-letter">${letters[optIdx]}</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (hasAnswered) {
+          const isCorrect = chosen === qObj.correct;
+          feedbackHtml = `
+            <div class="quiz-feedback ${isCorrect ? `fb-correct` : `fb-wrong`}">
+              <span class="detail-block-label" style="color: ${isCorrect ? `var(--positive)` : `var(--error)`};">
+                ${isCorrect ? `Respuesta correcta` : `Respuesta incorrecta`}
+              </span>
+              <p>${escapeHtml(qObj.explanation)}</p>
+            </div>
+          `;
+        }
+
+        let summaryHtml = ``;
+        if (answeredCount === QUIZ_QUESTIONS.length) {
+          let verdict = `Has completado las seis cuestiones. Repasa las fichas de conceptos donde encontraste mayor dificultad.`;
+          if (score >= 5) {
+            verdict = `Dominas con solidez las categorías centrales de «La crisis de la narración» y su diálogo con Benjamin, Proust, Arendt y Lacan.`;
+          } else if (score >= 3) {
+            verdict = `Buen punto de partida: comprendes la tensión entre narración e información, aunque conviene reforzar los matices sobre el aura y el inconsciente digital.`;
+          }
+          summaryHtml = `
+            <div style="border-top: var(--rule-ink); padding-top: var(--space-md); margin-top: var(--space-md);">
+              <span class="panel-tag">Resultado global: ${score} de ${QUIZ_QUESTIONS.length} aciertos</span>
+              <p style="margin-top: var(--space-xs);">${escapeHtml(verdict)}</p>
+            </div>
+          `;
+        }
+
+        body.innerHTML = `
+          <h3>${escapeHtml(qObj.question)}</h3>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${feedbackHtml}
+          ${summaryHtml}
+        `;
+      }
+
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (typeof appState.quizAnswers[qIdx] === `number`) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function goToQuizQuestion(idx) {
+      if (idx < 0 || idx >= QUIZ_QUESTIONS.length) return;
+      appState.quizCurrent = idx;
+      renderQuiz();
+      persistState();
+    }
+
+    function prevQuizQuestion() {
+      goToQuizQuestion(appState.quizCurrent - 1);
+    }
+
+    function nextQuizQuestion() {
+      goToQuizQuestion(appState.quizCurrent + 1);
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      appState.quizAnswers = {};
+      appState.quizCurrent = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    /* =========================================================================
+       FAQ ACCORDION
+       ========================================================================= */
+    function renderFaqs() {
+      const list = document.getElementById(`faq-list`);
+      if (!list) return;
+
+      list.innerHTML = FAQS.map(function (item, idx) {
+        const isOpen = Boolean(appState.openFaqs[idx]);
+        return `
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleFaq(${idx})">
+              <span>${escapeHtml(item.q)}</span>
+              <span class="tag" style="flex-shrink: 0;">${isOpen ? `Cerrar` : `Abrir`}</span>
+            </button>
+            <div class="faq-panel" ${isOpen ? `` : `hidden`}>
+              <p>${escapeHtml(item.a)}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleFaq(idx) {
+      appState.openFaqs[idx] = !appState.openFaqs[idx];
+      renderFaqs();
+      persistState();
+    }
+
+    /* =========================================================================
+       UTILITIES & INITIALIZATION
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      renderScenario();
+      renderConcepts();
+      renderTimeline();
+      renderQuiz();
+      renderFaqs();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

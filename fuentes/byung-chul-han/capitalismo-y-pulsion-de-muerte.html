@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Capitalismo y pulsión de muerte — Base de conocimientos interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Extra surface tones harmonized with Briefing */
+      --tag-bg: #f5e6c4;
+      --positive-bg: #e5f0eb;
+      --error-bg: #fbeae8;
+      --warning-bg: #fcf3d9;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --warning: #8a5a00;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Accessibility focus ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--secondary);
+      line-height: 1.45;
+      margin-top: var(--space-sm);
+      max-width: 64ch;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Navigation & Header */
+    .site-header {
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .hero-thesis {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-lede {
+      color: var(--on-surface);
+      font-size: clamp(1rem, 0.97rem + 0.25vw, 1.125rem);
+      line-height: 1.65;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .aside-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Section Landmark Nav */
+    .toc-nav {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Progress Banner */
+    .progress-strip {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Section 1: Interactive Causal Diagram */
+    .diagram-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .diagram-canvas {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      min-height: 290px;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+    }
+    .svg-node rect {
+      transition: fill var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .svg-node:focus-visible rect {
+      stroke: var(--focus);
+      stroke-width: 3;
+    }
+    .diagram-detail {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quote-block {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.025rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .quote-attr {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Section 2: Filters & Knowledge Modules */
+    .filter-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .filter-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 280px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .text-area {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.625rem var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .text-area {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .text-input:focus, .text-area:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--surface-container-high);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Modules Stack */
+    .modules-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .module-card-wrap {
+      container-type: inline-size;
+    }
+    .module-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .module-card.is-studied {
+      border-left: 4px solid var(--positive);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .module-title-block {
+      flex: 1 1 320px;
+    }
+    .module-title {
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 1.18;
+      margin-top: var(--space-xs);
+    }
+    .module-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .concept-tag {
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .module-summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .module-summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .key-facts-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .fact-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      font-size: 0.925rem;
+    }
+    .fact-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .fact-item strong {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Expandable Sub-modules (Accordions) */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    /* Section 3: Interactive Comparisons */
+    .comparison-wrap {
+      container-type: inline-size;
+    }
+    .comparison-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .comparison-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .comparison-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    @container (max-width: 640px) {
+      .vs-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .vs-column {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .vs-column.pole-a {
+      border-top: 4px solid var(--data-1);
+    }
+    .vs-column.pole-b {
+      border-top: 4px solid var(--data-4);
+    }
+    .vs-table-wrap {
+      overflow-x: auto;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .data-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Section 5: Reflection Studio */
+    .reflection-wrap {
+      container-type: inline-size;
+    }
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+    }
+    @container (max-width: 700px) {
+      .reflection-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .prompt-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .prompt-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-family: inherit;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .prompt-btn:hover {
+      background: var(--surface-container);
+    }
+    .prompt-btn[aria-pressed="true"] {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+    }
+    .reflection-editor {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .status-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .status-msg.is-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .status-msg.is-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Section 6: Interactive Quiz */
+    .quiz-container {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      text-align: left;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: inherit;
+      font-size: 0.975rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .hero-grid, .diagram-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & EXECUTIVE INTRODUCTION -->
+    <header class="site-header" id="inicio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOSSIER FILOSÓFICO</span>
+          <span class="dossier-meta">BYUNG-CHUL HAN · KAPITALISMUS UND TODESTRIEB (2019)</span>
+        </div>
+        <span class="dossier-meta">TRAD. ALBERTO CIRIA · BASE DE CONOCIMIENTO</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-thesis">
+          <h1 class="title">Capitalismo y pulsión de muerte</h1>
+          <p class="standfirst">Cómo un sistema obsesionado con negar la muerte y maximizar el crecimiento termina convirtiendo la producción en destrucción y la vida en supervivencia no-muerta.</p>
+          <p class="hero-lede">Lo que hoy celebramos como «crecimiento» es, para Byung-Chul Han, una <strong>proliferación carcinomatosa</strong>: tumores que metastatizan sin cesar hasta devorar el organismo social. El capitalismo ha sobrepasado hace tiempo el punto crítico donde producir deja de ser vital y genera catástrofes ecológicas, sociales y mentales.</p>
+          <p class="hero-lede">Esta base de conocimientos interactiva sintetiza los 14 artículos y 2 conversaciones de la obra en cinco ejes conceptuales, tres matrices dialécticas, preguntas filosóficas, bitácora de reflexión y evaluación de lectura.</p>
+        </div>
+
+        <aside class="aside-box" aria-label="Resumen estructural de la obra">
+          <span class="aside-heading">Arquitectura del análisis</span>
+          <div class="kpi-grid">
+            <div class="figure-card">
+              <div class="value">05</div>
+              <span class="label">Módulos temáticos</span>
+            </div>
+            <div class="figure-card">
+              <div class="value">1,6 B€</div>
+              <span class="label">Rescate bancario UE</span>
+            </div>
+            <div class="figure-card">
+              <div class="value">70</div>
+              <span class="label">Categorías Acxiom</span>
+            </div>
+            <div class="figure-card">
+              <div class="value">08</div>
+              <span class="label">Ítems de verificación</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Datos clave extraídos del texto: el rescate bancario europeo de 2008 supuso el 13 % del PIB de la UE (187.000 millones € solo en Alemania), mientras Acxiom perfila a 300 millones de ciudadanos estadounidenses y clasifica como <em>waste</em> («basura») a los clientes de bajo valor.</p>
+        </aside>
+      </div>
+
+      <nav class="toc-nav" aria-label="Navegación principal por secciones">
+        <a class="toc-link" href="#esquema"><span class="index-num">01</span> Esquema causal</a>
+        <a class="toc-link" href="#modulos"><span class="index-num">02</span> Módulos y filtro</a>
+        <a class="toc-link" href="#comparativas"><span class="index-num">03</span> Comparativas</a>
+        <a class="toc-link" href="#faq"><span class="index-num">04</span> Preguntas frecuentes</a>
+        <a class="toc-link" href="#reflexion"><span class="index-num">05</span> Reflexión crítica</a>
+        <a class="toc-link" href="#cuestionario"><span class="index-num">06</span> Cuestionario</a>
+      </nav>
+    </header>
+
+    <!-- PROGRESS BANNER -->
+    <section class="progress-strip" aria-label="Progreso de estudio">
+      <div class="progress-info">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <span class="field-label">Progreso de lectura y estudio</span>
+          <span class="index-num" id="progress-label">0 / 5 módulos completados · Cuestionario pendiente</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+        <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">Exportar apuntes (.txt)</button>
+        <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="resetAllProgress(this)">Reiniciar progreso</button>
+      </div>
+    </section>
+
+    <!-- SECTION 01: INTERACTIVE THESIS MAP -->
+    <section id="esquema" aria-labelledby="heading-esquema">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · TESIS CENTRAL</span>
+          <span class="dossier-meta">CIRCUITO DE LA MUERTE NEGADA Y LA VIDA NO-MUERTA</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="heading-esquema">El circuito autodestructivo del capital</h2>
+      <p class="standfirst">Selecciona cualquier nodo del diagrama para explorar cómo el miedo a la muerte impulsa la acumulación infinita y qué fuerza propone Han para interrumpir la espiral.</p>
+
+      <div class="diagram-layout" style="margin-top: var(--space-lg);">
+        <div class="diagram-canvas">
+          <span class="field-label">Mapa conceptual interactivo (haz clic o usa Tab + Enter en un nodo)</span>
+          <svg class="diagram-svg" viewBox="0 0 640 340" role="img" aria-label="Diagrama del circuito entre miedo a la muerte, acumulación capitalista, autoexplotación, vida no-muerta y Eros">
+            <defs>
+              <marker id="arrow-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"/>
+              </marker>
+              <marker id="arrow-rupture" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-3)"/>
+              </marker>
+            </defs>
+
+            <!-- Connecting arrows -->
+            <path d="M 190 66 L 245 66" stroke="var(--data-1)" stroke-width="2" fill="none" marker-end="url(#arrow-main)"/>
+            <path d="M 435 66 L 470 66 L 470 148 L 435 148" stroke="var(--data-1)" stroke-width="2" fill="none" marker-end="url(#arrow-main)"/>
+            <path d="M 245 160 L 195 160" stroke="var(--data-1)" stroke-width="2" fill="none" marker-end="url(#arrow-main)"/>
+            <path d="M 105 120 L 105 98" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow-main)"/>
+            <path d="M 340 248 L 340 202" stroke="var(--data-3)" stroke-width="2.5" fill="none" marker-end="url(#arrow-rupture)"/>
+
+            <!-- Node 1 -->
+            <g class="svg-node" id="node-miedo" tabindex="0" role="button" aria-label="Nodo 1: Negación de la muerte" onclick="selectDiagramNode('miedo')" onkeydown="handleNodeKey(event, 'miedo')">
+              <rect x="20" y="34" width="170" height="62" rx="4" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="2"/>
+              <text x="105" y="59" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">01 · ORIGEN</text>
+              <text x="105" y="79" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Negación de la muerte</text>
+            </g>
+
+            <!-- Node 2 -->
+            <g class="svg-node" id="node-mana" tabindex="0" role="button" aria-label="Nodo 2: Acumulación y Maná" onclick="selectDiagramNode('mana')" onkeydown="handleNodeKey(event, 'mana')">
+              <rect x="250" y="34" width="180" height="62" rx="4" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="1.5"/>
+              <text x="340" y="59" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">02 · ACUMULACIÓN</text>
+              <text x="340" y="79" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Capital como Maná</text>
+            </g>
+
+            <!-- Node 3 -->
+            <g class="svg-node" id="node-panoptico" tabindex="0" role="button" aria-label="Nodo 3: Psicopolítica y Dataísmo" onclick="selectDiagramNode('panoptico')" onkeydown="handleNodeKey(event, 'panoptico')">
+              <rect x="250" y="130" width="180" height="66" rx="4" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="1.5"/>
+              <text x="340" y="156" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">03 · DISPOSITIVO</text>
+              <text x="340" y="176" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Autoexplotación y Datos</text>
+            </g>
+
+            <!-- Node 4 -->
+            <g class="svg-node" id="node-nomuerto" tabindex="0" role="button" aria-label="Nodo 4: Vida No-Muerta" onclick="selectDiagramNode('nomuerto')" onkeydown="handleNodeKey(event, 'nomuerto')">
+              <rect x="20" y="130" width="170" height="66" rx="4" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="105" y="156" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">04 · SÍNTOMA</text>
+              <text x="105" y="176" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Vida No-Muerta y Vacío</text>
+            </g>
+
+            <!-- Node 5 -->
+            <g class="svg-node" id="node-eros" tabindex="0" role="button" aria-label="Nodo 5: Antídoto: Eros y Hospitalidad" onclick="selectDiagramNode('eros')" onkeydown="handleNodeKey(event, 'eros')">
+              <rect x="175" y="252" width="330" height="68" rx="4" fill="var(--positive-bg)" stroke="var(--data-3)" stroke-width="2"/>
+              <text x="340" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-3)">05 · RUPTURA Y ALTERNATIVA</text>
+              <text x="340" y="299" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">Eros, Velo, Razón y Hospitalidad</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="diagram-detail" id="diagram-detail" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: KNOWLEDGE BASE MODULES -->
+    <section id="modulos" aria-labelledby="heading-modulos">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · BASE DE CONOCIMIENTOS</span>
+          <span class="dossier-meta">5 MÓDULOS TEMÁTICOS · DESPLEGABLES Y CITAS DIRECTAS</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="heading-modulos">Arquitectura conceptual de la obra</h2>
+      <p class="standfirst">Filtra por concepto clave o busca términos y autores específicos. Despliega cada subapartado para consultar el desarrollo argumental y los fragmentos textuales.</p>
+
+      <div class="filter-panel" style="margin-top: var(--space-lg);">
+        <div class="filter-top-row">
+          <div class="field-group">
+            <label class="field-label" for="search-modules">Buscar concepto, autor o ejemplo</label>
+            <input type="search" id="search-modules" class="text-input" oninput="filterModules()" placeholder="Ej.: Freud, Acxiom, Schlemihl, Bentham, selfies, Kant...">
+          </div>
+          <div style="display: flex; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="btn btn-secondary" onclick="toggleAllAccordions(true)">Desplegar todo</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleAllAccordions(false)">Contraer todo</button>
+          </div>
+        </div>
+        <div>
+          <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Filtrar por eje conceptual</span>
+          <div class="chip-row" id="concept-chips" role="group" aria-label="Filtro por conceptos clave">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="index-num" id="filter-count" aria-live="polite">Mostrando 5 de 5 módulos</div>
+      </div>
+
+      <div class="modules-list" id="modules-container" style="margin-top: var(--space-lg);">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 03: INTERACTIVE COMPARISONS -->
+    <section id="comparativas" aria-labelledby="heading-comparativas">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · COMPARATIVAS DIALÉCTICAS</span>
+          <span class="dossier-meta">CONTRASTES ESTRUCTURALES EN HAN</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="heading-comparativas">Transformaciones históricas del poder y del deseo</h2>
+      <p class="standfirst">Alterna entre las tres grandes oposiciones estructurales del libro y cambia entre la vista en paralelo o la matriz analítica por dimensiones.</p>
+
+      <div class="comparison-wrap" style="margin-top: var(--space-lg);">
+        <div class="comparison-controls">
+          <div class="comparison-tabs" role="tablist" aria-label="Selector de comparativa">
+            <button type="button" class="btn btn-active" role="tab" aria-selected="true" id="tab-comp-0" onclick="selectComparison(0)">1. Disciplina vs. Neoliberalismo</button>
+            <button type="button" class="btn btn-secondary" role="tab" aria-selected="false" id="tab-comp-1" onclick="selectComparison(1)">2. Bentham/Orwell vs. Panóptico Digital</button>
+            <button type="button" class="btn btn-secondary" role="tab" aria-selected="false" id="tab-comp-2" onclick="selectComparison(2)">3. Eros vs. Pornografía y Capital</button>
+          </div>
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn btn-active" id="mode-cards" onclick="setComparisonMode('cards')">Vista en paralelo</button>
+            <button type="button" class="btn btn-secondary" id="mode-table" onclick="setComparisonMode('table')">Matriz por dimensiones</button>
+          </div>
+        </div>
+
+        <div class="comparison-card" id="comparison-stage" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PHILOSOPHICAL FAQ -->
+    <section id="faq" aria-labelledby="heading-faq">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · PREGUNTAS FRECUENTES</span>
+          <span class="dossier-meta">NUDOS FILOSÓFICOS Y PARADOJAS</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="heading-faq">Preguntas clave sobre la obra</h2>
+      <p class="standfirst">Respuestas directas y fundamentadas en el texto ante las paradojas centrales del pensamiento de Byung-Chul Han.</p>
+
+      <div class="accordion-group" id="faq-container" style="margin-top: var(--space-lg);">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 05: CRITICAL REFLECTION -->
+    <section id="reflexion" aria-labelledby="heading-reflexion">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · REFLEXIÓN CRÍTICA</span>
+          <span class="dossier-meta">VITAE CONTEMPLATIVA · EJERCICIO PRÁCTICO</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="heading-reflexion">Interpelación a la vida contemporánea</h2>
+      <p class="standfirst">Han entiende la filosofía como el intento de proyectar otra forma de vida frente al «infierno de lo igual». Selecciona un dilema cotidiano y registra tu diagnóstico personal.</p>
+
+      <div class="reflection-wrap" style="margin-top: var(--space-lg);">
+        <div class="reflection-grid">
+          <div class="prompt-list" id="reflection-prompts" role="group" aria-label="Ejes de reflexión crítica">
+            <!-- Populated by JS -->
+          </div>
+          <div class="reflection-editor">
+            <div>
+              <span class="index-num" id="reflection-active-num">REFLEXIÓN 01</span>
+              <h3 id="reflection-active-title" style="font-size: 1.35rem; margin-top: var(--space-xs);"></h3>
+              <p id="reflection-active-question" style="margin-top: var(--space-sm); color: var(--on-surface-variant);"></p>
+            </div>
+            <div class="quote-block" id="reflection-active-anchor" style="font-size: 0.95rem;"></div>
+            <div class="field-group">
+              <label class="field-label" for="reflection-textarea">Tu nota de reflexión crítica (se guarda en tu sesión)</label>
+              <textarea id="reflection-textarea" class="text-area" oninput="handleReflectionInput(this.value)" placeholder="Escribe aquí tu análisis o experiencia personal frente a este síntoma..."></textarea>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="status-msg is-positive" id="reflection-status">Listo para escribir</span>
+              <button type="button" class="btn btn-primary" onclick="saveCurrentReflection()">Guardar reflexión</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: INTERACTIVE QUIZ -->
+    <section id="cuestionario" aria-labelledby="heading-quiz">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · VERIFICACIÓN DE LECTURA</span>
+          <span class="dossier-meta">CUESTIONARIO INTERACTIVO · 8 PREGUNTAS</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="heading-quiz">Comprueba tu comprensión de las ideas centrales</h2>
+      <p class="standfirst">Evalúa tu dominio de las distinciones conceptuales entre Freud, Han, Bentham, Orwell, Kant, Arendt, Bataille y Benjamin.</p>
+
+      <div class="quiz-container" style="margin-top: var(--space-lg);" id="quiz-stage">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="site-footer">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">FUENTES Y CRÉDITOS</span>
+        <span class="dossier-meta">REFERENCIA BIBLIOGRÁFICA</span>
+      </div>
+      <p>Contenido estructurado íntegramente a partir de los fragmentos de <em>Capitalismo y pulsión de muerte</em> (título original: <em>Kapitalismus und Todestrieb</em>, 2019), de Byung-Chul Han, en traducción de Alberto Ciria. Incluye sus diálogos teóricos con Sigmund Freud, Bernard Maris, Arthur Schnitzler, Walter Benjamin, Adelbert von Chamisso, Erich Fromm, Jean Baudrillard, Georges Bataille, Theodor W. Adorno, Antonio Negri, Naomi Klein, Jeremy Bentham, George Orwell, Georg Simmel, Carl Schmitt, Tertuliano, Alain Ehrenberg, Roland Barthes, Friedrich Nietzsche, Immanuel Kant, Hannah Arendt, Niklas Luhmann, Botho Strauß, Thomas Ostermeier y la conversación con Ronald Düker y Wolfram Eilenberger en <em>Philosophie Magazin</em>.</p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA LAYER (All strings in backtick literals, zero raw citation markers)
+    // =========================================================================
+
+    const DIAGRAM_NODES = {
+      miedo: {
+        index: `NODO 01 · ORIGEN ANTROPOLÓGICO`,
+        title: `Negación inconsciente de la muerte`,
+        summary: `A diferencia de Freud, quien dedujo la pulsión de muerte de una tendencia biológica de todo organismo a regresar a lo inerte, Han sitúa el motor destructivo del capitalismo en la conciencia humana de la muerte y en el pánico a la pérdida absoluta. Para reprimir la muerte, el sistema moviliza una producción compulsiva.`,
+        quote: `El capitalismo está obsesionado con la muerte. Lo mueve el miedo inconsciente a la muerte. Sus imperativos de acumulación y de crecimiento surgen en vista de la amenaza de muerte.`,
+        attr: `Byung-Chul Han · Capitalismo y pulsión de muerte`
+      },
+      mana: {
+        index: `NODO 02 · ECONOMÍA ARCAICA Y CAPITAL`,
+        title: `El capital como Maná y tiempo coagulado`,
+        summary: `En la economía arcaica de la violencia, matar protegía de morir porque el guerrero incorporaba el maná del vencido. Etimológicamente, el dinero remite al sacrificio cultual («sangre sacrificial congelada»). Acumular capital infinito genera la ilusión de un tiempo infinito e inmunidad frente al fin.`,
+        quote: `El capital creciente significa poder creciente. El aumento de capital significa la disminución de la muerte. Se acumula capital para escapar de la muerte.`,
+        attr: `Byung-Chul Han · Capitalismo y pulsión de muerte`
+      },
+      panoptico: {
+        index: `NODO 03 · PSICOPOLÍTICA DIGITAL`,
+        title: `Autoexplotación libre y Panóptico Digital`,
+        summary: `El poder neoliberal no prohíbe ni reprime: seduce y explota la libertad. El trabajador deviene empresario de sí mismo y el ciudadano se desnuda voluntariamente en redes sociales. El Big Data convierte el comportamiento en cálculo, mientras la transparencia destruye la confianza.`,
+        quote: `El régimen neoliberal es tan estable y tan inmune a toda resistencia porque, en lugar de oprimir la libertad, la utiliza. La explotación de la libertad, por el contrario, no provoca resistencia.`,
+        attr: `Byung-Chul Han · ¿Por qué hoy no es posible ninguna revolución?`
+      },
+      nomuerto: {
+        index: `NODO 04 · PATOLOGÍA CONTEMPORÁNEA`,
+        title: `La vida no-muerta y el vacío narcisista`,
+        summary: `Al expulsar la muerte de lo visible, la rigidez cadavérica recubre la vida. Proliferan los «zombis del rendimiento, del fitness o del bótox», las depresiones, el burnout, la adicción a los selfies y la autolesión adolescente. Sin la negatividad del otro, el yo se ahoga en sí mismo.`,
+        quote: `El capitalismo genera una paradójica pulsión de muerte, pues le quita la vida a la vida. Su afán de una vida sin muerte acaba siendo mortal.`,
+        attr: `Byung-Chul Han · Capitalismo y pulsión de muerte`
+      },
+      eros: {
+        index: `NODO 05 · SALIDA FILOSÓFICA`,
+        title: `Reconciliar vida y muerte: Eros, Velo y Hospitalidad`,
+        summary: `Solo la vida que asume la muerte es realmente viviente. Frente al infierno de lo igual, Han propone recuperar el Eros como apertura a lo totalmente distinto, proteger el secreto y el velo frente a lo pornográfico, rescatar el tiempo del otro como don y someter la economía a la razón y la hospitalidad kantiana.`,
+        quote: `Afirmar la vida significa afirmar también la muerte. Lo único que nos libera de la paradoja de una vida sin muerte es una forma de vida que devuelva la muerte a la vida.`,
+        attr: `Byung-Chul Han · Capitalismo y pulsión de muerte`
+      }
+    };
+
+    const CONCEPTS = [
+      `Todos`,
+      `Pulsión de muerte`,
+      `Psicopolítica`,
+      `Panóptico digital`,
+      `Dataísmo`,
+      `Narcisismo y vacío`,
+      `Eros y Alteridad`,
+      `Hospitalidad y Razón`
+    ];
+
+    const MODULES = [
+      {
+        id: `mod-a`,
+        num: `MÓDULO 01`,
+        title: `Capitalismo y Pulsión de Muerte`,
+        standfirst: `Freud frente a Han, la analogía carcinomatosa del crecimiento, el dinero como maná sacrificial y la alegoría de Peter Schlemihl.`,
+        tags: [`Pulsión de muerte`, `Narcisismo y vacío`],
+        summary: `El crecimiento contemporáneo ha dejado de ser productivo para volverse una metástasis destructiva. Frente a Bernard Maris (quien ve la pulsión de muerte freudiana canalizada hacia el crecimiento) y frente al propio Freud (que la fundamenta biológicamente como regreso a lo inerte), Han sostiene que es la negación humana de la muerte la que empuja a acumular capital infinito.`,
+        facts: [
+          `<strong>Arthur Schnitzler:</strong> compara a la humanidad con bacilos que destruyen el organismo superior dentro del cual viven.`,
+          `<strong>Bernard Maris:</strong> economista asesinado en 2015 en Charlie Hebdo; defendió que el capitalismo reconduce la pulsión de muerte hacia el crecimiento.`,
+          `<strong>Peter Schlemihl (Chamisso):</strong> vende su sombra (cuerpo y muerte) por un monedero inagotable (capital) y termina vagando como un no-muerto.`
+        ],
+        sections: [
+          {
+            title: `Crecimiento carcinomatoso y goce estético de la destrucción`,
+            body: `Han abre el libro advirtiendo que el paroxismo actual de producción finge una vitalidad que oculta una catástrofe inminente. Retoma a Walter Benjamin para señalar que la autoalienación humana alcanza un punto donde contempla su propia destrucción como goce estético, y a Freud en El malestar en la cultura, donde el hombre aparece como una «bestia salvaje» que desahoga su agresividad en el capitalismo.`,
+            quote: `Lo que hoy llamamos «crecimiento» es en realidad la consecuencia de un aumento excesivo de carcinomas que destruyen el organismo social. Estos tumores metastatizan sin cesar y se multiplican con una vitalidad inexplicable y mortal.`
+          },
+          {
+            title: `Crítica a Freud: biología inerte frente a conciencia mortal`,
+            body: `Para Freud, toda vida busca regresar al estado inorgánico y morir a su manera; la agresividad hacia fuera sería un desvío impuesto por el Eros para evitar la autodestrucción. Han objeta que esa tendencia orgánica a eliminar tensiones no explica la crueldad, el vandalismo ciego ni el goce narcisista del sadismo. Esa violencia nace exclusivamente de la conciencia humana de la muerte: al aceptarla como deseo de morir, la teoría freudiana reprime paradójicamente la angustia real ante la muerte.`,
+            quote: `La pulsión de muerte, como la tendencia inherente a todo ser vivo a regresar al estado inerte, no explica el gozo decididamente narcisista que la violencia sádica depara al yo.`
+          },
+          {
+            title: `Economía arcaica de la violencia, Maná y dinero sacrificial`,
+            body: `En las sociedades arcaicas, toda muerte debilita al grupo y desata venganzas sangrientas indiscriminadas (como Aquiles tras la muerte de Patroclo) para restaurar la sensación de poder. El guerrero acumulaba el maná de quienes mataba. El dinero hereda exactamente esa psicología profunda: originado como medio para adquirir animales de sacrificio, actúa como «sangre sacrificial congelada», maná moderno y tiempo coagulado para comprar inmunidad ante la muerte.`,
+            quote: `En el nivel de la psicología profunda perdura la fe arcaica en que la acumulación de capacidad de matar, el aumento de riqueza en forma de capital, protege de morir.`
+          }
+        ]
+      },
+      {
+        id: `mod-b`,
+        num: `MÓDULO 02`,
+        title: `La Psicopolítica y la Explotación Total`,
+        standfirst: `El empresario de sí mismo, la autoexplotación libre, el Customer Lifetime Value, la farsa del compartir y la crisis del tiempo.`,
+        tags: [`Psicopolítica`, `Dataísmo`],
+        summary: `En su debate en la Schaubühne con Antonio Negri, Han refuta la esperanza en una «multitud» revolucionaria. El neoliberalismo no reprime la libertad desde fuera, sino que la explota desde dentro. El trabajador se vuelve señor y siervo de sí mismo, convirtiendo la lucha de clases en autoagresión y depresión, mientras el tiempo laboral devora el descanso y la fiesta.`,
+        facts: [
+          `<strong>Corea del Sur (FMI / Naomi Klein):</strong> tras la represión instauradora inicial, hoy imperan conformismo, burnout y el mayor índice mundial de suicidios.`,
+          `<strong>Customer Lifetime Value:</strong> métrica que traduce toda la vida humana en valor comercial acumulable para una empresa.`,
+          `<strong>Acxiom y el waste:</strong> clasifica a las personas en 70 categorías y etiqueta como «basura» (waste) a quienes tienen escaso valor como clientes.`
+        ],
+        sections: [
+          {
+            title: `Fuerza instauradora vs. fuerza mantenedora: por qué no hay revolución`,
+            body: `Mientras el régimen disciplinario industrial mostraba opresores visibles (lo que posibilitaba sindicatos y revoluciones), el régimen neoliberal distingue entre una fuerza instauradora violenta (Thatcher contra los sindicatos o los créditos del FMI tras la crisis asiática) y una fuerza mantenedora seductora, elegante y afable. Al actuar mediante favores, satisfacciones y el lema «¡Sí, tú puedes!», el sujeto se explota eufóricamente hasta el burnout y se culpa a sí mismo si fracasa.`,
+            quote: `Hoy todo el mundo es un empleado autoexplotado del empresario que él mismo es. Todo el mundo es señor y siervo en una misma persona. También la lucha de clases se transforma en una lucha interior contra sí mismo.`
+          },
+          {
+            title: `Economía del compartir y el comunismo como mercancía`,
+            body: `Frente a Jeremy Rifkin y La sociedad de coste marginal cero, Han denuncia que la supuesta economía colaborativa («Sharing is Caring» en El círculo de Dave Eggers) equivale a «Caring is Killing». Plataformas como Airbnb o de coche compartido monetizan la hospitalidad y someten la afabilidad a valoraciones recíprocas. Quien carece de dinero sigue excluido en el Bannoptikum: el capitalismo se consuma vendiendo el comunismo como mercancía.`,
+            quote: `La economía del compartir lleva en último término a una comercialización total de la vida. Es paradójico que en este hermoso «compartir» nadie dé nada voluntariamente.`
+          },
+          {
+            title: `Todo corre prisa: procesador contra procesión y pérdida de la fiesta`,
+            body: `La crisis temporal actual no se cura con la mera desaceleración, que sigue siendo un síntoma dentro del tiempo laboral. El procesador trabaja aditivamente y puede acelerarse sin fin; en cambio, los rituales, las caricias y las procesiones poseen un tiempo narrativo que exige duración. Al borrar la frontera entre lo profano (trabajo) y lo sagrado (feriae, la fiesta), el descanso queda reducido a pausa para reponer fuerzas. Hace falta recuperar el «tiempo del otro como don».`,
+            quote: `El descanso es también un mero modo del trabajo en la medida en que sirve para reponer las fuerzas para trabajar. Lo que hoy se necesita no es la desaceleración, sino una revolución temporal.`
+          }
+        ]
+      },
+      {
+        id: `mod-c`,
+        num: `MÓDULO 03`,
+        title: `El Panóptico Digital y el Dataísmo`,
+        standfirst: `Transparencia como ideología, vigilancia voluntaria, Big Data, Schufa y el nihilismo del Síndrome de Fatiga Informativa.`,
+        tags: [`Panóptico digital`, `Dataísmo`, `Psicopolítica`],
+        summary: `El cubo transparente de Apple en Nueva York encarna el gobierno de la apertura, mucho más eficaz que el cierre disciplinario o el Estado policial de Orwell. En el panóptico digital, los habitantes construyen su propia prisión exhibiéndose voluntariamente. La transparencia reemplaza la confianza por control, mientras el dataísmo reduce el mundo a cálculo ciego y nihilista.`,
+        facts: [
+          `<strong>Schufa (Alemania):</strong> tramita más de 200.000 solicitudes diarias de calificación crediticia, sustituyendo la confianza social por control algorítmico.`,
+          `<strong>Acxiom en EE. UU.:</strong> acumula datos de 300 millones de ciudadanos norteamericanos con su lema de «visión de 360 grados».`,
+          `<strong>Censo alemán de 1987 vs. hoy:</strong> en los 80 hubo protestas masivas y atentados contra un censo básico; hoy entregamos miles de series de datos sin objeción.`
+        ],
+        sections: [
+          {
+            title: `Del cubo de Apple a la soberanía sobre los datos`,
+            body: `En oposición arquitectónica a la Kaaba cerrada de La Meca, el cubo de cristal vacío de Apple simboliza un totalitarismo digital donde comunicación, comercio y vigilancia coinciden bajo apariencia de libertad. Actualizando a Carl Schmitt («es soberano quien decide sobre el estado de excepción» y luego «sobre las ondas del espacio»), Han sentencia que en el régimen digital es soberano quien decide sobre los datos en la red. Hasta la NSA llegó a llamar internamente «Gran Hermano» a Steve Jobs y «zombis» a los usuarios móviles.`,
+            quote: `En el panóptico digital no estamos simplemente presos, sino que nosotros mismos lo construimos activamente. Nos desnudamos voluntariamente sin ninguna coacción, sin ningún decreto.`
+          },
+          {
+            title: `Solo lo muerto es transparente: el fin de la confianza`,
+            body: `Proveniente de trans-parere («comparecer» obedientemente), la transparencia es un imperativo económico que aplana toda alteridad para acelerar el flujo de capital. Citando a Georg Simmel y a Peter Handke («Vivo de lo que los demás no saben de mí»), Han recuerda que el alma humana ni siquiera es transparente para sí misma (el «ello» freudiano) y que las relaciones viven del secreto. La confianza solo existe entre el saber y la ignorancia; exigir transparencia total destruye la confianza. En política, la «democracia líquida» del Partido de los Piratas suprime la visión de futuro y degenera en una «democracia del botón de me gusta».`,
+            quote: `Donde impera la transparencia no queda sitio para la confianza. En lugar de «la transparencia genera confianza» debería decirse en realidad: «la transparencia elimina la confianza».`
+          },
+          {
+            title: `Dataísmo, Quantified Self y nihilismo informativo`,
+            body: `Mientras la Publicatio sui cristiana de Tertuliano implicaba renunciar al pequeño ego en favor de un sentido superior, el movimiento Quantified Self mide pasos, sueños, calorías y pulsaciones incluso al meditar para optimizar un yo autorreferencial. El Big Data sugiere saber absoluto pero equivale a ignorancia absoluta: los datos no explican causalidades ni responden «¿quién soy yo?». Desembocan en el Síndrome de Fatiga Informativa (IFS), que anula la capacidad analítica y la responsabilidad.`,
+            quote: `El dataísmo resulta de la renuncia al sentido y a los contextos. Los datos deben rellenar el vacío de sentido. En este sentido, dataísmo y nihilismo son las dos caras de una misma moneda.`
+          }
+        ]
+      },
+      {
+        id: `mod-d`,
+        num: `MÓDULO 04`,
+        title: `La Muerte Rechazada y la Vida No-Muerta`,
+        standfirst: `Necrópolis digitales, vacío angustioso, autolesión, selfies, terrorismo narcisista, el Homo saliens y la asimetría global.`,
+        tags: [`Narcisismo y vacío`, `Pulsión de muerte`, `Panóptico digital`],
+        summary: `Al expulsar a los muertos y a la muerte de la experiencia cotidiana, la rigidez cadavérica recubre a los vivos. El capitalismo genera una necrofilia tecnológica (Erich Fromm) y un sujeto narcisista que, privado del contacto estabilizador del otro y del trabajo con el conflicto, oscila entre la depresión, la autolesión, la adicción a los selfies, los saltos del Homo saliens y la violencia suicida.`,
+        facts: [
+          `<strong>Rescate bancario UE (2008):</strong> 1,6 billones de euros de impuestos (13 % del PIB europeo; 187.000 millones en Alemania), contraste brutal con la tibieza ante los refugiados.`,
+          `<strong>Explotación global:</strong> extracción de uranio en Níger por Areva (ocultando cánceres bajo diagnósticos de malaria) y de tierras raras para smartphones.`,
+          `<strong>Estudio «Vivir bajo drones» (Stanford y NYU):</strong> la matanza preventiva con drones no reduce el terrorismo, sino que lo multiplica al alimentar el odio y la venganza.`
+        ],
+        sections: [
+          {
+            title: `Necrofilia maquinal y salud como ideología`,
+            body: `En las necrópolis antisépticas del capital, los procesos vitales se vuelven maquinales: las granjas de servidores acumulan memoria muerta porque «solo los muertos se acuerdan de todo». Erich Fromm ya describió este mundo de «no personas» donde la muerte se simboliza mediante máquinas limpias y brillantes. Adorno advirtió que la proliferación compulsiva de lo sano es la verdadera enfermedad, cuyo único antídoto es la belleza marcada por la limitación mortal.`,
+            quote: `Lo único que nos libera de la paradoja de una vida sin muerte es una forma de vida que devuelva la muerte a la vida: estamos demasiado vivos para morir y demasiado muertos para vivir.`
+          },
+          {
+            title: `Narcisismo, pérdida del conflicto, autolesión y selfies`,
+            body: `A diferencia del egoísmo (que traza fronteras claras frente al otro), el narcisismo difumina los límites y ahoga al yo en sí mismo al retirar la libido objetal. Siguiendo a Alain Ehrenberg, el sujeto del rendimiento desconoce el conflicto —solo funciona o fracasa como una máquina— y sufre una crisis de gratificación. Ante el vacío («No me siento a mí mismo»), los adolescentes recurren a la autolesión («Sangro luego existo») o al selfie como superficie pulida cuyo reverso son heridas sangrantes. Incluso el terrorista suicida actúa como «un Narciso con cinturón de explosivos», pulsando el detonador cual disparador de un selfie definitivo.`,
+            quote: `Los selfies son superficies lisas que por un breve tiempo ponen el yo vacío bajo una luz favorecedora. Pero si les damos la vuelta nos encontramos con reversos plagados de heridas que sangran.`
+          },
+          {
+            title: `El Homo saliens y la muerte del aura fotográfica`,
+            body: `En la fotografía antigua primaba el «valor de culto» del recuerdo y el rostro humano conservaba el aura de la mirada (Benjamin) y el «ha sido así» (Barthes). En la era digital impera el «valor de exposición»: el rostro se degrada en «faz» comercializable y sin mirada. La moda de saltar ante la cámara revela al Homo saliens —los «últimos hombres» de Nietzsche brincando como monos araña—, que usa todo su cuerpo como un dedo índice apuntándose a sí mismo en un presente plano sin historia ni muerte.`,
+            quote: `Al saltar se utiliza el cuerpo entero como un dedo índice que se apunta a sí mismo. Surge un hombre nuevo: Homo saliens, el hombre que salta para llamar la atención.`
+          },
+          {
+            title: `¿De dónde vienen los refugiados? Asimetría del bienestar occidental`,
+            body: `El bienestar occidental se sostiene sobre la miseria ajena: fronteras coloniales arbitrarias, apoyo a tiranos, caudillos y niños soldados por materias primas en el Congo, tierras raras para dispositivos digitales, uranio en Níger, hambrunas provocadas por la apertura forzada de mercados (Jean Ziegler) y guerras sustitutorias en Irak, Libia, Afganistán y Siria. Han concluye que el islamismo radical («Vosotros amáis la vida; nosotros amamos la muerte») y el capitalismo neoliberal con su histeria de supervivencia se condicionan mutuamente como dos caras de una misma moneda.`,
+            quote: `El bienestar de Occidente se basa en la miseria de los demás: una asimetría constitutiva del capitalismo global. El bienestar global contradiría la lógica del capital.`
+          }
+        ]
+      },
+      {
+        id: `mod-e`,
+        num: `MÓDULO 05`,
+        title: `Alternativas y Filosofía Política`,
+        standfirst: `Bataille y el Eros, la verdad del velo frente a lo pornográfico, hospitalidad kantiana, Hannah Arendt y la belleza de lo extraño.`,
+        tags: [`Eros y Alteridad`, `Hospitalidad y Razón`],
+        summary: `Frente a la propuesta de Baudrillard de forzar el suicidio simbólico del sistema mediante el impulso de muerte, Han plantea una revolución de la conciencia que reintegre la muerte en la vida. Sus pilares son el Eros como vínculo con lo distinto, la estética del encubrimiento y la distancia, la prioridad moral de la razón kantiana sobre el cálculo comercial y la hospitalidad hacia lo extraño.`,
+        facts: [
+          `<strong>Etimología de Europa:</strong> del griego eurys (amplio) y ops (vista): «la que tiene amplitud de miras», ligada mitológicamente a una princesa fenicia llegada de Oriente.`,
+          `<strong>Teoría de sistemas (Luhmann):</strong> la economía se ha convertido hoy en un «supersistema» que subordina a la política y confisca incluso la moral.`,
+          `<strong>Experiencia biográfica de Han:</strong> llegó de Corea a Alemania con 22 años sin dominar el idioma, siguiendo el rastro de su nombre (Chul: hierro y luz) y el antecedente del compositor Isang Yun.`
+        ],
+        sections: [
+          {
+            title: `Bataille, el Eros que vence a la depresión y el arte del velo`,
+            body: `Mientras Freud opone Eros y muerte, Georges Bataille define el erotismo como «afirmación de la vida incluso en la muerte»: derroche y lujo inútil que rompen la discontinuidad del yo y subvierten la utilidad capitalista. En la película Melancolía de Lars von Trier, la irrupción de lo totalmente distinto despierta a Justine del fango depresivo y abre el Eros. Frente al teatro «en tu cara» (Strauß, Ostermeier), la música atronadora y el arte táctil y pulido de Jeff Koons, Han reivindica con Benjamin, San Agustín y Barthes (sobre Mapplethorpe) el velo, el rodeo, el retardo y la distracción que preservan la distancia mágica de la mirada.`,
+            quote: `Ocultar, retardar y distraer son estrategias espacio-temporales de lo bello. El velo es más esencial que el objeto tapado.`
+          },
+          {
+            title: `Kant: razón moral frente a entendimiento calculador y hospitalidad`,
+            body: `En Sobre la paz perpetua, Kant distingue el mero «espíritu comercial» (entendimiento calculador guiado por el provecho y el precio) de la razón moral legisladora (que defiende la dignidad innegociable y funda una federación pacífica). La hospitalidad no es filantropía opcional, sino derecho universal de todo extranjero a no ser tratado con hostilidad. Hoy la Unión Europea corre el riesgo de degradarse en unos «grandes almacenes» sin sitio para los refugiados, traicionando la unificación kantiana entre moral y política.`,
+            quote: `El precio pertenece a la categoría del entendimiento, mientras que la dignidad pertenece a la categoría de la razón. Unos grandes almacenes no son un hogar hospitalario.`
+          },
+          {
+            title: `Arendt, lo extraño como origen de lo propio y la vita contemplativa`,
+            body: `Retomando el ensayo «Nosotros, los refugiados» de Hannah Arendt, Han se identifica con la figura del «refugiado optimista» que busca una vida más libre y aprende el idioma por amor. Recuerda que Emmanuel Macron leyó a Baudelaire gracias al judío alemán Walter Benjamin, y que la cantante francesa Barbara halló identidad poética en Gotinga: sin lo foráneo somos ciegos para lo propio. Frente a la homogeneización global y al «infierno de lo igual», la filosofía debe recuperar la vita contemplativa (Aristóteles, Nietzsche) y, con Adorno, concebir Europa como «transición a la humanidad».`,
+            quote: `Lo foráneo es constitutivo de lo propio. Sin lo foráneo somos ciegos para lo propio. Para mí no cabe pensar la belleza sin extrañeza. Toda verdadera belleza es extraña.`
+          }
+        ]
+      }
+    ];
+
+    const COMPARISONS = [
+      {
+        title: `Sociedades Disciplinarias vs. Régimen Neoliberal`,
+        subtitle: `Por qué la explotación de la libertad neutraliza la protesta colectiva y convierte la lucha de clases en autoagresión.`,
+        poleATitle: `Sociedad Disciplinaria e Industrial`,
+        poleASummary: `Poder represivo, visible y basado en prohibiciones, deberes y obediencia externa.`,
+        poleBTitle: `Régimen Neoliberal del Rendimiento`,
+        poleBSummary: `Poder seductor, invisible y basado en el estímulo positivo de la capacidad y la autoexplotación.`,
+        rows: [
+          {
+            dimension: `Mecanismo de poder`,
+            poleA: `Represivo y prohibitivo: impone corsés mediante imperativos, deberes y negaciones visibles.`,
+            poleB: `Seductor y «elegante»: actúa mediante favores, satisfacciones y estímulo constante («¡Sí, tú puedes!»).`
+          },
+          {
+            dimension: `Posición del sujeto`,
+            poleA: `Trabajador explotado por propietarios externos; existe separación clara entre señor y siervo.`,
+            poleB: `Empresario de sí mismo: señor y siervo en una sola persona que se autoexplota voluntariamente.`
+          },
+          {
+            dimension: `Relación con la resistencia`,
+            poleA: `Al haber un enemigo concreto y visible, la opresión provoca solidaridad, sindicatos y revolución.`,
+            poleB: `Al explotar la libertad, no hay contra quién protestar; el individuo aislado no forma un «nosotros».`
+          },
+          {
+            dimension: `Dirección de la violencia`,
+            poleA: `Lucha de clases orientada hacia fuera contra las relaciones de producción.`,
+            poleB: `Autoagresión, culpa y vergüenza por el propio fracaso: depresión, burnout y suicidio.`
+          },
+          {
+            dimension: `Temporalidad`,
+            poleA: `Fábrica delimitada en el espacio y en la jornada laboral.`,
+            poleB: `Desaparece la fábrica porque el trabajo invade vacaciones, sueño y vida entera.`
+          }
+        ]
+      },
+      {
+        title: `Panóptico de Bentham / Orwell vs. Panóptico Digital`,
+        subtitle: `Cómo la hipercomunicación voluntaria supera en eficacia al interrogatorio, la torre central y la censura lingüística.`,
+        poleATitle: `Panóptico de Bentham y Estado de Orwell`,
+        poleASummary: `Vigilancia coercitiva desde fuera sobre sujetos aislados o silenciados por la fuerza.`,
+        poleBTitle: `Panóptico Digital y Dataísmo`,
+        poleBSummary: `Autodesvelamiento voluntario de sujetos hiperconectados que construyen su propia vigilancia.`,
+        rows: [
+          {
+            dimension: `Arquitectura y símbolo`,
+            poleA: `Torre central carcelaria de Bentham o la Kaaba cerrada; telepantallas y salas de tortura en 1984.`,
+            poleB: `Cubo de cristal transparente de Apple; smartphones, Internet de las cosas y gafas de datos.`
+          },
+          {
+            dimension: `Comunicación de los sujetos`,
+            poleA: `Reclusos aislados que no pueden hablar entre sí; la «nuevalengua» elimina la palabra «libertad».`,
+            poleB: `Hipercomunicación incesante: incitación continua a tuitear, compartir, dar «me gusta» y exhibirse.`
+          },
+          {
+            dimension: `Acceso a la psique`,
+            poleA: `El vigilante observa solo desde fuera; no puede leer los pensamientos sin recurrir a la tortura.`,
+            poleB: `Psicopolítica: el Big Data y el smartphone penetran hasta los deseos y predicen la conducta.`
+          },
+          {
+            dimension: `Actitud del sujeto`,
+            poleA: `Se siente vigilado y coaccionado; en los años 80 protestaba en las calles contra el censo.`,
+            poleB: `Se siente libre y protegido mientras entrega voluntariamente sus datos biométricos y hábitos.`
+          },
+          {
+            dimension: `Vínculo social resultante`,
+            poleA: `Miedo al Estado policial y desconfianza hacia la autoridad.`,
+            poleB: `Eliminación estructural de la confianza (caso Schufa) reemplazada por control total e IFS.`
+          }
+        ]
+      },
+      {
+        title: `Eros y Alteridad vs. Pornografía y Capital`,
+        subtitle: `La batalla entre la distancia que preserva el misterio del otro y la transparencia táctil que todo lo vuelve consumible.`,
+        poleATitle: `Eros, Belleza del Velo y Alteridad`,
+        poleASummary: `Encuentro con lo totalmente distinto que interrumpe el narcisismo mediante el secreto y el rodeo.`,
+        poleBTitle: `Pornografía, Exposición y Consumo`,
+        poleBSummary: `Visibilidad total sin misterio ni distancia que degrada al otro y al cuerpo en mercancía.`,
+        rows: [
+          {
+            dimension: `Estructura espacio-temporal`,
+            poleA: `Rodeo, retardo, silencio y distracción; narración lenta que teje vínculos y cambios.`,
+            poleB: `«In your face» (en tu cara): trayectoria directa, inmediatez y supresión de todo intervalo.`
+          },
+          {
+            dimension: `Sentido dominante`,
+            poleA: `La vista y el asombro, que guardan la distancia y preservan la aureola mística de lo distinto.`,
+            poleB: `El tacto (imperativo táctil de Koons y pantalla táctil), que desnuda, seculariza y consume.`
+          },
+          {
+            dimension: `Valor de la imagen`,
+            poleA: `Valor de culto y recuerdo («ha sido así»): el rostro humano conserva el aura de su mirada.`,
+            poleB: `Valor de exposición absoluto: el rostro deviene «faz» y el Homo saliens salta para exhibirse.`
+          },
+          {
+            dimension: `Relación con el lenguaje y el texto`,
+            poleA: `Hermenéutica del encubrimiento (Benjamin, San Agustín, Barthes): el velo erotiza y despierta deseo.`,
+            poleB: `Exhibición unívoca sin profundidad: no hay nada que descifrar, solo exclamar «¡Guau!».`
+          },
+          {
+            dimension: `Relación con la muerte`,
+            poleA: `Con Bataille, afirmación de la vida incluso en la muerte; lujo inútil y antieconomía.`,
+            poleB: `Mera satisfacción de necesidades sin herida ni riesgo; histeria por sobrevivir sin vivir.`
+          }
+        ]
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: `¿Por qué sostiene Han que el capitalismo niega la muerte si el título habla de «pulsión de muerte»?`,
+        a: `Han dialoga con Freud y con el economista Bernard Maris para darle la vuelta a la tesis habitual. Freud entendía la pulsión de muerte de manera biológica, como el impulso de todo organismo hacia el estado inerte; Maris decía que el capitalismo canaliza esa pulsión hacia el crecimiento. Han replica que el motor destructivo del capital no es el deseo de morir, sino el miedo inconsciente a la muerte como pérdida absoluta. Para conjurar la muerte, el sistema acumula capital infinito (maná moderno y tiempo coagulado) y expulsa la muerte de la vida visible; pero al hacerlo, le quita la vida a la vida y genera una existencia paralizada y destructiva: una «pulsión de muerte» paradójica.`
+      },
+      {
+        q: `¿Por qué afirma Han que hoy no es posible una revolución como las del pasado?`,
+        a: `Una revolución necesita un opresor concreto y visible frente al cual se organice un «nosotros» solidario. El régimen neoliberal se mantiene gracias a un poder seductor que convierte al trabajador en empresario de sí mismo. Al creer que es libre, cada individuo se autoexplota voluntariamente, compite incluso contra sus compañeros y se culpa en solitario cuando fracasa. Personas agotadas, aisladas y depresivas —o atrapadas en la euforia inicial del burnout— dirigen la agresión contra sí mismas en lugar de transformar la sociedad.`
+      },
+      {
+        q: `¿Por qué dice Han que «solo lo muerto es transparente» y que la transparencia elimina la confianza?`,
+        a: `La confianza solo es necesaria en ese espacio intermedio entre el saber y la ignorancia: implica apostar por el otro pese a no controlarlo del todo (y aceptar el riesgo de la traición). Cuando la digitalización y agencias como Schufa ofrecen información total, la confianza se vuelve irrelevante y es reemplazada por el control. Además, siguiendo a Freud, Simmel y Handke, ni la psique humana es transparente para sí misma ni las relaciones sobreviven sin secreto ni opacidad: solo una máquina o un cuerpo muerto carecen de interioridad y espontaneidad.`
+      },
+      {
+        q: `¿Qué conecta la adicción a los selfies, la autolesión adolescente y el terrorismo suicida?`,
+        a: `Según Han, los tres fenómenos responden a una crisis de gratificación y a un vacío angustioso generado por el narcisismo contemporáneo. Sin la referencia estabilizadora del otro y sin tiempo para trabajar los conflictos, el yo se ahoga en sí mismo hasta dejar de sentirse. El selfie intenta producir un yo pulido sobre ese vacío; la autolesión («Sangro luego existo») busca sentir el cuerpo y descargar tensión al instante; y el terrorista suicida representa una variante extrema y masculina que fusiona autoagresión y agresión externa: «un Narciso con cinturón de explosivos» cuyo detonador funciona como el disparador de un selfie definitivo para obtener visibilidad global.`
+      },
+      {
+        q: `¿Por qué la economía colaborativa o del compartir no supera al capitalismo?`,
+        a: `Aunque autores como Jeremy Rifkin celebraron el paso de la propiedad al «acceso», Han muestra que la economía del compartir —ejemplificada en Airbnb o plataformas de transporte— termina capitalizando ámbitos antes sustraídos al mercado, como el hogar o la afabilidad cotidiana (convertida en táctica para lograr buenas puntuaciones). Lejos de instaurar el comunismo, quien carece de dinero sigue excluido del acceso (el Bannoptikum), y el sistema alcanza su culmen vendiendo la idea misma de comunidad y comunismo como mercancía.`
+      },
+      {
+        q: `¿Qué alternativas concretas sugiere la obra frente a este diagnóstico tan sombrío?`,
+        a: `Han no propone un programa tecnocrático ni la mera desaceleración (que sigue presa del tiempo laboral), sino una revolución de la conciencia en cinco frentes: 1) reconciliar la vida con la muerte para recuperar el presente vivo; 2) rescatar el «tiempo del otro como don» y el tiempo sagrado de la fiesta; 3) cultivar el Eros, el secreto y el velo frente a la exposición pornográfica; 4) someter el «supersistema» económico a la razón moral y al derecho kantiano de hospitalidad universal; y 5) reactivar la vita contemplativa filosófica para imaginar formas de vida totalmente distintas.`
+      }
+    ];
+
+    const REFLECTION_PROMPTS = [
+      {
+        id: `ref-1`,
+        num: `REFLEXIÓN 01`,
+        title: `Autoexplotación y tiempo del otro`,
+        question: `¿En qué medida tu descanso, tu ocio o incluso tu cuidado físico funcionan hoy como una extensión del rendimiento (reponer fuerzas para seguir produciendo), y cuándo experimentas un tiempo verdaderamente gratuito regalado a otro?`,
+        anchor: `«Hoy nos llevamos con nosotros el tiempo laboral no solo cuando nos vamos de vacaciones, sino también cuando nos vamos a dormir. El descanso es también un mero modo del trabajo en la medida en que sirve para reponer las fuerzas para trabajar.»`
+      },
+      {
+        id: `ref-2`,
+        num: `REFLEXIÓN 02`,
+        title: `Transparencia, datos y derecho al secreto`,
+        question: `¿Qué aspectos de tu intimidad compartes de forma voluntaria en plataformas o dispositivos de medición, y qué zonas de silencio u opacidad consideras indispensables para mantener viva tu libertad y tus vínculos?`,
+        anchor: `«El panóptico digital es posible gracias al autodesvelamiento y al autodesnudamiento voluntarios. Vivo de lo que los demás no saben de mí.»`
+      },
+      {
+        id: `ref-3`,
+        num: `REFLEXIÓN 03`,
+        title: `Alteridad, herida y hospitalidad`,
+        question: `En una cultura que evita el conflicto y consume relaciones sin riesgo de herida, ¿cómo nos abrimos a lo extraño —en el amor, en la lectura o frente a quien llega de fuera— guiados por la razón y la hospitalidad en lugar del cálculo de provecho?`,
+        anchor: `«No se puede pensar el amor sin la herida. El amor nos acomete y nos vulnera. Lo foráneo es constitutivo de lo propio. Sin lo foráneo somos ciegos para lo propio.»`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `¿Cuál es la diferencia fundamental entre la tesis de Freud/Bernard Maris y la tesis de Byung-Chul Han sobre el capitalismo y la muerte?`,
+        options: [
+          `Freud afirma que el capitalismo inventó la biología, mientras Han dice que el dinero elimina la agresividad.`,
+          `Maris sostiene que el capitalismo canaliza la pulsión de muerte freudiana hacia el crecimiento; Han argumenta que el capitalismo nace del miedo inconsciente a la muerte y de su negación, produciendo una vida no-muerta.`,
+          `Han adopta íntegramente la base biológica freudiana del regreso a lo inerte sin ninguna objeción.`,
+          `Freud y Han coinciden en que la acumulación de capital garantiza la paz perpetua gracias al espíritu comercial.`
+        ],
+        correct: 1,
+        explanation: `Han critica que la fundamentación biológica de Freud no explica el goce narcisista de la crueldad humana ni la presión irracional del crecimiento. Para Han, el capital se acumula precisamente por el miedo inconsciente a la muerte y para reprimirla.`
+      },
+      {
+        question: `En la lectura antropológica de Han, ¿por qué el capital acumulado se comporta como un «maná» moderno?`,
+        options: [
+          `Porque se distribuye equitativamente como alimento sagrado en tiempos de fiesta.`,
+          `Porque al igual que el maná en la economía arcaica de la violencia y la sangre sacrificial del dinero originario, acumularlo genera sensación de poder, invulnerabilidad e inmunidad frente a la muerte.`,
+          `Porque permite acelerar los procesadores digitales y aumentar el valor de exposición.`,
+          `Porque simboliza el regreso pacífico de la materia viva al estado inorgánico.`
+        ],
+        correct: 1,
+        explanation: `En la economía arcaica, matar otorgaba el maná del vencido y protegía de morir. Etimológicamente ligado a los animales de sacrificio, el dinero funciona como «sangre sacrificial congelada» y tiempo coagulado contra la finitud.`
+      },
+      {
+        question: `¿Qué demuestra, según Han, el debate con Antonio Negri sobre por qué hoy no es posible una revolución?`,
+        options: [
+          `Que la «multitud» interconectada ya ha derrocado al imperio mediante las redes sociales.`,
+          `Que el régimen neoliberal es inestable porque oprime violentamente la libertad de cada individuo.`,
+          `Que la fuerza que mantiene al neoliberalismo es seductora y explota la libertad, convirtiendo al sujeto en empresario autoexplotado de sí mismo y transformando la lucha de clases en autoagresión.`,
+          `Que los sindicatos siguen siendo la única fuerza que mantiene intacto el modelo disciplinario.`
+        ],
+        correct: 2,
+        explanation: `Han distingue la fuerza instauradora violenta de la fuerza mantenedora seductora. Como el sujeto se cree libre y se autoexplota, dirige su rabia y culpa contra sí mismo (depresión, burnout, suicidio) en lugar de formar un colectivo revolucionario.`
+      },
+      {
+        question: `¿En qué se distingue el Panóptico Digital del edificio carcelario diseñado por Jeremy Bentham?`,
+        options: [
+          `En el panóptico digital los habitantes están incomunicados y sufren prohibición absoluta de hablar.`,
+          `En el panóptico digital los habitantes se comunican intensamente, se desnudan voluntariamente y colaboran activamente en construir y mantener la vigilancia.`,
+          `En el panóptico digital el vigilante solo observa desde fuera sin poder acceder nunca a la psique ni a los datos.`,
+          `El panóptico digital es idéntico al Estado policial de Orwell y su «nuevalengua» represiva.`
+        ],
+        correct: 1,
+        explanation: `Frente al aislamiento disciplinario de Bentham y la tortura negativa de Orwell, el panóptico digital funciona bajo el principio de positividad: incita a compartir, exhibirse y subir datos voluntarios que permiten un control psicopolítico.`
+      },
+      {
+        question: `¿Por qué afirma Han que el eslogan «la transparencia genera confianza» encierra una contradicción?`,
+        options: [
+          `Porque la confianza solo es posible entre el saber y la ignorancia; donde la transparencia y el control algorítmico lo saben todo, la confianza desaparece.`,
+          `Porque la transparencia exige que los partidos políticos mantengan en secreto sus cuentas bancarias.`,
+          `Porque la transparencia aumenta la lentitud y favorece los rituales religiosos frente al mercado.`,
+          `Porque la confianza únicamente surge cuando las agencias de calificación como Schufa rastrean las redes sociales.`
+        ],
+        correct: 0,
+        explanation: `La confianza implica actuar positivamente hacia otro pese a no saberlo todo y asumir el riesgo de la traición. La sociedad de la transparencia es una sociedad de la desconfianza que sustituye la relación moral por control.`
+      },
+      {
+        question: `¿Cómo interpreta Han la relación entre el narcisismo contemporáneo, la adicción a los selfies y la autolesión?`,
+        options: [
+          `Como expresiones de un egoísmo sano con fronteras claras entre el yo y los demás.`,
+          `Como síntomas de saturación narcisista y desaparición del otro: al perder el contacto con lo distinto y el trabajo con el conflicto, el yo cae en un vacío angustioso que intenta tapar con superficies pulidas o sentir mediante el dolor controlado.`,
+          `Como estrategias revolucionarias inspiradas en la película Melancolía de Lars von Trier.`,
+          `Como consecuencias directas de la falta de acceso a teléfonos inteligentes y aplicaciones de bienestar.`
+        ],
+        correct: 1,
+        explanation: `Han distingue egoísmo (fronteras claras) de narcisismo (el otro se borra y el yo se ahoga en sí mismo). Sin gratificación del otro ni elaboración de conflictos, la herida rechazada en el amor retorna como autolesión y los selfies ocultan un reverso herido.`
+      },
+      {
+        question: `¿Qué distingue al «Homo saliens» frente a la fotografía antigua descrita por Walter Benjamin y Roland Barthes?`,
+        options: [
+          `El Homo saliens recupera el valor de culto del retrato humano y la contemplación lenta del recuerdo.`,
+          `Sustituye el valor de culto del rostro y su aura por un valor de exposición absoluto: salta ante la cámara utilizando todo su cuerpo como un dedo índice que apunta hacia sí mismo.`,
+          `Se niega a aparecer en fotografías digitales para preservar el secreto de su mirada.`,
+          `Encarna el ideal de la razón y la sabiduría propio del Homo sapiens.`
+        ],
+        correct: 1,
+        explanation: `En la fotografía digital sin edad ni muerte, el rostro con aura deviene «faz» mercancía. Los brincos del Homo saliens —los «últimos hombres» de Nietzsche— expresan una fiebre expositiva sin memoria ni mundo.`
+      },
+      {
+        question: `En la filosofía política de Han apoyada en Kant, Arendt y Benjamin, ¿qué elementos son clave para superar el «infierno de lo igual»?`,
+        options: [
+          `Acelerar el flujo de información mediante democracia líquida y convertir Europa en una zona de libre comercio más eficiente.`,
+          `Eliminar por completo el velo, el misterio y la extrañeza para que todos los ciudadanos sean transparentes y homogéneos.`,
+          `Reivindicar la razón moral y la hospitalidad universal kantiana por encima del cálculo de provecho, asumir la belleza de lo extraño, proteger el velo erótico y recuperar la vita contemplativa.`,
+          `Aplicar la terapia de choque económica y ampliar las vallas fronterizas para proteger el bienestar occidental.`
+        ],
+        correct: 2,
+        explanation: `Frente al entendimiento calculador y la homogeneización del mercado, Han defiende la dignidad y hospitalidad kantianas, la intuición de Arendt y Benjamin de que lo foráneo y el velo constituyen lo propio y lo bello, y el retorno a la vida contemplativa.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with safe notebookAppApi persistence)
+    // =========================================================================
+    let appState = {
+      selectedDiagramNode: `miedo`,
+      activeConcept: `Todos`,
+      searchQuery: ``,
+      studiedModules: [],
+      activeComparison: 0,
+      comparisonMode: `cards`,
+      activeReflectionId: `ref-1`,
+      reflections: {
+        'ref-1': ``,
+        'ref-2': ``,
+        'ref-3': ``
+      },
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              selectedDiagramNode: saved.selectedDiagramNode || `miedo`,
+              activeConcept: saved.activeConcept || `Todos`,
+              searchQuery: saved.searchQuery || ``,
+              studiedModules: Array.isArray(saved.studiedModules) ? saved.studiedModules : [],
+              activeComparison: typeof saved.activeComparison === `number` ? saved.activeComparison : 0,
+              comparisonMode: saved.comparisonMode === `table` ? `table` : `cards`,
+              activeReflectionId: saved.activeReflectionId || `ref-1`,
+              reflections: (saved.reflections && typeof saved.reflections === `object`)
+                ? Object.assign({ 'ref-1': ``, 'ref-2': ``, 'ref-3': `` }, saved.reflections)
+                : { 'ref-1': ``, 'ref-2': ``, 'ref-3': `` },
+              quizIndex: typeof saved.quizIndex === `number` ? saved.quizIndex : 0,
+              quizAnswers: (saved.quizAnswers && typeof saved.quizAnswers === `object`) ? saved.quizAnswers : {}
+            };
+          }
+        } catch (err) {
+          // Graceful fallback if host state fails
+        }
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful no-op
+        }
+      }
+    }
+
+    // =========================================================================
+    // RENDER & INTERACTION HANDLERS (All declared with hoisted `function`)
+    // =========================================================================
+
+    function updateProgressUI() {
+      const studiedCount = appState.studiedModules.length;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+          correctCount++;
+        }
+      }
+      const totalUnits = MODULES.length + QUIZ_QUESTIONS.length;
+      const completedUnits = studiedCount + answeredCount;
+      const pct = Math.round((completedUnits / totalUnits) * 100);
+
+      const labelEl = document.getElementById(`progress-label`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const ariaEl = document.getElementById(`progress-bar-aria`);
+
+      if (labelEl) {
+        const quizText = answeredCount === 0
+          ? `Cuestionario pendiente`
+          : `Cuestionario: ${answeredCount}/${QUIZ_QUESTIONS.length} (${correctCount} aciertos)`;
+        labelEl.textContent = `${studiedCount} / ${MODULES.length} módulos estudiados · ${quizText}`;
+      }
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+      }
+      if (ariaEl) {
+        ariaEl.setAttribute(`aria-valuenow`, String(pct));
+      }
+    }
+
+    // 1. Causal Diagram
+    function selectDiagramNode(nodeKey) {
+      if (!DIAGRAM_NODES[nodeKey]) return;
+      appState.selectedDiagramNode = nodeKey;
+      renderDiagramDetail();
+      persistState();
+    }
+
+    function handleNodeKey(event, nodeKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectDiagramNode(nodeKey);
+      }
+    }
+
+    function renderDiagramDetail() {
+      const keys = Object.keys(DIAGRAM_NODES);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const group = document.getElementById(`node-${k}`);
+        if (group) {
+          const rect = group.querySelector(`rect`);
+          if (rect) {
+            if (k === appState.selectedDiagramNode) {
+              rect.setAttribute(`fill`, `var(--surface-container-low)`);
+              rect.setAttribute(`stroke-width`, `3`);
+            } else {
+              rect.setAttribute(`fill`, k === `eros` ? `var(--positive-bg)` : `var(--surface-container)`);
+              rect.setAttribute(`stroke-width`, k === `eros` || k === `miedo` ? `2` : `1.5`);
+            }
+          }
+        }
+      }
+
+      const detail = document.getElementById(`diagram-detail`);
+      const data = DIAGRAM_NODES[appState.selectedDiagramNode];
+      if (!detail || !data) return;
+
+      detail.innerHTML = `
+        <div>
+          <span class="index-num">${data.index}</span>
+          <h3 style="font-size: 1.45rem; margin-top: var(--space-xs);">${data.title}</h3>
+          <p style="margin-top: var(--space-sm); color: var(--on-surface);">${data.summary}</p>
+        </div>
+        <blockquote class="quote-block" style="margin: 0;">
+          «${data.quote}»
+          <span class="quote-attr">${data.attr}</span>
+        </blockquote>
+      `;
+    }
+
+    // 2. Modules, Concepts & Accordions
+    function renderConceptChips() {
+      const container = document.getElementById(`concept-chips`);
+      if (!container) return;
+      let html = ``;
+      for (let i = 0; i < CONCEPTS.length; i++) {
+        const concept = CONCEPTS[i];
+        const isActive = appState.activeConcept === concept;
+        html += `<button type="button" class="chip-btn" aria-pressed="${isActive ? `true` : `false`}" onclick="selectConcept('${concept}')">${concept}</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function selectConcept(concept) {
+      appState.activeConcept = concept;
+      renderConceptChips();
+      renderModules();
+      persistState();
+    }
+
+    function filterModules() {
+      const input = document.getElementById(`search-modules`);
+      appState.searchQuery = input ? input.value : ``;
+      renderModules();
+    }
+
+    function clearModuleFilters() {
+      appState.activeConcept = `Todos`;
+      appState.searchQuery = ``;
+      const input = document.getElementById(`search-modules`);
+      if (input) input.value = ``;
+      renderConceptChips();
+      renderModules();
+      persistState();
+    }
+
+    function toggleModuleStudied(moduleId) {
+      const idx = appState.studiedModules.indexOf(moduleId);
+      if (idx === -1) {
+        appState.studiedModules.push(moduleId);
+      } else {
+        appState.studiedModules.splice(idx, 1);
+      }
+      renderModules();
+      updateProgressUI();
+      persistState();
+    }
+
+    function toggleAccordion(btnId, panelId) {
+      const btn = document.getElementById(btnId);
+      const panel = document.getElementById(panelId);
+      if (!btn || !panel) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      panel.hidden = expanded;
+    }
+
+    function toggleAllAccordions(expand) {
+      const container = document.getElementById(`modules-container`);
+      if (!container) return;
+      const triggers = container.querySelectorAll(`.accordion-trigger`);
+      for (let i = 0; i < triggers.length; i++) {
+        const btn = triggers[i];
+        const controlsId = btn.getAttribute(`aria-controls`);
+        const panel = controlsId ? document.getElementById(controlsId) : null;
+        btn.setAttribute(`aria-expanded`, expand ? `true` : `false`);
+        if (panel) panel.hidden = !expand;
+      }
+    }
+
+    function renderModules() {
+      const container = document.getElementById(`modules-container`);
+      const countEl = document.getElementById(`filter-count`);
+      if (!container) return;
+
+      const query = appState.searchQuery.trim().toLowerCase();
+      const filtered = [];
+
+      for (let i = 0; i < MODULES.length; i++) {
+        const mod = MODULES[i];
+        const matchesConcept = appState.activeConcept === `Todos` || mod.tags.indexOf(appState.activeConcept) !== -1;
+        if (!matchesConcept) continue;
+
+        if (query !== ``) {
+          let blob = `${mod.title} ${mod.standfirst} ${mod.summary} ${mod.tags.join(` `)} ${mod.facts.join(` `)}`.toLowerCase();
+          for (let j = 0; j < mod.sections.length; j++) {
+            blob += ` ${mod.sections[j].title} ${mod.sections[j].body} ${mod.sections[j].quote}`.toLowerCase();
+          }
+          if (blob.indexOf(query) === -1) continue;
+        }
+        filtered.push(mod);
+      }
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ${filtered.length} de ${MODULES.length} módulos`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <span class="index-num">SIN COINCIDENCIAS</span>
+            <h3 style="font-size: 1.35rem;">Ningún módulo coincide con los filtros actuales</h3>
+            <p style="color: var(--on-surface-variant);">La búsqueda «${appState.searchQuery}» dentro del eje «${appState.activeConcept}» no devolvió resultados en la base de conocimientos.</p>
+            <button type="button" class="btn btn-primary" onclick="clearModuleFilters()">Restablecer filtros</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const mod = filtered[i];
+        const isStudied = appState.studiedModules.indexOf(mod.id) !== -1;
+
+        let tagsHtml = ``;
+        for (let t = 0; t < mod.tags.length; t++) {
+          tagsHtml += `<span class="concept-tag">${mod.tags[t]}</span>`;
+        }
+
+        let factsHtml = ``;
+        for (let f = 0; f < mod.facts.length; f++) {
+          factsHtml += `<div class="fact-item">${mod.facts[f]}</div>`;
+        }
+
+        let accordionsHtml = ``;
+        for (let s = 0; s < mod.sections.length; s++) {
+          const sec = mod.sections[s];
+          const btnId = `acc-btn-${mod.id}-${s}`;
+          const panelId = `acc-panel-${mod.id}-${s}`;
+          const isFirst = s === 0;
+          accordionsHtml += `
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" id="${btnId}" aria-expanded="${isFirst ? `true` : `false`}" aria-controls="${panelId}" onclick="toggleAccordion('${btnId}', '${panelId}')">
+                <span>${sec.title}</span>
+                <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel" id="${panelId}" ${isFirst ? `` : `hidden`}>
+                <p>${sec.body}</p>
+                <blockquote class="quote-block" style="margin: 0;">
+                  «${sec.quote}»
+                  <span class="quote-attr">Fragmento de la fuente · ${mod.num}</span>
+                </blockquote>
+              </div>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="module-card-wrap">
+            <div class="module-card ${isStudied ? `is-studied` : ``}">
+              <div class="module-header">
+                <div class="module-title-block">
+                  <span class="index-num">${mod.num}</span>
+                  <h3 class="module-title">${mod.title}</h3>
+                  <p style="color: var(--secondary); font-weight: 500; margin-top: var(--space-xs);">${mod.standfirst}</p>
+                  <div class="module-tags">${tagsHtml}</div>
+                </div>
+                <button type="button" class="btn ${isStudied ? `btn-active` : `btn-secondary`}" aria-pressed="${isStudied ? `true` : `false`}" onclick="toggleModuleStudied('${mod.id}')">
+                  ${isStudied ? `Estudiado` : `Marcar como estudiado`}
+                </button>
+              </div>
+
+              <div class="module-summary-grid">
+                <div>
+                  <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Síntesis estructural</span>
+                  <p>${mod.summary}</p>
+                </div>
+                <div class="key-facts-box">
+                  <span class="field-label">Hechos, cifras y referentes clave</span>
+                  ${factsHtml}
+                </div>
+              </div>
+
+              <div>
+                <span class="field-label" style="display: block; margin-bottom: var(--space-sm);">Submódulos desplegables y citas literales</span>
+                <div class="accordion-group">
+                  ${accordionsHtml}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    // 3. Interactive Comparisons
+    function selectComparison(index) {
+      appState.activeComparison = index;
+      for (let i = 0; i < COMPARISONS.length; i++) {
+        const tab = document.getElementById(`tab-comp-${i}`);
+        if (tab) {
+          const active = i === index;
+          tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+          tab.className = active ? `btn btn-active` : `btn btn-secondary`;
+        }
+      }
+      renderComparison();
+      persistState();
+    }
+
+    function setComparisonMode(mode) {
+      appState.comparisonMode = mode;
+      const btnCards = document.getElementById(`mode-cards`);
+      const btnTable = document.getElementById(`mode-table`);
+      if (btnCards) btnCards.className = mode === `cards` ? `btn btn-active` : `btn btn-secondary`;
+      if (btnTable) btnTable.className = mode === `table` ? `btn btn-active` : `btn btn-secondary`;
+      renderComparison();
+      persistState();
+    }
+
+    function renderComparison() {
+      const stage = document.getElementById(`comparison-stage`);
+      const comp = COMPARISONS[appState.activeComparison];
+      if (!stage || !comp) return;
+
+      let bodyHtml = ``;
+      if (appState.comparisonMode === `cards`) {
+        let listA = ``;
+        let listB = ``;
+        for (let i = 0; i < comp.rows.length; i++) {
+          const r = comp.rows[i];
+          listA += `<div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);"><span class="field-label" style="color: var(--secondary);">${r.dimension}</span><p style="margin-top: var(--space-xs); font-size: 0.95rem;">${r.poleA}</p></div>`;
+          listB += `<div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);"><span class="field-label" style="color: var(--data-4);">${r.dimension}</span><p style="margin-top: var(--space-xs); font-size: 0.95rem;">${r.poleB}</p></div>`;
+        }
+        bodyHtml = `
+          <div class="vs-grid">
+            <div class="vs-column pole-a">
+              <span class="index-num">POLO A</span>
+              <h4 style="font-size: 1.25rem;">${comp.poleATitle}</h4>
+              <p style="color: var(--on-surface-variant); font-size: 0.95rem;">${comp.poleASummary}</p>
+              ${listA}
+            </div>
+            <div class="vs-column pole-b">
+              <span class="index-num" style="color: var(--data-4);">POLO B</span>
+              <h4 style="font-size: 1.25rem;">${comp.poleBTitle}</h4>
+              <p style="color: var(--on-surface-variant); font-size: 0.95rem;">${comp.poleBSummary}</p>
+              ${listB}
+            </div>
+          </div>
+        `;
+      } else {
+        let rowsHtml = ``;
+        for (let i = 0; i < comp.rows.length; i++) {
+          const r = comp.rows[i];
+          rowsHtml += `
+            <tr>
+              <td style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 600; text-transform: uppercase; color: var(--secondary);">${r.dimension}</td>
+              <td>${r.poleA}</td>
+              <td>${r.poleB}</td>
+            </tr>
+          `;
+        }
+        bodyHtml = `
+          <div class="vs-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 20%;">Dimensión</th>
+                  <th scope="col" style="width: 40%;">${comp.poleATitle}</th>
+                  <th scope="col" style="width: 40%;">${comp.poleBTitle}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div>
+          <h3 style="font-size: 1.5rem;">${comp.title}</h3>
+          <p style="color: var(--on-surface-variant); margin-top: var(--space-xs);">${comp.subtitle}</p>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    // 4. Philosophical FAQ
+    function renderFAQ() {
+      const container = document.getElementById(`faq-container`);
+      if (!container) return;
+      let html = ``;
+      for (let i = 0; i < FAQ_ITEMS.length; i++) {
+        const item = FAQ_ITEMS[i];
+        const btnId = `faq-btn-${i}`;
+        const panelId = `faq-panel-${i}`;
+        const isFirst = i === 0;
+        html += `
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" id="${btnId}" aria-expanded="${isFirst ? `true` : `false`}" aria-controls="${panelId}" onclick="toggleAccordion('${btnId}', '${panelId}')">
+              <span><span class="index-num" style="margin-right: var(--space-sm);">0${i + 1}</span>${item.q}</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel" id="${panelId}" ${isFirst ? `` : `hidden`}>
+              <p>${item.a}</p>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    // 5. Critical Reflection
+    function selectReflectionPrompt(promptId) {
+      appState.activeReflectionId = promptId;
+      renderReflectionSection();
+      persistState();
+    }
+
+    function handleReflectionInput(val) {
+      appState.reflections[appState.activeReflectionId] = val;
+      const status = document.getElementById(`reflection-status`);
+      if (status) {
+        status.className = `status-msg is-warning`;
+        status.textContent = `Cambios sin guardar en memoria persistente`;
+      }
+    }
+
+    function saveCurrentReflection() {
+      const area = document.getElementById(`reflection-textarea`);
+      const status = document.getElementById(`reflection-status`);
+      if (area) {
+        appState.reflections[appState.activeReflectionId] = area.value;
+      }
+      persistState();
+      renderReflectionSection();
+      if (status) {
+        status.className = `status-msg is-positive`;
+        status.textContent = `Reflexión guardada correctamente`;
+      }
+    }
+
+    function renderReflectionSection() {
+      const listEl = document.getElementById(`reflection-prompts`);
+      if (!listEl) return;
+
+      let listHtml = ``;
+      let activePrompt = REFLECTION_PROMPTS[0];
+
+      for (let i = 0; i < REFLECTION_PROMPTS.length; i++) {
+        const p = REFLECTION_PROMPTS[i];
+        const isActive = p.id === appState.activeReflectionId;
+        if (isActive) activePrompt = p;
+        const hasNote = (appState.reflections[p.id] || ``).trim().length > 0;
+        listHtml += `
+          <button type="button" class="prompt-btn" aria-pressed="${isActive ? `true` : `false`}" onclick="selectReflectionPrompt('${p.id}')">
+            <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+              <span class="index-num">${p.num}</span>
+              <span class="field-label" style="color: ${hasNote ? `var(--positive)` : `var(--on-surface-variant)`};">${hasNote ? `Con apuntes` : `Sin apuntes`}</span>
+            </div>
+            <strong style="font-size: 1rem;">${p.title}</strong>
+          </button>
+        `;
+      }
+      listEl.innerHTML = listHtml;
+
+      const numEl = document.getElementById(`reflection-active-num`);
+      const titleEl = document.getElementById(`reflection-active-title`);
+      const qEl = document.getElementById(`reflection-active-question`);
+      const anchorEl = document.getElementById(`reflection-active-anchor`);
+      const areaEl = document.getElementById(`reflection-textarea`);
+      const statusEl = document.getElementById(`reflection-status`);
+
+      if (numEl) numEl.textContent = activePrompt.num;
+      if (titleEl) titleEl.textContent = activePrompt.title;
+      if (qEl) qEl.textContent = activePrompt.question;
+      if (anchorEl) anchorEl.textContent = activePrompt.anchor;
+      if (areaEl) areaEl.value = appState.reflections[activePrompt.id] || ``;
+      if (statusEl) {
+        const filled = (appState.reflections[activePrompt.id] || ``).trim().length > 0;
+        statusEl.className = `status-msg is-positive`;
+        statusEl.textContent = filled ? `Apunte guardado` : `Listo para escribir`;
+      }
+    }
+
+    // 6. Interactive Quiz
+    function selectQuizAnswer(qIdx, optIdx) {
+      if (typeof appState.quizAnswers[qIdx] === `number`) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function navigateQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function jumpToQuizQuestion(idx) {
+      if (idx >= 0 && idx < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = idx;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio del test`;
+        return;
+      }
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const stage = document.getElementById(`quiz-stage`);
+      if (!stage) return;
+
+      const idx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[idx];
+      const isAnswered = typeof chosen === `number`;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof appState.quizAnswers[i] === `number`) {
+          answeredCount++;
+          if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+            correctCount++;
+          }
+        }
+      }
+
+      let navDots = ``;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        const ans = appState.quizAnswers[i];
+        let labelStyle = `background: var(--surface-container); color: var(--on-surface);`;
+        if (typeof ans === `number`) {
+          labelStyle = ans === QUIZ_QUESTIONS[i].correct
+            ? `background: var(--positive-bg); color: var(--positive); border-color: var(--positive);`
+            : `background: var(--error-bg); color: var(--error); border-color: var(--error);`;
+        }
+        const activeBorder = i === idx ? `box-shadow: 0 0 0 2px var(--primary);` : ``;
+        navDots += `<button type="button" class="btn btn-secondary" style="min-width: 44px; padding: var(--space-xs); ${labelStyle} ${activeBorder}" onclick="jumpToQuizQuestion(${i})" aria-label="Ir a pregunta ${i + 1}">0${i + 1}</button>`;
+      }
+
+      let optionsHtml = ``;
+      const letters = [`A`, `B`, `C`, `D`];
+      for (let o = 0; o < q.options.length; o++) {
+        let cls = `quiz-option`;
+        if (isAnswered) {
+          if (o === q.correct) cls += ` is-correct`;
+          else if (o === chosen) cls += ` is-wrong`;
+        }
+        optionsHtml += `
+          <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="selectQuizAnswer(${idx}, ${o})">
+            <span class="index-num">${letters[o]}</span>
+            <span>${q.options[o]}</span>
+          </button>
+        `;
+      }
+
+      let feedbackHtml = ``;
+      if (isAnswered) {
+        const isRight = chosen === q.correct;
+        feedbackHtml = `
+          <div class="quiz-feedback ${isRight ? `is-correct` : `is-wrong`}">
+            <strong style="color: ${isRight ? `var(--positive)` : `var(--error)`};">${isRight ? `Respuesta correcta` : `Respuesta incorrecta`}</strong>
+            <p>${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      let summaryHtml = ``;
+      if (answeredCount === QUIZ_QUESTIONS.length) {
+        const verdict = correctCount >= 7
+          ? `Dominio sobresaliente de las tesis y distinciones conceptuales de Byung-Chul Han.`
+          : correctCount >= 5
+            ? `Comprensión sólida; conviene repasar las diferencias entre Freud, Bentham, Orwell y Kant.`
+            : `Lectura inicial completada; revisa los módulos desplegables y las matrices comparativas para afianzar los conceptos.`;
+        summaryHtml = `
+          <div class="aside-box" style="margin-top: var(--space-sm);">
+            <span class="aside-heading">Diagnóstico final · ${correctCount} de ${QUIZ_QUESTIONS.length} aciertos</span>
+            <p>${verdict}</p>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="quiz-header">
+          <div>
+            <span class="index-num">PREGUNTA 0${idx + 1} DE 0${QUIZ_QUESTIONS.length}</span>
+            <div style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-xs);">Puntuación actual: ${correctCount} aciertos / ${answeredCount} respondidas</div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);" role="group" aria-label="Navegador de preguntas">
+            ${navDots}
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.35rem; line-height: 1.3;">${q.question}</h3>
+
+        <div class="quiz-options">
+          ${optionsHtml}
+        </div>
+
+        ${feedbackHtml}
+        ${summaryHtml}
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); padding-top: var(--space-sm); border-top: var(--card-border);">
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" ${idx === 0 ? `disabled` : ``} onclick="navigateQuiz(-1)">Anterior</button>
+            <button type="button" class="btn btn-primary" ${idx === QUIZ_QUESTIONS.length - 1 ? `disabled` : ``} onclick="navigateQuiz(1)">Siguiente</button>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+        </div>
+      `;
+    }
+
+    // Export & Global Reset (Inline confirmation, no confirm()/alert())
+    function exportStudyNotes() {
+      let text = `APUNTES DE ESTUDIO — CAPITALISMO Y PULSIÓN DE MUERTE (BYUNG-CHUL HAN)\n`;
+      text += `=====================================================================\n\n`;
+      text += `Módulos marcados como estudiados (${appState.studiedModules.length}/${MODULES.length}):\n`;
+      for (let i = 0; i < MODULES.length; i++) {
+        const m = MODULES[i];
+        const done = appState.studiedModules.indexOf(m.id) !== -1 ? `[X]` : `[ ]`;
+        text += `${done} ${m.num}: ${m.title}\n`;
+      }
+      text += `\nREFLEXIONES CRÍTICAS:\n`;
+      for (let i = 0; i < REFLECTION_PROMPTS.length; i++) {
+        const p = REFLECTION_PROMPTS[i];
+        const note = (appState.reflections[p.id] || ``).trim() || `(Sin respuesta registrada)`;
+        text += `\n- ${p.num} — ${p.title}\n  ${note}\n`;
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `apuntes-capitalismo-y-pulsion-de-muerte.txt`
+        });
+      } else {
+        const blob = new Blob([text], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `apuntes-capitalismo-y-pulsion-de-muerte.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Haz clic otra vez para confirmar`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar progreso`;
+      }
+      appState = {
+        selectedDiagramNode: `miedo`,
+        activeConcept: `Todos`,
+        searchQuery: ``,
+        studiedModules: [],
+        activeComparison: 0,
+        comparisonMode: `cards`,
+        activeReflectionId: `ref-1`,
+        reflections: {
+          'ref-1': ``,
+          'ref-2': ``,
+          'ref-3': ``
+        },
+        quizIndex: 0,
+        quizAnswers: {}
+      };
+      const searchEl = document.getElementById(`search-modules`);
+      if (searchEl) searchEl.value = ``;
+      renderAll();
+      persistState();
+    }
+
+    function renderAll() {
+      renderDiagramDetail();
+      renderConceptChips();
+      renderModules();
+      selectComparison(appState.activeComparison);
+      setComparisonMode(appState.comparisonMode);
+      renderFAQ();
+      renderReflectionSection();
+      renderQuiz();
+      updateProgressUI();
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      const searchEl = document.getElementById(`search-modules`);
+      if (searchEl && appState.searchQuery) {
+        searchEl.value = appState.searchQuery;
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
