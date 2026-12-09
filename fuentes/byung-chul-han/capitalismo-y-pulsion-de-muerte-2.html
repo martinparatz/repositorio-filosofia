@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Capitalismo y pulsión de muerte — Byung-Chul Han | Análisis interactivo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/cytoscape.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #87540a;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: #0d7680;
+      --warning: #87540a;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.18;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .prose-narrow { max-width: 64ch; }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+      font-weight: 400;
+    }
+
+    .label-text {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Inside filled panels, teal drops below 4.5:1 — use primary or ink */
+    .panel-filled .tag { color: var(--primary); }
+
+    .figure-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.08;
+    }
+
+    /* Masthead */
+    .masthead-line {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-masthead);
+      padding-block: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-block: var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover,
+    .masthead-nav a.is-current {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+    .masthead-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-bottom: var(--space-sm);
+      align-items: baseline;
+    }
+
+    /* Hairline columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-block: var(--space-xs);
+      line-height: 1.1;
+    }
+    .kpi-note {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .section-deck {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      margin: 0;
+      border-left: var(--rule-column);
+      padding-left: var(--space-md);
+    }
+
+    /* Pull quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-lg);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+      max-width: 48ch;
+    }
+    .pull-quote footer {
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Asymmetric split layout */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-editorial-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      background-color: var(--outline);
+      color: var(--background);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Filled editorial panels (rare, as broadsheet objects) */
+    .panel-filled {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .panel-dense {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+    }
+
+    /* Theoretical comparison switcher */
+    .thesis-stage {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+    }
+    .thesis-grid > div {
+      border-left: var(--rule-column);
+      padding-inline: var(--space-md);
+    }
+    .thesis-grid > div:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Causal Loop SVG container */
+    .loop-figure {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+    }
+    .loop-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .loop-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+
+    /* Regime Comparator Table & Interactive Matrix */
+    .regime-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-ink);
+    }
+
+    .regime-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      border-bottom: var(--rule-ink);
+    }
+    .regime-col {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+    }
+    .regime-col + .regime-col {
+      border-left: var(--rule-column);
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+    }
+    .regime-col.is-highlighted {
+      background-color: var(--primary-container);
+      padding: var(--space-lg);
+    }
+
+    /* Tables (Broadsheet rules: top/bottom ink rule, hairlines between rows, no vertical rules) */
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.95rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+      vertical-align: bottom;
+    }
+    table.broadsheet-table th.num,
+    table.broadsheet-table td.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Cytoscape Knowledge Graph + Dossier Inspector */
+    .graph-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .graph-canvas-col {
+      padding-right: var(--space-lg);
+      padding-block: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    #cy-graph {
+      width: 100%;
+      min-height: 480px;
+      height: 500px;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+    }
+    .graph-inspector-col {
+      border-left: var(--rule-column);
+      padding: var(--space-md) 0 var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .graph-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      padding-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .swatch-1 { background-color: var(--data-1); }
+    .swatch-2 { background-color: var(--data-2); }
+    .swatch-3 { background-color: var(--data-4); }
+    .swatch-4 { background-color: var(--data-3); }
+    .swatch-5 { background-color: var(--on-surface); }
+
+    .relation-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--rule-column);
+    }
+    .relation-list li {
+      padding-block: var(--space-xs);
+      border-bottom: var(--rule-column);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .node-jump-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-align: left;
+    }
+    .node-jump-btn:hover {
+      border-bottom-width: 2px;
+      color: var(--on-primary-container);
+    }
+
+    /* Polarity Explorer (Section 4) */
+    .polarity-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+    }
+    .polarity-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      border-bottom: var(--rule-ink);
+    }
+    .polarity-side {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+    }
+    .polarity-side + .polarity-side {
+      border-left: var(--rule-column);
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+    }
+
+    /* Quantitative Visual Bars (strictly real sourced values) */
+    .metric-bar-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+    .metric-track {
+      height: 16px;
+      background-color: var(--surface-container);
+      width: 100%;
+      position: relative;
+    }
+    .metric-fill-1 { height: 100%; background-color: var(--data-1); }
+    .metric-fill-2 { height: 100%; background-color: var(--data-2); }
+    .metric-fill-3 { height: 100%; background-color: var(--data-3); }
+
+    /* Knowledge Base Filter Bar & Grid */
+    .kb-controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.2fr) minmax(180px, 1fr) minmax(180px, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-input,
+    .field-select {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input:focus,
+    .field-select:focus {
+      border-color: var(--primary);
+    }
+
+    .kb-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 var(--space-xl);
+    }
+    .kb-entry {
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kb-entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .kb-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Collapsible details (secondary detail) */
+    details.editorial-details {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    details.editorial-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.editorial-details summary::-webkit-details-marker { display: none; }
+    details.editorial-details summary::before {
+      content: "+";
+      display: inline-block;
+      width: 1.25rem;
+      font-weight: 700;
+    }
+    details.editorial-details[open] summary::before {
+      content: "−";
+    }
+    .details-body {
+      padding-top: var(--space-sm);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries & Responsive */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .thesis-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+      .thesis-grid > div { border-left: 0; border-top: var(--rule-column); padding-inline: 0; padding-top: var(--space-sm); }
+      .thesis-grid > div:first-child { border-top: 0; padding-top: 0; }
+    }
+
+    @media (max-width: 960px) {
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) 0; }
+      .columns > *:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .section-head,
+      .split-editorial,
+      .split-editorial-reverse,
+      .graph-workspace,
+      .kb-controls,
+      .colophon {
+        grid-template-columns: 1fr;
+      }
+      .section-deck { border-left: 0; padding-left: 0; border-top: var(--rule-column); padding-top: var(--space-sm); }
+      .graph-canvas-col { padding-right: 0; }
+      .graph-inspector-col { border-left: 0; border-top: var(--rule-ink); padding: var(--space-md) 0; }
+      .kb-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { grid-template-columns: 1fr; padding: var(--space-md); gap: var(--space-lg); }
+      .columns { grid-template-columns: 1fr; }
+      .columns > * { border-left: 0; border-top: var(--rule-column); padding: var(--space-sm) 0; }
+      .columns > :first-child { border-top: 0; padding-top: 0; }
+      .regime-split,
+      .polarity-stage { grid-template-columns: 1fr; }
+      .regime-col + .regime-col,
+      .polarity-side + .polarity-side {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .regime-col, .polarity-side { padding: var(--space-md) 0; }
+      .metric-bar-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+      #cy-graph { min-height: 360px; height: 380px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Edición analítica · Base de conocimientos estructurada</span>
+        <nav aria-label="Navegación principal">
+          <ul class="masthead-nav">
+            <li><a href="#tesis" class="is-current">01. Tesis</a></li>
+            <li><a href="#regimen">02. Psicopolítica</a></li>
+            <li><a href="#red-ideas">03. Red de ideas</a></li>
+            <li><a href="#patologias">04. Patologías</a></li>
+            <li><a href="#geopolitica">05. Geopolítica</a></li>
+            <li><a href="#base-conocimientos">06. Archivo</a></li>
+            <li><a href="#eros">07. Eros</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-meta-row">
+          <span class="section-label">Byung-Chul Han · Traducción de Alberto Ciria (2019)</span>
+          <span class="tag">Ensayo filosófico y crítica cultural</span>
+        </div>
+        <h1>Capitalismo y pulsión de muerte</h1>
+        <p class="standfirst">
+          Lo que hoy llamamos crecimiento es una proliferación carcinomatosa que oculta su propia destrucción. Al reprimir la muerte y absolutizar el rendimiento, el capitalismo transforma la vida en mera supervivencia «no-muerta», convierte al trabajador en verdugo de sí mismo y sustituye al Otro por el infierno de lo igual.
+        </p>
+      </div>
+
+      <!-- KEY FIGURES (Hairline columns, no filled cards) -->
+      <section aria-label="Cifras y dimensiones clave de la obra">
+        <div class="columns">
+          <div>
+            <span class="label-text">Arquitectura de la obra</span>
+            <div class="kpi-value">14 + 2</div>
+            <p class="kpi-note">Artículos y conversaciones sobre expansión capitalista, digitalización y muerte.</p>
+          </div>
+          <div>
+            <span class="label-text">Rescate financiero UE (2008)</span>
+            <div class="kpi-value">1,6 billones €</div>
+            <p class="kpi-note">Equivalente al 13 % del PIB europeo (187 000 M € en Alemania) frente a la parálisis humanitaria.</p>
+          </div>
+          <div>
+            <span class="label-text">Perfilado algorítmico Acxiom</span>
+            <div class="kpi-value">300 M / 70</div>
+            <p class="kpi-note">Ciudadanos en EE. UU. clasificados en 70 categorías; los de bajo valor figuran como «basura» (<em>waste</em>).</p>
+          </div>
+          <div>
+            <span class="label-text">Scoring crediticio Schufa</span>
+            <div class="kpi-value">200 000+ / día</div>
+            <p class="kpi-note">Solicitudes diarias que reemplazan la confianza social por el control algorítmico.</p>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <!-- SECTION 01: TESIS CENTRAL -->
+      <section id="tesis" class="section-open reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-label">01 · Tesis central</span>
+            <h2>No es deseo de morir: es el pánico a la muerte lo que impulsa la acumulación</h2>
+          </div>
+          <p class="section-deck">
+            Han corrige la lectura biológica de Freud y la tesis económica de Bernard Maris: el capital funciona como un «maná» arcaico para conjurar la finitud humana.
+          </p>
+        </div>
+
+        <div class="split-editorial">
+          <div class="prose-narrow">
+            <p>
+              Han parte de una imagen clínica: el crecimiento contemporáneo actúa como un carcinoma que destruye el organismo social y finge vitalidad mientras se aproxima al colapso. Citando a Arthur Schnitzler, compara a la humanidad con bacilos ciegos que aniquilan el organismo superior que los alberga; y traslada al capitalismo la advertencia de Walter Benjamin sobre el fascismo: la humanidad ha llegado a experimentar su propia autodestrucción como un goce estético.
+            </p>
+            <p>
+              Para explicar esa destructividad, Sigmund Freud postuló la pulsión de muerte (<em>Todestrieb</em>) como tendencia biológica a regresar al estado inerte, admitiendo que «ya no podía pensar de otro modo». El economista francés Bernard Maris —asesinado en 2015 en el atentado contra <em>Charlie Hebdo</em>— sostuvo en su estudio homónimo que la gran astucia del capitalismo consiste en canalizar esa pulsión destructiva hacia el crecimiento.
+            </p>
+            <p>
+              Sin embargo, Han detecta un vacío en ambos: la mera tendencia orgánica a eliminar tensiones no explica la crueldad, el goce narcisista del sadismo ni el imperativo irracional de acumular sin límite. La clave reside en la <strong>conciencia exclusivamente humana de la muerte</strong>. En la economía arcaica de la violencia, matar o acumular <em>maná</em> (la fuerza del enemigo vencido) generaba sensación de invulnerabilidad; del mismo modo, el dinero —etimológicamente ligado a la sangre sacrificial— y el capital como «tiempo coagulado» se acumulan hoy para escapar de la muerte como pérdida absoluta.
+            </p>
+
+            <blockquote class="pull-quote">
+              «Estamos demasiado vivos para morir y demasiado muertos para vivir.»
+              <footer>Capitalismo y pulsión de muerte · El hombre sin sombra</footer>
+            </blockquote>
+          </div>
+
+          <div class="card-wrapper">
+            <!-- Interactive 3-Perspective Switcher -->
+            <div class="thesis-stage">
+              <span class="tag">Comparador teórico interactivo</span>
+              <h3 style="margin-top: var(--space-xs);">Tres interpretaciones de la pulsión de muerte</h3>
+              <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Selecciona un autor para contrastar el origen del impulso destructivo y su desenlace histórico según la obra.
+              </p>
+
+              <div class="btn-group" role="group" aria-label="Seleccionar perspectiva teórica" style="margin-top: var(--space-sm);">
+                <button type="button" class="btn is-active" id="btn-theory-han" onclick="selectTheory('han')">Byung-Chul Han</button>
+                <button type="button" class="btn" id="btn-theory-freud" onclick="selectTheory('freud')">Sigmund Freud</button>
+                <button type="button" class="btn" id="btn-theory-maris" onclick="selectTheory('maris')">Bernard Maris</button>
+              </div>
+
+              <div id="theory-output" class="thesis-grid" aria-live="polite">
+                <div>
+                  <span class="label-text">Motor del sistema</span>
+                  <p id="theory-motor" style="margin-top: var(--space-xs); font-size: 0.95rem;">Miedo inconsciente a la muerte y estrategia para reprimirla mediante capital infinito.</p>
+                </div>
+                <div>
+                  <span class="label-text">Mecanismo clave</span>
+                  <p id="theory-mech" style="margin-top: var(--space-xs); font-size: 0.95rem;">El capital opera como «maná» arcaico y tiempo coagulado; produce vida «no-muerta» (fitness, bótox, rendimiento) y necrofilia maquinal.</p>
+                </div>
+                <div>
+                  <span class="label-text">Crítica o límite</span>
+                  <p id="theory-limit" style="margin-top: var(--space-xs); font-size: 0.95rem;">Al expulsar la muerte de la vida, el sistema le quita la vida a la vida y genera colapso mental y ecológico.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Causal Schematic SVG -->
+            <figure class="loop-figure" style="margin-inline: 0;">
+              <svg class="loop-svg" viewBox="0 0 640 270" role="img" aria-labelledby="svg-loop-title">
+                <title id="svg-loop-title">Circuito paradójico de la negación de la muerte en el capitalismo</title>
+                <rect x="10" y="18" width="180" height="68" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="22" y="42" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">01 · ORIGEN PSÍQUICO</text>
+                <text x="22" y="62" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Negación de la muerte</text>
+
+                <line x1="190" y1="52" x2="228" y2="52" stroke="var(--outline)" stroke-width="1.5"/>
+                <polygon points="228,47 238,52 228,57" fill="var(--outline)"/>
+
+                <rect x="238" y="18" width="180" height="68" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="250" y="42" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">02 · ACUMULACIÓN</text>
+                <text x="250" y="62" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Capital como «maná»</text>
+
+                <line x1="418" y1="52" x2="452" y2="52" stroke="var(--outline)" stroke-width="1.5"/>
+                <polygon points="452,47 462,52 452,57" fill="var(--outline)"/>
+
+                <rect x="462" y="18" width="168" height="68" fill="none" stroke="var(--primary)" stroke-width="2"/>
+                <text x="474" y="42" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">03 · SÍNTOMA</text>
+                <text x="474" y="62" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Vida «no-muerta»</text>
+
+                <line x1="546" y1="86" x2="546" y2="146" stroke="var(--primary)" stroke-width="1.5"/>
+                <polygon points="541,146 546,156 551,146" fill="var(--primary)"/>
+
+                <rect x="350" y="156" width="280" height="76" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="364" y="180" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">04 · DESENLACE DESTRUCTIVO</text>
+                <text x="364" y="200" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Necrofilia maquinal y colapso</text>
+                <text x="364" y="218" font-family="Source Serif 4, serif" font-size="12" fill="var(--on-surface-variant)">IA, servidores y autoexplotación</text>
+
+                <line x1="350" y1="194" x2="296" y2="194" stroke="var(--outline)" stroke-width="1.5"/>
+                <polygon points="296,189 286,194 296,199" fill="var(--outline)"/>
+
+                <rect x="10" y="156" width="276" height="76" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <text x="22" y="180" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">CONTRAPUNTO DE HAN / BATAILLE / ADORNO</text>
+                <text x="22" y="200" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Devolver la muerte a la vida</text>
+                <text x="22" y="218" font-family="Source Serif 4, serif" font-size="12" fill="var(--on-surface-variant)">Alegoría de Peter Schlemihl: honrar la sombra</text>
+              </svg>
+              <figcaption class="loop-caption">
+                <strong>Alegorías literarias y filosóficas:</strong> En <em>Peter Schlemihl</em> (Chamisso), vender la sombra (cuerpo y muerte) por oro infinito convierte al protagonista en un espectro. Para Erich Fromm, la necrofilia contemporánea transforma la vida en máquinas limpias; frente a ello, Georges Bataille vincula muerte y erotismo como exceso antieconómico, y Theodor W. Adorno define la belleza como la limitación salutífera que asume la negatividad mortal.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: PSICOPOLÍTICA, PANÓPTICO Y TRANSPARENCIA -->
+      <section id="regimen" class="section-open reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-label">02 · Psicopolítica y vigilancia</span>
+            <h2>Por qué la libertad explotada neutraliza toda revolución</h2>
+          </div>
+          <p class="section-deck">
+            En debate con Antonio Negri, Han explica cómo el poder que mantiene el neoliberalismo no reprime: seduce, obliga a desnudarse y convierte el antiguo panóptico en un escaparate voluntario.
+          </p>
+        </div>
+
+        <div class="prose-narrow" style="margin-bottom: var(--space-lg);">
+          <p>
+            Frente al optimismo de Antonio Negri sobre una «multitud» interconectada capaz de derrocar al imperio neoliberal, Han distingue dos momentos del poder: la <strong>fuerza instauradora</strong> —violenta y represiva, como Margaret Thatcher contra los sindicatos o el FMI tras la crisis asiática en Corea del Sur— y la <strong>fuerza que mantiene el sistema</strong>. Mientras el capitalismo industrial oprimía al obrero desde fuera haciendo visible al enemigo, el régimen neoliberal lo convierte en «empresario de sí mismo». Quien fracasa ya no se rebela contra el sistema: se culpa y se agrede a sí mismo.
+          </p>
+          <p>
+            Lo mismo ocurre con el panóptico digital y la ideología de la transparencia. En los años ochenta (incluso en 1987), Alemania protestó en masa contra un simple censo demográfico estatal. Hoy, bajo la promesa de libertad y apertura simbolizada por el cubo de cristal vacío de Apple en Nueva York —opuesto arquitectónico al cierre teológico de la Kaaba—, subimos voluntariamente nuestros datos a la red. El <em>smartphone</em> reemplaza a la sala de tortura de Orwell, el <em>customer lifetime value</em> monetiza cada instante vital y la transparencia absoluta disuelve la confianza social.
+          </p>
+        </div>
+
+        <!-- Interactive Regime Comparator -->
+        <div class="regime-controls">
+          <div>
+            <span class="tag">Matriz comparativa interactiva</span>
+            <h3 style="margin-top: var(--space-xs);">Sociedad disciplinaria vs. Panóptico digital neoliberal</h3>
+          </div>
+          <div class="btn-group" role="group" aria-label="Filtrar dimensión del régimen">
+            <button type="button" class="btn is-active" id="reg-btn-all" onclick="highlightRegime('all')">Todas las dimensiones</button>
+            <button type="button" class="btn" id="reg-btn-poder" onclick="highlightRegime('poder')">Poder y trabajo</button>
+            <button type="button" class="btn" id="reg-btn-vigilancia" onclick="highlightRegime('vigilancia')">Vigilancia y datos</button>
+            <button type="button" class="btn" id="reg-btn-subjetividad" onclick="highlightRegime('subjetividad')">Subjetividad y resistencia</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top: var(--space-md);">
+          <table class="broadsheet-table" id="regime-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 18%;">Dimensión</th>
+                <th scope="col" style="width: 41%;">Régimen disciplinario / Orwell (Negatividad)</th>
+                <th scope="col" style="width: 41%;">Panóptico digital / Neoliberalismo (Positividad)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-dim="poder">
+                <td><strong>Forma de poder</strong></td>
+                <td>Represivo, prohibitivo; impone deberes, corsés y silencio desde un Estado o patrón visible.</td>
+                <td>Seductor, afable y «smart»; actúa mediante favores, satisfacción y estímulo constante («tú puedes»).</td>
+              </tr>
+              <tr data-dim="poder">
+                <td><strong>Trabajo y economía</strong></td>
+                <td>Explotación ajena en la fábrica; la lucha de clases enfrenta al obrero con el propietario.</td>
+                <td>Autoexplotación libre del «empresario de sí mismo»; la economía colaborativa (Airbnb, Wunder Mobility) mercantiliza hasta la hospitalidad.</td>
+              </tr>
+              <tr data-dim="vigilancia">
+                <td><strong>Arquitectura</strong></td>
+                <td>Panóptico de Bentham (celdas aisladas vigiladas desde torre central) o la Kaaba cerrada al profano.</td>
+                <td>Cubo de cristal de Apple en Nueva York abierto 24 horas; Internet de las cosas (neveras, cepillos, gafas de datos).</td>
+              </tr>
+              <tr data-dim="vigilancia">
+                <td><strong>Relación con los datos</strong></td>
+                <td>Resistencia al censo estatal (protestas en Alemania en los años 80); confesión arrancada bajo tortura.</td>
+                <td><em>Autodesvelamiento</em> voluntario y <em>Quantified Self</em>; Acxiom clasifica a 300 millones de personas y el <em>big data</em> liquida la confianza.</td>
+              </tr>
+              <tr data-dim="subjetividad">
+                <td><strong>Lenguaje y política</strong></td>
+                <td>«Nuevalengua» de Orwell que suprime la palabra «libertad»; partidos ideológicos lentos.</td>
+                <td>«Democracia líquida» del botón de «me gusta» (Partido de los Piratas); política reducida a gestión sin visión ni futuro.</td>
+              </tr>
+              <tr data-dim="subjetividad">
+                <td><strong>Desenlace psíquico</strong></td>
+                <td>Protesta, resistencia colectiva y posibilidad de revolución frente a un opresor externo.</td>
+                <td><em>Burnout</em> (precedido por euforia), depresión y autoagresión; Corea del Sur registra la mayor tasa mundial de suicidios.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="editorial-details">
+          <summary>Profundización: De la «Publicatio sui» cristiana al nihilismo del dataísmo</summary>
+          <div class="details-body prose-narrow">
+            <p>
+              Han contrasta el movimiento contemporáneo <em>Quantified Self</em> con la práctica antigua descrita por el escritor romano Tertuliano como <em>Publicatio sui</em>. En el cristianismo primitivo, desvelar los propios pensamientos suponía renunciar al ego pequeño (<em>Ego non sum, ego</em>) para inscribirse en un horizonte superior de sentido y verdad. En cambio, medir pulsaciones durante la meditación o registrar calorías y pasos encierra al sujeto en un ego autorreferencial que se optimiza sin saber para qué. Como advierte Han, los datos son ciegos: no establecen relaciones causales, no responden a la pregunta «¿quién soy yo?» y desembocan en nihilismo y en el «síndrome de fatiga informativa» (IFS), que anula la capacidad de distinguir lo esencial de lo irrelevante y de asumir responsabilidad.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 03: RED INTERACTIVA DE IDEAS Y PENSADORES -->
+      <section id="red-ideas" class="section-open reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-label">03 · Arquitectura conceptual</span>
+            <h2>Mapa interactivo de relaciones entre ideas, autores y ejemplos</h2>
+          </div>
+          <p class="section-deck">
+            Explora cómo se enlazan los veintidós nodos centrales de la obra. Filtra por eje temático o selecciona cualquier nodo para inspeccionar sus conexiones y fuentes.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div class="btn-group" role="group" aria-label="Filtrar red conceptual por eje">
+            <button type="button" class="btn is-active" id="gf-all" onclick="filterGraph('all')">Todos los ejes</button>
+            <button type="button" class="btn" id="gf-muerte" onclick="filterGraph('muerte')">Capital y muerte</button>
+            <button type="button" class="btn" id="gf-psico" onclick="filterGraph('psico')">Psicopolítica y datos</button>
+            <button type="button" class="btn" id="gf-yo" onclick="filterGraph('yo')">Patologías del yo</button>
+            <button type="button" class="btn" id="gf-geo" onclick="filterGraph('geo')">Geopolítica y Europa</button>
+            <button type="button" class="btn" id="gf-eros" onclick="filterGraph('eros')">Eros y salida</button>
+          </div>
+          <button type="button" class="btn" onclick="resetGraphView()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reencuadrar grafo
+          </button>
+        </div>
+
+        <div class="graph-workspace">
+          <div class="graph-canvas-col">
+            <div id="cy-graph" role="region" aria-label="Grafo interactivo de conceptos de Capitalismo y pulsión de muerte"></div>
+            <div class="graph-legend" aria-label="Leyenda cromática de ejes">
+              <span class="legend-item"><span class="legend-swatch swatch-1"></span>Capital y muerte</span>
+              <span class="legend-item"><span class="legend-swatch swatch-2"></span>Psicopolítica y datos</span>
+              <span class="legend-item"><span class="legend-swatch swatch-3"></span>Patologías del yo</span>
+              <span class="legend-item"><span class="legend-swatch swatch-4"></span>Geopolítica y Europa</span>
+              <span class="legend-item"><span class="legend-swatch swatch-5"></span>Eros y alternativa</span>
+            </div>
+            <!-- Accessible quick node selector for keyboard/touch -->
+            <div style="margin-top: var(--space-xs);">
+              <label for="graph-node-select" class="field-label" style="display: block; margin-bottom: var(--space-xs);">Selector directo de nodo (accesible por teclado)</label>
+              <select id="graph-node-select" class="field-select" onchange="selectNodeById(this.value)"></select>
+            </div>
+          </div>
+
+          <aside class="graph-inspector-col" id="graph-inspector" aria-live="polite">
+            <div>
+              <span class="tag" id="insp-cluster">Capital y muerte</span>
+              <h3 id="insp-title" style="margin-top: var(--space-xs);">Negación de la muerte</h3>
+              <span class="label-text" id="insp-chapter" style="color: var(--on-surface-variant); display: block; margin-top: var(--space-xs);">Capítulo: Capitalismo y pulsión de muerte</span>
+            </div>
+            <p id="insp-desc" style="font-size: 0.96rem;"></p>
+            <div>
+              <span class="label-text" style="color: var(--on-surface);">Autores y ejemplos vinculados</span>
+              <p id="insp-examples" style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);"></p>
+            </div>
+            <div>
+              <span class="label-text" style="color: var(--on-surface);">Relaciones directas</span>
+              <ul class="relation-list" id="insp-relations"></ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION 04: PATOLOGÍAS DE LO IGUAL -->
+      <section id="patologias" class="section-open reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-label">04 · Patologías de lo igual</span>
+            <h2>Narcisismo, prisa y pornografía de lo inmediato</h2>
+          </div>
+          <p class="section-deck">
+            Cuando desaparece la distancia del Otro, el lenguaje del dolor se vuelve autolesión, la fotografía pierde su aura y el tiempo narrativo colapsa en pura adición.
+          </p>
+        </div>
+
+        <div class="polarity-tabs" role="tablist" aria-label="Explorar fenómenos culturales de la positividad">
+          <button type="button" class="btn is-active" role="tab" aria-selected="true" id="tab-pol-foto" onclick="selectPolarity('foto')">Fotografía: Rostro vs. Faz</button>
+          <button type="button" class="btn" role="tab" aria-selected="false" id="tab-pol-cuerpo" onclick="selectPolarity('cuerpo')">Cuerpo: Conflicto vs. Autolesión</button>
+          <button type="button" class="btn" role="tab" aria-selected="false" id="tab-pol-tiempo" onclick="selectPolarity('tiempo')">Tiempo: Fiesta vs. Procesador</button>
+          <button type="button" class="btn" role="tab" aria-selected="false" id="tab-pol-estetica" onclick="selectPolarity('estetica')">Estética: Velo vs. En tu cara</button>
+        </div>
+
+        <div class="polarity-stage" id="polarity-panel" role="tabpanel" aria-live="polite">
+          <div class="polarity-side">
+            <span class="section-label">Polo de la negatividad y la distancia</span>
+            <h3 id="pol-left-title" style="margin-bottom: var(--space-sm);">Valor de culto, mirada y recuerdo</h3>
+            <p id="pol-left-body"></p>
+            <p id="pol-left-refs" style="font-size: 0.92rem; color: var(--on-surface-variant);"></p>
+          </div>
+          <div class="polarity-side">
+            <span class="tag">Polo de la positividad y el consumo</span>
+            <h3 id="pol-right-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Homo saliens y valor de exposición</h3>
+            <p id="pol-right-body"></p>
+            <p id="pol-right-refs" style="font-size: 0.92rem; color: var(--on-surface-variant);"></p>
+          </div>
+        </div>
+
+        <div class="split-editorial" style="margin-top: var(--space-xl);">
+          <div class="prose-narrow">
+            <h3>La herida rechazada retorna como autolesión y selfie</h3>
+            <p>
+              Han distingue tajantemente entre <strong>egoísmo</strong> (que traza fronteras claras frente al otro) y <strong>narcisismo</strong> (que difumina el límite hasta que el otro desaparece y el yo se ahoga en su propio vacío). Privados de libido objetal y de la gratificación primaria de una amistad verdadera —sustituida por el «me gusta» homogéneo—, miles de adolescentes en Alemania se cortan los brazos con cuchillas de afeitar («sangro luego existo») para volver a sentir su cuerpo.
+            </p>
+            <p>
+              Siguiendo a Alain Ehrenberg, Han vincula la depresión actual con la incapacidad de trabajar conflictos que exigen tiempo. Como una máquina, el sujeto del rendimiento solo conoce dos estados: funcionar o averiarse. Los <em>selfies</em> son superficies pulidas cuyo reverso son heridas sangrantes; y el terrorismo suicida masculino invierte esa misma psicología vacía hacia fuera, pulsando el detonador como un «selfie definitivo».
+            </p>
+          </div>
+
+          <div class="panel-filled">
+            <span class="tag">Escala de datos reales documentados en la obra</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Asimetrías cuantificables del capitalismo digital y financiero</h3>
+            <div class="metric-bar-row">
+              <span class="label-text">Rescate bancario UE (2008)</span>
+              <div class="metric-track" aria-hidden="true"><div class="metric-fill-1" style="width: 100%;"></div></div>
+              <strong class="figure-num">1,6 billones € (13 % PIB)</strong>
+            </div>
+            <div class="metric-bar-row">
+              <span class="label-text">Costo en Alemania (2008)</span>
+              <div class="metric-track" aria-hidden="true"><div class="metric-fill-2" style="width: 11.7%;"></div></div>
+              <strong class="figure-num">187 000 M €</strong>
+            </div>
+            <div class="metric-bar-row">
+              <span class="label-text">Perfiles Acxiom (EE. UU.)</span>
+              <div class="metric-track" aria-hidden="true"><div class="metric-fill-3" style="width: 92%;"></div></div>
+              <strong class="figure-num">300 M personas (70 cat.)</strong>
+            </div>
+            <div class="metric-bar-row" style="border-bottom: 0;">
+              <span class="label-text">Consultas diarias Schufa</span>
+              <div class="metric-track" aria-hidden="true"><div class="metric-fill-1" style="width: 65%;"></div></div>
+              <strong class="figure-num">200 000+ / día</strong>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+              Cifras explícitas recogidas en los ensayos <em>La explotación total del hombre</em>, <em>En el panóptico digital</em> y <em>¿De dónde vienen los refugiados?</em>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: GEOPOLÍTICA, REFUGIADOS Y HOSPITALIDAD -->
+      <section id="geopolitica" class="section-open reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-label">05 · Geopolítica, Europa y hospitalidad</span>
+            <h2>El bienestar occidental se asienta sobre la asimetría global</h2>
+          </div>
+          <p class="section-deck">
+            Han rastrea la corresponsabilidad colonial, financiera y militar de Occidente en la crisis de refugiados, contraponiendo la razón moral de Kant al «espíritu comercial» europeo.
+          </p>
+        </div>
+
+        <div class="split-editorial-reverse">
+          <div>
+            <h3>Cronología de hechos y referentes históricos citados</h3>
+            <div class="table-wrap" style="margin-top: var(--space-sm);">
+              <table class="broadsheet-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="num" style="text-align: left; width: 14%;">Fecha</th>
+                    <th scope="col" style="width: 28%;">Hecho o referencia</th>
+                    <th scope="col">Lectura crítica de Byung-Chul Han</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num" style="text-align: left;"><strong>1943</strong></td>
+                    <td>Hannah Arendt, <em>Nosotros, los refugiados</em></td>
+                    <td>Define al «refugiado optimista» que llega sin medios esperando una vida mejor; Han se reconoce en esta figura al huir de Corea a los 22 años.</td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="text-align: left;"><strong>1964</strong></td>
+                    <td>Barbara compone «Gotinga»</td>
+                    <td>Una cantante judía francesa otorga identidad y belleza a una ciudad alemana: lo extraño fecunda lo propio.</td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="text-align: left;"><strong>1967</strong></td>
+                    <td>Secuestro de Isang Yun</td>
+                    <td>Primer profesor coreano en la UdK de Berlín; secuestrado por el servicio secreto surcoreano, nacionalizado alemán y herido por la xenofobia en Rostock.</td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="text-align: left;"><strong>1984 / 87</strong></td>
+                    <td>Spot de Apple y censo alemán</td>
+                    <td>Apple prometió liberar del <em>1984</em> orwelliano pero inauguró el control seductor; en 1987 aún había protestas masivas contra el censo estatal.</td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="text-align: left;"><strong>1999</strong></td>
+                    <td>Bombardeo OTAN en Kosovo</td>
+                    <td>Ataques aéreos sin mandato de la ONU y reconstrucción incumplida; después Alemania deporta a los refugiados kosovares.</td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="text-align: left;"><strong>2008</strong></td>
+                    <td>Rescate bancario europeo</td>
+                    <td>1,6 billones de euros movilizados de inmediato para salvar bancos, contraste brutal con la inacción ante vidas humanas en el Mediterráneo.</td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="text-align: left;"><strong>2010–13</strong></td>
+                    <td>Uranio en Níger, Libia y Mali</td>
+                    <td><em>Der Spiegel</em> (2010) denuncia que la Clínica Areva oculta cánceres por polvo radiactivo diagnosticándolos como malaria; intervenciones en Libia (2011) y Mali (2013).</td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="text-align: left;"><strong>2015–17</strong></td>
+                    <td>Maris y Macron en Frankfurt</td>
+                    <td>Bernard Maris es asesinado en <em>Charlie Hebdo</em> (2015); en 2017 Macron reconoce haber descubierto a Baudelaire gracias al alemán Walter Benjamin.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="prose-narrow">
+            <h3>Entendimiento calculador vs. Razón hospitalaria</h3>
+            <p>
+              Apoyándose en Immanuel Kant (<em>Sobre la paz perpetua</em>), Han recuerda que el «espíritu comercial» puede evitar guerras por mero cálculo de provecho, pero no funda una paz justa. La economía pertenece al <strong>entendimiento</strong> (que solo mide precios y utilidad); la dignidad humana y el derecho de <strong>hospitalidad universal</strong> pertenecen a la <strong>razón</strong>.
+            </p>
+            <p>
+              Hoy la Unión Europea funciona como unos «grandes almacenes» cercados por vallas: la política se atrofia en un subsistema sometido al supersistema económico (Niklas Luhmann). Mientras el Congo se desintegra por tierras raras para nuestros <em>smartphones</em>, las políticas de libre comercio del FMI arruinan agriculturas locales (Jean Ziegler) y los drones preventivos multiplican el terrorismo (estudio de Stanford y NYU <em>Vivir bajo drones</em>), Han sostiene que el islamismo radical («Vosotros amáis la vida; nosotros amamos la muerte») y la histeria consumista por la salud son dos caras de una misma moneda.
+            </p>
+            <p>
+              Frente a la homogeneización global —que suscita nacionalismos reactivos y el monolingüismo del «inglés global»—, Han reivindica el origen griego de Europa (<em>eurys + ops</em>: «amplitud de miras») y la fórmula de Adorno: ser europeo solo tiene sentido como «transición a la humanidad».
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION 06: BASE DE CONOCIMIENTOS ESTRUCTURADA -->
+      <section id="base-conocimientos" class="section-open reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-label">06 · Base de conocimientos estructurada</span>
+            <h2>Archivo analítico de capítulos, temas, ejemplos y pensadores</h2>
+          </div>
+          <p class="section-deck">
+            Consulta y filtra las 26 fichas extraídas directamente de los artículos y la conversación incluidos en el libro.
+          </p>
+        </div>
+
+        <div class="kb-controls" role="search" aria-label="Filtrar base de conocimientos">
+          <div class="field-group">
+            <label for="kb-search" class="field-label">Buscar por concepto, cita o ejemplo</label>
+            <input type="search" id="kb-search" class="field-input" oninput="filterKnowledgeBase()" placeholder="Ej.: Apple, Freud, maná, selfie, Níger…">
+          </div>
+          <div class="field-group">
+            <label for="kb-theme" class="field-label">Eje temático</label>
+            <select id="kb-theme" class="field-select" onchange="filterKnowledgeBase()">
+              <option value="all">Todos los ejes temáticos</option>
+              <option value="Capital y muerte">Capital y muerte</option>
+              <option value="Psicopolítica y datos">Psicopolítica y datos</option>
+              <option value="Patologías del yo y tiempo">Patologías del yo y tiempo</option>
+              <option value="Geopolítica y Europa">Geopolítica y Europa</option>
+              <option value="Eros y filosofía">Eros y filosofía</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="kb-type" class="field-label">Tipo de ficha</label>
+            <select id="kb-type" class="field-select" onchange="filterKnowledgeBase()">
+              <option value="all">Todos los tipos</option>
+              <option value="Artículo del libro">Artículo del libro</option>
+              <option value="Pensador y marco">Pensador y marco</option>
+              <option value="Ejemplo concreto">Ejemplo concreto</option>
+              <option value="Dato o hecho">Dato o hecho</option>
+            </select>
+          </div>
+          <button type="button" class="btn" onclick="resetKnowledgeFilters()">Restablecer</button>
+        </div>
+
+        <div class="kb-status-bar" aria-live="polite">
+          <span id="kb-count">Mostrando 26 de 26 fichas</span>
+          <span>Ordenado por secuencia de la obra</span>
+        </div>
+
+        <div id="kb-results" class="kb-grid"></div>
+      </section>
+
+      <!-- SECTION 07: EL EROS VENCE A LA DEPRESIÓN -->
+      <section id="eros" class="section-open reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-label">07 · Conversación final y horizonte de salida</span>
+            <h2>El Eros vence a la depresión: hacia otra forma de vida</h2>
+          </div>
+          <p class="section-deck">
+            En su diálogo con <em>Philosophie Magazin</em>, Han resume el paso de la «obesidad» inmunológica de lo positivo a la salvación por lo totalmente distinto.
+          </p>
+        </div>
+
+        <div class="split-editorial">
+          <div class="prose-narrow">
+            <p>
+              Han describe Corea del Sur como una «sociedad del cansancio en fase terminal», donde los vagones del metro de Seúl parecen coches cama y las aulas han reemplazado los viejos lemas de paciencia por el imperativo «¡Sí, tú puedes!». En esta época posinmunológica, trastornos como la depresión, el TDAH o el <em>burnout</em> no provienen de virus externos sino de un <strong>infarto de positividad</strong>: una obesidad del sistema frente a la cual no existe reacción inmunitaria posible.
+            </p>
+            <p>
+              Para ilustrar la salida, recurre a <em>Melancolía</em> de Lars von Trier: Justine padece una depresión narcisista incapacitante hasta que el mortal planeta Melancolía —encarnación apocalíptica de lo totalmente distinto— la arranca de su encierro, despierta su Eros y la vuelve capaz de cuidar de Claire y de su hijo. Solo lo ausente, el «agujero negro» del deseo que describía Jacques Lacan o la poesía de Paul Celan («Estás tan cerca que parece que no estés aquí»), rompe la asfixia de lo igual.
+            </p>
+          </div>
+
+          <div class="panel-dense">
+            <span class="tag">Cuatro gestos de resistencia según Han</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Antídotos contra la pulsión de muerte del capital</h3>
+            <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-sm);">
+              <li><strong>Reconciliar vida y muerte:</strong> superar la vida meramente «no-muerta» de la optimización y asumir la finitud que da gravedad e intensidad erótica al presente.</li>
+              <li><strong>Revolución temporal del don:</strong> no basta con desacelerar el tiempo laboral; urge instaurar el tiempo festivo, ritual y gratuito dedicado al prójimo.</li>
+              <li><strong>Pathos de la distancia y del velo:</strong> proteger espacios opacos frente a la vigilancia, limitar la caducidad de los datos personales y preservar el secreto que hace posible la confianza y la belleza.</li>
+              <li><strong>Vita contemplativa y filosofía como Eros:</strong> recuperar la capacidad aristotélica de proyectar otras formas de vida y dejarse tocar por lo inefablemente distinto.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="colophon">
+      <div>
+        <span class="label-text" style="color: var(--on-surface);">Fuentes y método de esta edición</span>
+        <p style="margin-top: var(--space-xs);">
+          Todo el contenido analítico, las citas textuales, los autores referenciados y los datos cuantitativos proceden íntegramente de los catorce artículos y la conversación incluidos en el volumen <em>Capitalismo y pulsión de muerte</em> (título original: <em>Kapitalismus und Todestrieb</em>, Byung-Chul Han, 2019; traducción al español de Alberto Ciria).
+        </p>
+      </div>
+      <div>
+        <span class="label-text" style="color: var(--on-surface);">Cobertura de temas</span>
+        <p style="margin-top: var(--space-xs);">
+          Base de conocimientos organizada en cinco ejes: acumulación y negación de la muerte; psicopolítica y panóptico digital; narcisismo, tiempo y pornografía; geopolítica, refugiados y hospitalidad; y filosofía del Eros.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Theoretical perspectives (Section 01)
+    const THEORIES = {
+      han: {
+        motor: `Miedo inconsciente a la muerte y estrategia cultural para reprimirla mediante la ilusión de un capital infinito.`,
+        mech: `El capital opera como «maná» arcaico y tiempo coagulado; produce una vida «no-muerta» (fitness, bótox, rendimiento) y una necrofilia maquinal (IA, servidores).`,
+        limit: `Al expulsar la muerte y la negatividad, el capitalismo le quita la vida a la vida y provoca colapso ecológico, burnout y autoagresión.`
+      },
+      freud: {
+        motor: `Tendencia biológica e inmanente de todo ser vivo a eliminar tensiones y regresar al estado inerte original («el objetivo de toda vida es la muerte»).`,
+        mech: `El Eros redirige la autoagresión primaria hacia el exterior contra otros objetos; así explica Freud la agresividad y el sadismo.`,
+        limit: `Han objeta que una tendencia biológica compartida con todos los seres vivos no explica la crueldad específicamente humana ni el goce narcisista del sadismo.`
+      },
+      maris: {
+        motor: `Economista francés asesinado en 2015 en Charlie Hebdo; propone que el capitalismo aprovecha las fuerzas destructivas de la pulsión de muerte.`,
+        mech: `«La gran astucia del capitalismo consiste en canalizar las fuerzas destructivas y la pulsión de muerte y reconducirlas hacia el crecimiento.»`,
+        limit: `Según Han, Maris apenas analiza la muerte misma y deja sin responder qué engendra exactamente ese imperativo irracional de crecimiento infinito.`
+      }
+    };
+
+    function selectTheory(key) {
+      const data = THEORIES[key];
+      if (!data) return;
+
+      const ids = ['han', 'freud', 'maris'];
+      ids.forEach(function (id) {
+        const btn = document.getElementById('btn-theory-' + id);
+        if (btn) btn.classList.toggle('is-active', id === key);
+      });
+
+      const motorEl = document.getElementById('theory-motor');
+      const mechEl = document.getElementById('theory-mech');
+      const limitEl = document.getElementById('theory-limit');
+      if (motorEl) motorEl.textContent = data.motor;
+      if (mechEl) mechEl.textContent = data.mech;
+      if (limitEl) limitEl.textContent = data.limit;
+    }
+
+    // 2. Regime Comparator Filter (Section 02)
+    function highlightRegime(dim) {
+      const keys = ['all', 'poder', 'vigilancia', 'subjetividad'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById('reg-btn-' + k);
+        if (btn) btn.classList.toggle('is-active', k === dim);
+      });
+
+      const rows = document.querySelectorAll('#regime-table tbody tr');
+      rows.forEach(function (row) {
+        const rowDim = row.getAttribute('data-dim');
+        if (dim === 'all' || rowDim === dim) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // 3. Polarity Explorer (Section 04)
+    const POLARITIES = {
+      foto: {
+        leftTitle: `Valor de culto, mirada y recuerdo`,
+        leftBody: `En la fotografía antigua, la persona se retiraba tras el acontecimiento para fijar un recuerdo («ha sido así», según Roland Barthes). El rostro humano conservaba su aura, su recato y la interioridad de la mirada como última trinchera frente al valor de exposición.`,
+        leftRefs: `Referencias: Walter Benjamin (La obra de arte en la época de su reproducibilidad técnica) y Roland Barthes.`,
+        rightTitle: `Homo saliens y rostro convertido en faz`,
+        rightBody: `La época de Facebook transforma el rostro en una «faz» mercantilizada sin aura. Al saltar ante la cámara (Homo saliens), los sujetos usan todo su cuerpo como un dedo índice que se apunta a sí mismo, reduciendo el mundo a un mero decorado del ego en presente perpetuo.`,
+        rightRefs: `Referencias: Friedrich Nietzsche («últimos hombres» saltando como monos araña) y la búsqueda «people jumping».`
+      },
+      cuerpo: {
+        leftTitle: `Trabajo con los conflictos y vínculo con el otro`,
+        leftBody: `Las identidades y relaciones maduran afrontando conflictos que exigen tiempo y vulnerabilidad. El amor auténtico implica exponerse a la herida que viene del otro y encontrar estabilidad mediante la amistad y la libido objetal.`,
+        leftRefs: `Referencias: Alain Ehrenberg (la depresión como pérdida del conflicto) y Freud (libido objetal vs. libido del yo).`,
+        rightTitle: `Autolesión («sangro luego existo») y selfies`,
+        rightBody: `Atrapado en el imperativo neoliberal de autenticidad y optimización corporal, el joven alienado recurre a la cuchilla para volver a sentir su cuerpo de forma controlada. Los selfies ofrecen superficies lisas cuyo reverso son heridas sangrantes; el terrorista suicida proyecta ese vacío hacia fuera.`,
+        rightRefs: `Referencias: Fenómeno de masas de autolesión juvenil en Alemania, bulimia/anorexia y atentados de París.`
+      },
+      tiempo: {
+        leftTitle: `Tiempo narrativo, fiesta (feriae) y don`,
+        leftBody: `Los rituales, procesiones, plegarias y caricias poseen un ritmo propio imposible de acelerar. El fin de la jornada laboral anunciaba el tiempo sagrado de la fiesta (feriae), radicalmente distinto de lo profano; solo el tiempo entregado al prójimo (el don) crea comunidad y duración.`,
+        leftRefs: `Referencias: Friedrich Nietzsche (Humano, demasiado humano), Heidegger («fatiga sana») y etimología de fatum.`,
+        rightTitle: `Aceleración aditiva del procesador y descanso laboral`,
+        rightBody: `Al desaparecer la duración, el tiempo se precipita como un alud sin sentido. No es que falte desaceleración —que es mero síntoma—: el tiempo laboral invade las vacaciones y el sueño, y el descanso sirve únicamente para reponer fuerzas y seguir rindiendo.`,
+        rightRefs: `Referencias: Contraste entre procesador (aditivo) y procesión (narrativa); burnout como enfermedad del rendimiento.`
+      },
+      estetica: {
+        leftTitle: `Velo, rodeo erótico y aura de la vista`,
+        leftBody: `La belleza y el erotismo viven del encubrimiento, la demora y la distracción. La vista preserva la distancia y el asombro; la hermenéutica del encubrimiento convierte la lectura en un acto amoroso gracias al excedente de signos que no se agota en un sentido inmediato.`,
+        leftRefs: `Referencias: Walter Benjamin sobre Goethe (Fausto), San Agustín, la Torá y Roland Barthes sobre Mapplethorpe.`,
+        rightTitle: `Pornografía «In your face» y pantalla táctil`,
+        rightBody: `El teatro actual berrea y «eyacula» sobre el público sin diálogo; la música amplificada destruye los pianissimi; las esculturas pulidas de Jeff Koons provocan un «imperativo táctil» de lamer y tocar que seculariza el misterio, haciendo de la pantalla táctil un aparato pornográfico.`,
+        rightRefs: `Referencias: Botho Strauß, Thomas Ostermeier, Aida de Benedikt von Peter (Berlín) y Jeff Koons.`
+      }
+    };
+
+    function selectPolarity(key) {
+      const data = POLARITIES[key];
+      if (!data) return;
+
+      const keys = ['foto', 'cuerpo', 'tiempo', 'estetica'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById('tab-pol-' + k);
+        if (btn) {
+          btn.classList.toggle('is-active', k === key);
+          btn.setAttribute('aria-selected', k === key ? 'true' : 'false');
+        }
+      });
+
+      const lt = document.getElementById('pol-left-title');
+      const lb = document.getElementById('pol-left-body');
+      const lr = document.getElementById('pol-left-refs');
+      const rt = document.getElementById('pol-right-title');
+      const rb = document.getElementById('pol-right-body');
+      const rr = document.getElementById('pol-right-refs');
+
+      if (lt) lt.textContent = data.leftTitle;
+      if (lb) lb.textContent = data.leftBody;
+      if (lr) lr.textContent = data.leftRefs;
+      if (rt) rt.textContent = data.rightTitle;
+      if (rb) rb.textContent = data.rightBody;
+      if (rr) rr.textContent = data.rightRefs;
+    }
+
+    // 4. Interactive Knowledge Graph (Cytoscape.js)
+    const GRAPH_NODES = [
+      { id: 'negacion_muerte', label: `Negación de la muerte`, cluster: 'muerte', clusterLabel: `Capital y muerte`, chapter: `Capitalismo y pulsión de muerte`, desc: `Motor inconsciente del capitalismo: frente al miedo a la muerte como pérdida absoluta, el sistema acumula capital para conjurar la finitud.`, examples: `Freud, Chamisso (Peter Schlemihl), Platón (Las leyes).`, x: 160, y: 120 },
+      { id: 'mana_capital', label: `Capital como «maná»`, cluster: 'muerte', clusterLabel: `Capital y muerte`, chapter: `Capitalismo y pulsión de muerte`, desc: `Al igual que el guerrero arcaico acumulaba el maná de sus víctimas para sentirse invulnerable, el capitalista acumula dinero («sangre sacrificial congelada» y tiempo coagulado).`, examples: `Economía arcaica de la violencia, Aquiles y Patroclo, carrera nuclear.`, x: 310, y: 70 },
+      { id: 'crecimiento_cancer', label: `Crecimiento carcinomatoso`, cluster: 'muerte', clusterLabel: `Capital y muerte`, chapter: `Capitalismo y pulsión de muerte`, desc: `Proliferación sin fin que destruye el organismo social fingiendo vitalidad mientras produce catástrofes ecológicas y mentales.`, examples: `Arthur Schnitzler (humanidad como bacilos), Walter Benjamin, Bernard Maris.`, x: 140, y: 245 },
+      { id: 'vida_nomuerta', label: `Vida «no-muerta»`, cluster: 'muerte', clusterLabel: `Capital y muerte`, chapter: `Capitalismo y pulsión de muerte`, desc: `Al separar vida y muerte, la existencia se anquilosa en mera supervivencia sin vitalidad («demasiado vivos para morir y demasiado muertos para vivir»).`, examples: `Zombis del fitness, del bótox y del rendimiento.`, x: 320, y: 210 },
+      { id: 'necrofilia', label: `Necrofilia maquinal`, cluster: 'muerte', clusterLabel: `Capital y muerte`, chapter: `Capitalismo y pulsión de muerte`, desc: `Transformación de lo viviente en cosas inertes, necrópolis antisépticas, inteligencia artificial y granjas de servidores donde solo los muertos lo recuerdan todo.`, examples: `Erich Fromm (máquinas limpias y brillantes), dataísmo.`, x: 470, y: 135 },
+
+      { id: 'poder_seductor', label: `Poder seductor`, cluster: 'psico', clusterLabel: `Psicopolítica y datos`, chapter: `¿Por qué hoy no es posible ninguna revolución?`, desc: `Técnica de dominio neoliberal que no prohíbe sino que halaga y explota la libertad, neutralizando la protesta colectiva.`, examples: `Margaret Thatcher y FMI (poder instaurador) vs. Silicon Valley (poder mantenedor); Jenny Holzer («Protect me from what I want»).`, x: 640, y: 95 },
+      { id: 'empresario_si', label: `Empresario de sí mismo`, cluster: 'psico', clusterLabel: `Psicopolítica y datos`, chapter: `¿Por qué hoy no es posible ninguna revolución?`, desc: `El trabajador oprimido deviene señor y siervo en una misma persona; la lucha de clases se transforma en culpa y autoexplotación ilimitada.`, examples: `Economía del compartir (Airbnb, Wunder Mobility, Jeremy Rifkin, Dave Eggers).`, x: 780, y: 175 },
+      { id: 'panoptico_digital', label: `Panóptico digital`, cluster: 'psico', clusterLabel: `Psicopolítica y datos`, chapter: `En el panóptico digital`, desc: `Vigilancia total donde los habitantes colaboran desnudándose voluntariamente mediante smartphones, gafas de datos e Internet de las cosas.`, examples: `Jeremy Bentham, George Orwell (1984), anuncio Macintosh de Apple (1984), NSA y Edward Snowden.`, x: 640, y: 250 },
+      { id: 'transparencia', label: `Transparencia total`, cluster: 'psico', clusterLabel: `Psicopolítica y datos`, chapter: `Solo lo muerto es transparente`, desc: `Imperativo económico que allana toda singularidad y negatividad para acelerar flujos de capital e información; destruye la confianza social.`, examples: `Cubo de cristal de Apple vs. Kaaba, Partido de los Piratas («democracia líquida»), Julian Assange, Georg Simmel.`, x: 800, y: 310 },
+      { id: 'dataismo', label: `Dataísmo y Big Data`, cluster: 'psico', clusterLabel: `Psicopolítica y datos`, chapter: `Dataísmo y nihilismo`, desc: `Nueva fe casi totalitaria que reduce la psique y el comportamiento a datos predecibles y monetizables, generando nihilismo.`, examples: `Acxiom (300 M perfiles, categoría «waste»), Schufa (200 000 consultas/día), Quantified Self vs. Publicatio sui de Tertuliano.`, x: 630, y: 385 },
+
+      { id: 'narcisismo', label: `Narcisismo y vacío`, cluster: 'yo', clusterLabel: `Patologías del yo`, chapter: `Vacío angustioso`, desc: `Diferente del egoísmo: borra la frontera con el otro hasta ahogar al yo en la autorreferencia y la crisis de gratificación.`, examples: `Pérdida de libido objetal, ausencia de amistad primaria frente al «me gusta».`, x: 450, y: 335 },
+      { id: 'burnout', label: `Burnout y depresión`, cluster: 'yo', clusterLabel: `Patologías del yo`, chapter: `El Eros vence a la depresión`, desc: `Infartos causados por exceso de positividad y presión de rendimiento en una época posinmunológica sin defensa frente a lo igual.`, examples: `Corea del Sur (mayor tasa mundial de suicidios), Alain Ehrenberg, Justina en Melancolía.`, x: 480, y: 465 },
+      { id: 'autolesion_selfie', label: `Autolesión y selfie`, cluster: 'yo', clusterLabel: `Patologías del yo`, chapter: `Vacío angustioso`, desc: `Intentos desesperados de sentir el cuerpo («sangro luego existo») o producir una superficie bella sobre un yo vacío.`, examples: `Cortes con cuchilla en adolescentes en Alemania; terrorismo suicida como «selfie definitivo».`, x: 310, y: 430 },
+      { id: 'homo_saliens', label: `Homo saliens (Faz)`, cluster: 'yo', clusterLabel: `Patologías del yo`, chapter: `El hombre que salta`, desc: `El rostro con aura y valor de culto cede ante la faz expuesta y mercantilizada que brinca ante la cámara para señalar su propio ego.`, examples: `Walter Benjamin, Roland Barthes, Nietzsche («últimos hombres»).`, x: 250, y: 550 },
+      { id: 'pornografia', label: `Estética «In your face»`, cluster: 'yo', clusterLabel: `Patologías del yo`, chapter: `En tu cara`, desc: `Eliminación de distancia, silencio y rodeo narrativo en teatro, ópera, arte pulido y pantallas táctiles.`, examples: `Botho Strauß, Thomas Ostermeier, Aida de Benedikt von Peter, Jeff Koons.`, x: 430, y: 585 },
+
+      { id: 'asimetria_global', label: `Asimetría global`, cluster: 'geo', clusterLabel: `Geopolítica y Europa`, chapter: `¿De dónde vienen los refugiados?`, desc: `El bienestar occidental depende de fronteras coloniales arbitrarias, extracción de recursos, guerras sustitutorias y libre comercio desigual.`, examples: `Congo (tierras raras), Níger (Areva/Der Spiegel 2010), FMI (Jean Ziegler), Kosovo (1999), Libia (2011), Siria, estudio sobre drones.`, x: 830, y: 455 },
+      { id: 'refugiados', label: `Crisis de refugiados`, cluster: 'geo', clusterLabel: `Geopolítica y Europa`, chapter: `¿Quién es un refugiado?`, desc: `Contraste entre la rapidez del rescate bancario europeo (1,6 billones €) y la criminalización fronteriza o la xenofobia frente a los recién llegados.`, examples: `Hannah Arendt («refugiado optimista», 1943), Isang Yun (1967), experiencia personal de Han en Alemania.`, x: 780, y: 585 },
+      { id: 'hospitalidad', label: `Hospitalidad kantiana`, cluster: 'geo', clusterLabel: `Geopolítica y Europa`, chapter: `Donde viven los monstruos`, desc: `Derecho cosmopolita exigido por la razón moral —no mera caridad— frente a la reducción de la política al supersistema económico.`, examples: `Immanuel Kant (Sobre la paz perpetua), Niklas Luhmann, crítica a Viktor Orbán.`, x: 630, y: 535 },
+
+      { id: 'otro_alteridad', label: `El Otro (Alteridad)`, cluster: 'eros', clusterLabel: `Eros y salida`, chapter: `La belleza está en lo extraño`, desc: `Instancia que cuestiona al yo, fecunda lo propio desde lo foráneo y devuelve hondura frente a la abstracción igualadora global.`, examples: `Barbara («Gotinga», 1964), Benjamin leyendo a Baudelaire para Macron (2017), Adorno («transición a la humanidad»).`, x: 110, y: 390 },
+      { id: 'eros_velo', label: `Eros y velo`, cluster: 'eros', clusterLabel: `Eros y salida`, chapter: `En tu cara / El Eros vence a la depresión`, desc: `Vínculo con lo totalmente distinto que libera de la depresión narcisista; vive del rodeo, el secreto y el encubrimiento.`, examples: `Melancolía de Lars von Trier, Paul Celan, Jacques Lacan, Goethe, Mapplethorpe.`, x: 115, y: 515 },
+      { id: 'tiempo_fiesta', label: `Fiesta y tiempo del don`, cluster: 'eros', clusterLabel: `Eros y salida`, chapter: `Todo corre prisa`, desc: `Revolución temporal que rompe el tiempo laboral aditivo mediante rituales, narración y tiempo regalado gratuitamente al prójimo.`, examples: `Feriae y fatum frente al procesador digital; Aristóteles (vita contemplativa).`, x: 260, y: 315 }
+    ];
+
+    const GRAPH_EDGES = [
+      { source: 'negacion_muerte', target: 'mana_capital', rel: `impulsa` },
+      { source: 'mana_capital', target: 'crecimiento_cancer', rel: `genera` },
+      { source: 'negacion_muerte', target: 'vida_nomuerta', rel: `produce` },
+      { source: 'vida_nomuerta', target: 'necrofilia', rel: `desemboca en` },
+      { source: 'crecimiento_cancer', target: 'asimetria_global', rel: `exige` },
+      { source: 'poder_seductor', target: 'empresario_si', rel: `convierte en` },
+      { source: 'poder_seductor', target: 'panoptico_digital', rel: `alimenta` },
+      { source: 'panoptico_digital', target: 'transparencia', rel: `impone` },
+      { source: 'transparencia', target: 'dataismo', rel: `culmina en` },
+      { source: 'necrofilia', target: 'dataismo', rel: `cosifica mediante` },
+      { source: 'empresario_si', target: 'burnout', rel: `provoca` },
+      { source: 'transparencia', target: 'narcisismo', rel: `disuelve al otro y crea` },
+      { source: 'narcisismo', target: 'burnout', rel: `agrava` },
+      { source: 'narcisismo', target: 'autolesion_selfie', rel: `se expresa en` },
+      { source: 'transparencia', target: 'homo_saliens', rel: `exhibe como` },
+      { source: 'transparencia', target: 'pornografia', rel: `desnuda en` },
+      { source: 'asimetria_global', target: 'refugiados', rel: `origina` },
+      { source: 'refugiados', target: 'hospitalidad', rel: `demanda` },
+      { source: 'hospitalidad', target: 'otro_alteridad', rel: `acoge a` },
+      { source: 'otro_alteridad', target: 'eros_velo', rel: `despierta` },
+      { source: 'eros_velo', target: 'burnout', rel: `vence a` },
+      { source: 'eros_velo', target: 'pornografia', rel: `se opone a` },
+      { source: 'tiempo_fiesta', target: 'otro_alteridad', rel: `restituye` },
+      { source: 'tiempo_fiesta', target: 'crecimiento_cancer', rel: `interrumpe` },
+      { source: 'negacion_muerte', target: 'tiempo_fiesta', rel: `anula` }
+    ];
+
+    let cyInstance = null;
+    let currentGraphFilter = 'all';
+
+    function getThemeColor(varName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    }
+
+    function initCytoscape() {
+      const container = document.getElementById('cy-graph');
+      const selectEl = document.getElementById('graph-node-select');
+
+      if (selectEl) {
+        selectEl.innerHTML = '';
+        GRAPH_NODES.forEach(function (n) {
+          const opt = document.createElement('option');
+          opt.value = n.id;
+          opt.textContent = n.label + ' (' + n.clusterLabel + ')';
+          selectEl.appendChild(opt);
+        });
+      }
+
+      if (!container || typeof cytoscape === 'undefined') {
+        if (container) {
+          container.innerHTML = '<div style="padding: 1.5rem;">El grafo interactivo requiere Cytoscape. Usa el selector de nodos inferior para explorar todas las relaciones conceptuales.</div>';
+        }
+        renderNodeInspector('negacion_muerte');
+        return;
+      }
+
+      const cMuerte = getThemeColor('--data-1');
+      const cPsico = getThemeColor('--data-2');
+      const cYo = getThemeColor('--data-4');
+      const cGeo = getThemeColor('--data-3');
+      const cEros = getThemeColor('--on-surface');
+      const cBg = getThemeColor('--background');
+      const cRule = getThemeColor('--outline-variant');
+      const cInk = getThemeColor('--on-surface');
+
+      const clusterColorMap = {
+        muerte: cMuerte,
+        psico: cPsico,
+        yo: cYo,
+        geo: cGeo,
+        eros: cEros
+      };
+
+      const elements = [];
+      GRAPH_NODES.forEach(function (n) {
+        elements.push({
+          data: {
+            id: n.id,
+            label: n.label,
+            cluster: n.cluster,
+            color: clusterColorMap[n.cluster] || cInk
+          },
+          position: { x: n.x, y: n.y }
+        });
+      });
+      GRAPH_EDGES.forEach(function (e, idx) {
+        elements.push({
+          data: {
+            id: 'edge-' + idx,
+            source: e.source,
+            target: e.target,
+            rel: e.rel
+          }
+        });
+      });
+
+      cyInstance = cytoscape({
+        container: container,
+        elements: elements,
+        layout: { name: 'preset' },
+        minZoom: 0.45,
+        maxZoom: 2.2,
+        wheelSensitivity: 0.25,
+        style: [
+          {
+            selector: 'node',
+            style: {
+              'shape': 'rectangle',
+              'width': 'label',
+              'height': 32,
+              'padding': '10px',
+              'background-color': cBg,
+              'border-width': 2,
+              'border-color': 'data(color)',
+              'label': 'data(label)',
+              'color': cInk,
+              'font-family': 'Source Sans 3, sans-serif',
+              'font-size': 12,
+              'font-weight': 700,
+              'text-valign': 'center',
+              'text-halign': 'center'
+            }
+          },
+          {
+            selector: 'node.is-selected',
+            style: {
+              'background-color': 'data(color)',
+              'color': cBg,
+              'border-width': 3
+            }
+          },
+          {
+            selector: 'node.is-dimmed',
+            style: {
+              'opacity': 0.22
+            }
+          },
+          {
+            selector: 'edge',
+            style: {
+              'width': 1.5,
+              'line-color': cRule,
+              'target-arrow-color': cRule,
+              'target-arrow-shape': 'triangle',
+              'curve-style': 'bezier',
+              'label': 'data(rel)',
+              'font-family': 'Source Serif 4, serif',
+              'font-size': 10,
+              'font-style': 'italic',
+              'color': getThemeColor('--on-surface-variant'),
+              'text-background-color': cBg,
+              'text-background-opacity': 0.85,
+              'text-background-padding': '2px'
+            }
+          },
+          {
+            selector: 'edge.is-highlighted',
+            style: {
+              'width': 2.5,
+              'line-color': cMuerte,
+              'target-arrow-color': cMuerte,
+              'opacity': 1
+            }
+          },
+          {
+            selector: 'edge.is-dimmed',
+            style: {
+              'opacity': 0.15
+            }
+          }
+        ]
+      });
+
+      cyInstance.on('tap', 'node', function (evt) {
+        const nodeId = evt.target.id();
+        selectNodeById(nodeId);
+      });
+
+      cyInstance.fit(undefined, 32);
+      selectNodeById('negacion_muerte');
+    }
+
+    function selectNodeById(nodeId) {
+      const nodeData = GRAPH_NODES.find(function (n) { return n.id === nodeId; });
+      if (!nodeData) return;
+
+      const selectEl = document.getElementById('graph-node-select');
+      if (selectEl && selectEl.value !== nodeId) {
+        selectEl.value = nodeId;
+      }
+
+      if (cyInstance) {
+        cyInstance.nodes().removeClass('is-selected');
+        cyInstance.edges().removeClass('is-highlighted');
+
+        const targetNode = cyInstance.getElementById(nodeId);
+        if (targetNode && targetNode.length > 0) {
+          targetNode.addClass('is-selected');
+          targetNode.connectedEdges().addClass('is-highlighted');
+        }
+      }
+
+      renderNodeInspector(nodeId);
+    }
+
+    function renderNodeInspector(nodeId) {
+      const node = GRAPH_NODES.find(function (n) { return n.id === nodeId; });
+      if (!node) return;
+
+      const clusterEl = document.getElementById('insp-cluster');
+      const titleEl = document.getElementById('insp-title');
+      const chapEl = document.getElementById('insp-chapter');
+      const descEl = document.getElementById('insp-desc');
+      const exEl = document.getElementById('insp-examples');
+      const relEl = document.getElementById('insp-relations');
+
+      if (clusterEl) clusterEl.textContent = node.clusterLabel;
+      if (titleEl) titleEl.textContent = node.label;
+      if (chapEl) chapEl.textContent = `Capítulo: ` + node.chapter;
+      if (descEl) descEl.textContent = node.desc;
+      if (exEl) exEl.textContent = node.examples;
+
+      if (relEl) {
+        relEl.innerHTML = '';
+        const related = GRAPH_EDGES.filter(function (e) {
+          return e.source === nodeId || e.target === nodeId;
+        });
+
+        related.forEach(function (edge) {
+          const isOutgoing = edge.source === nodeId;
+          const otherId = isOutgoing ? edge.target : edge.source;
+          const otherNode = GRAPH_NODES.find(function (n) { return n.id === otherId; });
+          if (!otherNode) return;
+
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.textContent = isOutgoing ? ('→ ' + edge.rel + ':') : ('← ' + edge.rel + ' desde:');
+          span.style.color = 'var(--on-surface-variant)';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'node-jump-btn';
+          btn.textContent = otherNode.label;
+          btn.onclick = function () { selectNodeById(otherNode.id); };
+
+          li.appendChild(span);
+          li.appendChild(btn);
+          relEl.appendChild(li);
+        });
+      }
+    }
+
+    function filterGraph(cluster) {
+      currentGraphFilter = cluster;
+      const keys = ['all', 'muerte', 'psico', 'yo', 'geo', 'eros'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById('gf-' + k);
+        if (btn) btn.classList.toggle('is-active', k === cluster);
+      });
+
+      if (!cyInstance) return;
+
+      cyInstance.nodes().removeClass('is-dimmed');
+      cyInstance.edges().removeClass('is-dimmed');
+
+      if (cluster !== 'all') {
+        cyInstance.nodes().forEach(function (n) {
+          if (n.data('cluster') !== cluster) {
+            n.addClass('is-dimmed');
+          }
+        });
+        cyInstance.edges().forEach(function (e) {
+          const srcMatch = e.source().data('cluster') === cluster;
+          const tgtMatch = e.target().data('cluster') === cluster;
+          if (!srcMatch && !tgtMatch) {
+            e.addClass('is-dimmed');
+          }
+        });
+
+        const firstInCluster = GRAPH_NODES.find(function (n) { return n.cluster === cluster; });
+        if (firstInCluster) selectNodeById(firstInCluster.id);
+      }
+    }
+
+    function resetGraphView() {
+      if (cyInstance) {
+        cyInstance.fit(undefined, 32);
+      }
+      filterGraph('all');
+    }
+
+    // 5. Structured Knowledge Base (Section 06)
+    const KB_ENTRIES = [
+      {
+        title: `Capitalismo y pulsión de muerte`,
+        theme: `Capital y muerte`,
+        type: `Artículo del libro`,
+        ref: `Art. 01`,
+        summary: `Presenta el crecimiento como proliferación carcinomatosa y corrige a Freud y Bernard Maris: es el miedo inconsciente a la muerte lo que fuerza a acumular capital como «maná» y produce vida «no-muerta».`,
+        detail: `Ejemplos: Arthur Schnitzler (bacilos), Aquiles y Patroclo, Peter Schlemihl, Fromm (necrofilia), Bataille (erotismo), Adorno (belleza).`
+      },
+      {
+        title: `¿Por qué hoy no es posible ninguna revolución?`,
+        theme: `Psicopolítica y datos`,
+        type: `Artículo del libro`,
+        ref: `Art. 02`,
+        summary: `Crítica a Antonio Negri: el poder neoliberal seduce en lugar de reprimir, convierte al obrero en empresario de sí mismo y transforma el compartir en mercancía (Bannoptikum).`,
+        detail: `Ejemplos: Debate en la Schaubühne, Thatcher, FMI en Corea del Sur, Jenny Holzer, Dave Eggers (El círculo), Airbnb, Jeremy Rifkin.`
+      },
+      {
+        title: `La explotación total del hombre`,
+        theme: `Psicopolítica y datos`,
+        type: `Artículo del libro`,
+        ref: `Art. 03`,
+        summary: `El concepto de «customer lifetime value» convierte la existencia entera en valor comercial; frente al censo alemán de los años 80, hoy nos desnudamos sin coacción estatal.`,
+        detail: `Ejemplos: Cubo de cristal de Apple vs. Kaaba en La Meca, Acxiom (70 categorías, «waste»), Schufa (200 000 consultas/día), Carl Schmitt, Georg Büchner.`
+      },
+      {
+        title: `En el panóptico digital`,
+        theme: `Psicopolítica y datos`,
+        type: `Artículo del libro`,
+        ref: `Art. 04`,
+        summary: `El Internet de las cosas y el big data sustituyen al Gran Hermano de Bentham y a la sala de tortura de Orwell por un control psicopolítico que explota la sensación de libertad.`,
+        detail: `Ejemplos: Gafas de Google, frigorífico y cepillo conectados, anuncio de Apple (1984), documentos de la NSA sobre Steve Jobs, Edward Snowden.`
+      },
+      {
+        title: `Solo lo muerto es transparente`,
+        theme: `Psicopolítica y datos`,
+        type: `Artículo del libro`,
+        ref: `Art. 05`,
+        summary: `La transparencia (trans + parere) elimina la negatividad de lo distinto, suplanta la confianza social y convierte la política en una democracia del «me gusta».`,
+        detail: `Ejemplos: Caso Wulff en Alemania, iniciativa de Hamburgo, Partido de los Piratas, movimiento Post Privacy, Georg Simmel, Peter Handke, Julian Assange.`
+      },
+      {
+        title: `Dataísmo y nihilismo`,
+        theme: `Psicopolítica y datos`,
+        type: `Artículo del libro`,
+        ref: `Art. 06`,
+        summary: `El Quantified Self mide pasos, sueño y pulsaciones para un ego autorreferencial; al carecer de sentido superior y de causalidad, el exceso de datos desemboca en nihilismo.`,
+        detail: `Contraste central: Publicatio sui cristiana de Tertuliano («Ego non sum, ego») frente a la autooptimización ciega de los sensores corporales.`
+      },
+      {
+        title: `Vacío angustioso`,
+        theme: `Patologías del yo y tiempo`,
+        type: `Artículo del libro`,
+        ref: `Art. 07`,
+        summary: `Analiza la epidemia juvenil de autolesiones («sangro luego existo») y adicción a los selfies como síntomas de saturación narcisista y crisis de gratificación.`,
+        detail: `Ejemplos: Cortes en el brazo con cuchilla en Alemania, pérdida del conflicto (Alain Ehrenberg), bulimia/anorexia, atentados suicidas de París.`
+      },
+      {
+        title: `El hombre que salta`,
+        theme: `Patologías del yo y tiempo`,
+        type: `Artículo del libro`,
+        ref: `Art. 08`,
+        summary: `El Homo saliens reemplaza la memoria y el aura del retrato fotográfico por el puro valor de exposición, convirtiendo el rostro humano en una faz mercantilizada.`,
+        detail: `Ejemplos: «People jumping» en Google, Walter Benjamin (valor de culto vs. exposición), Roland Barthes («ha sido así»), Nietzsche («últimos hombres»).`
+      },
+      {
+        title: `¿De dónde vienen los refugiados?`,
+        theme: `Geopolítica y Europa`,
+        type: `Artículo del libro`,
+        ref: `Art. 09`,
+        summary: `Denuncia la corresponsabilidad occidental en el éxodo hacia Europa y compara la celeridad del rescate bancario de 2008 con la insuficiencia política ante los refugiados.`,
+        detail: `Datos y casos: 1,6 billones € (13 % PIB UE), Congo (tierras raras), Níger (Areva/Der Spiegel 2010), Kosovo (1999), Libia (2011), Irak, Siria, estudio sobre drones.`
+      },
+      {
+        title: `Donde viven los monstruos`,
+        theme: `Geopolítica y Europa`,
+        type: `Artículo del libro`,
+        ref: `Art. 10`,
+        summary: `Reivindica Sobre la paz perpetua de Kant: la política actual obedece al supersistema económico (entendimiento calculador) en lugar de a la razón moral y la hospitalidad universal.`,
+        detail: `Conceptos clave: Foedus pacificum frente a pactum pacis; dignidad vs. precio; crítica a Viktor Orbán y a los «monstruos europeos»; teoría de sistemas de Niklas Luhmann.`
+      },
+      {
+        title: `¿Quién es un refugiado?`,
+        theme: `Geopolítica y Europa`,
+        type: `Artículo del libro`,
+        ref: `Art. 11`,
+        summary: `A partir de «Nosotros, los refugiados» (1943) de Hannah Arendt, Han relata su propia huida de Seúl a Alemania con 22 años y recuerda el destino del compositor Isang Yun.`,
+        detail: `Ejemplos: Willy Brandt aprendiendo noruego por amor, Isang Yun (secuestrado en 1967), pogromo de Rostock-Lichtenhagen.`
+      },
+      {
+        title: `La belleza está en lo extraño`,
+        theme: `Geopolítica y Europa`,
+        type: `Artículo del libro`,
+        ref: `Art. 12`,
+        summary: `Critica la reducción de Europa a un organismo económico nivelador y defiende que lo foráneo es constitutivo de lo propio y fuente de toda belleza.`,
+        detail: `Ejemplos: Etimología de Europa (eurys + ops), Barbara («Gotinga», 1964), Emmanuel Macron descubriendo a Baudelaire vía Benjamin (2017), Adorno («¿Qué es alemán?»).`
+      },
+      {
+        title: `Todo corre prisa`,
+        theme: `Patologías del yo y tiempo`,
+        type: `Artículo del libro`,
+        ref: `Art. 13`,
+        summary: `La crisis temporal no se cura desacelerando el trabajo, sino recuperando la duración narrativa, el tiempo sagrado de la fiesta (feriae) y el don ofrecido al otro.`,
+        detail: `Contraste: procesador aditivo frente a procesión narrativa; burnout como enfermedad del rendimiento y no del trabajo en cuanto tal.`
+      },
+      {
+        title: `En tu cara`,
+        theme: `Eros y filosofía`,
+        type: `Artículo del libro`,
+        ref: `Art. 14`,
+        summary: `Diagnostica la pornografización del teatro, la música y la percepción táctil, contraponiendo la estética del encubrimiento y del rodeo erótico.`,
+        detail: `Ejemplos: Botho Strauß, Thomas Ostermeier, Aida de Benedikt von Peter en Berlín, ajuste «In your face», Jeff Koons, Goethe, San Agustín, Torá, Mapplethorpe.`
+      },
+      {
+        title: `El Eros vence a la depresión`,
+        theme: `Eros y filosofía`,
+        type: `Artículo del libro`,
+        ref: `Conversación`,
+        summary: `Entrevista en Philosophie Magazin con Ronald Düker y Wolfram Eilenberger sobre su biografía, Corea del Sur, la época posinmunológica y la salida por el Eros.`,
+        detail: `Ejemplos: Significado de «Chul» (hierro y luz), Clausthal-Zellerfeld, metros de Seúl como coches cama, Melancolía de Lars von Trier, Paul Celan, Aristóteles.`
+      },
+      {
+        title: `Sigmund Freud y el «Todestrieb»`,
+        theme: `Capital y muerte`,
+        type: `Pensador y marco`,
+        ref: `Marco teórico`,
+        summary: `Postula la pulsión de muerte como retorno a lo inorgánico; Han retoma su llamado a reconciliar la conciencia con la muerte, pero rechaza su base puramente biológica.`,
+        detail: `Obras citadas en el libro: El malestar en la cultura y Más allá del principio de placer.`
+      },
+      {
+        title: `Bernard Maris y «Capitalismo y pulsión de muerte»`,
+        theme: `Capital y muerte`,
+        type: `Pensador y marco`,
+        ref: `Marco teórico`,
+        summary: `Economista francés asesinado en 2015; argumentó que el capitalismo canaliza las pulsiones destructivas hacia el crecimiento económico hasta arrollar la vida.`,
+        detail: `Han parte de su tesis pero señala que Maris descuida el miedo a la muerte como motor profundo de la acumulación.`
+      },
+      {
+        title: `Immanuel Kant y la hospitalidad universal`,
+        theme: `Geopolítica y Europa`,
+        type: `Pensador y marco`,
+        ref: `Marco teórico`,
+        summary: `En Sobre la paz perpetua, distingue el entendimiento (interés y cálculo) de la razón moral (dignidad y derecho del extranjero a no ser tratado con hostilidad).`,
+        detail: `Denuncia el colonialismo europeo («bandidos» en lugar de huéspedes) y exige unir moral y política.`
+      },
+      {
+        title: `Walter Benjamin: aura, encubrimiento y goce estético`,
+        theme: `Patologías del yo y tiempo`,
+        type: `Pensador y marco`,
+        ref: `Marco teórico`,
+        summary: `Aporta tres pilares a Han: el aura del rostro frente al valor de exposición, la hermenéutica del velo en Goethe y la autodestrucción experimentada como goce estético.`,
+        detail: `También citado por haber dado a leer a Baudelaire al francés Emmanuel Macron (testimonio de 2017).`
+      },
+      {
+        title: `Erich Fromm y la necrofilia moderna`,
+        theme: `Capital y muerte`,
+        type: `Pensador y marco`,
+        ref: `Marco teórico`,
+        summary: `Describe un mundo de «no vida» y «no personas» donde la muerte ya no huele a cadáveres sino que adopta la forma de máquinas limpias, brillantes y robots.`,
+        detail: `Base directa de la crítica de Han a los servidores, la IA y el dataísmo.`
+      },
+      {
+        title: `El cubo de cristal de Apple vs. la Kaaba`,
+        theme: `Psicopolítica y datos`,
+        type: `Ejemplo concreto`,
+        ref: `Caso espacial`,
+        summary: `La Kaaba negra y cerrada encarna el dominio teológico de la clausura; la tienda vacía de cristal en Nueva York, abierta 24 horas, materializa el totalitarismo digital bajo apariencia de libertad.`,
+        detail: `La hipercomunicación ilumina y monetiza todo el espacio vital mientras el verdadero comercio ocurre en el sótano.`
+      },
+      {
+        title: `Aida «In your face» y esculturas de Jeff Koons`,
+        theme: `Eros y filosofía`,
+        type: `Ejemplo concreto`,
+        ref: `Caso estético`,
+        summary: `La puesta en escena de Benedikt von Peter convierte los pianissimi de Verdi en ruido brutal, mientras las obras pulidas de Koons eliminan toda trascendencia e invitan a tocar y lamer.`,
+        detail: `Han equipara la pantalla táctil lisa a un aparato pornográfico que anula el asombro y la distancia de la mirada.`
+      },
+      {
+        title: `«Melancolía» de Lars von Trier`,
+        theme: `Eros y filosofía`,
+        type: `Ejemplo concreto`,
+        ref: `Caso fílmico`,
+        summary: `La protagonista Justine supera su depresión narcisista solo cuando la irrupción apocalíptica del planeta Melancolía (lo totalmente distinto) despierta su cuidado erótico por los demás.`,
+        detail: `Etimología citada por Han: «desastre» viene del latín desastrum («mala estrella»).`
+      },
+      {
+        title: `Rescate bancario de 2008: 1,6 billones €`,
+        theme: `Geopolítica y Europa`,
+        type: `Dato o hecho`,
+        ref: `Cifra clave`,
+        summary: `Los Estados de la UE aportaron el 13 % del PIB comunitario (187 000 millones € en Alemania) con rapidez para salvar bancos, en contraste con la pasividad ante los refugiados.`,
+        detail: `Fuente: ensayo «¿De dónde vienen los refugiados?».`
+      },
+      {
+        title: `Acxiom (300 M perfiles) y Schufa (200 000/día)`,
+        theme: `Psicopolítica y datos`,
+        type: `Dato o hecho`,
+        ref: `Cifra clave`,
+        summary: `Acxiom clasifica a casi toda la población estadounidense en 70 segmentos económicos (etiquetando «waste» a los menos rentables); Schufa procesa más de 200 000 consultas diarias.`,
+        detail: `Demuestra la sustitución estructural de la confianza humana por la vigilancia algorítmica predictiva.`
+      },
+      {
+        title: `Uranio en Níger, tierras raras en Congo y estudio de drones`,
+        theme: `Geopolítica y Europa`,
+        type: `Dato o hecho`,
+        ref: `Hecho documentado`,
+        summary: `Der Spiegel (2010) documentó diagnósticos de malaria para encubrir cánceres en la Clínica Areva de Níger; Stanford y NYU demostraron que los ataques preventivos con drones aumentan el terrorismo.`,
+        detail: `Conecta directamente el consumo digital occidental (consolas, tablets, smartphones) con guerras de niños soldados y polvo radiactivo.`
+      }
+    ];
+
+    function filterKnowledgeBase() {
+      const searchEl = document.getElementById('kb-search');
+      const themeEl = document.getElementById('kb-theme');
+      const typeEl = document.getElementById('kb-type');
+      const resultsEl = document.getElementById('kb-results');
+      const countEl = document.getElementById('kb-count');
+
+      if (!resultsEl) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const theme = themeEl ? themeEl.value : 'all';
+      const type = typeEl ? typeEl.value : 'all';
+
+      const filtered = KB_ENTRIES.filter(function (item) {
+        const matchTheme = theme === 'all' || item.theme === theme;
+        const matchType = type === 'all' || item.type === type;
+        const haystack = (item.title + ' ' + item.summary + ' ' + item.detail + ' ' + item.theme + ' ' + item.type).toLowerCase();
+        const matchQuery = !query || haystack.indexOf(query) !== -1;
+        return matchTheme && matchType && matchQuery;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ` + filtered.length + ` de ` + KB_ENTRIES.length + ` fichas`;
+      }
+
+      resultsEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.gridColumn = '1 / -1';
+        empty.style.paddingBlock = 'var(--space-xl)';
+        empty.style.borderBottom = 'var(--rule-ink)';
+        empty.innerHTML = `<h3>No hay fichas que coincidan con esos filtros</h3><p style="color: var(--on-surface-variant); margin-top: var(--space-xs);">Prueba con un término más amplio o restablece los filtros del archivo para ver las 26 entradas completas.</p><button type="button" class="btn btn-primary" onclick="resetKnowledgeFilters()" style="margin-top: var(--space-sm);">Mostrar todas las fichas</button>`;
+        resultsEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(function (item) {
+        const art = document.createElement('article');
+        art.className = 'kb-entry';
+
+        const head = document.createElement('div');
+        head.className = 'kb-entry-head';
+
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = item.type;
+
+        const ref = document.createElement('span');
+        ref.className = 'label-text';
+        ref.style.color = 'var(--primary)';
+        ref.textContent = item.ref + ' · ' + item.theme;
+
+        head.appendChild(tag);
+        head.appendChild(ref);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = item.title;
+
+        const pSummary = document.createElement('p');
+        pSummary.style.fontSize = '0.96rem';
+        pSummary.textContent = item.summary;
+
+        const pDetail = document.createElement('p');
+        pDetail.className = 'kb-meta-chips';
+        pDetail.textContent = item.detail;
+
+        art.appendChild(head);
+        art.appendChild(h3);
+        art.appendChild(pSummary);
+        art.appendChild(pDetail);
+
+        resultsEl.appendChild(art);
+      });
+    }
+
+    function resetKnowledgeFilters() {
+      const searchEl = document.getElementById('kb-search');
+      const themeEl = document.getElementById('kb-theme');
+      const typeEl = document.getElementById('kb-type');
+      if (searchEl) searchEl.value = '';
+      if (themeEl) themeEl.value = 'all';
+      if (typeEl) typeEl.value = 'all';
+      filterKnowledgeBase();
+    }
+
+    // 6. Scroll Reveal & Nav Active State
+    function initReveals() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      reveals.forEach(function (el) { obs.observe(el); });
+    }
+
+    function initNavHighlight() {
+      const navLinks = document.querySelectorAll('.masthead-nav a');
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.forEach(function (l) { l.classList.remove('is-current'); });
+          link.classList.add('is-current');
+        });
+      });
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function () {
+      selectTheory('han');
+      selectPolarity('foto');
+      filterKnowledgeBase();
+      initCytoscape();
+      initReveals();
+      initNavHighlight();
+    });
+  </script>
+</body>
+</html>

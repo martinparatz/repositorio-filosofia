@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Infocracia — Dossier interactivo sobre la obra de Byung-Chul Han</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --input-border: 1px solid var(--on-surface-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --positive-bg: #e7f2ec;
+      --error-bg: #fbeae8;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.15rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.98rem + 0.15vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Briefing Treatment 1: Dossier bar with signal-gold pill */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Briefing Treatment 2: Editorial serif headline + petrol-slate standfirst */
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 64ch;
+    }
+
+    /* Briefing Treatment 3: Crisp white bordered figure cards */
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Briefing Treatment 4: Numbered index badges */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .index-square {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 1.75rem;
+      padding: 0 var(--space-xs);
+      background-color: var(--surface-container);
+      border-radius: var(--badge-radius);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Briefing Treatment 5: Warm stone aside / methodology callouts */
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Tags */
+    .tag-warm {
+      display: inline-block;
+      background-color: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .tag-slate {
+      display: inline-block;
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Top editorial navigation */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .top-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--secondary);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .top-nav a:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Section spacing */
+    .dossier-section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-md);
+    }
+    .section-intro {
+      margin-bottom: var(--space-xl);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 1.0625rem;
+      margin-top: var(--space-sm);
+      max-width: 65ch;
+    }
+
+    /* Quote blocks */
+    .editorial-quote {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      border-left: 3px solid var(--primary-container);
+      background-color: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .editorial-quote blockquote {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .editorial-quote figcaption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-filter[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive Module 1: Regime Comparator */
+    .regime-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .regime-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .regime-col {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .regime-col.is-focal {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 0 3px 0 0 var(--primary-container);
+    }
+    .regime-col h4 {
+      font-size: 1.125rem;
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    /* Interactive Module 2: Temporalidad / Chart */
+    .chart-wrap {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Interactive Module 3: Timeline of Screens */
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .timeline-step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-step-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .timeline-step-btn[aria-selected="true"] {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 0 4px 0 0 var(--primary-container), 0 0 0 1px var(--outline);
+    }
+    .timeline-step-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    /* Table styling */
+    .table-scroll {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    table.briefing-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.briefing-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Inputs */
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: var(--input-border);
+      border-radius: var(--rounded);
+    }
+
+    /* Glossary cards */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .glossary-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz styles */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--positive-bg);
+      box-shadow: inset 4px 0 0 0 var(--positive);
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--error-bg);
+      box-shadow: inset 4px 0 0 0 var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+    }
+    .quiz-feedback.is-positive {
+      background-color: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-error {
+      background-color: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    /* FAQ Accordions */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    details.faq-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: 0;
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary:hover {
+      background-color: var(--surface-container);
+    }
+    .faq-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Checklist items */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container query example on interactive split card */
+    .card-wrapper { container-type: inline-size; }
+    .card-inner-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    @container (min-width: 620px) {
+      .card-inner-split {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .split-layout,
+      .two-col-equal,
+      .regime-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .timeline-rail {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- PORTADA / INICIO -->
+    <header id="inicio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Briefing Filosófico</span>
+          <span class="dossier-meta">Byung-Chul Han · Infocracia (2021)</span>
+        </div>
+        <span class="dossier-meta">Dossier de análisis y aprendizaje</span>
+      </div>
+
+      <h1>Infocracia: la digitalización y la crisis de la democracia</h1>
+      <p class="standfirst">
+        Cómo el tránsito del capitalismo industrial al régimen de la información sustituye la coacción disciplinaria por la vigilancia psicopolítica, disuelve la esfera pública discursiva y reemplaza la verdad fáctica por el torbellino de datos.
+      </p>
+
+      <nav class="top-nav" aria-label="Navegación principal del dossier">
+        <a href="#regimen"><span class="index-num">01</span> Régimen de información</a>
+        <a href="#infocracia"><span class="index-num">02</span> Infocracia y guerra de datos</a>
+        <a href="#pantallas"><span class="index-num">03</span> Historia de las pantallas</a>
+        <a href="#comunicacion"><span class="index-num">04</span> Fin del discurso</a>
+        <a href="#verdad"><span class="index-num">05</span> Racionalidad y verdad</a>
+        <a href="#laboratorio"><span class="index-num">06</span> Glosario, test y FAQ</a>
+      </nav>
+    </header>
+
+    <!-- RESUMEN EJECUTIVO / TESIS CENTRALES -->
+    <section class="dossier-section" aria-label="Tesis fundamentales de la obra">
+      <div class="card-grid">
+        <article class="figure-card figure-card-compact reveal-item">
+          <span class="index-square">01</span>
+          <div class="figure-value">Psicopolítica</div>
+          <p>El poder ya no fabrica «cuerpos dóciles» mediante encierro físico, sino perfiles de conducta mediante datos y libertad percibida.</p>
+        </article>
+        <article class="figure-card figure-card-compact reveal-item">
+          <span class="index-square">02</span>
+          <div class="figure-value">Infodemia</div>
+          <p>La estructura rizomática sin centro fragmenta la esfera pública y privilegia la velocidad viral sobre la coherencia lógica.</p>
+        </article>
+        <article class="figure-card figure-card-compact reveal-item">
+          <span class="index-square">03</span>
+          <div class="figure-value">Tribalismo</div>
+          <p>La desaparición del otro encierra al sujeto en un «bucle del ego» y convierte la información en recurso identitario.</p>
+        </article>
+        <article class="figure-card figure-card-compact reveal-item">
+          <span class="index-square">04</span>
+          <div class="figure-value">Nuevo nihilismo</div>
+          <p>No solo se miente: se pierde la fe en la facticidad misma y se reemplaza la <em>parresía</em> por el ruido informativo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 01: EL RÉGIMEN DE LA INFORMACIÓN -->
+    <section id="regimen" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 01</span>
+          <span class="dossier-meta">Poder, transparencia y psicopolítica</span>
+        </div>
+        <span class="dossier-meta">El régimen de la información</span>
+      </div>
+
+      <div class="section-intro">
+        <h2>El poder ya no reprime cuerpos: explota la comunicación y se disfraza de libertad</h2>
+        <p class="section-deck">
+          Frente al panóptico industrial estudiado por Michel Foucault, el capitalismo de la vigilancia captura el «inconsciente digital» a través de la comodidad cotidiana.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <p>
+            Llamamos <strong>«régimen de la información»</strong> a la forma de dominio en la que los algoritmos y la inteligencia artificial determinan los procesos sociales, económicos y políticos. En el capitalismo industrial, el régimen de la disciplina entrenaba «cuerpos dóciles» —un ganado laboral sometido a la ortopedia del encierro y al aislamiento espacial—. En cambio, el capitalismo de la información se basa en la comunicación continua: quien está aislado en una celda no genera rastros de datos.
+          </p>
+          <p>
+            De manera paradójica, en el régimen de la información la dominación se consuma cuando <strong>libertad y vigilancia coinciden</strong>. El sujeto no se siente coaccionado, sino libre, auténtico y creativo. El imperativo de la transparencia exige que todo se convierta en dato circulante: como ejemplifica Han al contrastar la <strong>Kaaba de La Meca</strong> (oculta tras un manto negro, dominio basado en lo arcano) con el <strong>cubo de cristal del Flagship Store de Apple en Nueva York</strong>, la transparencia es solo el escaparate luminoso de una caja negra algorítmica cuya sala de máquinas permanece oscura.
+          </p>
+          <p>
+            La vigilancia adopta la forma de <em>convenience</em>: el <em>smartphone</em> actúa como informante y dispositivo psicométrico; la <em>smarthome</em> cartografía la vivienda con el robot aspirador y monitoriza el sueño mediante la <em>smartbed</em>. En las redes sociales, los <em>influencers</em> ofician una liturgia de consumo donde «el <em>like</em> es el amén, compartir es la comunión y el consumo es la redención», reduciendo la acción política a la «libertad de la yema de los dedos» descrita por Vilém Flusser.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <span class="tag-slate">Concepto clave</span>
+          <h3 style="margin-top: var(--space-sm);">El inconsciente digital</h3>
+          <p style="margin-top: var(--space-sm);">
+            Walter Benjamin explicó que la cámara cinematográfica descubre un «inconsciente óptico» hecho de micromovimientos invisibles al ojo humano. Por analogía, Han señala que el <em>big data</em> y la IA funcionan como una lupa que saca a la luz nuestro <strong>inconsciente digital</strong>: capas prerreflexivas, instintivas y emotivas sobre las que la psicopolítica interviene por debajo del umbral de la conciencia.
+          </p>
+          <figure class="editorial-quote" style="margin-bottom: 0;">
+            <blockquote>«Ante la revolución digital, Carl Schmitt reescribiría su dictum sobre la soberanía: soberano es quien manda sobre la información en la red.»</blockquote>
+            <figcaption>Byung-Chul Han · Infocracia</figcaption>
+          </figure>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVO 1: COMPARADOR DE REGÍMENES -->
+      <div class="figure-card reveal-item" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-bar-left">
+            <span class="tag-warm">Comparador estructural</span>
+            <span class="dossier-meta">Tres políticas de visibilización y dominio</span>
+          </div>
+          <span class="dossier-meta">Selecciona un eje de análisis</span>
+        </div>
+        <h3>Cómo muta la arquitectura del poder a lo largo de tres regímenes</h3>
+        <p style="color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          Elige una dimensión para contrastar el régimen premoderno de los soberanos, el régimen moderno disciplinario y el régimen digital de la información.
+        </p>
+
+        <div class="regime-tabs" role="group" aria-label="Dimensiones comparativas de los regímenes de poder">
+          <button type="button" class="btn btn-secondary" aria-pressed="true" onclick="selectRegimeDimension('visibilidad', this)">Visibilidad y escena</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="selectRegimeDimension('objeto', this)">Objeto y técnica</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="selectRegimeDimension('sujeto', this)">Sujeto y sumisión</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="selectRegimeDimension('espacio', this)">Arquitectura simbólica</button>
+        </div>
+
+        <div id="regime-comparison-output" class="regime-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: INFOCRACIA Y GUERRA DE LA INFORMACIÓN -->
+    <section id="infocracia" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 02</span>
+          <span class="dossier-meta">Esfera pública, tiempo y manipulación electoral</span>
+        </div>
+        <span class="dossier-meta">Infocracia</span>
+      </div>
+
+      <div class="section-intro">
+        <h2>Por qué la velocidad viral y el microtargeting vacían la deliberación democrática</h2>
+        <p class="section-deck">
+          De la cultura del libro que fundó la Ilustración a las campañas electorales convertidas en guerras de información mediante bots, <em>dark ads</em> y memes.
+        </p>
+      </div>
+
+      <div class="two-col-equal">
+        <div class="figure-card reveal-item">
+          <span class="index-num">EVOLUCIÓN MEDIÁTICA</span>
+          <h3 style="margin-top: var(--space-xs);">Del debate de tres horas al tuit afectivo</h3>
+          <p style="margin-top: var(--space-sm);">
+            En los orígenes de la democracia moderna, la imprenta consolidó un público lector capaz de sostener un discurso lógico coherente. En 1854, Abraham Lincoln y Stephen A. Douglas debatieron en duelos dialécticos donde cada orador hablaba tres horas más una réplica de una hora.
+          </p>
+          <p>
+            Los medios electrónicos destruyeron esa cultura y engendraron la <strong>mediocracia</strong> (o telecracia): una estructura anfiteatral donde el espectáculo y el <em>infoentretenimiento</em> descrito por Neil Postman («divertirse hasta morir») relegaron los argumentos frente a la <em>performance</em>, como mostró la elección de Ronald Reagan. Hoy, la red digital sustituye incluso el escenario televisivo por una estructura <strong>rizomática sin centro</strong>: la <strong>infocracia</strong>, donde la esfera pública se desintegra en espacios privados y estalla la <em>infodemia</em>.
+          </p>
+        </div>
+
+        <div class="figure-card reveal-item">
+          <span class="index-num">ARSENAL PSICOPOLÍTICO</span>
+          <h3 style="margin-top: var(--space-xs);">Cuatro armas de las campañas digitales</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem;">
+            <li style="margin-bottom: var(--space-sm);"><strong>Psicometría y <em>dark ads</em>:</strong> mediante el perfilado psicográfico (como reivindicó <em>Cambridge Analytica</em> tras las elecciones de 2016), cada votante recibe anuncios invisibles adaptados a su personalidad, fracturando la autoobservación común de la sociedad.</li>
+            <li style="margin-bottom: var(--space-sm);"><strong>Bots y ejércitos de troles:</strong> cuentas falsas automatizadas que producen voces masivas a coste marginal cero, inflan seguidores y alteran el clima de opinión.</li>
+            <li style="margin-bottom: var(--space-sm);"><strong><em>Infowars</em> y conspiración:</strong> plataformas como <em>InfoWars</em> (Alex Jones) convierten la información en arma contra el sistema político allí donde la veracidad deja de importar.</li>
+            <li><strong>Guerra memética:</strong> los memes implantan un «ARN informativo» en una envoltura visual contagiosa; en 2016 y 2020 se habló de <em>The Great Meme War</em> porque las imágenes circulan más rápido que el texto, pero no argumentan ni justifican nada.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 2: SIMULADOR DE FENOMENOLOGÍA TEMPORAL -->
+      <div class="figure-card card-wrapper reveal-item" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="tag-warm">Modelo conceptual</span>
+            <span class="dossier-meta">Fenomenología de la información (Han, Habermas, Luhmann)</span>
+          </div>
+          <span class="dossier-meta">Curvas teóricas ilustrativas</span>
+        </div>
+
+        <div class="card-inner-split">
+          <div>
+            <h3>La coerción de la aceleración frente al tiempo del discurso</h3>
+            <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+              Según Han y Niklas Luhmann, la información vive del «atractivo de la sorpresa» y posee un intervalo de actualidad mínimo. Al acelerar el flujo comunicativo, el tiempo se atomiza: desaparece el margen para la racionalidad —que exige memoria y futuro— y solo sobrevive la reacción afectiva o el «comportamiento inteligente» de corto plazo.
+            </p>
+
+            <div class="control-group" style="margin-top: var(--space-md);">
+              <span class="control-label">Medio dominante</span>
+              <div class="btn-row" role="group" aria-label="Seleccionar medio dominante">
+                <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="setMediumPreset('libro', this)">Cultura del libro</button>
+                <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="setMediumPreset('tv', this)">Mediocracia (TV)</button>
+                <button type="button" class="btn btn-secondary" aria-pressed="true" onclick="setMediumPreset('digital', this)">Infocracia (Red digital)</button>
+              </div>
+            </div>
+
+            <div class="control-group" style="margin-top: var(--space-md);">
+              <label for="slider-velocidad" class="control-label">
+                Aceleración y fragmentación temporal: <span id="velocidad-val">85</span>%
+              </label>
+              <input id="slider-velocidad" class="range-input" type="range" min="10" max="100" value="85" oninput="updateTemporalChart(this.value)">
+            </div>
+
+            <div id="temporal-diagnosis" class="aside-box" style="margin-top: var(--space-md);" aria-live="polite"></div>
+          </div>
+
+          <div>
+            <div class="chart-wrap">
+              <canvas id="temporal-chart" aria-label="Gráfico comparativo entre capacidad discursiva, reacción afectiva y eficacia de verificación según la velocidad informativa"></canvas>
+            </div>
+            <p class="dossier-meta" style="margin-top: var(--space-sm);">
+              Nota metodológica: representación cualitativa basada en las tesis de Han, Habermas y Luhmann sobre temporalidad, afecto y verificación (no corresponde a una encuesta estadística externa).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: HISTORIA DE LAS PANTALLAS -->
+    <section id="pantallas" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 03</span>
+          <span class="dossier-meta">Genealogía del sometimiento visual</span>
+        </div>
+        <span class="dossier-meta">De Platón al Smartphone</span>
+      </div>
+
+      <div class="section-intro">
+        <h2>La historia de la dominación como sucesión de cuatro pantallas</h2>
+        <p class="section-deck">
+          Explora cómo cada dispositivo de proyección o interacción reconfigura la relación entre verdad, placer, vigilancia y obediencia.
+        </p>
+      </div>
+
+      <!-- INTERACTIVO 3: LÍNEA DE TIEMPO DE PANTALLAS -->
+      <div class="reveal-item">
+        <div class="timeline-rail" role="tablist" aria-label="Cuatro eras de la pantalla en Infocracia">
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="true" onclick="selectScreenEra(0, this)">
+            <span class="index-num">ERA 01 · ANTIGÜEDAD</span>
+            <span class="timeline-step-title">La pantalla arcaica</span>
+            <span class="dossier-meta">Caverna de Platón</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" onclick="selectScreenEra(1, this)">
+            <span class="index-num">ERA 02 · TOTALITARISMO</span>
+            <span class="timeline-step-title">La <em>telescreen</em></span>
+            <span class="dossier-meta">1984, de Orwell</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" onclick="selectScreenEra(2, this)">
+            <span class="index-num">ERA 03 · TELECRACIA</span>
+            <span class="timeline-step-title">La pantalla de TV</span>
+            <span class="dossier-meta">Huxley y Postman</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" onclick="selectScreenEra(3, this)">
+            <span class="index-num">ERA 04 · INFOCRACIA</span>
+            <span class="timeline-step-title">La <em>touchscreen</em></span>
+            <span class="dossier-meta">El smartphone</span>
+          </button>
+        </div>
+
+        <article id="screen-detail-panel" class="figure-card" role="tabpanel" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: EL FIN DE LA ACCIÓN COMUNICATIVA -->
+    <section id="comunicacion" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 04</span>
+          <span class="dossier-meta">Arendt, Habermas, Pariser y Seemann</span>
+        </div>
+        <span class="dossier-meta">El fin de la acción comunicativa</span>
+      </div>
+
+      <div class="section-intro">
+        <h2>La crisis de la democracia es ante todo una crisis del escuchar</h2>
+        <p class="section-deck">
+          El sueño de una «democracia en tiempo real» fracasa porque la red sin centro expulsa al otro y encierra a las personas en tribus digitales autistas.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <p>
+            En los inicios de internet, teóricos como Pierre Lévy o proyectos como <em>LiquidFeedback</em> imaginaron que el teléfono móvil se convertiría en un «Parlamento móvil» para una democracia directa permanente. Han muestra que aquella promesa era una ilusión: los algoritmos producen enjambres digitales fugaces y <em>followers</em> amaestrados para el consumo, no ciudadanos responsables.
+          </p>
+          <p>
+            Para <strong>Hannah Arendt</strong>, el pensamiento político es «representativo» porque exige imaginar y tener presente la posición de los demás. Para <strong>Jürgen Habermas</strong>, la <strong>acción comunicativa</strong> obliga a los hablantes a relativizar sus afirmaciones ante la posibilidad de ser rebatidos: un enunciado sin signo de interrogación carece de carácter discursivo. Pero hoy el otro está desapareciendo. Quien no logra separar su opinión de su identidad personal siente cualquier objeción como una amenaza existencial.
+          </p>
+          <p>
+            Por ello Han critica la tesis del «filtro burbuja» de <strong>Eli Pariser</strong>: aunque la personalización algorítmica encierra al usuario en un «bucle del ego», el problema no es puramente técnico. El autoadoctrinamiento y la narcisificación ya operan <em>offline</em>. Al erosionarse el «mundo de la vida» compartido por efecto de la globalización y la digitalización, surgen <strong>tribus digitales</strong> (como analiza Michael Seemann) que utilizan la información no para conocer, sino como escudo identitario: incluso cuando ven hechos que contradicen sus creencias, los ignoran para no perder pertenencia.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <span class="tag-slate">Contraste filosófico</span>
+          <h3 style="margin-top: var(--space-sm);">Escuchar como acto político</h3>
+          <p style="margin-top: var(--space-sm);">
+            La palabra latina <em>discursus</em> significa «moverse por», un movimiento de ida y vuelta donde la voz del otro nos desvía productivamente de nuestras convicciones. «La democracia es una comunidad de oyentes.» Cuando la comunicación digital se vuelve comunicación sin comunidad, solo nos oímos a nosotros mismos.
+          </p>
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--card-border);">
+            <span class="index-num">DIFERENCIA CRUCIAL</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+              <strong>Masas totalitarias (Le Bon):</strong> siguen a un líder bajo una ideología compartida.<br>
+              <strong>Enjambres digitales (Han):</strong> individuos aislados con perfil propio que no forman alma colectiva ni siguen a un líder, sino a <em>influencers</em>.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVO 4: TABLA COMPARATIVA DE ACCIÓN COMUNICATIVA VS TRIBALISMO -->
+      <div class="figure-card reveal-item" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="tag-warm">Diagnóstico discursivo</span>
+            <span class="dossier-meta">Acción comunicativa vs. Tribalismo digital</span>
+          </div>
+          <span class="dossier-meta">Tabla comparativa interactiva</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Filtrar modo de análisis discursivo">
+          <button type="button" class="btn btn-secondary" aria-pressed="true" onclick="filterDiscourseMode('all', this)">Ver contraste completo</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="filterDiscourseMode('comunicativa', this)">Solo Racionalidad comunicativa</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="filterDiscourseMode('tribal', this)">Solo Infocracia tribal</button>
+        </div>
+
+        <div class="table-scroll">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Dimensión</th>
+                <th data-col="comunicativa">Acción comunicativa (Arendt / Habermas)</th>
+                <th data-col="tribal">Esfera tribal e infocracia (Han / Seemann)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Estatus de la opinión</strong></td>
+                <td data-col="comunicativa">Pretensión de validez falible y abierta a crítica («con signo de interrogación»).</td>
+                <td data-col="tribal">Artículo sagrado fusionado con la identidad; no requiere justificación fáctica.</td>
+              </tr>
+              <tr>
+                <td><strong>Papel del otro</strong></td>
+                <td data-col="comunicativa">Presencia constitutiva: el pensamiento representativo incorpora el punto de vista ajeno.</td>
+                <td data-col="tribal">Expulsión del otro; fuera del territorio tribal solo existen enemigos que combatir.</td>
+              </tr>
+              <tr>
+                <td><strong>Función de la información</strong></td>
+                <td data-col="comunicativa">Recurso para el conocimiento, el juicio objetivo y el entendimiento común.</td>
+                <td data-col="tribal">Recurso de identidad y pertenencia; los hechos disonantes se descartan.</td>
+              </tr>
+              <tr>
+                <td><strong>Resultado político</strong></td>
+                <td data-col="comunicativa">Comunidad de oyentes y consenso discursivo que cohesiona la sociedad.</td>
+                <td data-col="tribal">Guerra de identidades, polarización y «dictadura tribalista de opinión».</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: RACIONALIDAD DIGITAL Y LA CRISIS DE LA VERDAD -->
+    <section id="verdad" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 05</span>
+          <span class="dossier-meta">Dataísmo, posverdad, parresía y nuevo nihilismo</span>
+        </div>
+        <span class="dossier-meta">Racionalidad digital y crisis de la verdad</span>
+      </div>
+
+      <div class="section-intro">
+        <h2>Cuando los algoritmos sustituyen a los argumentos y la facticidad se disuelve en ruido</h2>
+        <p class="section-deck">
+          El dataísmo promete gobernar sin política como «totalitarismo sin ideología», mientras la pérdida del coraje de decir la verdad (<em>parresía</em>) inaugura un nuevo nihilismo.
+        </p>
+      </div>
+
+      <div class="two-col-equal">
+        <article class="figure-card reveal-item">
+          <span class="index-square">A</span>
+          <h3 style="margin-top: var(--space-sm);">Racionalidad digital y conductismo de datos</h3>
+          <p style="margin-top: var(--space-sm);">
+            Frente a la perplejidad de Habermas ante el desmoronamiento de la esfera pública, los dataístas —como Alex Pentland (<em>Social Physics</em>) o Hiroki Azuma (<em>General Will 2.0</em>)— sostienen que la sociedad del siglo XXI es demasiado compleja para el discurso humano. Proponen un «ojo divino» algorítmico y «sociómetros» capaces de practicar una «minería de la realidad» continua, tratando a los humanos igual que a «abejas y monos» bajo la herencia conductista de B. F. Skinner.
+          </p>
+          <p>
+            Han identifica a <strong>Jean-Jacques Rousseau</strong> como el primer dataísta: en <em>El contrato social</em>, Rousseau exigía calcular la <em>volonté générale</em> «sin comunicación» (<em>aucune communication</em>), por pura operación aritmética sin partidos ni debate. Sin embargo, los algoritmos no razonan: computan y sustituyen el aprendizaje discursivo por <em>machine learning</em>. Ante la disolución del individuo autónomo en un «inacabable mar de datos» (invirtiendo la metáfora de Foucault sobre el rostro en la arena), Shoshana Zuboff reclama recuperar la indignación para seguir siendo dueños de nuestra propia experiencia.
+          </p>
+        </article>
+
+        <article class="figure-card reveal-item">
+          <span class="index-square">B</span>
+          <h3 style="margin-top: var(--space-sm);">El nuevo nihilismo y la muerte de la <em>parresía</em></h3>
+          <p style="margin-top: var(--space-sm);">
+            El nihilismo del siglo XXI ya no proviene del «Dios ha muerto» nietzscheano, sino de perder la fe en la facticidad misma. Nietzsche entendía la verdad como fuerza centrípeta indispensable para evitar la guerra de todos contra todos. Hoy, en cambio, las <em>fake news</em> desfactifican la realidad. Como señala Harry Frankfurt con la noción de <em>bullshit</em> —y Stephen Colbert con <em>truthiness</em> («verdad sentida» sin respaldo fáctico)—, el peligro actual no es el mentiroso clásico (ni la mentira totalitaria de Hitler o del <em>Ministerio de la Verdad</em> en Orwell, que aún construían un relato coherente), sino la indiferencia absoluta ante los hechos.
+          </p>
+          <p>
+            Mientras la fotografía analógica certificaba el «Esto ha sido» (Roland Barthes), la imagen digital es moldeable sin referente. Y aunque la <strong>isegoría</strong> garantiza hablar libremente, la democracia exige <strong>parresía</strong>: el coraje socrático de decir la verdad asumiendo riesgos para limitar el mero juego de poder (<em>dynasteia</em>). Hoy nos encontramos en una nueva caverna digital donde «la verdad no hace ruido» y se dispersa como polvo informativo.
+          </p>
+        </article>
+      </div>
+
+      <figure class="editorial-quote reveal-item">
+        <blockquote>«La información corre más que la verdad, y no puede ser alcanzada por esta. El intento de combatir la infodemia con la verdad está, pues, condenado al fracaso. Es resistente a la verdad.»</blockquote>
+        <figcaption>Byung-Chul Han · Infocracia</figcaption>
+      </figure>
+    </section>
+
+    <!-- SECCIÓN 06: LABORATORIO DE APRENDIZAJE (GLOSARIO, QUIZ, FAQ Y PRÁCTICAS) -->
+    <section id="laboratorio" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 06</span>
+          <span class="dossier-meta">Base de conocimientos, evaluación y preguntas frecuentes</span>
+        </div>
+        <span class="dossier-meta">Laboratorio de aprendizaje</span>
+      </div>
+
+      <div class="section-intro">
+        <h2>Explora los conceptos clave, pon a prueba tu lectura y consulta las preguntas frecuentes</h2>
+        <p class="section-deck">
+          Herramientas interactivas elaboradas íntegramente a partir de los capítulos y referencias de <em>Infocracia</em>.
+        </p>
+      </div>
+
+      <!-- 6A: GLOSARIO BUSCABLE -->
+      <div class="figure-card reveal-item">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="tag-warm">Base de conocimientos</span>
+            <span class="dossier-meta">Glosario buscable de conceptos y autores</span>
+          </div>
+          <span id="glossary-count" class="dossier-meta">16 entradas</span>
+        </div>
+
+        <div class="two-col-equal" style="align-items: end; gap: var(--space-md);">
+          <div class="control-group">
+            <label for="glossary-search" class="control-label">Buscar concepto, término o autor citado</label>
+            <input id="glossary-search" class="text-input" type="search" placeholder="Ejemplo: psicopolítica, Pariser, parresía, Rousseau…" oninput="filterGlossary()">
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Filtrar por eje temático</span>
+            <div class="btn-row" role="group" aria-label="Filtrar glosario por categoría">
+              <button type="button" class="btn btn-secondary btn-filter" aria-pressed="true" onclick="setGlossaryCat('todos', this)">Todos</button>
+              <button type="button" class="btn btn-secondary btn-filter" aria-pressed="false" onclick="setGlossaryCat('poder', this)">Poder</button>
+              <button type="button" class="btn btn-secondary btn-filter" aria-pressed="false" onclick="setGlossaryCat('esfera', this)">Esfera pública</button>
+              <button type="button" class="btn btn-secondary btn-filter" aria-pressed="false" onclick="setGlossaryCat('verdad', this)">Verdad</button>
+              <button type="button" class="btn btn-secondary btn-filter" aria-pressed="false" onclick="setGlossaryCat('autores', this)">Autores</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="glossary-results" class="glossary-grid" aria-live="polite"></div>
+      </div>
+
+      <!-- 6B: CUESTIONARIO DE COMPRENSIÓN -->
+      <div class="figure-card reveal-item" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="tag-warm">Autoevaluación</span>
+            <span class="dossier-meta">Cuestionario de comprensión crítica (8 preguntas)</span>
+          </div>
+          <span id="quiz-score-badge" class="dossier-meta">Progreso: 0 / 8</span>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="btn-row" style="margin-top: var(--space-lg); justify-content: space-between;">
+          <div class="btn-row">
+            <button type="button" id="btn-prev-q" class="btn btn-secondary" onclick="navigateQuiz(-1)">Pregunta anterior</button>
+            <button type="button" id="btn-next-q" class="btn btn-primary" onclick="navigateQuiz(1)">Siguiente pregunta</button>
+          </div>
+          <button type="button" id="btn-reset-quiz" class="btn btn-secondary" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+        </div>
+      </div>
+
+      <!-- 6C: PREGUNTAS FRECUENTES (FAQ) -->
+      <div style="margin-top: var(--space-xl);" class="reveal-item">
+        <h3 style="margin-bottom: var(--space-md);">Preguntas frecuentes y explicaciones expandibles</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>1. ¿Por qué sostiene Han que la sensación de libertad asegura hoy la dominación?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Porque el régimen neoliberal de la información no opera mediante prohibiciones ni encierro físico, sino mediante incentivos positivos, motivación y comodidad. Al comunicarse, dar <em>like</em>, publicar y usar dispositivos inteligentes voluntariamente, los sujetos generan el flujo de datos que alimenta su propia vigilancia psicopolítica sin experimentar coacción externa. Como escribe Han, «el <em>like</em> excluye toda revolución».</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>2. ¿En qué se diferencia la infocracia de la mediocracia o telecracia?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-body">
+              <p>La mediocracia televisiva tenía una arquitectura anfiteatral (un centro emisor ante espectadores pasivos) y degradaba la política en espectáculo e <em>infoentretenimiento</em>, aunque sin infraestructura para producir noticias falsas en masa. La infocracia digital posee una estructura rizomática sin centro, reduce casi a cero el coste de producir información y convierte a todos en emisores activos dentro de campañas libradas como guerras de información con bots, <em>dark ads</em> y memes.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>3. ¿Por qué critica Han la teoría del «filtro burbuja» de Eli Pariser?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Aunque Han reconoce la existencia de los filtros algorítmicos, considera insuficiente reducir la destrucción de la esfera pública a un fallo técnico de personalización. El autoadoctrinamiento y la sordera ante la voz ajena ya ocurren <em>offline</em> debido a la narcisificación social y al tribalismo digital: incluso cuando las tribus digitales se topan con hechos contrarios en sus burbujas, los ignoran deliberadamente para proteger su identidad.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>4. ¿Por qué afirma el libro que la infodemia es «resistente a la verdad»?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Porque la información viral circula mucho más rápido que los procesos pausados de verificación y argumentación racional. Antes de que un contraste de hechos se complete, la noticia falsa o el meme afectivo ya ha producido todo su impacto emotivo. Además, en el universo posfactual las teorías conspirativas funcionan como microrrelatos cerrados que anulan la incertidumbre y resisten cualquier refutación empírica.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>5. ¿Por qué llama Han a Jean-Jacques Rousseau «el primer dataísta»?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-body">
+              <p>En <em>El contrato social</em>, Rousseau propuso determinar la voluntad general (<em>volonté générale</em>) «sin comunicación» (<em>aucune communication</em>), prohibiendo asociaciones parciales y reduciendo la voluntad común a una resta aritmética de diferencias individuales. Han ve en esa racionalidad numérica sin discurso el antecedente directo del dataísmo contemporáneo, que reemplaza a los estadísticos por informáticos y al debate por algoritmos.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>6. ¿Qué distingue la mentira totalitaria de Orwell o Hitler del fenómeno de las fake news?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Tanto la propaganda ideológica de Hitler como el <em>Ministerio de la Verdad</em> en <em>1984</em> seguían apelando a la categoría de verdad (presentando una gran mentira coherente como verdad superior o reescribiendo archivos completos para sostener una realidad ficticia continua). Las <em>fake news</em> contemporáneas, en cambio, operan en un régimen desideologizado e indiferente a los hechos: carecen de coherencia narrativa y disuelven la distinción misma entre verdad y mentira.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 6D: LLAMADA A LA ACCIÓN REFLEXIVA -->
+      <div class="aside-box reveal-item" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Síntesis práctica</span>
+            <span class="dossier-meta">Claves para reconstruir la comunidad de oyentes</span>
+          </div>
+          <span id="checklist-status" class="dossier-meta">0 / 4 compromisos marcados</span>
+        </div>
+        <h3>Del ruido informativo al coraje de escuchar y decir la verdad</h3>
+        <p style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">
+          A partir del diagnóstico de Byung-Chul Han, marca las prácticas deliberativas que contrarrestan la lógica de la infocracia en la vida cotidiana:
+        </p>
+
+        <div class="two-col-equal" style="gap: var(--space-sm);">
+          <label class="check-item">
+            <input type="checkbox" id="chk-0" onchange="toggleChecklist(0, this.checked)">
+            <span><strong>Separar opinión e identidad:</strong> formular convicciones con «signo de interrogación» para que la crítica no se viva como ataque personal.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-1" onchange="toggleChecklist(1, this.checked)">
+            <span><strong>Reintroducir la demora racional:</strong> desconfiar de la excitación inmediata y del «atractivo de la sorpresa» antes de compartir información.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-2" onchange="toggleChecklist(2, this.checked)">
+            <span><strong>Ejercer el pensamiento representativo:</strong> escuchar activamente la perspectiva del otro en lugar de buscar confirmación en cámaras de eco.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-3" onchange="toggleChecklist(3, this.checked)">
+            <span><strong>Distinguir isegoría y parresía:</strong> pasar de opinar cualquier cosa sin vínculo con los hechos a asumir el respeto por la verdad factual.</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTA BIOGRÁFICA Y FUENTES -->
+    <footer class="dossier-section" style="border-top: var(--section-rule); padding-top: var(--space-lg);">
+      <div class="two-col-equal">
+        <div>
+          <span class="dossier-meta">Sobre el autor</span>
+          <h3 style="margin-top: var(--space-xs);">Byung-Chul Han (Seúl, 1959)</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Filósofo y ensayista surcoreano que escribe en alemán y ejerce como profesor en la Universidad de las Artes de Berlín (UdK). Doctorado en Friburgo sobre Martin Heidegger (1994) y habilitado en Basilea (2000), es reconocido por su crítica al capitalismo, la sociedad del trabajo, la tecnología y la hipertransparencia.
+          </p>
+        </div>
+        <div>
+          <span class="dossier-meta">Base documental del sitio</span>
+          <h3 style="margin-top: var(--space-xs);">Fuente principal y autores dialogados</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Todo el contenido de este sitio procede exclusivamente de <em>Infocracia. La digitalización y la crisis de la democracia</em> (Byung-Chul Han, 2021; traducción de Joaquín Chamorro Mielke) y de las referencias filosóficas analizadas en la obra: Michel Foucault, Jürgen Habermas, Hannah Arendt, Neil Postman, Niklas Luhmann, Eli Pariser, Michael Seemann, Alex Pentland, Shoshana Zuboff, B. F. Skinner, Hiroki Azuma, Jean-Jacques Rousseau, Friedrich Nietzsche, Harry Frankfurt, Roland Barthes, Walter Benjamin, Carl Schmitt, Vilém Flusser, George Orwell, Aldous Huxley y Platón.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- DATA: REGIME COMPARATOR ---
+    const regimeDimensions = {
+      visibilidad: {
+        soberano: {
+          tag: `Escenificación teatral`,
+          title: `El poder brilla; los súbditos son invisibles`,
+          body: `La dominación se legitima mediante esplendor ostentoso, ceremonias, coreografías y ritos públicos de castigo. El ámbito público es un escenario donde los gobernantes se dejan ver y los sometidos permanecen en la sombra.`
+        },
+        disciplina: {
+          tag: `Inversión panóptica`,
+          title: `El poder es invisible; el súbdito está expuesto`,
+          body: `Como describe Foucault, la burocracia disciplinaria se oculta mientras somete a los internos a una visibilidad consciente y permanente en celdas aisladas. Big Brother vigila sin mostrarse.`
+        },
+        informacion: {
+          tag: `Imperativo de transparencia`,
+          title: `Exposición voluntaria ante una caja negra`,
+          body: `Nadie obliga al encierro: las personas se ponen en escena (se produire) por necesidad interior. La transparencia se vuelve sinónimo de información libre, mientras los algoritmos operan en una sala de máquinas oscura.`
+        }
+      },
+      objeto: {
+        soberano: {
+          tag: `Soberanía territorial y ritual`,
+          title: `Atrezo de la violencia y símbolos`,
+          body: `El control se afirma directamente sobre la vida y el castigo físico ejemplarizante en plazas y patíbulos.`
+        },
+        disciplina: {
+          tag: `Biopolítica`,
+          title: `Cuerpos, energía y ortopedia productiva`,
+          body: `El poder penetra vías nerviosas y fibras musculares para transformar un cuerpo inepto en máquina laboral. Requiere datos demográficos para optimizar la producción industrial.`
+        },
+        informacion: {
+          tag: `Psicopolítica`,
+          title: `Psique, datos e inconsciente digital`,
+          body: `El cuerpo queda liberado de la fábrica y capturado por la estética y el fitness. El dominio explota la comunicación mediante psicografía, big data e inteligencia artificial por debajo del umbral consciente.`
+        }
+      },
+      sujeto: {
+        soberano: {
+          tag: `Espectador del poder`,
+          title: `Súbdito anónimo`,
+          body: `Permanece mayormente anónimo frente a la majestad del soberano y su ceremonia de fuerza.`
+        },
+        disciplina: {
+          tag: `Cuerpo dócil`,
+          title: `Ganado laboral obediente`,
+          body: `Entrenado mediante prohibiciones, aislamiento y vigilancia continua para someterse como engranaje disciplinado.`
+        },
+        informacion: {
+          tag: `Libertad sentida`,
+          title: `Perfil conductual y ganado consumidor`,
+          body: `El sujeto se cree libre, auténtico y creativo; se autoexplota al hacer clic, dar like y compartir. Los seguidores forman enjambres digitales guiados por influencers.`
+        }
+      },
+      espacio: {
+        soberano: {
+          tag: `Lo arcano`,
+          title: `La Kaaba y el ádyton griego`,
+          body: `El dominio teopolítico resguarda su núcleo tras un manto negro o un espacio inaccesible reservado solo a los sacerdotes.`
+        },
+        disciplina: {
+          tag: `Cierre y discontinuidad`,
+          title: `Fábrica, prisión y panóptico`,
+          body: `Espacios cerrados con movilidad restringida y celdas separadas que impiden la comunicación horizontal.`
+        },
+        informacion: {
+          tag: `Apertura y continuidad`,
+          title: `Cubo de cristal de Apple y Smarthome`,
+          body: `Redes abiertas sin discontinuidades ni cierres: una prisión digital transparente abierta las veinticuatro horas donde el hogar inteligente registra cada hábito.`
+        }
+      }
+    };
+
+    function selectRegimeDimension(dimKey, btn) {
+      const container = document.getElementById(`regime-comparison-output`);
+      if (!container) return;
+      const data = regimeDimensions[dimKey];
+      if (!data) return;
+
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach(function (b) {
+          b.setAttribute(`aria-pressed`, `false`);
+        });
+      }
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+
+      container.innerHTML = `
+        <article class="regime-col">
+          <span class="tag-slate">${data.soberano.tag}</span>
+          <h4>1. Régimen de los soberanos</h4>
+          <p style="font-weight: 600; color: var(--secondary); margin-bottom: var(--space-xs);">${data.soberano.title}</p>
+          <p style="font-size: 0.9375rem;">${data.soberano.body}</p>
+        </article>
+        <article class="regime-col">
+          <span class="tag-slate">${data.disciplina.tag}</span>
+          <h4>2. Régimen de la disciplina</h4>
+          <p style="font-weight: 600; color: var(--secondary); margin-bottom: var(--space-xs);">${data.disciplina.title}</p>
+          <p style="font-size: 0.9375rem;">${data.disciplina.body}</p>
+        </article>
+        <article class="regime-col is-focal">
+          <span class="tag-warm">${data.informacion.tag}</span>
+          <h4>3. Régimen de la información</h4>
+          <p style="font-weight: 600; color: var(--secondary); margin-bottom: var(--space-xs);">${data.informacion.title}</p>
+          <p style="font-size: 0.9375rem;">${data.informacion.body}</p>
+        </article>
+      `;
+    }
+
+    // --- DATA & CHART: TEMPORALIDAD ---
+    let temporalChart = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function computeTemporalSeries(speedVal) {
+      const s = Number(speedVal);
+      const labels = [`Instante (0 s)`, `Minutos`, `Horas`, `Días`, `Largo plazo`];
+      const factor = s / 100;
+
+      // Qualitative phenomenological curves derived from Han/Habermas/Luhmann:
+      // Higher acceleration boosts immediate affective spikes and short-term "intelligence",
+      // while collapsing time-intensive rational discourse and fact-checking reach.
+      const affective = [
+        Math.round(40 + factor * 58),
+        Math.round(35 + factor * 52),
+        Math.round(28 + factor * 25),
+        Math.round(18 + (1 - factor) * 15),
+        Math.round(10 + (1 - factor) * 12)
+      ];
+      const rational = [
+        Math.round(12 + (1 - factor) * 20),
+        Math.round(22 + (1 - factor) * 32),
+        Math.round(35 + (1 - factor) * 45),
+        Math.round(40 + (1 - factor) * 50),
+        Math.round(45 + (1 - factor) * 50)
+      ];
+      const verification = [
+        Math.round(5 + (1 - factor) * 10),
+        Math.round(12 + (1 - factor) * 20),
+        Math.round(25 + (1 - factor) * 35),
+        Math.round(42 + (1 - factor) * 40),
+        Math.round(55 + (1 - factor) * 38)
+      ];
+
+      return { labels: labels, affective: affective, rational: rational, verification: verification };
+    }
+
+    function updateTemporalDiagnosis(speedVal) {
+      const box = document.getElementById(`temporal-diagnosis`);
+      if (!box) return;
+      const s = Number(speedVal);
+
+      if (s <= 35) {
+        box.innerHTML = `
+          <span class="tag-slate">Ritmo lento · Cultura del libro</span>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            <strong>Temporalidad discursiva:</strong> La lectura y el debate extenso (como los duelos Lincoln–Douglas de 1854) preservan la continuidad temporal. La racionalidad conecta pasado y futuro y permite examinar argumentos antes de formar juicio.
+          </p>
+        `;
+      } else if (s <= 68) {
+        box.innerHTML = `
+          <span class="tag-slate">Ritmo intermedio · Mediocracia</span>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            <strong>Fragmentación escénica:</strong> La televisión recorta las intervenciones políticas, impone la noticia breve y privilegia el espectáculo o <em>infoentretenimiento</em> sobre la exposición argumental sostenida.
+          </p>
+        `;
+      } else {
+        box.innerHTML = `
+          <span class="tag-warm">Ritmo viral · Infocracia digital</span>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            <strong>Torbellino de actualidad:</strong> La información se consume por su «atractivo de la sorpresa». Los afectos superan en velocidad a la razón; los tuits y memes producen todo su efecto antes de que la verificación de hechos pueda alcanzarlos.
+          </p>
+        `;
+      }
+    }
+
+    function initTemporalChart() {
+      const canvas = document.getElementById(`temporal-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const series = computeTemporalSeries(85);
+      const c1 = getCssToken(`--data-1`) || `#1f4e5f`;
+      const c4 = getCssToken(`--data-4`) || `#b84a39`;
+      const c3 = getCssToken(`--data-3`) || `#2b6e52`;
+      const gridColor = getCssToken(`--outline-variant`) || `#dedad0`;
+      const textColor = getCssToken(`--on-surface-variant`) || `#56585c`;
+
+      temporalChart = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          labels: series.labels,
+          datasets: [
+            {
+              label: `Excitación afectiva / Viralidad`,
+              data: series.affective,
+              borderColor: c4,
+              backgroundColor: c4,
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 4
+            },
+            {
+              label: `Racionalidad discursiva`,
+              data: series.rational,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 4
+            },
+            {
+              label: `Alcance de verificación fáctica`,
+              data: series.verification,
+              borderColor: c3,
+              backgroundColor: c3,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0.3,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: {
+                color: textColor,
+                usePointStyle: true,
+                padding: 16
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 100,
+              title: {
+                display: true,
+                text: `Intensidad relativa (modelo conceptual)`,
+                color: textColor
+              },
+              grid: { color: gridColor },
+              ticks: { color: textColor }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: textColor }
+            }
+          }
+        }
+      });
+      updateTemporalDiagnosis(85);
+    }
+
+    function updateTemporalChart(val) {
+      const labelEl = document.getElementById(`velocidad-val`);
+      if (labelEl) labelEl.textContent = val;
+      updateTemporalDiagnosis(val);
+
+      if (!temporalChart) return;
+      const series = computeTemporalSeries(val);
+      temporalChart.data.datasets[0].data = series.affective;
+      temporalChart.data.datasets[1].data = series.rational;
+      temporalChart.data.datasets[2].data = series.verification;
+      temporalChart.update();
+    }
+
+    function setMediumPreset(preset, btn) {
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach(function (b) {
+          b.setAttribute(`aria-pressed`, `false`);
+        });
+      }
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+
+      let target = 85;
+      if (preset === `libro`) target = 20;
+      if (preset === `tv`) target = 55;
+      if (preset === `digital`) target = 90;
+
+      const slider = document.getElementById(`slider-velocidad`);
+      if (slider) slider.value = target;
+      updateTemporalChart(target);
+    }
+
+    // --- DATA: SCREENS TIMELINE ---
+    const screenEras = [
+      {
+        badge: `Era 01 · Antigüedad`,
+        title: `La pantalla arcaica: la alegoría de la caverna de Platón`,
+        mechanism: `Dominio de los mitos mediante sombras proyectadas`,
+        subject: `Prisioneros encadenados que confunden las sombras con la única realidad`,
+        summary: `En la República de Platón, la caverna funciona como un teatro arcaico: la luz de una hoguera proyecta sobre la pared las sombras de objetos movidos a espaldas de los cautivos. Cuando el prisionero liberado —el filósofo parresiasta— sale a la luz de la verdad y regresa para liberar a los demás, estos no le creen e intentan matarlo.`,
+        contrast: `A diferencia de la caverna digital actual, en Platón existía un exterior luminoso de la verdad y las imágenes eran narraciones míticas, no ruido informativo sin exterior.`
+      },
+      {
+        badge: `Era 02 · Vigilancia totalitaria`,
+        title: `La telescreen: el estado policial de 1984 (George Orwell)`,
+        mechanism: `Dolor, propaganda y vigilancia biopolítica constante`,
+        subject: `Súbdito reprimido vigilado por la policía del pensamiento`,
+        summary: `La telepantalla no puede desconectarse: emite propaganda sin cesar, reúne a las masas en rituales de sumisión y registra el menor sonido mediante micrófono y cámara. Además, dirige una gimnasia matutina diaria para fabricar cuerpos dóciles y se apoya en el Ministerio de la Verdad y la neolengua (newspeak).`,
+        contrast: `Orwell temía que lo que aborrecemos nos destruyera mediante el dolor y la censura; hoy, señala Han citando a Neil Postman, el poder prefiere el placer y la comunicación voluntaria.`
+      },
+      {
+        badge: `Era 03 · Telecracia y placer`,
+        title: `La pantalla de televisión: Un mundo feliz (Huxley) y la mediocracia`,
+        mechanism: `Entretenimiento, placer, droga soma e infoentretenimiento`,
+        subject: `Espectador pasivo, adicto e inmaduro`,
+        summary: `En la telecracia, la vigilancia es sustituida por la distracción permanente. En la novela de Huxley, una sociedad paliativa reprime el dolor y distribuye «soma» y un «cine de sensaciones» con órgano de perfumes. En la televisión real analizada por Postman y Habermas, la política degenera en show y espectáculo.`,
+        contrast: `Huxley temía que lo que nos gusta nos destruyera. Sin embargo, el espectador televisivo seguía siendo pasivo ante una estructura anfiteatral; aún no existía el enjambre activo de la red.`
+      },
+      {
+        badge: `Era 04 · Infocracia`,
+        title: `La pantalla táctil (touchscreen): el smartphone en el régimen de la información`,
+        mechanism: `Comunicación compulsiva, perfiles psicográficos y consumo`,
+        subject: `Emisor activo que se cree libre: «nos comunicamos hasta morir»`,
+        summary: `A diferencia de la telepantalla intocable, la pantalla táctil vuelve todo disponible y consumible bajo la ilusión de la «libertad de la yema de los dedos» (Vilém Flusser). Todas las personas pasan a ser emisores activos que alimentan continuamente la caja negra algorítmica con sus datos.`,
+        contrast: `La fórmula de sometimiento ya no es «divertirse hasta morir» (Postman), sino «comunicarse hasta morir»: la nueva caverna digital carece de exterior y apaga la verdad bajo el ruido.`
+      }
+    ];
+
+    function selectScreenEra(idx, btn) {
+      const panel = document.getElementById(`screen-detail-panel`);
+      if (!panel) return;
+      const era = screenEras[idx];
+      if (!era) return;
+
+      const rail = btn ? btn.parentElement : null;
+      if (rail) {
+        rail.querySelectorAll(`[role="tab"]`).forEach(function (tab) {
+          tab.setAttribute(`aria-selected`, `false`);
+        });
+      }
+      if (btn) btn.setAttribute(`aria-selected`, `true`);
+
+      panel.innerHTML = `
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="tag-warm">${era.badge}</span>
+            <span class="dossier-meta">${era.mechanism}</span>
+          </div>
+          <span class="dossier-meta">Sujeto: ${era.subject}</span>
+        </div>
+        <h3>${era.title}</h3>
+        <p style="margin-top: var(--space-sm);">${era.summary}</p>
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <span class="index-num">CLAVE DE CONTRAPUNTO</span>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">${era.contrast}</p>
+        </div>
+      `;
+    }
+
+    // --- INTERACTIVE TABLE FILTER ---
+    function filterDiscourseMode(mode, btn) {
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach(function (b) {
+          b.setAttribute(`aria-pressed`, `false`);
+        });
+      }
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+
+      document.querySelectorAll(`[data-col="comunicativa"]`).forEach(function (el) {
+        el.style.display = mode === `tribal` ? `none` : ``;
+      });
+      document.querySelectorAll(`[data-col="tribal"]`).forEach(function (el) {
+        el.style.display = mode === `comunicativa` ? `none` : ``;
+      });
+    }
+
+    // --- GLOSSARY ---
+    const glossaryItems = [
+      {
+        term: `Infocracia`,
+        cat: `esfera`,
+        catLabel: `Esfera pública`,
+        def: `Forma de dominio político surgida cuando la digitalización y las redes sociales someten el proceso democrático a guerras de información, desintegrando el discurso racional en tuits, bots y memes.`
+      },
+      {
+        term: `Régimen de la información`,
+        cat: `poder`,
+        catLabel: `Poder`,
+        def: `Forma de dominio acoplada al capitalismo de la vigilancia donde la información y su procesamiento mediante algoritmos e IA determinan los procesos sociales, económicos y políticos.`
+      },
+      {
+        term: `Psicopolítica digital`,
+        cat: `poder`,
+        catLabel: `Poder`,
+        def: `A diferencia de la biopolítica disciplinaria sobre el cuerpo, técnica de poder que accede a la psique mediante psicografía, big data e inteligencia artificial para pronosticar y dirigir la conducta inconsciente.`
+      },
+      {
+        term: `Inconsciente digital`,
+        cat: `poder`,
+        catLabel: `Poder`,
+        def: `Concepto formulado por Han en analogía con el «inconsciente óptico» de Walter Benjamin: capas prerreflexivas, instintivas y emotivas del comportamiento reveladas por el big data como lupa digital.`
+      },
+      {
+        term: `Libertad de la yema de los dedos`,
+        cat: `poder`,
+        catLabel: `Poder`,
+        def: `Expresión de Vilém Flusser citada por Han: en el régimen de la información, ser libre ya no equivale a actuar con las manos, sino a elegir consumistamente tocando, dando like y posteando.`
+      },
+      {
+        term: `Microtargeting y Dark ads`,
+        cat: `esfera`,
+        catLabel: `Esfera pública`,
+        def: `Publicidad electoral personalizada invisible para el público general, basada en perfiles psicométricos (como en el caso Cambridge Analytica). Fragmenta la esfera pública e impide la autoobservación democrática.`
+      },
+      {
+        term: `Infodemia`,
+        cat: `esfera`,
+        catLabel: `Esfera pública`,
+        def: `Difusión y multiplicación viral de información que desborda el marco pausado de la argumentación racional y vuelve ineficaz la verificación posterior de hechos.`
+      },
+      {
+        term: `Guerra memética`,
+        cat: `esfera`,
+        catLabel: `Esfera pública`,
+        def: `Uso de memes (un núcleo informativo insertado en una envoltura visual contagiosa) en campañas electorales. Movilizan afectos con rapidez viral, pero las imágenes no argumentan ni justifican nada.`
+      },
+      {
+        term: `Filtro burbuja (Eli Pariser)`,
+        cat: `esfera`,
+        catLabel: `Esfera pública`,
+        def: `Personalización algorítmica que encierra a cada usuario en un universo informativo conforme a sus gustos («bucle del ego»). Han objeta que el problema no es solo técnico: el autoadoctrinamiento ya existe offline.`
+      },
+      {
+        term: `Tribalismo digital (Michael Seemann)`,
+        cat: `esfera`,
+        catLabel: `Esfera pública`,
+        def: `Cierre de colectivos en la red ante la erosión del «mundo de la vida». Para las tribus digitales, la información no es recurso de conocimiento sino de identidad; por eso ignoran los hechos que la contradicen.`
+      },
+      {
+        term: `Racionalidad digital vs. comunicativa`,
+        cat: `verdad`,
+        catLabel: `Verdad`,
+        def: `La racionalidad comunicativa (Habermas) se basa en razones criticables y aprendizaje discursivo; la racionalidad digital prescinde del discurso, computa datos y confía la optimización social al machine learning.`
+      },
+      {
+        term: `Dataísmo y Sociómetros (Alex Pentland)`,
+        cat: `verdad`,
+        catLabel: `Verdad`,
+        def: `«Totalitarismo sin ideología» que sustituye relatos por recuentos numéricos. Pentland propone equipar a las personas con «sociómetros» para una «minería de la realidad» continua que supere la política.`
+      },
+      {
+        term: `Nuevo nihilismo`,
+        cat: `verdad`,
+        catLabel: `Verdad`,
+        def: `Patología del siglo XXI distinta del nihilismo de valores de Nietzsche: consiste en perder la fe en la facticidad misma y borrar la frontera entre verdad y mentira.`
+      },
+      {
+        term: `Bullshit y Truthiness`,
+        cat: `verdad`,
+        catLabel: `Verdad`,
+        def: `El bullshitter (Harry Frankfurt) es indiferente a los hechos; la truthiness (Stephen Colbert / New York Times, 2005) define una «verdad» puramente subjetiva basada en el sentimiento («todo corazón, nada de hechos»).`
+      },
+      {
+        term: `Isegoría y Parresía (Foucault / Polibio)`,
+        cat: `verdad`,
+        catLabel: `Verdad`,
+        def: `La isegoría es el derecho a expresarse libremente; la parresía es el coraje socrático de decir la verdad asumiendo riesgo por la comunidad y acotando el mero juego de poder (dynasteia).`
+      },
+      {
+        term: `Jean-Jacques Rousseau como «primer dataísta»`,
+        cat: `autores`,
+        catLabel: `Autores`,
+        def: `Han interpreta la voluntad general de El contrato social —calculada «sin comunicación» (aucune communication) y sin partidos mediante suma y resta aritmética— como antecedente de la racionalidad algorítmica.`
+      }
+    ];
+
+    let activeGlossaryCat = `todos`;
+
+    function setGlossaryCat(cat, btn) {
+      activeGlossaryCat = cat;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach(function (b) {
+          b.setAttribute(`aria-pressed`, `false`);
+        });
+      }
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+      filterGlossary();
+    }
+
+    function filterGlossary() {
+      const searchInput = document.getElementById(`glossary-search`);
+      const resultsEl = document.getElementById(`glossary-results`);
+      const countEl = document.getElementById(`glossary-count`);
+      if (!resultsEl) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      const filtered = glossaryItems.filter(function (item) {
+        const matchCat = activeGlossaryCat === `todos` || item.cat === activeGlossaryCat;
+        const matchQuery = !query ||
+          item.term.toLowerCase().indexOf(query) !== -1 ||
+          item.def.toLowerCase().indexOf(query) !== -1 ||
+          item.catLabel.toLowerCase().indexOf(query) !== -1;
+        return matchCat && matchQuery;
+      });
+
+      if (countEl) {
+        countEl.textContent = filtered.length + (filtered.length === 1 ? ` entrada` : ` entradas`);
+      }
+
+      if (filtered.length === 0) {
+        resultsEl.innerHTML = `
+          <div class="aside-box" style="grid-column: 1 / -1;">
+            <p style="font-weight: 600;">No hay coincidencias para esa búsqueda.</p>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Prueba otro término de <em>Infocracia</em> (como «panóptico», «Arendt», «meme» o «Rousseau») o vuelve a seleccionar la categoría «Todos».
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsEl.innerHTML = filtered.map(function (item) {
+        return `
+          <article class="glossary-card">
+            <div><span class="tag-slate">${item.catLabel}</span></div>
+            <h4 style="font-size: 1.125rem;">${item.term}</h4>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">${item.def}</p>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // --- QUIZ & PERSISTENT STATE ---
+    const quizQuestions = [
+      {
+        q: `¿Por qué resulta obsoleto el aislamiento del panóptico disciplinario en el régimen de la información?`,
+        options: [
+          `Porque la tecnología digital ya no permite vigilar espacios cerrados.`,
+          `Porque los internos aislados no se comunican ni dejan rastros de datos para explotar.`,
+          `Porque el régimen de la información se limita a exhibiciones teatrales del soberano.`
+        ],
+        correct: 1,
+        explanation: `En el régimen de la información la vigilancia funciona a través de los datos generados al comunicarse; la sensación de libertad y conectividad reemplaza al encierro.`
+      },
+      {
+        q: `¿Qué contraste arquitectónico emplea Han para explicar la política de la transparencia frente a lo arcano?`,
+        options: [
+          `El ádyton del templo griego frente al Parlamento británico.`,
+          `La Kaaba de La Meca frente al cubo de cristal del Flagship Store de Apple en Nueva York.`,
+          `Las fábricas industriales del siglo XIX frente a la biblioteca de Alejandría.`
+        ],
+        correct: 1,
+        explanation: `La Kaaba oculta su interior tras un manto negro (dominio de lo arcano), mientras el cubo transparente de Apple simboliza una transparencia total cuya sala de máquinas algorítmica sigue oculta.`
+      },
+      {
+        q: `Según el ensayo, ¿qué diferencia al régimen de la información del régimen de la disciplina respecto al cuerpo y la mente?`,
+        options: [
+          `El régimen disciplinario persigue una biopolítica sobre el cuerpo; el de la información ejerce una psicopolítica sobre la psique.`,
+          `Ambos persiguen exclusivamente la gimnasia matutina de cuerpos dóciles.`,
+          `El régimen de la información abandona por completo las imágenes y prioriza solo textos largos.`
+        ],
+        correct: 0,
+        explanation: `Foucault estudió la biopolítica disciplinaria del cuerpo como máquina laboral; Han señala que hoy el dominio captura la psique mediante psicometría y big data.`
+      },
+      {
+        q: `¿Por qué sostiene Han que la teoría del «filtro burbuja» de Eli Pariser es insuficiente?`,
+        options: [
+          `Porque los motores de búsqueda no personalizan resultados.`,
+          `Porque el autoadoctrinamiento ya ocurre offline y responde a la desaparición del otro y al tribalismo identitario.`,
+          `Porque los filtros algorítmicos garantizan siempre el consenso habermasiano.`
+        ],
+        correct: 1,
+        explanation: `Las tribus digitales sí encuentran hechos que contradicen sus creencias, pero los ignoran porque la información se ha vuelto recurso de identidad y escuchar al otro desaparece.`
+      },
+      {
+        q: `¿Qué pensador del siglo XVIII es calificado por Han como «el primer dataísta»?`,
+        options: [
+          `Jean-Jacques Rousseau, por concebir la voluntad general como operación aritmética «sin comunicación».`,
+          `Immanuel Kant, por defender la publicidad ilustrada de la razón.`,
+          `Voltaire, por promover la sátira en los periódicos impresos.`
+        ],
+        correct: 0,
+        explanation: `En El contrato social, Rousseau prohibía las asociaciones parciales y defendía calcular la voluntad general sin discurso ni comunicación previa entre ciudadanos.`
+      },
+      {
+        q: `¿Qué caracteriza al «nuevo nihilismo» del siglo XXI frente al mentiroso tradicional?`,
+        options: [
+          `El nuevo nihilismo refuerza la verdad al ocultarla deliberadamente.`,
+          `El nuevo nihilismo socava la distinción misma entre verdad y mentira mediante indiferencia ante los hechos.`,
+          `El nuevo nihilismo consiste únicamente en la pérdida de valores religiosos tradicionales.`
+        ],
+        correct: 1,
+        explanation: `El mentiroso clásico aún reconoce la verdad a la que se opone; las fake news y el bullshit desfactifican la realidad y destruyen la fe en los hechos.`
+      },
+      {
+        q: `En la comparación de pantallas, ¿cómo se distinguen la pantalla de televisión (Huxley/Postman) y la touchscreen del smartphone?`,
+        options: [
+          `La TV somete a espectadores pasivos mediante entretenimiento; el smartphone convierte a todos en emisores activos que se comunican compulsivamente.`,
+          `El smartphone restaura la pasividad contemplativa de la lectura de libros.`,
+          `La TV y la touchscreen tienen exactamente la misma estructura anfiteatral centralizada.`
+        ],
+        correct: 0,
+        explanation: `Frente a «divertirse hasta morir» en la telecracia, la fórmula de sometimiento del régimen de la información es «nos comunicamos hasta morir» mediante la red rizomática.`
+      },
+      {
+        q: `Según la lectura que hace Han de Foucault y Polibio, ¿por qué no basta la isegoría sin parresía?`,
+        options: [
+          `Porque la isegoría es el derecho a hablar libremente, pero sin el coraje de decir la verdad (parresía) degenera en decir cualquier cosa sin vínculo fáctico.`,
+          `Porque la parresía prohíbe la participación de los ciudadanos en el espacio público.`,
+          `Porque la isegoría solo existía en los medios electrónicos de masas.`
+        ],
+        correct: 0,
+        explanation: `La verdadera democracia une el derecho a la palabra (isegoría) con el compromiso valeroso de decir la verdad por el bien común (parresía), evitando que el juego de poder (dynasteia) quede sin freno.`
+      }
+    ];
+
+    let appState = {
+      currentQ: 0,
+      answers: {},
+      checklist: [false, false, false, false]
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in standalone viewer
+        }
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const badge = document.getElementById(`quiz-score-badge`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      if (!container) return;
+
+      const idx = appState.currentQ;
+      const item = quizQuestions[idx];
+      if (!item) return;
+
+      const selected = appState.answers[idx];
+      const answeredCount = Object.keys(appState.answers).length;
+      let correctCount = 0;
+      Object.keys(appState.answers).forEach(function (k) {
+        const qIdx = Number(k);
+        if (quizQuestions[qIdx] && appState.answers[k] === quizQuestions[qIdx].correct) {
+          correctCount += 1;
+        }
+      });
+
+      if (badge) {
+        badge.textContent = `Respondidas: ` + answeredCount + ` / ` + quizQuestions.length + ` · Aciertos: ` + correctCount;
+      }
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === quizQuestions.length - 1;
+
+      const optionsHtml = item.options.map(function (optText, optIdx) {
+        let cls = `quiz-opt-btn`;
+        if (selected !== undefined) {
+          if (optIdx === item.correct) cls += ` is-correct`;
+          else if (optIdx === selected) cls += ` is-wrong`;
+        }
+        return `<button type="button" class="${cls}" onclick="answerQuiz(${idx}, ${optIdx})">${optText}</button>`;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (selected !== undefined) {
+        const isOk = selected === item.correct;
+        feedbackHtml = `
+          <div class="quiz-feedback ${isOk ? `is-positive` : `is-error`}" aria-live="polite">
+            <p style="font-weight: 700; margin-bottom: var(--space-xs);">${isOk ? `Respuesta correcta` : `Revisa el argumento de Han`}</p>
+            <p style="font-size: 0.9375rem;">${item.explanation}</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <span class="index-num">PREGUNTA ` + (idx + 1) + ` DE ` + quizQuestions.length + `</span>
+        <h3 style="margin-top: var(--space-xs);">${item.q}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+      `;
+    }
+
+    async function answerQuiz(qIdx, optIdx) {
+      appState.answers[qIdx] = optIdx;
+      renderQuiz();
+      await persistState();
+    }
+
+    async function navigateQuiz(delta) {
+      const next = appState.currentQ + delta;
+      if (next < 0 || next >= quizQuestions.length) return;
+      appState.currentQ = next;
+      renderQuiz();
+      await persistState();
+    }
+
+    async function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar cuestionario`;
+      }
+      appState.currentQ = 0;
+      appState.answers = {};
+      renderQuiz();
+      await persistState();
+    }
+
+    // --- CHECKLIST ---
+    function syncChecklistUI() {
+      let done = 0;
+      for (let i = 0; i < 4; i += 1) {
+        const cb = document.getElementById(`chk-` + i);
+        const val = Boolean(appState.checklist[i]);
+        if (cb) cb.checked = val;
+        if (val) done += 1;
+      }
+      const status = document.getElementById(`checklist-status`);
+      if (status) status.textContent = done + ` / 4 compromisos marcados`;
+    }
+
+    async function toggleChecklist(idx, isChecked) {
+      appState.checklist[idx] = Boolean(isChecked);
+      syncChecklistUI();
+      await persistState();
+    }
+
+    // --- SCROLL REVEAL ---
+    function setupRevealObserver() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    // --- INIT ---
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.currentQ === `number`) appState.currentQ = saved.currentQ;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (Array.isArray(saved.checklist) && saved.checklist.length === 4) appState.checklist = saved.checklist;
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+
+      const firstRegimeBtn = document.querySelector(`.regime-tabs button`);
+      selectRegimeDimension(`visibilidad`, firstRegimeBtn);
+
+      const firstEraBtn = document.querySelector(`.timeline-rail [role="tab"]`);
+      selectScreenEra(0, firstEraBtn);
+
+      initTemporalChart();
+      filterGlossary();
+      renderQuiz();
+      syncChecklistUI();
+      setupRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
