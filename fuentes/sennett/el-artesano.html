@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>El artesano — Richard Sennett | Guía interactiva sobre la cultura material</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* Shared semantic and focus tokens */
+      --positive: #3e593a;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+      --metric-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      text-decoration: none;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+    }
+
+    /* Main narrative container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      font-style: normal;
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.38;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .caption-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Hero / Title block */
+    .hero-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      line-height: 1.2;
+      user-select: none;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-width: 62ch;
+      margin-top: var(--space-lg);
+      margin-bottom: 0;
+    }
+
+    /* Index Navigation Bar */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Washi spine cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--metric-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Sections */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .narrative-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Asymmetric split layout for text + anchor visual */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout--balanced {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Pull quotes */
+    .pull-quote {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      border-radius: var(--rounded);
+    }
+    .pull-quote p {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-pressed="true"],
+    .btn-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive studio panels */
+    .studio-panel {
+      background: var(--surface-container);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .studio-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-sumi);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+    }
+    .tag--cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    /* Tables (Kiln style: 1px sumi rule above & below header, linen between rows) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .kiln-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    .kiln-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    /* Timeline step buttons */
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .timeline-step {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-step:hover {
+      background: var(--surface-container-high);
+    }
+    .timeline-step[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .timeline-step[aria-pressed="true"] .label {
+      color: var(--data-context);
+    }
+    .timeline-step-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    /* SVG Diagram container */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Form controls with visible labels */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+    .kiln-select, .kiln-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+
+    /* Meter bars for CAD vs Piano simulator */
+    .meter-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .meter-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .meter-fill--cinnabar {
+      background: var(--tertiary);
+    }
+
+    /* Quiz & Scenario options */
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .option-btn.is-correct {
+      background: var(--surface-container-low);
+      border-left-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--surface-container-low);
+      border-left-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .feedback-box--error {
+      border-left-color: var(--error);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .faq-trigger:hover {
+      background: var(--surface-container);
+    }
+    .faq-panel {
+      padding: 0 var(--space-lg) var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+      line-height: 1.65;
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 480px) {
+      .card-inner--two {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-block {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .split-layout,
+      .split-layout--balanced {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <main id="contenido-principal" class="page-grid">
+
+    <!-- PORTADA / LANDING PAGE -->
+    <header class="hero-block">
+      <div>
+        <div class="hero-meta-row">
+          <span class="label">Richard Sennett · 2008</span>
+          <span class="tag">Cultura material</span>
+          <span class="tag">Edición de estudio interactiva</span>
+        </div>
+        <h1 class="display">El artesano: pensar con las manos</h1>
+        <p class="subhead-moss">Una reivindicación de la cultura material, el diálogo entre la mano y la cabeza y el impulso humano de hacer bien una tarea por el simple hecho de hacerla bien.</p>
+        <p class="hero-lede">
+          Cuando el filósofo Richard Foley preguntó a Richard Sennett cuál era la idea conductora de su proyecto, la respuesta surgió sin vacilar: «Hacer es pensar». Este recorrido educativo explora cómo la destreza práctica, la ética del taller y la conciencia material permiten domar las amenazas contemporáneas de la caja de Pandora.
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="Sello de catálogo: Cultura Material, Volumen I">Cultura Material · Vol. I</div>
+    </header>
+
+    <!-- NAVEGACIÓN POR CAPÍTULOS EN EL FLUJO -->
+    <nav class="chapter-nav" aria-label="Índice temático de la obra">
+      <a class="chapter-link" href="#filosofia">1. Filosofía del hacer</a>
+      <a class="chapter-link" href="#taller">2. Historia del taller</a>
+      <a class="chapter-link" href="#conciencia">3. Conciencia material</a>
+      <a class="chapter-link" href="#maquinas">4. Máquinas y CAD</a>
+      <a class="chapter-link" href="#etica">5. Ética y maestría</a>
+      <a class="chapter-link" href="#modulos">6. Módulos de aprendizaje</a>
+      <a class="chapter-link" href="#faq">7. Preguntas frecuentes</a>
+    </nav>
+
+    <!-- CIFRAS CLAVE DEL PROYECTO -->
+    <section aria-label="Claves de lectura del proyecto">
+      <div class="card-grid">
+        <article class="washi-card">
+          <span class="label">Umbral de maestría</span>
+          <div class="value">10 000 horas</div>
+          <p class="note">Medida común de experiencia práctica necesaria para formar un maestro carpintero o músico y sintonizar técnica con problema.</p>
+        </article>
+        <article class="washi-card washi-card--moss">
+          <span class="label">Trilogía material</span>
+          <div class="value">3 volúmenes</div>
+          <p class="note">El artesano (oficio), Guerreros y sacerdotes (rituales de agresión y fervor) y El extranjero (entornos sostenibles).</p>
+        </article>
+        <article class="washi-card washi-card--cinnabar">
+          <span class="label">Escala de Maynard Smith</span>
+          <div class="value">15 segundos</div>
+          <p class="note">En una película de 2 horas sobre la evolución humana, la historia documentada de la civilización ocupa los últimos 15 segundos.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: FILOSOFÍA DEL HACER -->
+    <section id="filosofia" class="narrative-section reveal">
+      <div class="section-header">
+        <span class="label">Sección I · Prólogo y Conclusión</span>
+        <h2 class="section-title">El compromiso debe comenzar antes de abrir la caja de Pandora</h2>
+        <p class="subhead-moss">Por qué la división de Hannah Arendt entre Animal laborans y Homo faber fracasa frente al riesgo técnico contemporáneo.</p>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            Tras la crisis cubana de los misiles de 1962, Hannah Arendt advirtió a su antiguo alumno Richard Sennett que quienes producen cosas materiales no comprenden lo que hacen. En <em>La condición humana</em>, Arendt dividió el trabajo en dos esferas jerárquicas: el <strong>Animal laborans</strong>, absorbido en la rutina y el «¿cómo?» técnico —ilustrado por la fascinación de Robert Oppenheimer con la bomba atómica como un problema «técnicamente atractivo» o la eficacia burocrática de Adolf Eichmann—, y el <strong>Homo faber</strong>, juez político superior que detiene la producción para deliberar sobre el «¿por qué?».
+          </p>
+          <p class="prose">
+            Sennett refuta esta fractura. Esperar a que la obra concluya para juzgarla políticamente enfrenta a la sociedad con hechos irreversibles: la crisis ecológica de quemar en un año el combustible fósil que la naturaleza tardó un millón de años en formar, o la autonomía no regulada de la microelectrónica y la ingeniería genética. En el proceso mismo de producción están integrados el pensar y el sentir. El animal humano en el trabajo dialoga con los materiales y sirve de guía al juicio cívico.
+          </p>
+          <blockquote class="pull-quote">
+            <p>«Los contenidos de la caja de Pandora pueden hacerse menos temibles; sólo podemos lograr una vida material más humana si comprendemos mejor la producción de las cosas.»</p>
+            <cite>Richard Sennett — Prólogo: El hombre como creador de sí mismo</cite>
+          </blockquote>
+        </div>
+
+        <!-- MÓDULO INTERACTIVO 1: DIALÉCTICA FILOSÓFICA -->
+        <div class="studio-panel">
+          <div class="studio-panel-header">
+            <div>
+              <span class="label">Laboratorio conceptual</span>
+              <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Dualismos bajo examen</h3>
+            </div>
+            <span class="tag tag--cinnabar">Ejes filosóficos</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Seleccionar par conceptual">
+            <button type="button" class="btn btn-secondary btn-tab is-active" id="btn-axis-arendt" aria-pressed="true" onclick="selectPhilosophyAxis('arendt')">
+              Animal laborans vs. Homo faber
+            </button>
+            <button type="button" class="btn btn-secondary btn-tab" id="btn-axis-myth" aria-pressed="false" onclick="selectPhilosophyAxis('myth')">
+              Pandora vs. Hefesto
+            </button>
+            <button type="button" class="btn btn-secondary btn-tab" id="btn-axis-cases" aria-pressed="false" onclick="selectPhilosophyAxis('cases')">
+              Casos históricos
+            </button>
+          </div>
+
+          <div id="philosophy-stage" class="card-wrapper">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: HISTORIA Y EVOLUCIÓN DEL TALLER -->
+    <section id="taller" class="narrative-section reveal">
+      <div class="section-header">
+        <span class="label">Sección II · Capítulos 1 y 2</span>
+        <h2 class="section-title">Del demioergos griego y el gremio medieval al bazar electrónico de Linux</h2>
+        <p class="subhead-moss">El taller es el espacio productivo donde la habilidad del maestro legitima la autoridad cara a cara y la cooperación supera a la competencia estéril.</p>
+      </div>
+
+      <p class="prose">
+        En la Grecia arcaica, el himno homérico a Hefesto celebraba al artesano como <em>demioergos</em> (de <em>demios</em>, público, y <em>ergon</em>, productivo): alfareros, tejedoras, médicos y heraldos que sacaron a la humanidad del aislamiento cavernario. Cinco siglos después, en tiempos clásicos, Aristóteles sustituyó ese término por <em>jeirotejnon</em> (mero trabajador manual) y reservó la sabiduría al arquitecto que conoce las razones teóricas. Desde entonces, Occidente arrastró la herida de separar práctica y teoría, arte y oficio.
+      </p>
+
+      <!-- LÍNEA DE TIEMPO INTERACTIVA DEL TALLER -->
+      <div class="studio-panel">
+        <div class="studio-panel-header">
+          <div>
+            <span class="label">Cronología institucional</span>
+            <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Metamorfosis del taller a través de cinco épocas</h3>
+          </div>
+          <span class="tag">Autoridad y transmisión del saber</span>
+        </div>
+
+        <div class="timeline-rail" role="group" aria-label="Épocas del taller">
+          <button type="button" class="timeline-step" id="tl-btn-0" aria-pressed="true" onclick="selectWorkshopEra(0)">
+            <span class="label">Grecia arcaica</span>
+            <span class="timeline-step-title">Demioergoi y tejedoras</span>
+          </button>
+          <button type="button" class="timeline-step" id="tl-btn-1" aria-pressed="false" onclick="selectWorkshopEra(1)">
+            <span class="label">1220 · Edad Media</span>
+            <span class="timeline-step-title">Gremio e in loco parentis</span>
+          </button>
+          <button type="button" class="timeline-step" id="tl-btn-2" aria-pressed="false" onclick="selectWorkshopEra(2)">
+            <span class="label">Renacimiento · XVII</span>
+            <span class="timeline-step-title">Cellini y Stradivarius</span>
+          </button>
+          <button type="button" class="timeline-step" id="tl-btn-3" aria-pressed="false" onclick="selectWorkshopEra(3)">
+            <span class="label">Siglo XX · URSS / Japón</span>
+            <span class="timeline-step-title">Moscú vs. método Deming</span>
+          </button>
+          <button type="button" class="timeline-step" id="tl-btn-4" aria-pressed="false" onclick="selectWorkshopEra(4)">
+            <span class="label">1990–2008 · Red</span>
+            <span class="timeline-step-title">Bazar Linux y nueva economía</span>
+          </button>
+        </div>
+
+        <div id="workshop-era-detail" class="washi-card washi-card--moss">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+
+      <!-- COOPERACIÓN VS COMPETENCIA + GRÁFICO DE BRECHA SALARIAL -->
+      <div class="split-layout">
+        <div>
+          <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">Cooperación artesanal frente al acaparamiento competitivo</h3>
+          <p class="prose">
+            Sennett documenta cómo el imperativo moral vacío en las urbanizaciones soviéticas de 1988 —donde los obreros vendían la masilla en el mercado negro y rellenaban las juntas de las ventanas con papel de periódico pintado— convivió con el éxito de las plantas japonesas de Toyota, Subaru y Sony guiadas por la «artesanía colectiva» de W. Edwards Deming, donde los directivos bajaban al taller y los subordinados hablaban con franqueza.
+          </p>
+          <p class="prose">
+            De igual modo, en el desarrollo de la telefonía móvil estudiado por Richard Lester y Michael Piore, Motorola (con su «expositor de tecnología» abierto) y Nokia (con conversaciones fluidas entre ingenieros, diseñadores y vendedores) superaron a Ericsson, cuyas oficinas competidoras acaparaban información. Hoy, en la nueva economía, la pérdida de lealtad institucional ha fragmentado el aprendizaje a largo plazo.
+          </p>
+        </div>
+
+        <div class="diagram-box">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="label">Nueva economía · EE. UU. (1974–2004)</span>
+            <span class="tag tag--cinnabar">Compensación relativa</span>
+          </div>
+          <div class="chart-box" style="min-height: 280px; border: none; padding: 0;">
+            <canvas id="inequality-chart" aria-label="Gráfico de barras comparando el múltiplo salarial de consejeros delegados frente a la mediana salarial entre 1974 y 2004"></canvas>
+          </div>
+          <p class="caption-text" style="margin-top: var(--space-sm);">
+            <strong>Lectura de datos:</strong> En 1974, un consejero delegado ganaba cerca de 30 veces la mediana salarial de su empresa; en 2004, entre 350 y 400 veces más (punto medio: 375×), mientras la mediana salarial real apenas creció un 4% en treinta años. Fuente: Richard Sennett, Cap. 1.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CONCIENCIA MATERIAL Y DESTREZA TÉCNICA -->
+    <section id="conciencia" class="narrative-section reveal">
+      <div class="section-header">
+        <span class="label">Sección III · Capítulos 4 y 10</span>
+        <h2 class="section-title">Conciencia material y las tres habilidades elementales de la destreza</h2>
+        <p class="subhead-moss">Nos interesan las cosas que podemos cambiar. La historia de la arcilla, el torno y el ladrillo revela cómo la materia educa la mente.</p>
+      </div>
+
+      <div class="split-layout">
+        <!-- DIAGRAMA INTERACTIVO DE CONCIENCIA MATERIAL Y HABILIDAD -->
+        <div class="studio-panel">
+          <div class="studio-panel-header">
+            <div>
+              <span class="label">Arquitectura cognitiva del oficio</span>
+              <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Explora las dos tríadas del hacer</h3>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-tab is-active" id="btn-triad-material" aria-pressed="true" onclick="selectTriadMode('material')">
+                Conciencia material
+              </button>
+              <button type="button" class="btn btn-secondary btn-tab" id="btn-triad-skill" aria-pressed="false" onclick="selectTriadMode('skill')">
+                Fundamentos de habilidad
+              </button>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg id="triad-svg" class="diagram-svg" viewBox="0 0 560 270" role="img" aria-label="Diagrama interactivo de tres nodos sobre la conciencia material y la destreza"></svg>
+          </div>
+
+          <div class="btn-row" id="triad-node-buttons" role="group" aria-label="Seleccionar nodo de la tríada">
+            <!-- Botones generados dinámicamente -->
+          </div>
+
+          <div id="triad-detail" class="washi-card">
+            <!-- Detalle dinámico -->
+          </div>
+        </div>
+
+        <div>
+          <p class="prose">
+            Toda habilidad, incluso la más abstracta, comienza como una práctica corporal basada en el tacto, la prehensión y el juego infantil. A lo largo de los siglos, los trabajadores de la arcilla —el más filosófico de los materiales— mostraron tres modos de conciencia material: la <strong>metamorfosis</strong> (como el paso al torno rotatorio o el «cambio de dominio» que traslada técnicas del tejido en ángulo recto a la construcción naval), la <strong>presencia</strong> (el sello impersonal del ladrillero romano o el ladrillo imperfecto de Alvar Aalto) y la <strong>antropomorfosis</strong> (atribuir virtudes éticas a la materia, como el «ladrillo honesto» frente al estuco artificial en el Londres de Christopher Wren e Isaac Ware tras 1666).
+          </p>
+          <p class="prose">
+            En el capítulo final, Sennett formula su tesis más igualitaria: prácticamente todo ser humano puede llegar a ser un buen artesano. Las capacidades innatas en que se apoya el oficio —<strong>localizar</strong>, <strong>indagar</strong> y <strong>desvelar</strong>— no son dones excepcionales de un «genio» solitario, sino actos mentales simples y compartidos que se refinan mediante rutinas evolutivas y un lenguaje expresivo que muestra en lugar de dictar órdenes muertas.
+          </p>
+
+          <div class="table-wrap" style="margin-top: var(--space-lg);">
+            <table class="kiln-table">
+              <thead>
+                <tr>
+                  <th>Operación</th>
+                  <th>Acción sobre la materia</th>
+                  <th>Ejemplo del carpintero (Cap. 10)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Localizar</strong></td>
+                  <td>Dar concreción a una materia</td>
+                  <td>Examinar el veteado característico de la madera en busca de detalles.</td>
+                </tr>
+                <tr>
+                  <td><strong>Indagar</strong></td>
+                  <td>Reflexionar sobre sus cualidades</td>
+                  <td>Girar la pieza calculando cómo el patrón superficial refleja la estructura oculta.</td>
+                </tr>
+                <tr>
+                  <td><strong>Desvelar</strong></td>
+                  <td>Ampliar su significado</td>
+                  <td>Elegir un disolvente para metales en vez de barniz común para realzar la veta.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: MÁQUINAS Y TECNOLOGÍA -->
+    <section id="maquinas" class="narrative-section reveal">
+      <div class="section-header">
+        <span class="label">Sección IV · Capítulos 1 y 3</span>
+        <h2 class="section-title">La máquina debe proponer, no imponer: de Diderot y Ruskin al CAD</h2>
+        <p class="subhead-moss">Cuando la cabeza se separa de la mano mediante simulaciones instantáneas, quien padece deterioro es la cabeza.</p>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            La Ilustración descubrió en las máquinas una doble figura: el <em>replicante</em>, que imita nuestras funciones para hacernos reflexionar sobre nosotros mismos, y el <em>robot</em>, un ingenio extraño y superior al cuerpo humano (como la trituradora de la fábrica de papel de L’Anglée en la <em>Enciclopedia</em> de Diderot). Frente a la perfección incansable de la máquina, Diderot y Voltaire reivindicaron el «fracaso saludable» de Montaigne: aceptar nuestras debilidades para que la herramienta mecánica asista sin humillar ni volver estúpido al operario, como temía Adam Smith.
+          </p>
+          <p class="prose">
+            Un siglo más tarde, John Ruskin reaccionó con furia ante la uniformidad industrial de la Gran Exposición de 1851 y su «Hombre de Acero». En el <em>Working Men’s College</em> y en <em>Las siete lámparas de la arquitectura</em>, defendió la belleza imperfecta y viva de lo hecho a mano, el derecho del trabajador a vacilar, equivocarse y experimentar. Hoy ese debate renace en el diseño asistido por ordenador (CAD): cuando el proyectista delega el aprendizaje espacial en algoritmos que borran y redibujan sin resistencia física, pierde la comprensión profunda que el arquitecto Renzo Piano protege mediante la circularidad entre bosquejo manual, modelo y terreno real.
+          </p>
+        </div>
+
+        <!-- SIMULADOR CAD VS RENZO PIANO + 7 LÁMPARAS -->
+        <div class="studio-panel">
+          <div class="studio-panel-header">
+            <div>
+              <span class="label">Simulador de práctica técnica</span>
+              <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Circularidad manual frente a cierre digital</h3>
+            </div>
+            <span class="tag">Diderot · Piano · Weisskopf</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Seleccionar modo de diseño">
+            <button type="button" class="btn btn-secondary btn-tab is-active" id="btn-mode-piano" aria-pressed="true" onclick="setDesignMode('piano')">
+              Circularidad de Renzo Piano
+            </button>
+            <button type="button" class="btn btn-secondary btn-tab" id="btn-mode-cad" aria-pressed="false" onclick="setDesignMode('cad')">
+              Abuso de CAD (sistema cerrado)
+            </button>
+          </div>
+
+          <div id="cad-meters" class="meter-list">
+            <!-- Barras dinámicas -->
+          </div>
+
+          <div id="cad-diagnosis" class="washi-card washi-card--moss">
+            <!-- Diagnóstico dinámico -->
+          </div>
+        </div>
+      </div>
+
+      <!-- LAS SIETE LÁMPARAS DE RUSKIN -->
+      <div class="studio-panel">
+        <div class="studio-panel-header">
+          <div>
+            <span class="label">John Ruskin · 1849</span>
+            <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Las siete lámparas de la arquitectura para el artesano atribulado</h3>
+          </div>
+          <span class="tag tag--cinnabar">Guías ético-materiales</span>
+        </div>
+
+        <div class="btn-row" id="ruskin-buttons" role="group" aria-label="Seleccionar lámpara de Ruskin">
+          <!-- Botones de las 7 lámparas -->
+        </div>
+
+        <div id="ruskin-detail" class="washi-card">
+          <!-- Detalle de la lámpara seleccionada -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: ÉTICA Y MAESTRÍA -->
+    <section id="etica" class="narrative-section reveal">
+      <div class="section-header">
+        <span class="label">Sección V · Capítulo 9</span>
+        <h2 class="section-title">Wittgenstein contra Loos: saber cuándo parar y cultivar la pericia sociable</h2>
+        <p class="subhead-moss">La motivación importa más que el talento, pero la obsesión por la perfección absoluta puede arruinar tanto la obra como la convivencia.</p>
+      </div>
+
+      <div class="split-layout split-layout--balanced">
+        <article class="washi-card">
+          <span class="label">Viena · 27 de julio de 1914 · Café Imperial</span>
+          <h3 style="font-size: 1.375rem; margin-top: var(--space-xs);">Adolf Loos: vocación y nueva objetividad</h3>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            Loos concebía la arquitectura como una <em>Neue Sachlichkeit</em> donde materiales y forma son una misma cosa, sin adornos ni presunción. Cada edificio constituía un capítulo en la narrativa vital que Max Weber denominó <strong>vocación</strong> (<em>Beruf</em>): acumulación gradual de experiencia que otorga sentido sostenido y permite avanzar de proyecto en proyecto.
+          </p>
+        </article>
+
+        <article class="washi-card washi-card--cinnabar">
+          <span class="label">Casa de la Kundmanngasse</span>
+          <h3 style="font-size: 1.375rem; margin-top: var(--space-xs);">Ludwig Wittgenstein: la trampa de la pureza</h3>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            Formado como ingeniero antes de dedicarse a la filosofía, Wittgenstein invirtió la relación de aprendiz ayudando económicamente en secreto a Loos. Sin embargo, al diseñar la casa de su hermana, su obsesión por la proporción exacta borró el carácter relacional del espacio y tentó al autor a suprimir toda huella de fabricación. Decepcionado por su apuesta de todo o nada, nunca volvió a proyectar una casa.
+          </p>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>Dimensión ética</th>
+              <th>Pericia sociable (Douglas Harper)</th>
+              <th>Pericia antisocial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Relación producir–reparar</strong></td>
+              <td>Producir y reparar forman un continuo comprensible.</td>
+              <td>Desprecia el mantenimiento; busca solo exhibir virtuosismo.</td>
+            </tr>
+            <tr>
+              <td><strong>Autoridad y mentoría</strong></td>
+              <td>Explica, aconseja y traduce el oficio como mentor (<em>in loco parentis</em>).</td>
+              <td>Acapara secretos, humilla al aprendiz y aísla al experto.</td>
+            </tr>
+            <tr>
+              <td><strong>Criterio de calidad</strong></td>
+              <td>Patrones transparentes y aceptables de imperfección resuelta; sabe cuándo parar.</td>
+              <td>Comparación odiosa y perfeccionismo que degrada la calidad común.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: MÓDULOS INTERACTIVOS DE APRENDIZAJE -->
+    <section id="modulos" class="narrative-section reveal">
+      <div class="section-header">
+        <span class="label">Sección VI · Taller práctico de estudio</span>
+        <h2 class="section-title">Módulos interactivos de diagnóstico y autoevaluación</h2>
+        <p class="subhead-moss">Pon a prueba los principios de El artesano ante dilemas reales del trabajo contemporáneo y consolida los conceptos clave. Tu progreso se guarda automáticamente.</p>
+      </div>
+
+      <!-- Barra de estado de estudio y exportación -->
+      <div class="studio-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center;">
+            <div>
+              <span class="label">Escenarios resueltos</span>
+              <div id="stat-scenarios" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.5rem;">0 / 4</div>
+            </div>
+            <div>
+              <span class="label">Aciertos en cuestionario</span>
+              <div id="stat-quiz" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.5rem;">0 / 6</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">
+              <i data-lucide="download" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              Exportar resumen (.txt)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-progress" onclick="resetStudyProgress(this)">
+              Reiniciar progreso
+            </button>
+          </div>
+        </div>
+        <div id="progress-status-msg" class="caption-text" role="status" aria-live="polite">
+          Estado inicial: selecciona un escenario práctico o responde el cuestionario para registrar tu avance.
+        </div>
+      </div>
+
+      <div class="split-layout split-layout--balanced">
+        <!-- MÓDULO A: DIAGNÓSTICO DE ESCENARIOS -->
+        <div class="studio-panel">
+          <div class="studio-panel-header">
+            <div>
+              <span class="label">Módulo A · Estudio de casos</span>
+              <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Diagnóstico de dilemas artesanales</h3>
+            </div>
+            <span class="tag" id="scenario-counter">Caso 1 de 4</span>
+          </div>
+
+          <div class="field-group">
+            <label for="scenario-select" class="field-label">Elegir caso práctico</label>
+            <select id="scenario-select" class="kiln-select" onchange="selectScenario(this.value)">
+              <option value="0">1. Estudio de arquitectura dependiente del CAD</option>
+              <option value="1">2. Equipos de ingeniería en competencia interna</option>
+              <option value="2">3. Perfeccionismo paralizante en el taller</option>
+              <option value="3">4. Obra pública con desmoralización obrera</option>
+            </select>
+          </div>
+
+          <div id="scenario-body" class="washi-card">
+            <!-- Renderizado dinámico -->
+          </div>
+
+          <div id="scenario-options" class="option-list">
+            <!-- Opciones -->
+          </div>
+
+          <div id="scenario-feedback" class="feedback-box" hidden>
+            <!-- Retroalimentación -->
+          </div>
+        </div>
+
+        <!-- MÓDULO B: CUESTIONARIO DE COMPRENSIÓN -->
+        <div class="studio-panel">
+          <div class="studio-panel-header">
+            <div>
+              <span class="label">Módulo B · Autoevaluación</span>
+              <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Cuestionario de lectura crítica</h3>
+            </div>
+            <span class="tag tag--cinnabar" id="quiz-counter">Pregunta 1 de 6</span>
+          </div>
+
+          <div id="quiz-question-box" class="washi-card washi-card--moss">
+            <!-- Pregunta actual -->
+          </div>
+
+          <div id="quiz-options" class="option-list">
+            <!-- Opciones del quiz -->
+          </div>
+
+          <div id="quiz-feedback" class="feedback-box" hidden>
+            <!-- Explicación tras responder -->
+          </div>
+
+          <div class="btn-row" style="justify-content: space-between;">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="stepQuiz(-1)">Anterior</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7: PREGUNTAS FRECUENTES -->
+    <section id="faq" class="narrative-section reveal">
+      <div class="section-header">
+        <span class="label">Sección VII · Aclaraciones esenciales</span>
+        <h2 class="section-title">Preguntas frecuentes sobre El artesano</h2>
+        <p class="subhead-moss">Respuestas directas a las dudas habituales al abordar la obra de Sennett.</p>
+      </div>
+
+      <div class="faq-list" id="faq-container">
+        <!-- Renderizado dinámico accesible -->
+      </div>
+    </section>
+
+    <!-- PIE EDITORIAL Y FUENTES -->
+    <footer class="site-footer">
+      <span class="label">Fuentes y crédito editorial</span>
+      <p style="margin: 0; max-width: 72ch;">
+        Contenido elaborado íntegramente a partir de la obra <em>El artesano</em> (<em>The Craftsman</em>, 2008) de Richard Sennett, traducción al español de Marco Aurelio Galmarini. Referencias conceptuales recogidas del libro: Hannah Arendt (<em>La condición humana</em>), John Maynard Smith, Platón, Aristóteles, Hesíodo, Homero, Denis Diderot (<em>Enciclopedia</em>), Voltaire (<em>Cándido</em>), Adam Smith, John Ruskin (<em>Las siete lámparas de la arquitectura</em>), Thorstein Veblen, C. Wright Mills, W. Edwards Deming, Richard Lester y Michael Piore, Eric Raymond, Douglas Harper, Max Weber, Adolf Loos, Ludwig Wittgenstein y Renzo Piano.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DATOS DE LA OBRA (100% trazables al texto fuente, en backticks)
+       ========================================================================= */
+
+    const PHILOSOPHY_DATA = {
+      arendt: {
+        leftTitle: `Animal laborans (Hannah Arendt)`,
+        leftTag: `¿Cómo? · Absorto en la tarea`,
+        leftPoints: [
+          `Asimilado a una bestia de carga o siervo condenado a la rutina técnica.`,
+          `Condición supuestamente amoral que deja el mundo fuera mientras produce.`,
+          `Ejemplos citados en el debate: Oppenheimer fascinado por lo técnicamente atractivo de la bomba atómica y Eichmann obsesionado con la eficiencia de las cámaras de gas.`
+        ],
+        rightTitle: `Homo faber y la respuesta de Sennett`,
+        rightTag: `¿Por qué? · Juicio integrado en el hacer`,
+        rightPoints: [
+          `Para Arendt, el Homo faber es superior porque detiene la producción para juzgar en común mediante el habla y la acción.`,
+          `Sennett rechaza esa división: el trabajador práctico piensa y siente mientras dialoga con los materiales.`,
+          `Un materialismo cultural rotundo exige que el Animal laborans sirva de guía al Homo faber antes de que los daños sean irreversibles.`
+        ]
+      },
+      myth: {
+        leftTitle: `Pandora: el «bello mal»`,
+        leftTag: `Curiosidad irreflexiva y riesgo`,
+        leftPoints: [
+          `Diosa de la invención enviada como castigo tras la transgresión de Prometeo; su nombre significa «todos los dones».`,
+          `Representa el riesgo permanente de autolesión en una cultura fundada en cosas hechas por el hombre.`,
+          `Cuando abre su jarra, herramientas y elixires escapan como fuerza destructora y solo queda dentro la esperanza.`
+        ],
+        rightTitle: `Hefesto: el artífice civilizador`,
+        rightTag: `Paz, comunidad y límite humano`,
+        rightPoints: [
+          `Dios patrón de los artesanos, cojo de nacimiento: su pie deforme simboliza que el oficio doméstico no persigue gloria heroica ni perfección divina.`,
+          `En el himno homérico enseña oficios junto a Atenea y saca a la humanidad del aislamiento cavernario.`,
+          `Para Sennett, Hefesto cojo, orgulloso de su trabajo aunque no de sí mismo, encarna el ideal humano más digno.`
+        ]
+      },
+      cases: {
+        leftTitle: `El miedo pandórico en los siglos XX y XXI`,
+        leftTag: `Ceguera técnica y escala ecológica`,
+        leftPoints: [
+          `Crisis cubana de los misiles (1962) y Los Álamos (1945): expertos asustados por su propia pericia que no logran ofrecer un uso práctico al público.`,
+          `Crisis ambiental: consumimos en un solo año el combustible fósil que la naturaleza tardó un millón de años en crear.`,
+          `Nuevos riesgos: microrrobots autorreplicantes (Martin Rees) e ingeniería genética agrícola.`
+        ],
+        rightTitle: `Salidas insuficientes vs. pragmatismo`,
+        rightTag: `Evadir la cabaña romántica`,
+        rightPoints: [
+          `Martin Heidegger comparó repulsivamente la agricultura mecanizada con los campos de exterminio y propuso retirarse a una cabaña en la Selva Negra.`,
+          `Sennett descarta tanto la huida nostálgica a una naturaleza idealizada como la fe ciega en la tecnología.`,
+          `Propone la tradición del pragmatismo: comprender materialmente los objetos cotidianos (telas, circuitos, alimentos) para mantener a raya a Pandora.`
+        ]
+      }
+    };
+
+    const WORKSHOP_ERAS = [
+      {
+        era: `Grecia arcaica y clásica`,
+        authority: `Comunidad cívica → Arquitecto teórico`,
+        transmission: `Transmisión obediente entre generaciones`,
+        summary: `En el himno a Hefesto, el artesano es demioergos (trabajador público productivo): alfareros, médicos, cantantes y tejedoras que tejen el peplos ritual de Atenas. Más tarde, Aristóteles degrada al artesano a jeirotejnon (mero trabajador manual) y la ciencia clásica asigna el oficio únicamente al varón, desplazando las destrezas domésticas fuera del reconocimiento cívico.`,
+        tension: `Platón lamenta que, aunque todo artesano es «poeta» (poiéin, hacer) guiado por la excelencia (areté), la ciudad haya roto la unidad arcaica entre habilidad y comunidad.`
+      },
+      {
+        era: `Gremio medieval (ej. catedral de Salisbury, 1220–1225)`,
+        authority: `In loco parentis (maestro como padre vicario)`,
+        transmission: `Imitación, rituales, juramentos y prueba pública`,
+        summary: `El taller medieval no era un hogar afectivo moderno, sino una institución productiva de prestigio urbano y relaciones cara a cara. La autoridad del maestro nacía de su habilidad demostrable, lo que dignificaba la obediencia del aprendiz. Las innovaciones ocurrían lentamente mediante el esfuerzo colectivo.`,
+        tension: `El conflicto constante entre autonomía del oficial y autoridad del gremio, junto con el ascenso de maestros empresarios que deseaban pagar sin formar.`
+      },
+      {
+        era: `Renacimiento y Barroco (Cellini y Stradivarius)`,
+        authority: `Genio individual y marca de autor`,
+        transmission: `Conocimiento tácito no verbalizado`,
+        summary: `La separación entre arte y oficio consagra la originalidad súbita (poesis) frente a la duración colectiva. El salero de Benvenuto Cellini actúa como marca personal, pero el artista solitario depende más del capricho del mecenas. En el taller de Antonio Stradivarius, la intensa presencia del maestro concentra mil pequeños gestos tácitos.`,
+        tension: `Cuando domina la originalidad personal sin codificación explícita, la transferencia de conocimiento fracasa y «los secretos mueren con él».`
+      },
+      {
+        era: `Siglo XX: Moscú (1988) frente a Japón (Deming)`,
+        authority: `Burocracia distante vs. artesanía colectiva`,
+        transmission: `Planificación ciega vs. diálogo en planta`,
+        summary: `En los suburbios de Moscú en 1988, Sennett observó hormigón mal vertido, masilla vendida en el mercado negro y juntas rellenas de papel de periódico pintado: un imperativo moral hueco. En contraste, las plantas japonesas de Toyota, Subaru y Sony aplicaron el «control de calidad total» de W. Edwards Deming, donde los jefes se manchaban las manos y aceptaban críticas técnicas directas.`,
+        tension: `Marx se centró en la emancipación abstracta del «trabajador»; Deming y los talleres japoneses se ocuparon concretamente de la calidad del trabajo.`
+      },
+      {
+        era: `Era digital: Linux y la nueva economía`,
+        authority: `Bazar abierto vs. mercado a corto plazo`,
+        transmission: `Intercambio fluido y solución–descubrimiento`,
+        summary: `Linus Torvalds retomó el modelo «bazar» descrito por Eric Raymond («dado un número suficiente de ojos, todos los errores son superficiales»). Al igual que Motorola y Nokia en el teléfono móvil, la comunidad de Linux une resolución y descubrimiento de problemas con impersonalidad «griega». Frente a ello, la nueva economía fragmenta carreras, desprecia la antigüedad y castiga la cooperación interna como en Ericsson.`,
+        tension: `¿Cómo conciliar en comunidades abiertas como Wikipedia y Linux el acceso libre e igualitario con el rigor y los patrones de calidad?`
+      }
+    ];
+
+    const TRIAD_DATA = {
+      material: {
+        subtitle: `Tres momentos de la conciencia material (Cap. 4)`,
+        nodes: [
+          {
+            id: `metamorfosis`,
+            title: `1. Metamorfosis`,
+            x: 100,
+            y: 195,
+            summary: `Cambio de procedimiento o estructura material. Ocurre internamente al pasar de enrollar tiras de arcilla a levantar la vasija en el torno rotatorio, o mediante el «cambio de dominio»: aplicar la lógica de una herramienta (como el ángulo recto del tejido) a otra actividad completamente distinta (como construir barcos).`
+          },
+          {
+            id: `presencia`,
+            title: `2. Presencia`,
+            x: 280,
+            y: 65,
+            summary: `Dejar una huella objetiva de existencia en el mundo material sin caer en el narcisismo del «yo». El ladrillero romano anónimo estampaba su sello combinando humildad social y presencia política; siglos después, Alvar Aalto convirtió el ladrillo imperfecto en icono de virtud frente al simulacro industrial.`
+          },
+          {
+            id: `antropomorfosis`,
+            title: `3. Antropomorfosis`,
+            x: 460,
+            y: 195,
+            summary: `Atribuir cualidades humanas éticas a materias primas inanimadas. Tras el Gran Incendio de Londres (1666), constructores como Christopher Wren e Isaac Ware contrapusieron el «ladrillo honesto» (asociado a la rectitud natural) frente a la columna estucada artificial (asociada a la fantasía y al artificio).`
+          }
+        ]
+      },
+      skill: {
+        subtitle: `Tres habilidades innatas y universales (Cap. 10)`,
+        nodes: [
+          {
+            id: `localizar`,
+            title: `1. Localizar`,
+            x: 100,
+            y: 195,
+            summary: `Dar concreción a una materia atendiendo a sus detalles tangibles. Como el carpintero que inspecciona el veteado singular de una tabla o el niño que explora objetos en el juego: la mente procesa en paralelo información visual, táctil y auditiva.`
+          },
+          {
+            id: `indagar`,
+            title: `2. Indagar`,
+            x: 280,
+            y: 65,
+            summary: `Reflexionar sobre las cualidades, resistencias y ambigüedades del material. El carpintero gira una y otra vez la madera para deducir cómo el patrón superficial refleja la estructura interna; el buen artesano no huye de la resistencia, sino que aprende de ella.`
+          },
+          {
+            id: `desvelar`,
+            title: `3. Desvelar`,
+            x: 460,
+            y: 195,
+            summary: `Ampliar el significado de la materia o la herramienta mediante el salto intuitivo. Así, el carpintero descubre que un disolvente para metales realza mejor la veta que un barniz convencional, o el programador halla nuevas funciones al corregir un fallo.`
+          }
+        ]
+      }
+    };
+
+    const DESIGN_MODES = {
+      piano: {
+        metrics: [
+          { label: `Comprensión espacial y material`, value: 92, accent: false },
+          { label: `Circularidad mano–cabeza`, value: 95, accent: false },
+          { label: `Aprendizaje mediante resistencia`, value: 88, accent: false },
+          { label: `Dependencia de simulación cerrada`, value: 18, accent: true }
+        ],
+        title: `Renzo Piano: pensar y dibujar en circuito abierto`,
+        text: `«Comienzas por un bosquejo, luego haces un dibujo, después produces un modelo y finalmente vas al terreno específico para volver luego a dibujar.» Esta circularidad mantiene viva la tensión entre lo táctil, lo relacional y lo incompleto, evitando que la máquina aprenda mientras el humano observa pasivamente.`
+      },
+      cad: {
+        metrics: [
+          { label: `Comprensión espacial y material`, value: 34, accent: true },
+          { label: `Circularidad mano–cabeza`, value: 22, accent: true },
+          { label: `Aprendizaje mediante resistencia`, value: 15, accent: true },
+          { label: `Dependencia de simulación cerrada`, value: 94, accent: true }
+        ],
+        title: `Abuso del CAD: la advertencia de Víctor Weisskopf y Elliot Félix`,
+        text: `La facilidad instantánea para borrar y redibujar en pantalla plana vuelve cada acción menos meditada que sobre el papel y oculta la resistencia física de los materiales. Como advirtió el físico Víctor Weisskopf a los estudiantes del MIT: «El ordenador comprende la respuesta, pero no creo que vosotros la comprendáis».`
+      }
+    };
+
+    const RUSKIN_LAMPS = [
+      {
+        name: `1. Sacrificio`,
+        meaning: `La voluntad de hacer bien algo por el simple hecho de hacerlo bien: dedicación no meramente instrumental al trabajo material.`
+      },
+      {
+        name: `2. Verdad`,
+        meaning: `Verdad que «continuamente da pérdidas y ganancias»: afirmación honesta de la dificultad, la resistencia y la ambigüedad frente a la simulación engañosa.`
+      },
+      {
+        name: `3. Poder`,
+        meaning: `Un poder moderado y orientado por patrones externos objetivos antes que por la voluntad ciega o la exhibición mecánica sobrepotenciada.`
+      },
+      {
+        name: `4. Belleza`,
+        meaning: `Belleza a la medida de la mano humana, alojada en el detalle y el adorno singular más que en el gran diseño abstracto e impersonal.`
+      },
+      {
+        name: `5. Vida`,
+        meaning: `Identificación de la vida con la lucha, la energía y las irregularidades del trazo manual, frente a la muerte que representa la perfección mecánica letal.`
+      },
+      {
+        name: `6. Memoria`,
+        meaning: `Orientación ética y sensible que proporcionan las tradiciones materiales previas al dominio absoluto de la producción en serie.`
+      },
+      {
+        name: `7. Obediencia`,
+        meaning: `Obediencia al ejemplo vivo de la práctica de un maestro más que a la copia servil de sus obras: esforzarse por ser como Stradivarius sin imitar literalmente sus violines.`
+      }
+    ];
+
+    const SCENARIOS = [
+      {
+        title: `1. Estudio de arquitectura dependiente del CAD`,
+        prompt: `Un estudio juvenil diseña todas sus viviendas directamente en pantalla mediante algoritmos 3D. Los planos se ven impecables y se corrigen al instante, pero en obra surgen fallos graves con las juntas de los materiales.`,
+        options: [
+          {
+            text: `Aumentar la potencia del software para simular texturas más realistas sin tocar el proceso de obra.`,
+            correct: false,
+            feedback: `Insuficiente: Sennett advierte que los simulacros más realistas mantienen al diseñador como testigo pasivo de un sistema cerrado sin resistencia física.`
+          },
+          {
+            text: `Reintroducir la circularidad de Renzo Piano: alternar bosquejos a mano, modelos físicos y visitas al terreno antes de cerrar el plano.`,
+            correct: true,
+            feedback: `Correcto: el dibujo manual y el contacto con el terreno obligan a meditar cada trazo y reconectan la cabeza con la mano y la realidad material.`
+          },
+          {
+            text: `Dejar que los algoritmos decidan por completo las proporciones para evitar errores humanos.`,
+            correct: false,
+            feedback: `Incorrecto: convertir la herramienta en un ente que impone en lugar de proponer atrofia el juicio humano, como señalaba Víctor Weisskopf.`
+          }
+        ]
+      },
+      {
+        title: `2. Equipos de ingeniería en competencia interna`,
+        prompt: `Una empresa tecnológica divide el desarrollo de un nuevo sistema de conmutación en tres departamentos que compiten por bonificaciones trimestrales. Cada oficina oculta sus avances para ganar el premio.`,
+        options: [
+          {
+            text: `Reproducir el enfoque de Nokia y Motorola: difuminar fronteras entre unidades y crear un «expositor de tecnología» común para el pensamiento lateral.`,
+            correct: true,
+            feedback: `Correcto: Lester y Piore demostraron que la cooperación fluida entre ingenieros, diseñadores y vendedores supera al acaparamiento informativo tipo Ericsson.`
+          },
+          {
+            text: `Endurecer los objetivos individuales para que solo el equipo ganador conserve su puesto.`,
+            correct: false,
+            feedback: `Incorrecto: la competencia pura induce a acaparar información y destruye el ritmo experimental entre solución y descubrimiento de problemas.`
+          },
+          {
+            text: `Subcontratar todo el código en paquetes cerrados sin comunicación entre oficinas.`,
+            correct: false,
+            feedback: `Incorrecto: fragmentar el proceso en un sistema cerrado impide formar una «comunidad interpretativa» capaz de mejorar la calidad técnica.`
+          }
+        ]
+      },
+      {
+        title: `3. Perfeccionismo paralizante en el taller`,
+        prompt: `Un diseñador obsesionado con la pureza geométrica rehace una y otra vez los pomos y proporciones de una casa, borrando toda huella del trabajo manual hasta bloquear la entrega y vaciar el sentido habitable de las estancias.`,
+        options: [
+          {
+            text: `Exigir aún mayor precisión matemática hasta alcanzar un patrón absoluto sin margen de error.`,
+            correct: false,
+            feedback: `Incorrecto: es la trampa de Wittgenstein en la casa de la Kundmanngasse, donde la obsesión por la proporción perfecta destruyó el carácter relacional del espacio.`
+          },
+          {
+            text: `Aplicar el criterio de Loos y Sennett: aceptar cierta imperfección resuelta y aprender cuándo es el momento de parar.`,
+            correct: true,
+            feedback: `Correcto: el buen artesano evita la presunción perfeccionista, no borra toda huella humana de producción y cultiva una vocación acumulativa (Beruf).`
+          },
+          {
+            text: `Abandonar definitivamente el oficio tras la primera decepción.`,
+            correct: false,
+            feedback: `Incorrecto: abandonar la práctica rompe la narrativa de apoyo de la vocación que convierte cada proyecto en un capítulo de aprendizaje.`
+          }
+        ]
+      },
+      {
+        title: `4. Obra pública con desmoralización obrera`,
+        prompt: `En un gran proyecto estatal de viviendas, la dirección central impone lemas patrióticos de calidad pero prohíbe cualquier iniciativa local y apenas coordina los suministros. Aparecen juntas rellenas de papel pintado.`,
+        options: [
+          {
+            text: `Aumentar las campañas de exhortación moral sin cambiar la organización del trabajo.`,
+            correct: false,
+            feedback: `Incorrecto: el caso de los suburbios de Moscú en 1988 muestra que el imperativo moral aislado resulta hueco si la burocracia está divorciada de la obra.`
+          },
+          {
+            text: `Adoptar la «artesanía colectiva» de Deming: implicar a los responsables en el taller y legitimar el lenguaje llano para señalar fallos sin miedo.`,
+            correct: true,
+            feedback: `Correcto: cuando la dirección baja al taller y escucha el rigor técnico de quienes trabajan la materia, la calidad se convierte en autorrespeto compartido.`
+          },
+          {
+            text: `Sustituir a los obreros por mano de obra sin cualificación y prohibir el diálogo en obra.`,
+            correct: false,
+            feedback: `Incorrecto: tratar al trabajador como un Animal laborans mudo agrava la indiferencia material y destruye la responsabilidad compartida.`
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `¿Por qué rechaza Richard Sennett la distinción de Hannah Arendt entre Animal laborans y Homo faber?`,
+        options: [
+          `Porque considera que la política nunca debe opinar sobre las herramientas ni sobre la técnica.`,
+          `Porque la persona práctica piensa y siente mientras trabaja con los materiales, por lo que el compromiso ético debe empezar dentro del propio proceso productivo.`,
+          `Porque sostiene que el Animal laborans solo puede obedecer órdenes sin dialogar con nadie.`
+        ],
+        answer: 1,
+        explanation: `Esperar al juicio político posterior enfrenta a la sociedad con hechos irreversibles; pensar y sentir están integrados en la producción.`
+      },
+      {
+        q: `En la Grecia clásica, ¿qué cambio reflejó el paso del término homérico demioergos al término aristotélico jeirotejnon?`,
+        options: [
+          `El ascenso político de los alfareros y tejedoras a magistrados superiores.`,
+          `La devaluación del trabajador manual frente al arquitecto teórico que supuestamente conoce las razones de lo que hace.`,
+          `La invención del torno rotatorio de piedra en la alfarería ateniense.`
+        ],
+        answer: 1,
+        explanation: `Aristóteles abandonó demioergos (trabajador público productivo) para reducir al artesano a mero ejecutor manual frente al saber teórico.`
+      },
+      {
+        q: `¿Qué distingue al modelo «bazar» de Linux frente al modelo «catedral» según el análisis de Sennett sobre Eric Raymond?`,
+        options: [
+          `Que el código permanece oculto bajo propiedad intelectual comercial.`,
+          `Que cualquiera puede participar en abierto en el desarrollo, uniendo solución de errores y descubrimiento de nuevas posibilidades.`,
+          `Que prohíbe la crítica directa entre programadores para mantener la cortesía.`
+        ],
+        answer: 1,
+        explanation: `Bajo la máxima de que «dado un número suficiente de ojos, todos los errores son superficiales», Linux combina colaboración abierta con patrones impersonales de calidad.`
+      },
+      {
+        q: `En la historia del ladrillo de Londres tras 1666, ¿qué ilustra el contraste entre «ladrillo honesto» y columna estucada?`,
+        options: [
+          `La antropomorfosis: proyectar virtudes morales humanas sobre materiales inanimados.`,
+          `La superioridad de las máquinas de vapor frente a la arcilla horneada.`,
+          `La desaparición total de la presencia del artesano en la arquitectura urbana.`
+        ],
+        answer: 0,
+        explanation: `Wren e Isaac Ware asociaron la virtud natural al ladrillo honesto y la fantasía artificiosa al estuco, mostrando que la oposición naturaleza–cultura se construye materialmente.`
+      },
+      {
+        q: `¿Qué enseñaba Diderot en la Enciclopedia al comparar al ser humano con el «robot» mecánico?`,
+        options: [
+          `Que el artesano debe imitar la perfección infalible de la máquina a cualquier coste.`,
+          `Que debemos usar las máquinas teniendo en cuenta nuestros límites: la máquina debe proponer, no imponer, fomentando un «fracaso saludable».`,
+          `Que todas las fábricas deben ser destruidas para regresar a los gremios medievales.`
+        ],
+        answer: 1,
+        explanation: `A diferencia del romanticismo de Ruskin, el círculo de Diderot y Voltaire proponía aceptar la imperfección humana y emplear máquinas que alivien las tareas bestiales.`
+      },
+      {
+        q: `¿Cuáles son las tres habilidades básicas universales sobre las que, según el Capítulo 10, se funda el saber artesanal?`,
+        options: [
+          `Memorizar, competir y patentar.`,
+          `Localizar, indagar y desvelar.`,
+          `Inventar, acelerar y automatizar.`
+        ],
+        answer: 1,
+        explanation: `Sennett sostiene que prácticamente todos compartimos la capacidad de localizar (dar concreción), indagar (reflexionar sobre cualidades) y desvelar (ampliar significados).`
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: `¿El concepto de «artesanía» de Sennett se refiere únicamente a oficios manuales tradicionales?`,
+        a: `No. Aunque parte de imágenes concretas como el carpintero, el alfarero o el fabricante de violines, Sennett define la artesanía como un impulso humano básico y duradero: el deseo de realizar bien una tarea por el simple hecho de hacerla bien. Por ello abarca al programador de Linux, al médico, al técnico de laboratorio, al director de orquesta, al ejercicio de la paternidad y a la ciudadanía.`
+      },
+      {
+        q: `¿Qué quiere decir exactamente Sennett con su lema «Hacer es pensar»?`,
+        a: `Significa que entre la mano y la cabeza existe una conversación continua: las prácticas concretas generan hábitos que establecen un ritmo constante entre resolver un problema y descubrir uno nuevo. Cuando la sociedad o las tecnologías digitales separan la ejecución del pensamiento, no solo se empobrece la destreza manual, sino que sufre la comprensión intelectual.`
+      },
+      {
+        q: `¿Por qué se perdieron los secretos del taller de Antonio Stradivarius?`,
+        a: `Porque en los talleres renacentistas y barrocos dominados por la originalidad individual del maestro, el saber se concentraba en un conocimiento tácito no verbalizado: mil pequeños movimientos cotidianos e intuiciones difíciles de poner por escrito. Al morir el maestro sin haber hecho explícito ese saber tácito, resulta imposible reproducir sus instrumentos por mera copia.`
+      },
+      {
+        q: `¿Es necesario tener un «talento innato» excepcional para alcanzar la maestría artesanal?`,
+        a: `Sennett argumenta en el Capítulo 10 que no. Siguiendo a la Ilustración, sostiene que prácticamente todo ser humano comparte en medida similar las destrezas elementales (localizar, indagar y desvelar), enraizadas en el tacto y en el juego infantil. Lo que marca la diferencia es la motivación, la capacidad para organizar la obsesión sin caer en el perfeccionismo destructivo y las condiciones institucionales del lugar de trabajo.`
+      },
+      {
+        q: `¿Qué diferencia la «pericia sociable» de la «pericia antisocial»?`,
+        a: `Apoyándose en el sociólogo Douglas Harper, Sennett explica que el experto sociable une producir y reparar en un continuo, actúa como mentor compartiendo criterios transparentes con los no expertos y orienta el oficio hacia los demás. En cambio, la pericia antisocial humilla a los demás, acapara secretos y se obsesiona con comparaciones odiosas que terminan degradando la calidad.`
+      },
+      {
+        q: `¿Por qué el libro culmina comparando a Hefesto con el pragmatismo moderno?`,
+        a: `Porque la tradición del pragmatismo norteamericano busca problemas filosóficos insertos en la vida cotidiana y une práctica con reflexión. Frente al ideal de pureza perfecta o frente al temor paralizante ante los males de la caja de Pandora, el dios cojo Hefesto simboliza al artífice digno que acepta sus límites materiales y mejora el mundo común mediante el oficio.`
+      }
+    ];
+
+    /* =========================================================================
+       ESTADO PERSISTENTE Y CONTROLADORES DE UI
+       ========================================================================= */
+
+    const appState = {
+      philosophyAxis: `arendt`,
+      workshopEra: 0,
+      triadMode: `material`,
+      triadNodeIndex: 0,
+      designMode: `piano`,
+      ruskinLampIndex: 0,
+      currentScenario: 0,
+      scenarioResults: {},
+      currentQuizIndex: 0,
+      quizAnswers: {},
+      openFaqIndex: 0
+    };
+
+    let inequalityChartInstance = null;
+
+    function getThemeColor(varName, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      return val || fallback;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            philosophyAxis: appState.philosophyAxis,
+            workshopEra: appState.workshopEra,
+            triadMode: appState.triadMode,
+            triadNodeIndex: appState.triadNodeIndex,
+            designMode: appState.designMode,
+            ruskinLampIndex: appState.ruskinLampIndex,
+            currentScenario: appState.currentScenario,
+            scenarioResults: appState.scenarioResults,
+            currentQuizIndex: appState.currentQuizIndex,
+            quizAnswers: appState.quizAnswers,
+            openFaqIndex: appState.openFaqIndex
+          });
+        }
+      } catch (err) {
+        // Ignorar silenciosamente si el entorno restringe guardado puntual
+      }
+    }
+
+    /* --- 1. Filosofía del hacer --- */
+    function selectPhilosophyAxis(axis) {
+      if (!PHILOSOPHY_DATA[axis]) return;
+      appState.philosophyAxis = axis;
+      renderPhilosophy();
+      persistState();
+    }
+
+    function renderPhilosophy() {
+      const axis = appState.philosophyAxis;
+      const data = PHILOSOPHY_DATA[axis];
+      const stage = document.getElementById(`philosophy-stage`);
+      const buttons = {
+        arendt: document.getElementById(`btn-axis-arendt`),
+        myth: document.getElementById(`btn-axis-myth`),
+        cases: document.getElementById(`btn-axis-cases`)
+      };
+
+      Object.keys(buttons).forEach(function(key) {
+        const btn = buttons[key];
+        if (!btn) return;
+        const active = key === axis;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        btn.classList.toggle(`is-active`, active);
+      });
+
+      if (!stage || !data) return;
+      const leftItems = data.leftPoints.map(function(pt) {
+        return `<li>${pt}</li>`;
+      }).join(``);
+      const rightItems = data.rightPoints.map(function(pt) {
+        return `<li>${pt}</li>`;
+      }).join(``);
+
+      stage.innerHTML = `
+        <div class="card-inner card-inner--two">
+          <div class="washi-card washi-card--cinnabar">
+            <span class="label">${data.leftTag}</span>
+            <h4 style="font-size: 1.125rem; margin: var(--space-xs) 0 var(--space-sm);">${data.leftTitle}</h4>
+            <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.9375rem; line-height: 1.55;">${leftItems}</ul>
+          </div>
+          <div class="washi-card washi-card--moss">
+            <span class="label">${data.rightTag}</span>
+            <h4 style="font-size: 1.125rem; margin: var(--space-xs) 0 var(--space-sm);">${data.rightTitle}</h4>
+            <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.9375rem; line-height: 1.55;">${rightItems}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- 2. Evolución del taller --- */
+    function selectWorkshopEra(index) {
+      if (index < 0 || index >= WORKSHOP_ERAS.length) return;
+      appState.workshopEra = index;
+      renderWorkshopEra();
+      persistState();
+    }
+
+    function renderWorkshopEra() {
+      const idx = appState.workshopEra;
+      const item = WORKSHOP_ERAS[idx];
+      for (let i = 0; i < WORKSHOP_ERAS.length; i++) {
+        const btn = document.getElementById(`tl-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+      const box = document.getElementById(`workshop-era-detail`);
+      if (!box || !item) return;
+      box.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h4 style="font-size: 1.25rem;">${item.era}</h4>
+          <span class="tag">${item.authority}</span>
+        </div>
+        <p class="prose" style="max-width: none;">${item.summary}</p>
+        <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-linen); display: grid; gap: var(--space-xs);">
+          <span class="label">Transmisión del saber: ${item.transmission}</span>
+          <p class="caption-text" style="color: var(--on-surface);"><strong>Tensión estructural:</strong> ${item.tension}</p>
+        </div>
+      `;
+    }
+
+    function initInequalityChart() {
+      const canvas = document.getElementById(`inequality-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (inequalityChartInstance) {
+        inequalityChartInstance.destroy();
+      }
+      const colorInk = getThemeColor(`--data-3`, `#1c1b18`);
+      const colorMoss = getThemeColor(`--data-1`, `#4a5d46`);
+      const colorCinnabar = getThemeColor(`--data-2`, `#9e3b2b`);
+      const colorGrid = getThemeColor(`--outline-variant`, `#d2cbbd`);
+      const colorMuted = getThemeColor(`--on-surface-variant`, `#5e5a51`);
+      const fontLabel = getThemeColor(`--font-label`, `monospace`);
+
+      inequalityChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`1974 · Corporación tradicional`, `2004 · Nueva economía (rango 350–400×)`],
+          datasets: [
+            {
+              label: `Veces la mediana salarial (CEO)`,
+              data: [30, 375],
+              backgroundColor: [colorMoss, colorCinnabar],
+              borderColor: [colorInk, colorInk],
+              borderWidth: 1,
+              borderRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  if (ctx.dataIndex === 0) return ` Aproximadamente 30× la mediana salarial`;
+                  return ` Entre 350× y 400× la mediana salarial`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: colorInk },
+              ticks: {
+                color: colorInk,
+                font: { family: fontLabel, size: 11 }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              max: 420,
+              border: { display: false },
+              grid: { color: colorGrid },
+              ticks: {
+                color: colorMuted,
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return v + `×`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* --- 3. Conciencia material y habilidades --- */
+    function selectTriadMode(mode) {
+      if (!TRIAD_DATA[mode]) return;
+      appState.triadMode = mode;
+      appState.triadNodeIndex = 0;
+      renderTriad();
+      persistState();
+    }
+
+    function selectTriadNode(index) {
+      appState.triadNodeIndex = index;
+      renderTriad();
+      persistState();
+    }
+
+    function renderTriad() {
+      const mode = appState.triadMode;
+      const data = TRIAD_DATA[mode];
+      const activeIdx = appState.triadNodeIndex;
+
+      const btnMat = document.getElementById(`btn-triad-material`);
+      const btnSkill = document.getElementById(`btn-triad-skill`);
+      if (btnMat) {
+        btnMat.setAttribute(`aria-pressed`, mode === `material` ? `true` : `false`);
+        btnMat.classList.toggle(`is-active`, mode === `material`);
+      }
+      if (btnSkill) {
+        btnSkill.setAttribute(`aria-pressed`, mode === `skill` ? `true` : `false`);
+        btnSkill.classList.toggle(`is-active`, mode === `skill`);
+      }
+
+      const svg = document.getElementById(`triad-svg`);
+      const btnContainer = document.getElementById(`triad-node-buttons`);
+      const detailBox = document.getElementById(`triad-detail`);
+      if (!svg || !btnContainer || !detailBox || !data) return;
+
+      const cInk = getThemeColor(`--outline`, `#1c1b18`);
+      const cMoss = getThemeColor(`--secondary`, `#4a5d46`);
+      const cCinnabar = getThemeColor(`--tertiary`, `#9e3b2b`);
+      const cBgLow = getThemeColor(`--surface-container-low`, `#ebe6db`);
+      const cBg = getThemeColor(`--background`, `#f4f1ea`);
+      const cLinen = getThemeColor(`--outline-variant`, `#d2cbbd`);
+      const fHead = getThemeColor(`--font-headline`, `serif`);
+      const fLabel = getThemeColor(`--font-label`, `monospace`);
+
+      const n0 = data.nodes[0];
+      const n1 = data.nodes[1];
+      const n2 = data.nodes[2];
+
+      let nodesSvg = ``;
+      data.nodes.forEach(function(node, i) {
+        const isActive = i === activeIdx;
+        const fill = isActive ? cInk : cBg;
+        const textFill = isActive ? cBg : cInk;
+        const stroke = isActive ? cCinnabar : cInk;
+        nodesSvg += `
+          <g style="cursor: pointer;" onclick="selectTriadNode(${i})" role="button" tabindex="0" aria-label="${node.title}">
+            <rect x="${node.x - 86}" y="${node.y - 28}" width="172" height="56" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="${isActive ? 2 : 1.25}"></rect>
+            <text x="${node.x}" y="${node.y + 5}" text-anchor="middle" fill="${textFill}" font-family="${fHead}" font-weight="600" font-size="14">${node.title}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="560" height="270" fill="${cBgLow}"></rect>
+        <text x="280" y="24" text-anchor="middle" fill="${cMoss}" font-family="${fLabel}" font-size="11" letter-spacing="1.5">${data.subtitle.toUpperCase()}</text>
+        <line x1="${n0.x}" y1="${n0.y}" x2="${n1.x}" y2="${n1.y}" stroke="${cLinen}" stroke-width="2"></line>
+        <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="${cLinen}" stroke-width="2"></line>
+        <line x1="${n2.x}" y1="${n2.y}" x2="${n0.x}" y2="${n0.y}" stroke="${cLinen}" stroke-width="2"></line>
+        <circle cx="280" cy="155" r="4" fill="${cCinnabar}"></circle>
+        ${nodesSvg}
+      `;
+
+      btnContainer.innerHTML = data.nodes.map(function(node, i) {
+        const isActive = i === activeIdx;
+        return `<button type="button" class="btn btn-secondary btn-tab ${isActive ? `is-active` : ``}" aria-pressed="${isActive}" onclick="selectTriadNode(${i})">${node.title}</button>`;
+      }).join(``);
+
+      const selected = data.nodes[activeIdx] || data.nodes[0];
+      detailBox.innerHTML = `
+        <span class="label">${data.subtitle}</span>
+        <h4 style="font-size: 1.2rem; margin: var(--space-xs) 0;">${selected.title}</h4>
+        <p class="prose" style="max-width: none;">${selected.summary}</p>
+      `;
+    }
+
+    /* --- 4. Máquinas, CAD y Ruskin --- */
+    function setDesignMode(mode) {
+      if (!DESIGN_MODES[mode]) return;
+      appState.designMode = mode;
+      renderDesignMode();
+      persistState();
+    }
+
+    function renderDesignMode() {
+      const mode = appState.designMode;
+      const data = DESIGN_MODES[mode];
+      const btnPiano = document.getElementById(`btn-mode-piano`);
+      const btnCad = document.getElementById(`btn-mode-cad`);
+      if (btnPiano) {
+        btnPiano.setAttribute(`aria-pressed`, mode === `piano` ? `true` : `false`);
+        btnPiano.classList.toggle(`is-active`, mode === `piano`);
+      }
+      if (btnCad) {
+        btnCad.setAttribute(`aria-pressed`, mode === `cad` ? `true` : `false`);
+        btnCad.classList.toggle(`is-active`, mode === `cad`);
+      }
+
+      const meters = document.getElementById(`cad-meters`);
+      const diag = document.getElementById(`cad-diagnosis`);
+      if (!meters || !diag || !data) return;
+
+      meters.innerHTML = data.metrics.map(function(m) {
+        return `
+          <div class="meter-row">
+            <div class="meter-head">
+              <span class="label" style="color: var(--on-surface);">${m.label}</span>
+              <span class="label">${m.value}%</span>
+            </div>
+            <div class="meter-track" role="progressbar" aria-valuenow="${m.value}" aria-valuemin="0" aria-valuemax="100" aria-label="${m.label}">
+              <div class="meter-fill ${m.accent ? `meter-fill--cinnabar` : ``}" style="width: ${m.value}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      diag.className = mode === `piano` ? `washi-card washi-card--moss` : `washi-card washi-card--cinnabar`;
+      diag.innerHTML = `
+        <h4 style="font-size: 1.125rem; margin-bottom: var(--space-xs);">${data.title}</h4>
+        <p class="caption-text" style="color: var(--on-surface);">${data.text}</p>
+      `;
+    }
+
+    function selectRuskinLamp(index) {
+      if (index < 0 || index >= RUSKIN_LAMPS.length) return;
+      appState.ruskinLampIndex = index;
+      renderRuskinLamps();
+      persistState();
+    }
+
+    function renderRuskinLamps() {
+      const idx = appState.ruskinLampIndex;
+      const btnBox = document.getElementById(`ruskin-buttons`);
+      const detailBox = document.getElementById(`ruskin-detail`);
+      if (!btnBox || !detailBox) return;
+
+      btnBox.innerHTML = RUSKIN_LAMPS.map(function(lamp, i) {
+        const active = i === idx;
+        return `<button type="button" class="btn btn-secondary btn-tab ${active ? `is-active` : ``}" aria-pressed="${active}" onclick="selectRuskinLamp(${i})">${lamp.name}</button>`;
+      }).join(``);
+
+      const current = RUSKIN_LAMPS[idx] || RUSKIN_LAMPS[0];
+      detailBox.innerHTML = `
+        <span class="label">Principio de John Ruskin</span>
+        <h4 style="font-size: 1.25rem; margin: var(--space-xs) 0;">${current.name}</h4>
+        <p class="prose" style="max-width: none;">${current.meaning}</p>
+      `;
+    }
+
+    /* --- 6. Módulos de aprendizaje --- */
+    function selectScenario(val) {
+      const idx = parseInt(val, 10);
+      if (isNaN(idx) || idx < 0 || idx >= SCENARIOS.length) return;
+      appState.currentScenario = idx;
+      renderScenario();
+      persistState();
+    }
+
+    function answerScenario(optIndex) {
+      const idx = appState.currentScenario;
+      const sc = SCENARIOS[idx];
+      if (!sc || !sc.options[optIndex]) return;
+      appState.scenarioResults[String(idx)] = {
+        chosen: optIndex,
+        correct: Boolean(sc.options[optIndex].correct)
+      };
+      renderScenario();
+      updateStudyCounters();
+      persistState();
+    }
+
+    function renderScenario() {
+      const idx = appState.currentScenario;
+      const sc = SCENARIOS[idx];
+      const selectEl = document.getElementById(`scenario-select`);
+      const counterEl = document.getElementById(`scenario-counter`);
+      const bodyEl = document.getElementById(`scenario-body`);
+      const optsEl = document.getElementById(`scenario-options`);
+      const fbEl = document.getElementById(`scenario-feedback`);
+      if (!sc || !bodyEl || !optsEl || !fbEl) return;
+
+      if (selectEl) selectEl.value = String(idx);
+      if (counterEl) counterEl.textContent = `Caso ${idx + 1} de ${SCENARIOS.length}`;
+
+      bodyEl.innerHTML = `
+        <span class="label">Situación planteada</span>
+        <h4 style="font-size: 1.125rem; margin: var(--space-xs) 0;">${sc.title}</h4>
+        <p class="caption-text" style="color: var(--on-surface);">${sc.prompt}</p>
+      `;
+
+      const recorded = appState.scenarioResults[String(idx)];
+      optsEl.innerHTML = sc.options.map(function(opt, i) {
+        let cls = `option-btn`;
+        if (recorded) {
+          if (opt.correct) cls += ` is-correct`;
+          else if (recorded.chosen === i) cls += ` is-wrong`;
+        }
+        return `<button type="button" class="${cls}" onclick="answerScenario(${i})">${opt.text}</button>`;
+      }).join(``);
+
+      if (recorded) {
+        const chosenOpt = sc.options[recorded.chosen];
+        fbEl.hidden = false;
+        fbEl.className = recorded.correct ? `feedback-box` : `feedback-box feedback-box--error`;
+        fbEl.innerHTML = `<strong>${recorded.correct ? `Diagnóstico acertado:` : `Revisa el enfoque:`}</strong> ${chosenOpt.feedback}`;
+      } else {
+        fbEl.hidden = true;
+        fbEl.innerHTML = ``;
+      }
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.currentQuizIndex + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      appState.currentQuizIndex = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function answerQuiz(optIndex) {
+      const idx = appState.currentQuizIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+      appState.quizAnswers[String(idx)] = optIndex;
+      renderQuiz();
+      updateStudyCounters();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const idx = appState.currentQuizIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      const counterEl = document.getElementById(`quiz-counter`);
+      const qBox = document.getElementById(`quiz-question-box`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (!q || !qBox || !optsEl || !fbEl) return;
+
+      if (counterEl) counterEl.textContent = `Pregunta ${idx + 1} de ${QUIZ_QUESTIONS.length}`;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+
+      qBox.innerHTML = `
+        <span class="label">Pregunta de comprensión</span>
+        <p style="font-family: var(--font-headline); font-weight: 600; font-size: 1.15rem; line-height: 1.4; margin: var(--space-xs) 0 0;">${q.q}</p>
+      `;
+
+      const chosen = appState.quizAnswers[String(idx)];
+      const hasAnswered = typeof chosen === `number`;
+
+      optsEl.innerHTML = q.options.map(function(opt, i) {
+        let cls = `option-btn`;
+        if (hasAnswered) {
+          if (i === q.answer) cls += ` is-correct`;
+          else if (i === chosen) cls += ` is-wrong`;
+        }
+        return `<button type="button" class="${cls}" onclick="answerQuiz(${i})">${opt}</button>`;
+      }).join(``);
+
+      if (hasAnswered) {
+        const isCorrect = chosen === q.answer;
+        fbEl.hidden = false;
+        fbEl.className = isCorrect ? `feedback-box` : `feedback-box feedback-box--error`;
+        fbEl.innerHTML = `<strong>${isCorrect ? `Correcto.` : `Respuesta imprecisa.`}</strong> ${q.explanation}`;
+      } else {
+        fbEl.hidden = true;
+        fbEl.innerHTML = ``;
+      }
+    }
+
+    function updateStudyCounters() {
+      const scCountEl = document.getElementById(`stat-scenarios`);
+      const qzCountEl = document.getElementById(`stat-quiz`);
+      const msgEl = document.getElementById(`progress-status-msg`);
+
+      const solvedScenarios = Object.keys(appState.scenarioResults).filter(function(k) {
+        return appState.scenarioResults[k] && appState.scenarioResults[k].correct;
+      }).length;
+
+      const answeredQuiz = Object.keys(appState.quizAnswers).length;
+      const correctQuiz = Object.keys(appState.quizAnswers).filter(function(k) {
+        const qIdx = parseInt(k, 10);
+        return QUIZ_QUESTIONS[qIdx] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qIdx].answer;
+      }).length;
+
+      if (scCountEl) scCountEl.textContent = `${solvedScenarios} / ${SCENARIOS.length}`;
+      if (qzCountEl) qzCountEl.textContent = `${correctQuiz} / ${QUIZ_QUESTIONS.length}`;
+
+      if (msgEl) {
+        if (Object.keys(appState.scenarioResults).length === 0 && answeredQuiz === 0) {
+          msgEl.textContent = `Estado inicial: selecciona un escenario práctico o responde el cuestionario para registrar tu avance.`;
+        } else {
+          msgEl.textContent = `Progreso registrado: ${solvedScenarios} de ${SCENARIOS.length} casos diagnosticados correctamente y ${correctQuiz} de ${answeredQuiz} preguntas respondidas con acierto.`;
+        }
+      }
+    }
+
+    function resetStudyProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar progreso`;
+      appState.scenarioResults = {};
+      appState.quizAnswers = {};
+      appState.currentScenario = 0;
+      appState.currentQuizIndex = 0;
+      renderScenario();
+      renderQuiz();
+      updateStudyCounters();
+      persistState();
+    }
+
+    function exportStudyNotes() {
+      const solvedScenarios = Object.keys(appState.scenarioResults).filter(function(k) {
+        return appState.scenarioResults[k] && appState.scenarioResults[k].correct;
+      }).length;
+      const correctQuiz = Object.keys(appState.quizAnswers).filter(function(k) {
+        const qIdx = parseInt(k, 10);
+        return QUIZ_QUESTIONS[qIdx] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qIdx].answer;
+      }).length;
+
+      const lines = [
+        `CUADERNO DE ESTUDIO — EL ARTESANO (RICHARD SENNETT, 2008)`,
+        `=========================================================`,
+        ``,
+        `Tesis central: "Hacer es pensar". La mano y la cabeza mantienen un diálogo`,
+        `constante que une solución y descubrimiento de problemas.`,
+        ``,
+        `PROGRESO EN LOS MÓDULOS:`,
+        `- Casos de diagnóstico acertados: ${solvedScenarios} de ${SCENARIOS.length}`,
+        `- Respuestas correctas en cuestionario: ${correctQuiz} de ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `EJES CONCEPTUALES REVISADOS:`,
+        `1. Filosofía del hacer: Animal laborans guía al Homo faber frente a la caja de Pandora;`,
+        `   Hefesto cojo simboliza la dignidad de la imperfección material.`,
+        `2. Historia del taller: del demioergos y el gremio in loco parentis al estudio de`,
+        `   Cellini/Stradivarius y al bazar colaborativo de Linux.`,
+        `3. Conciencia material: Metamorfosis, Presencia y Antropomorfosis (arcilla y ladrillo).`,
+        `4. Habilidades universales (Cap. 10): Localizar, Indagar y Desvelar.`,
+        `5. Máquinas: Diderot ("fracaso saludable"), Ruskin (Las 7 Lámparas) y Renzo Piano`,
+        `   frente al abuso del diseño cerrado en CAD.`,
+        `6. Ética y maestría: Loos (vocación / Beruf) frente a la pureza paralizante de`,
+        `   Wittgenstein; pericia sociable (reparar y mentorizar) frente a la antisocial.`
+      ].join(`\n`);
+
+      const msgEl = document.getElementById(`progress-status-msg`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `resumen_el_artesano_sennett.txt`
+        });
+        if (msgEl) msgEl.textContent = `Resumen de estudio descargado como resumen_el_artesano_sennett.txt.`;
+      } else {
+        if (msgEl) msgEl.textContent = `Exportación preparada: ${solvedScenarios}/${SCENARIOS.length} casos y ${correctQuiz}/${QUIZ_QUESTIONS.length} aciertos.`;
+      }
+    }
+
+    /* --- 7. Preguntas frecuentes --- */
+    function toggleFaq(index) {
+      appState.openFaqIndex = appState.openFaqIndex === index ? -1 : index;
+      renderFaqs();
+      persistState();
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById(`faq-container`);
+      if (!container) return;
+      container.innerHTML = FAQS.map(function(item, i) {
+        const isOpen = appState.openFaqIndex === i;
+        return `
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="${isOpen}" onclick="toggleFaq(${i})">
+              <span>${item.q}</span>
+              <span class="label" aria-hidden="true">${isOpen ? `−` : `+`}</span>
+            </button>
+            <div class="faq-panel" ${isOpen ? `` : `hidden`}>
+              <p style="margin: 0;">${item.a}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    /* --- Scroll Reveal --- */
+    function initScrollReveal() {
+      const nodes = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        nodes.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      nodes.forEach(function(el) {
+        obs.observe(el);
+      });
+    }
+
+    /* --- Inicialización --- */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.philosophyAxis && PHILOSOPHY_DATA[saved.philosophyAxis]) appState.philosophyAxis = saved.philosophyAxis;
+            if (typeof saved.workshopEra === `number`) appState.workshopEra = saved.workshopEra;
+            if (saved.triadMode && TRIAD_DATA[saved.triadMode]) appState.triadMode = saved.triadMode;
+            if (typeof saved.triadNodeIndex === `number`) appState.triadNodeIndex = saved.triadNodeIndex;
+            if (saved.designMode && DESIGN_MODES[saved.designMode]) appState.designMode = saved.designMode;
+            if (typeof saved.ruskinLampIndex === `number`) appState.ruskinLampIndex = saved.ruskinLampIndex;
+            if (typeof saved.currentScenario === `number`) appState.currentScenario = saved.currentScenario;
+            if (saved.scenarioResults && typeof saved.scenarioResults === `object`) appState.scenarioResults = saved.scenarioResults;
+            if (typeof saved.currentQuizIndex === `number`) appState.currentQuizIndex = saved.currentQuizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.openFaqIndex === `number`) appState.openFaqIndex = saved.openFaqIndex;
+          }
+        }
+      } catch (err) {
+        // Continuar con estado inicial si no hay estado previo
+      }
+
+      renderPhilosophy();
+      renderWorkshopEra();
+      initInequalityChart();
+      renderTriad();
+      renderDesignMode();
+      renderRuskinLamps();
+      renderScenario();
+      renderQuiz();
+      updateStudyCounters();
+      renderFaqs();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

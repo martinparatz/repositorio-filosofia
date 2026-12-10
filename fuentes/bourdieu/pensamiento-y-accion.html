@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Pensamiento y acción — Pierre Bourdieu: Dossier interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e5f1eb;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      z-index: 100;
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+    }
+
+    /* Main layout container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing dossier header & navigation */
+    .site-header {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) 0;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Dossier bar treatment */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+    .tag-amber {
+      display: inline-block;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-slate {
+      display: inline-block;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons & CTAs */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-lg);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem var(--space-lg);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    /* Hero section layout */
+    .hero-section {
+      padding-top: var(--space-md);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .exec-summary-card {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .exec-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .exec-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .exec-list li:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    /* KPI / Figure cards */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .figure-card .desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Two-column editorial sections */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .key-points {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .point-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .quote-panel {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .quote-panel blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      font-style: italic;
+    }
+    .quote-panel figcaption {
+      margin-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Data chart card */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+    }
+    .chart-svg-wrap {
+      width: 100%;
+      min-height: 220px;
+    }
+
+    /* Historical cases grid + container queries */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .case-wrapper {
+      container-type: inline-size;
+    }
+    .case-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .case-detail {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .case-detail[hidden] {
+      display: none;
+    }
+
+    /* Interactive Timeline */
+    .timeline-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .timeline-step-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-body);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-step-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .timeline-step-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .timeline-step-btn .yr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .timeline-step-btn .lbl {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .timeline-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      align-items: start;
+    }
+    .timeline-aside {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-top: var(--section-rule);
+    }
+
+    /* Symbolic apparatus diagram */
+    .diagram-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Comparative Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+    .filter-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .matrix-table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 620px;
+    }
+    .matrix-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .matrix-table td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-size: 0.96875rem;
+    }
+    .matrix-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .matrix-dim {
+      font-weight: 700;
+      color: var(--secondary);
+      width: 22%;
+    }
+    .matrix-neo {
+      width: 39%;
+    }
+    .matrix-soc {
+      width: 39%;
+      background: var(--secondary-soft);
+    }
+
+    /* Searchable Glossary */
+    .glossary-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin: var(--space-md) 0 var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+
+    /* Quiz Module */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .quiz-progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.selected-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.selected-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .quiz-feedback.correct {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .quiz-feedback.wrong {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .faq-trigger:hover {
+      background: var(--surface-container);
+    }
+    .faq-panel {
+      padding: 0 var(--space-lg) var(--space-lg);
+      color: var(--on-surface-variant);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+    }
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* Closing CTA & Sources Footer */
+    .closing-band {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-xl);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      min-height: 1.2em;
+    }
+    .sources-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-lg);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for historical case cards */
+    @container (min-width: 440px) {
+      .case-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .split-layout,
+      .timeline-stage,
+      .closing-band,
+      .glossary-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .site-header,
+      .page-grid {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .page-grid {
+        gap: var(--space-xl);
+      }
+      .quiz-shell,
+      .closing-band,
+      .timeline-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="topbar">
+      <div class="brand-mark">
+        <span class="dossier-pill">DOSSIER</span>
+        <span>PIERRE BOURDIEU · PENSAMIENTO Y ACCIÓN</span>
+      </div>
+      <nav class="nav-links" aria-label="Navegación principal del dossier">
+        <a class="nav-link" href="#diagnostico">Diagnóstico</a>
+        <a class="nav-link" href="#luchas">Luchas 1995–2001</a>
+        <a class="nav-link" href="#medios">Medios y dogmas</a>
+        <a class="nav-link" href="#matriz">Matriz</a>
+        <a class="nav-link" href="#glosario">Glosario</a>
+        <a class="nav-link" href="#autoevaluacion">Autoevaluación</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="page-grid">
+    <!-- HERO / PORTADA Y RESUMEN EJECUTIVO -->
+    <section class="hero-section" aria-labelledby="titulo-principal">
+      <div class="dossier-bar">
+        <span class="dossier-pill">INICIO · RESUMEN EJECUTIVO</span>
+        <span class="dossier-meta">INTERVENCIONES 1961–2001 · SOCIOLOGÍA Y ACCIÓN POLÍTICA</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 id="titulo-principal">Pensamiento y acción frente a la revolución conservadora</h1>
+          <p class="standfirst">
+            Cómo Pierre Bourdieu articuló la investigación científica rigurosa con la intervención pública para enfrentar el desmantelamiento del Estado Social, el estado de anomia y el monopolio mediático del discurso neoliberal.
+          </p>
+          <p>
+            Lejos de ser un giro tardío en su carrera, la presencia de Bourdieu en el espacio público se remonta a comienzos de los años sesenta frente a la guerra de Argelia. Desde las huelgas francesas de diciembre de 1995 hasta la creación de la red <em>Raisons d'agir</em>, su intervención buscó convertir el conocimiento sociológico en un arma colectiva de defensa ciudadana.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#diagnostico">Explorar el diagnóstico crítico</a>
+            <a class="btn btn-secondary" href="#autoevaluacion">Ir al cuestionario de autoevaluación</a>
+          </div>
+        </div>
+
+        <aside class="exec-summary-card" aria-label="Cuatro tesis centrales de la obra">
+          <span class="tag-amber">Síntesis ejecutiva</span>
+          <ul class="exec-list">
+            <li>
+              <span class="index-num">01</span>
+              <div>
+                <strong>Revolución conservadora moderna:</strong> El neoliberalismo no invoca un pasado agrario, sino la ciencia económica y las matemáticas para presentar la ley del más fuerte como destino inevitable.
+              </div>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <div>
+                <strong>Demolición del Estado Social:</strong> Mientras se desmantelan la protección social, la vivienda y la escuela pública, se expande el Estado policial y penal frente a las consecuencias de la pobreza.
+              </div>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <div>
+                <strong>Estado de anomia:</strong> El desempleo masivo y la precariedad permanente alcanzan incluso a las capas medias, quebrando solidaridades elementales y alimentando delincuencia y fascismo.
+              </div>
+            </li>
+            <li>
+              <span class="index-num">04</span>
+              <div>
+                <strong>El intelectual colectivo:</strong> Ante la sumisión mediática y los <em>think tanks</em>, los investigadores deben organizarse de forma autónoma e internacional para armar críticamente a los movimientos sociales.
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="figure-grid" aria-label="Cifras y hechos documentados en la fuente">
+        <article class="figure-card">
+          <span class="index-num">DATO EMPÍRICO · COMERCIO UE</span>
+          <span class="value">&lt; 10 % del PBI</span>
+          <span class="desc">Peso de las importaciones europeas provenientes de países no europeos (con un alza de apenas ~1 % en treinta años), dato con el que Bourdieu refuta el fatalismo de la «globalización».</span>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">INTERCAMBIO · SUDESTE ASIÁTICO</span>
+          <span class="value">&lt; 1 % del PBI</span>
+          <span class="desc">Proporción del PBI europeo que representan los intercambios con nuevos países industrializados de Asia, usada como mito para exigir recortes sociales.</span>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">IMPACTO · RAISONS D'AGIR</span>
+          <span class="value">100 000 ej.</span>
+          <span class="desc">Difusión inicial de <em>Sur la télévision</em>, primer libro breve y económico de la editorial creada tras las huelgas de 1995 para financiar la colección crítica.</span>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">DERECHOS HUMANOS · ARGELIA</span>
+          <span class="value">18 000 / 1 928</span>
+          <span class="desc">Prisioneros políticos denunciados y solicitudes oficiales de localización de desaparecidos (1994–1996) señaladas en la carta abierta a la misión de la ONU.</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 01: DIAGNÓSTICO CRÍTICO -->
+    <section id="diagnostico" class="reveal" aria-labelledby="titulo-diagnostico">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 · DIAGNÓSTICO</span>
+        <span class="dossier-meta">NEOLIBERALISMO, ANOMIA Y CRÍTICA ECONÓMICA</span>
+      </div>
+
+      <h2 id="titulo-diagnostico">El neoliberalismo como «revolución conservadora» y fábrica de anomia</h2>
+      <p class="standfirst">
+        Bourdieu desmonta la apariencia progresista y técnica de la doctrina dominante: detrás de términos como «flexibilidad» y «desregulación» reaparece un capitalismo sin frenos que destruye las conquistas sociales de un siglo.
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <div class="key-points">
+            <article class="point-item">
+              <span class="index-num">01</span>
+              <div>
+                <h3>Ropaje científico y profecía autocumplida</h3>
+                <p>
+                  A diferencia de los movimientos conservadores de 1930 basados en la tierra y la sangre, la restauración actual adopta las poses de la modernidad: pretende resolver el mundo social mediante ecuaciones económicas y convierte las regularidades del mercado en normas morales. Su fuerza simbólica vuelve reales las realidades que dice describir.
+                </p>
+              </div>
+            </article>
+            <article class="point-item">
+              <span class="index-num">02</span>
+              <div>
+                <h3>Retiro social y giro punitivo del Estado</h3>
+                <p>
+                  Lejos de ser un destino inevitable del comercio exterior, la desindustrialización, la desigualdad creciente y la contracción de las políticas sociales derivan de decisiones políticas internas en favor de los propietarios del capital. El vaciamiento del Estado Social corre paralelo al crecimiento del Estado policial y penal.
+                </p>
+              </div>
+            </article>
+            <article class="point-item">
+              <span class="index-num">03</span>
+              <div>
+                <h3>Ruptura del mito fatalista con datos reales</h3>
+                <p>
+                  La autoridad de una pseudociencia económica intimida a intelectuales y dirigentes sindicales. Sin embargo, basta observar la proporción marginal del comercio extraeuropeo frente al PBI para desbaratar el mito de Hong Kong y Singapur —nueva variante del «peligro amarillo»— y abrir paso a medidas como prohibir el <em>dumping</em> social o reducir la jornada laboral.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="chart-card" role="region" aria-labelledby="chart-titulo-comercio">
+            <div class="chart-title" id="chart-titulo-comercio">El peso real del comercio extraeuropeo frente al discurso fatalista</div>
+            <div class="chart-subtitle">PROPORCIÓN SOBRE EL PBI EUROPEO CITADA POR BOURDIEU (1997)</div>
+            <div class="chart-svg-wrap">
+              <svg viewBox="0 0 640 215" width="100%" height="215" role="img" aria-label="Gráfico comparativo de proporciones del PBI europeo: alrededor del 90 por ciento corresponde a actividad interna e intraeuropea, menos del 10 por ciento a importaciones de países no europeos y menos del 1 por ciento a intercambios con nuevos países industrializados del sudeste asiático.">
+                <line x1="20" y1="36" x2="620" y2="36" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="20" y1="96" x2="620" y2="96" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="20" y1="156" x2="620" y2="156" stroke="var(--outline-variant)" stroke-width="1" />
+
+                <!-- Barra 1: Actividad interna / intraeuropea -->
+                <text x="20" y="28" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Actividad interna e intercambios intraeuropeos</text>
+                <rect x="20" y="42" width="500" height="24" fill="var(--data-context)" />
+                <text x="530" y="59" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="600">&gt; 90 % PBI</text>
+
+                <!-- Barra 2: Importaciones no europeas -->
+                <text x="20" y="88" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Importaciones desde países no europeos (+1 % en 30 años)</text>
+                <rect x="20" y="102" width="56" height="24" fill="var(--data-1)" />
+                <text x="86" y="119" fill="var(--data-1)" font-family="var(--font-label)" font-size="13" font-weight="600">&lt; 10 % PBI</text>
+
+                <!-- Barra 3: Sudeste asiático -->
+                <text x="20" y="148" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Intercambios con nuevos países industrializados (Sudeste asiático)</text>
+                <rect x="20" y="162" width="8" height="24" fill="var(--data-2)" />
+                <text x="38" y="179" fill="var(--tertiary)" font-family="var(--font-label)" font-size="13" font-weight="600">&lt; 1 % PBI</text>
+              </svg>
+            </div>
+            <p class="dossier-meta">Fuente: Entrevista con Margareta Steinrücke, en <em>Pensamiento y acción</em>.</p>
+          </div>
+        </div>
+
+        <div>
+          <figure class="quote-panel">
+            <blockquote>
+              «La política neoliberal puede juzgarse hoy por los resultados conocidos por todos, a pesar de las falsificaciones basadas en manipulaciones estadísticas que quieren convencernos de que Estados Unidos o Gran Bretaña llegaron al pleno empleo: se alcanzó el desempleo en masa; apareció la precariedad y sobre todo la inseguridad permanente de una parte cada vez mayor de los ciudadanos, aun en las capas medias; se produjo una desmoralización profunda, ligada al derrumbe de las solidaridades elementales, incluidas las familiares, con todas las consecuencias de ese estado de anomia: delincuencia juvenil, crimen, droga, alcoholismo, regreso de movimientos fascistas, etc.».
+            </blockquote>
+            <figcaption>Pierre Bourdieu · Sobre los resultados sociales del programa neoliberal</figcaption>
+          </figure>
+
+          <div class="exec-summary-card" style="margin-top: var(--space-lg);">
+            <span class="tag-slate">El rol del «utopismo reflexivo»</span>
+            <p style="margin-top: var(--space-sm);">
+              ¿Cómo evitar tanto la sumisión derrotista a supuestas leyes sociales como el voluntarismo ingenuo? Retomando a Ernst Bloch, Bourdieu reivindica el <strong>utopismo reflexivo o racional</strong>: partir del análisis objetivo de las tendencias reales para anticipar un «posible real» y transformar las pulsiones colectivas en impulsos críticos.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#matriz">Comparar modelos en la matriz</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: EJEMPLOS HISTÓRICOS Y LÍNEA DE TIEMPO -->
+    <section id="luchas" class="reveal" aria-labelledby="titulo-luchas">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 · EJEMPLOS HISTÓRICOS</span>
+        <span class="dossier-meta">DE DICIEMBRE DE 1995 A LA INTERNACIONAL DE RESISTENCIA</span>
+      </div>
+
+      <h2 id="titulo-luchas">Frentes concretos de lucha social e intervención pública</h2>
+      <p class="standfirst">
+        Bourdieu puso su prestigio académico al servicio de conflictos concretos en Francia, Europa y Argelia, tejiendo alianzas inéditas entre investigadores, sindicalistas y colectivos excluidos.
+      </p>
+
+      <div class="cases-grid">
+        <div class="case-wrapper">
+          <article class="case-card">
+            <div>
+              <div class="case-header">
+                <span class="tag-amber">Diciembre 1995</span>
+                <span class="index-num">CASO 01</span>
+              </div>
+              <h3>Huelgas en Francia y estación de Lyon</h3>
+              <p>
+                Durante tres semanas, ferroviarios de la SNCF y trabajadores de servicios públicos paralizaron Francia frente a las políticas neoliberales inspiradas en Maastricht. Mientras comentaristas como Michel Wieviorka o Jacques Julliard las tildaron de «arcaicas» o «populistas», Bourdieu expresó el apoyo intelectual ante los huelguistas en la estación de Lyon.
+              </p>
+              <div id="detail-caso-1" class="case-detail" hidden>
+                <strong>Repercusión europea:</strong> El movimiento francés actuó como precursor —similar a 1848— y fue citado explícitamente por mineros y trabajadores siderúrgicos alemanes. Demostró que, pese al desempleo masivo, la acción colectiva seguía siendo posible y refutó la tesis conservadora del «fin de la historia» como fin de las luchas sociales.
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="detail-caso-1" onclick="toggleCaseDetail('detail-caso-1', this)">
+              Ver repercusión europea
+            </button>
+          </article>
+        </div>
+
+        <div class="case-wrapper">
+          <article class="case-card">
+            <div>
+              <div class="case-header">
+                <span class="tag-amber">1996–1997</span>
+                <span class="index-num">CASO 02</span>
+              </div>
+              <h3>Indocumentados de Saint-Bernard</h3>
+              <p>
+                En agosto de 1996, el ministro Debré ordenó hospitalizar por la fuerza a diez extranjeros en huelga de hambre desde hacía cuarenta días en representación de trescientos indocumentados en París. Bourdieu denunció las leyes Pasqua y Debré por instaurar una «xenofobia de Estado» basada en el mito liberticida del cierre de fronteras.
+              </p>
+              <div id="detail-caso-2" class="case-detail" hidden>
+                <strong>Llamado cívico:</strong> Convocó a ayunos solidarios y a la desobediencia civil contra leyes que autorizan a cualquier funcionario a sospechar de un ciudadano por su rostro o su apellido, recordando que las políticas policiales socavan las tradiciones universalistas republicanas y preparan el terreno a la extrema derecha.
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="detail-caso-2" onclick="toggleCaseDetail('detail-caso-2', this)">
+              Ver argumento republicano
+            </button>
+          </article>
+        </div>
+
+        <div class="case-wrapper">
+          <article class="case-card">
+            <div>
+              <div class="case-header">
+                <span class="tag-amber">1997–1998</span>
+                <span class="index-num">CASO 03</span>
+              </div>
+              <h3>Movimiento de desocupados</h3>
+              <p>
+                Quienes habían sido expulsados del mercado laboral —y casi siempre de la palabra pública— lograron quebrar el muro de indiferencia mediática y política. Su movilización puso en entredicho las divisiones artificiales entre «buenos» y «malos» pobres, y entre desocupados y asalariados.
+              </p>
+              <div id="detail-caso-3" class="case-detail" hidden>
+                <strong>Crítica a la izquierda oficial:</strong> Bourdieu señaló que, mientras 1997 batía récords en la Bolsa de París, la «izquierda plural» europea (la troika Blair-Jospin-Schröder) respondía con caridad calculada y pasantías precarias, incapaz de frenar la abstención ni el avance del Front National.
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="detail-caso-3" onclick="toggleCaseDetail('detail-caso-3', this)">
+              Ver crítica política
+            </button>
+          </article>
+        </div>
+
+        <div class="case-wrapper">
+          <article class="case-card">
+            <div>
+              <div class="case-header">
+                <span class="tag-slate">Proyecto editorial</span>
+                <span class="index-num">CASO 04</span>
+              </div>
+              <h3>Grupo y editorial «Raisons d'agir»</h3>
+              <p>
+                Formado inmediatamente después de las huelgas de diciembre de 1995 para materializar al «intelectual colectivo». Su objetivo fue publicar libros breves, baratos y rigurosos con propuestas concretas de acción, articulando una red internacional de investigadores.
+              </p>
+              <div id="detail-caso-4" class="case-detail" hidden>
+                <strong>Enciclopedia popular internacional:</strong> El primer título, <em>Sur la télévision</em>, alcanzó 100 000 ejemplares, financiando los volúmenes siguientes y comprometiendo ediciones en alemán, griego, italiano e inglés como herramientas intelectuales para militantes.
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="detail-caso-4" onclick="toggleCaseDetail('detail-caso-4', this)">
+              Ver alcance internacional
+            </button>
+          </article>
+        </div>
+
+        <div class="case-wrapper">
+          <article class="case-card">
+            <div>
+              <div class="case-header">
+                <span class="tag-slate">Argelia · 1998</span>
+                <span class="index-num">CASO 05</span>
+              </div>
+              <h3>Carta abierta a la misión de la ONU</h3>
+              <p>
+                En julio de 1998, como integrante del Comité Internacional por la Paz, la Democracia y los Derechos del Hombre en Argelia, Bourdieu interpeló a la delegación de la ONU presidida por Mario Soares y Simone Veil para que no se limitara a interlocutores oficiales ni legitimara el <em>statu quo</em>.
+              </p>
+              <div id="detail-caso-5" class="case-detail" hidden>
+                <strong>Interrogantes concretos:</strong> Exigió reunirse sin testigos con abogados de víctimas (Mahmoud Khellili y Ali Yahia Abdenour) y periodistas censurados para esclarecer confesiones bajo tortura, ejecuciones extrajudiciales, la suerte de 18 000 detenidos y 1 928 desapariciones registradas entre 1994 y 1996.
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="detail-caso-5" onclick="toggleCaseDetail('detail-caso-5', this)">
+              Ver demandas a la ONU
+            </button>
+          </article>
+        </div>
+
+        <div class="case-wrapper">
+          <article class="case-card">
+            <div>
+              <div class="case-header">
+                <span class="tag-slate">Europa · 2000–2001</span>
+                <span class="index-num">CASO 06</span>
+              </div>
+              <h3>Europa social, OMC y cultura</h3>
+              <p>
+                Frente a la Carta europea de derechos fundamentales —a la que calificó de espejismo vago sin garantías vinculantes—, Bourdieu llamó a superar rivalidades sindicales para construir una acción transnacional. Asimismo, instó a la UNESCO a rechazar la mercantilización de la educación y la cultura bajo el AGCS de la OMC.
+              </p>
+              <div id="detail-caso-6" class="case-detail" hidden>
+                <strong>Más allá de la negociación débil:</strong> Criticó el principio socialdemócrata de «liberalismo primero, lo social más tarde (es decir, nunca)», proponiendo movimientos contra el AMI, impuestos al capital y defensa igualitaria de servicios públicos como la educación en Seine-Saint-Denis.
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="detail-caso-6" onclick="toggleCaseDetail('detail-caso-6', this)">
+              Ver propuesta europea
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <!-- LÍNEA DE TIEMPO INTERACTIVA 1995-2001 -->
+      <div class="timeline-box" role="region" aria-labelledby="titulo-timeline">
+        <div class="case-header">
+          <div>
+            <span class="tag-amber">Línea de tiempo interactiva</span>
+            <h3 id="titulo-timeline" style="margin-top: var(--space-xs);">Itinerario del movimiento social y la acción crítica (1995–2001)</h3>
+          </div>
+          <span class="index-num" id="timeline-counter">HITO 01 / 06</span>
+        </div>
+        <p>Selecciona cada período para recorrer la secuencia de movilizaciones, respuestas institucionales e intervenciones colectivas documentadas en <em>Pensamiento y acción</em>.</p>
+
+        <div class="timeline-controls" role="tablist" aria-label="Hitos cronológicos 1995 a 2001">
+          <button type="button" class="timeline-step-btn active" role="tab" aria-selected="true" onclick="selectTimeline(0, this)">
+            <span class="yr">NOV–DIC 1995</span>
+            <span class="lbl">Huelgas y estación de Lyon</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" onclick="selectTimeline(1, this)">
+            <span class="yr">AGO 1996</span>
+            <span class="lbl">Indocumentados Saint-Bernard</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" onclick="selectTimeline(2, this)">
+            <span class="yr">1996–1997</span>
+            <span class="lbl">Nacimiento de Raisons d'agir</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" onclick="selectTimeline(3, this)">
+            <span class="yr">1997–1998</span>
+            <span class="lbl">Fuego de los desocupados</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" onclick="selectTimeline(4, this)">
+            <span class="yr">JUL 1998</span>
+            <span class="lbl">Misión de la ONU en Argelia</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" onclick="selectTimeline(5, this)">
+            <span class="yr">2000–2001</span>
+            <span class="lbl">Europa social y rechazo al AGCS</span>
+          </button>
+        </div>
+
+        <div class="timeline-stage" id="timeline-stage" aria-live="polite">
+          <!-- Renderizado dinámico inicial -->
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="timeline-prev" onclick="stepTimeline(-1)">Hito anterior</button>
+          <button type="button" class="btn btn-primary" id="timeline-next" onclick="stepTimeline(1)">Siguiente hito</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: MEDIOS, TELEVISIÓN Y THINK TANKS -->
+    <section id="medios" class="reveal" aria-labelledby="titulo-medios">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 · IMPERIALISMO SIMBÓLICO</span>
+        <span class="dossier-meta">TELEVISIÓN, THINK TANKS Y NUEVA VULGATA PLANETARIA</span>
+      </div>
+
+      <h2 id="titulo-medios">Los medios y los «expertos» al servicio de la contrarrevolución</h2>
+      <p class="standfirst">
+        Para Bourdieu, la dominación económica necesita una fuerza simbólica que la legitime: la concentración de la industria cultural, el arbitraje del rating televisivo y la circulación internacional de lugares comunes estadounidenses.
+      </p>
+
+      <div class="split-layout">
+        <div class="key-points" style="margin-top: 0;">
+          <article class="point-item">
+            <span class="index-num">01</span>
+            <div>
+              <h3>La coacción del rating y el «efecto de censura»</h3>
+              <p>
+                Sometida a las presiones directas del mercado, la televisión impone las reglas de todo el campo periodístico: define qué temas existen, qué personas son relevantes y cómo se fabrican debates sobre situaciones límite para eludir conflictos laborales cotidianos. Quien pierde dos puntos de <em>rating</em> queda fuera, y esa violencia contamina también los espacios científicos y artísticos.
+              </p>
+            </div>
+          </article>
+          <article class="point-item">
+            <span class="index-num">02</span>
+            <div>
+              <h3>El experto y el consejero del príncipe</h3>
+              <p>
+                El imperialismo de la razón neoliberal se encarna en dos figuras: el <strong>experto</strong>, que elabora documentos técnico-matemáticos en los bastidores ministeriales o en el secreto de los <em>think tanks</em>; y el <strong>consejero en comunicación del príncipe</strong>, desertor universitario encargado de traducir el proyecto dominante en lenguaje accesible y seductor.
+              </p>
+            </div>
+          </article>
+          <article class="point-item">
+            <span class="index-num">03</span>
+            <div>
+              <h3>Colonización mental y «consenso de Washington»</h3>
+              <p>
+                Términos como <em>capitalismo</em>, <em>clase</em>, <em>explotación</em> y <em>dominación</em> son desalojados como si fueran obsoletos. En su lugar circula una «nueva vulgata planetaria» que erige a la sociedad estadounidense postfordista —retiro del Estado social, auge del Estado penal, dictadura del valor accionario— en modelo universal y natural.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="diagram-card" style="margin-top: 0;" role="region" aria-labelledby="titulo-esquema-simbolico">
+          <span class="tag-amber">Esquema analítico</span>
+          <h3 id="titulo-esquema-simbolico" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Circuito de la dominación simbólica neoliberal</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Cómo se transforma un interés particular de clase en «sentido común» incuestionado según el análisis de Bourdieu.
+          </p>
+          <svg viewBox="0 0 420 340" width="100%" height="340" role="img" aria-label="Diagrama de flujo en cuatro etapas: 1. Think tanks y expertos técnicos producen modelos matemáticos; 2. Consejeros de comunicación y ensayistas traducen la doctrina en vulgata; 3. Televisión y prensa bajo presión de rating difunden lugares comunes como evidencia; 4. Despolitización, autocensura y aceptación de la ley del mercado.">
+            <!-- Caja 1 -->
+            <rect x="16" y="12" width="388" height="58" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="30" y="34" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">01 · THINK TANKS Y EXPERTOS</text>
+            <text x="30" y="54" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13">Teología matemática y consenso de mercados financieros</text>
+
+            <line x1="210" y1="70" x2="210" y2="92" stroke="var(--outline)" stroke-width="1.5" />
+            <polygon points="205,88 215,88 210,95" fill="var(--outline)" />
+
+            <!-- Caja 2 -->
+            <rect x="16" y="96" width="388" height="58" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="30" y="118" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">02 · CONSEJEROS DEL PRÍNCIPE Y FUNDACIONES</text>
+            <text x="30" y="138" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13">Traducción en «vulgata»: flexibilidad, globalización, self-help</text>
+
+            <line x1="210" y1="154" x2="210" y2="176" stroke="var(--outline)" stroke-width="1.5" />
+            <polygon points="205,172 215,172 210,179" fill="var(--outline)" />
+
+            <!-- Caja 3 -->
+            <rect x="16" y="180" width="388" height="58" rx="4" fill="var(--tertiary-soft)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="30" y="202" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">03 · TELEVISIÓN Y PRENSA SOMETIDA AL RATING</text>
+            <text x="30" y="222" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13">Circulación de inconscientes, golpes simbólicos e ilusiones</text>
+
+            <line x1="210" y1="238" x2="210" y2="260" stroke="var(--outline)" stroke-width="1.5" />
+            <polygon points="205,256 215,256 210,263" fill="var(--outline)" />
+
+            <!-- Caja 4 -->
+            <rect x="16" y="264" width="388" height="62" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="30" y="286" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">04 · EFECTO POLÍTICO Y RESPUESTA CRÍTICA</text>
+            <text x="30" y="306" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12.5">Desmoralización y anomia — frente a medios autónomos colectivos</text>
+          </svg>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <a class="btn btn-secondary" href="#glosario">Consultar «allodoxia» y «violencia simbólica»</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: MATRIZ COMPARATIVA -->
+    <section id="matriz" class="reveal" aria-labelledby="titulo-matriz">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 · MATRIZ COMPARATIVA</span>
+        <span class="dossier-meta">ORTODOXIA MONETARIA Y NEOLIBERALISMO VS. ESTADO SOCIAL EUROPEO</span>
+      </div>
+
+      <h2 id="titulo-matriz">Ortodoxia monetaria neoliberal frente al proyecto del Estado Social Europeo</h2>
+      <p class="standfirst">
+        Contrasta punto por punto la agenda de estabilidad monetaria ligada al tratado de Maastricht y al «pensamiento Tietmeyer» frente a la alternativa democrática, ecológica y social planteada en <em>Pensamiento y acción</em>.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar dimensiones de la matriz comparativa">
+        <button type="button" class="filter-btn active" onclick="filterMatrix('todas', this)">Todas las dimensiones</button>
+        <button type="button" class="filter-btn" onclick="filterMatrix('economia', this)">Economía y empleo</button>
+        <button type="button" class="filter-btn" onclick="filterMatrix('estado', this)">Estado y derechos</button>
+        <button type="button" class="filter-btn" onclick="filterMatrix('conocimiento', this)">Medios y saber</button>
+        <button type="button" class="filter-btn" onclick="filterMatrix('europa', this)">Horizonte europeo</button>
+      </div>
+
+      <div class="matrix-table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">Dimensión</th>
+              <th scope="col">Ortodoxia neoliberal (Maastricht / estabilidad monetaria)</th>
+              <th scope="col">Estado Social Europeo (propuesta de resistencia crítica)</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body">
+            <!-- Generado por JS para permitir filtrado limpio -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#glosario">Explorar los conceptos clave en el glosario</a>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: GLOSARIO BUSCABLE -->
+    <section id="glosario" class="reveal" aria-labelledby="titulo-glosario">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 · GLOSARIO BUSCABLE</span>
+        <span class="dossier-meta">CAJA DE HERRAMIENTAS SOCIOLÓGICAS</span>
+      </div>
+
+      <h2 id="titulo-glosario">Conceptos esenciales para leer la acción política</h2>
+      <p class="standfirst">
+        Filtra por categoría o busca cualquier término para revisar su definición y su función crítica dentro de la obra.
+      </p>
+
+      <div class="glossary-controls">
+        <div class="input-group">
+          <label class="input-label" for="glossary-search">Buscar término o definición</label>
+          <input id="glossary-search" type="search" class="text-input" placeholder="Ej.: anomia, allodoxia, utopismo..." oninput="renderGlossary()">
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="glossary-category">Categoría analítica</label>
+          <select id="glossary-category" class="select-input" onchange="renderGlossary()">
+            <option value="todas">Todas las categorías</option>
+            <option value="sociologia">Sociología crítica</option>
+            <option value="economia">Economía y política</option>
+            <option value="accion">Acción colectiva</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="glossary-count" class="dossier-meta" style="margin-bottom: var(--space-md);">Mostrando 8 conceptos</div>
+      <div id="glossary-grid" class="glossary-grid">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#autoevaluacion">Poner a prueba estos conceptos en el cuestionario</a>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: CUESTIONARIO DE AUTOEVALUACIÓN -->
+    <section id="autoevaluacion" class="reveal" aria-labelledby="titulo-quiz">
+      <div class="dossier-bar">
+        <span class="dossier-pill">06 · AUTOEVALUACIÓN</span>
+        <span class="dossier-meta">CUESTIONARIO INTERACTIVO CON RETROALIMENTACIÓN</span>
+      </div>
+
+      <h2 id="titulo-quiz">Comprueba tu dominio de las tesis de Bourdieu</h2>
+      <p class="standfirst">
+        Seis preguntas basadas directamente en los textos, cifras y episodios históricos de <em>Pensamiento y acción</em>. Tus avances se conservan automáticamente en tu sesión.
+      </p>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-progress-row">
+          <span class="index-num" id="quiz-step-label">PREGUNTA 01 / 06</span>
+          <span class="tag-slate" id="quiz-score-badge">ACIERTOS: 0 / 6</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 16.6%;"></div>
+        </div>
+
+        <div id="quiz-stage" aria-live="polite">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between;">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="moveQuiz(-1)">Pregunta anterior</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="moveQuiz(1)">Siguiente pregunta</button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuizInline(this)">Reiniciar cuestionario</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 07: PREGUNTAS FRECUENTES Y CIERRE -->
+    <section id="faq" class="reveal" aria-labelledby="titulo-faq">
+      <div class="dossier-bar">
+        <span class="dossier-pill">07 · PREGUNTAS FRECUENTES</span>
+        <span class="dossier-meta">ACLARACIONES METODOLÓGICAS Y POLÍTICAS</span>
+      </div>
+
+      <h2 id="titulo-faq">Preguntas frecuentes sobre pensamiento y compromiso público</h2>
+      <p class="standfirst">
+        Respuestas concisas extraídas del prólogo, las entrevistas y la reseña conceptual que acompañan la edición de <em>Pensamiento y acción</em>.
+      </p>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1" onclick="toggleFaq('faq-1', this)">
+            <span>¿Comenzó Pierre Bourdieu a intervenir en política recién en diciembre de 1995?</span>
+            <span class="index-num">+ VER</span>
+          </button>
+          <div id="faq-1" class="faq-panel" hidden>
+            <p>
+              No. Aunque periodistas e intelectuales mediáticos lo acusaron en 1995 de descubrir tardíamente la acción política o de regresar a formas anticuadas, sus intervenciones públicas se remontan a comienzos de los años sesenta con motivo de la guerra de Argelia. Desde entonces mantuvo una reflexión constante sobre las «condiciones sociales de posibilidad» del compromiso político, distanciándose tanto del cientificismo aleccionador como del espontaneísmo.
+            </p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2" onclick="toggleFaq('faq-2', this)">
+            <span>¿Por qué sus intervenciones provocaron reacciones tan virulentas en la prensa?</span>
+            <span class="index-num">+ VER</span>
+          </button>
+          <div id="faq-2" class="faq-panel" hidden>
+            <p>
+              Porque cuestionaron directamente el poder simbólico de los propios periodistas e intelectuales mediáticos, cuyo funcionamiento Bourdieu había analizado sociológicamente. Resultaba incómodo que un investigador de prestigio descendiera a las calles para refutar con datos la doxa económica difundida por editorialistas y tertulias televisivas.
+            </p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3" onclick="toggleFaq('faq-3', this)">
+            <span>¿Cómo se relaciona su enfoque sociológico («constructivismo estructuralista») con estas luchas?</span>
+            <span class="index-num">+ VER</span>
+          </button>
+          <div id="faq-3" class="faq-panel" hidden>
+            <p>
+              El constructivismo estructuralista descifra las realidades sociales como construcciones históricas cotidianas que, al consolidarse, escapan al control de los actores. Trabajos empíricos previos como <em>La misère du monde</em> prepararon a Bourdieu para comprender los efectos concretos del retiro del Estado en la vivienda y la precariedad laboral antes de que estallaran las huelgas de 1995.
+            </p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4" onclick="toggleFaq('faq-4', this)">
+            <span>¿En qué se diferencia el análisis de Bourdieu del marxismo clásico?</span>
+            <span class="index-num">+ VER</span>
+          </button>
+          <div id="faq-4" class="faq-panel" hidden>
+            <p>
+              Aunque comparte la centralidad del conflicto y la lucha en la dinámica social, Bourdieu critica la primacía exclusiva otorgada a los factores económicos en el marxismo. Destaca la importancia de la diversidad cultural y simbólica (la <em>violencia simbólica</em>) y sostiene que las luchas ocurren dentro de múltiples «campos» especializados relativamente autónomos (artístico, político, periodístico, científico), no únicamente entre clases sociales económicas.
+            </p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5" onclick="toggleFaq('faq-5', this)">
+            <span>¿Qué propone concretamente frente a la ofensiva de los mercados financieros y la OMC?</span>
+            <span class="index-num">+ VER</span>
+          </button>
+          <div id="faq-5" class="faq-panel" hidden>
+            <p>
+              Propone construir una red organizada y transnacional —empezando por escala europea— que reúna sindicatos, asociaciones de desocupados, sin-techo, indocumentados e investigadores autónomos. Esta «internacional de la resistencia» debe presionar a gobiernos e instituciones para controlar los mercados financieros, aplicar impuestos a los capitales, prohibir el <em>dumping</em> social, reducir el tiempo de trabajo y defender la educación y la cultura frente a acuerdos mercantiles como el AGCS.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- LLAMADO FINAL A LA ACCIÓN Y DESCARGA DE FICHA -->
+      <div class="closing-band" style="margin-top: var(--space-2xl);">
+        <div>
+          <span class="dossier-pill">ACCIÓN Y SÍNTESIS</span>
+          <h3 style="margin-top: var(--space-sm);">Lleva esta caja de herramientas críticas a tu lectura o debate</h3>
+          <p style="margin-top: var(--space-sm);">
+            Descarga una ficha de estudio en texto plano con las tesis centrales, los conceptos clave del glosario y tu resultado de autoevaluación para continuar trabajando sobre la obra.
+          </p>
+          <div id="export-status" class="status-note" aria-live="polite"></div>
+        </div>
+        <div class="btn-row" style="margin-top: 0; justify-content: flex-start;">
+          <button type="button" class="btn btn-primary" onclick="exportStudySummary()">Descargar ficha de estudio (.txt)</button>
+          <a class="btn btn-secondary" href="#titulo-principal">Volver al inicio del dossier</a>
+        </div>
+      </div>
+
+      <footer class="sources-footer" style="margin-top: var(--space-xl);">
+        <strong>Fuente base del dossier:</strong> Todo el contenido, ejemplos históricos, citas, cifras y conceptos proceden exclusivamente de Pierre Bourdieu, <em>Pensamiento y acción</em> (título original: <em>Interventions 1961-2001. Sciences sociales et action politique</em>, textos elegidos y presentados por Franck Poupeau y Thierry Discepolo; prólogo de Thierry Discepolo, Franck Poupeau y Octavio Kulesz; traducción de Octavio Kulesz).
+      </footer>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATOS ESTRUCTURADOS (100% respaldados por la fuente "Pensamiento y acción")
+    // =========================================================================
+
+    const TIMELINE_DATA = [
+      {
+        year: `Noviembre – Diciembre 1995`,
+        title: `Huelgas en Francia y discurso en la estación de Lyon`,
+        tag: `PUNTO DE INFLEXIÓN`,
+        body: `Tres semanas de huelga en los transportes públicos (SNCF) y servicios estatales contra el desmantelamiento del Estado Social bajo los criterios de Maastricht. En la estación de Lyon, Bourdieu expresa la solidaridad de una fracción de intelectuales junto a movimientos de sin-techo, desocupados e inmigrantes, recibiendo encendidos aplausos frente a las descalificaciones de periodistas y ensayistas.`,
+        impact: `Inspiró movilizaciones de mineros y trabajadores siderúrgicos en Alemania y desmintió la tesis conservadora del «fin de la historia».`
+      },
+      {
+        year: `Agosto 1996`,
+        title: `Saint-Bernard y denuncia de la xenofobia de Estado`,
+        tag: `DERECHOS E INMIGRACIÓN`,
+        body: `Ante la huelga de hambre de cuarenta días sostenida por diez extranjeros en nombre de trescientos indocumentados en París, el ministro de Interior Debré ordena su hospitalización forzosa. Bourdieu llama a ayunos solidarios y a la desobediencia civil contra las leyes Pasqua y Debré.`,
+        impact: `Denunció que una ley es racista cuando autoriza a cualquier funcionario a cuestionar la ciudadanía de alguien por su rostro o su apellido.`
+      },
+      {
+        year: `1996 – 1997`,
+        title: `Creación del grupo y editorial «Raisons d'agir»`,
+        tag: `INTELECTUAL COLECTIVO`,
+        body: `Nacido tras diciembre de 1995 para forjar una solidaridad práctica entre investigadores y movimientos sociales. Se funda una editorial independiente destinada a publicar libros breves y muy accesibles económicamente basados en investigaciones rigurosas.`,
+        impact: `El primer título, «Sur la télévision», supera los 100 000 ejemplares y financia una red de edición internacional en múltiples lenguas.`
+      },
+      {
+        year: `1997 – 1998`,
+        title: `Las acciones de los desocupados rompen el cerco mediático`,
+        tag: `PRECARIZACIÓN Y PARO`,
+        body: `Mientras la Bolsa de París registra récords en 1997, los excluidos del empleo —también excluidos de la palabra pública— logran visibilidad colectiva. Cuestionan las divisiones entre «buenos» y «malos» pobres, y entre desocupados y asalariados.`,
+        impact: `Bourdieu critica la herencia del mitterrandismo y la troika neoliberal «Blair-Jospin-Schröder», cuyas políticas dejan vía libre a la desmoralización.`
+      },
+      {
+        year: `Julio 1998`,
+        title: `Carta abierta a la misión de la ONU en Argelia`,
+        tag: `DERECHOS HUMANOS`,
+        body: `Ante el viaje de quince días de la delegación presidida por Mario Soares y Simone Veil, el Comité Internacional por la Paz, la Democracia y los Derechos del Hombre en Argelia exige encuentros sin testigos con abogados de víctimas y periodistas de medios censurados.`,
+        impact: `Plantea preguntas públicas sobre 18 000 prisioneros políticos, tortura, ejecuciones extrajudiciales y 1 928 desapariciones registradas entre 1994 y 1996.`
+      },
+      {
+        year: `2000 – 2001`,
+        title: `Crítica a la Europa liberal y defensa cultural ante la OMC`,
+        tag: `ACCIÓN TRANSNACIONAL`,
+        body: `Bourdieu señala que la Carta europea de derechos fundamentales es un espejismo vago sin dispositivos vinculantes y denuncia las políticas de inserción estilo «self-help» para los excluidos. Asimismo, insta al Director General de la UNESCO a rechazar el AGCS de la OMC.`,
+        impact: `Propone superar disputas internas para levantar una internacional de sindicatos, asociaciones e intelectuales frente a los mercados financieros.`
+      }
+    ];
+
+    const MATRIX_ROWS = [
+      {
+        cat: `economia`,
+        dim: `Principio rector y moneda`,
+        neo: `Primacía absoluta de la estabilidad monetaria, del deutschmark y de la empresa gobernada únicamente por el «valor accionario» para maximizar el beneficio.`,
+        soc: `Subordinación de la economía a la cohesión ciudadana, defendiendo conquistas sociales fruto de cien años de luchas frente al capitalismo salvaje modernizado.`
+      },
+      {
+        cat: `economia`,
+        dim: `Trabajo, salarios y competencia`,
+        neo: `«Flexibilidad», «desregulación», salario precario e inseguridad social convertida en motor de la actividad económica bajo la amenaza de relocalización.`,
+        soc: `Reducción del tiempo de trabajo sin pérdida de salario, prohibición común del dumping social y empleo digno para trabajadores manuales e intelectuales.`
+      },
+      {
+        cat: `estado`,
+        dim: `Rol del Estado y seguridad`,
+        neo: `Retiro económico del Estado en vivienda, educación y protección social, compensado por el crecimiento vertiginoso del Estado policial y penal.`,
+        soc: `Servicios públicos eficaces e igualitarios (escuela pública abierta a todos, derecho a la vivienda) como garantes de igualdad y creadores de empleo.`
+      },
+      {
+        cat: `estado`,
+        dim: `Inmigración y derechos cívicos`,
+        neo: `Leyes restrictivas fundadas en el mito del cierre de fronteras (leyes Pasqua y Debré) que habilitan controles por fisonomía o apellido y xenofobia de Estado.`,
+        soc: `Regularización de indocumentados, igualdad efectiva de derechos para hombres, mujeres, nacionales e inmigrantes, y defensa de los principios universalistas.`
+      },
+      {
+        cat: `conocimiento`,
+        dim: `Producción intelectual y medios`,
+        neo: `«Think tanks», expertos matemáticos, consejeros del príncipe y televisión sometida al rating que difunde la «vulgata» neoliberal como evidencia.`,
+        soc: `Medios de expresión autónomos independientes de subvenciones, «intelectual colectivo» (Raisons d'agir) y «utopismo reflexivo» apoyado en datos reales.`
+      },
+      {
+        cat: `europa`,
+        dim: `Proyecto europeo y orden global`,
+        neo: `«Europa de los banqueros», Carta de derechos sin fuerza vinculante, aceptación del Consenso de Washington y mercantilización educativa vía AGCS de la OMC.`,
+        soc: `Europa democrática, ecológica y social con control de mercados financieros, impuesto a los capitales y rechazo a la mercantilización cultural y educativa.`
+      }
+    ];
+
+    const GLOSSARY_TERMS = [
+      {
+        term: `Anomia`,
+        cat: `sociologia`,
+        catLabel: `Sociología crítica`,
+        def: `Estado de desmoralización profunda y derrumbe de las solidaridades elementales —incluidas las familiares— provocado por el desempleo en masa y la inseguridad permanente. Se manifiesta en delincuencia juvenil, crimen, droga, alcoholismo y el regreso de movimientos fascistas.`
+      },
+      {
+        term: `Utopismo reflexivo (o racional)`,
+        cat: `accion`,
+        catLabel: `Acción colectiva`,
+        def: `Concepto retomado de Ernst Bloch que se opone tanto a la sumisión derrotista ante supuestas leyes objetivas como al activismo voluntarista ingenuo. Consiste en actuar desde el conocimiento consciente de la tendencia objetiva para anticipar un «posible real».`
+      },
+      {
+        term: `Intelectual colectivo`,
+        cat: `accion`,
+        catLabel: `Acción colectiva`,
+        def: `Forma de organización autónoma de investigadores y grupos de estudio —materializada en la red «Raisons d'agir»— orientada a producir herramientas científicas rigurosas y accesibles al servicio de las luchas progresistas, lejos del protagonismo mediático.`
+      },
+      {
+        term: `Dumping social`,
+        cat: `economia`,
+        catLabel: `Economía y política`,
+        def: `Estrategia de competencia basada en rebajar derechos laborales, salarios y protecciones sociales para atraer capitales. Bourdieu sostiene que una política europea común destinada a prohibirlo neutralizaría los efectos destructivos de esa competencia.`
+      },
+      {
+        term: `Allodoxia`,
+        cat: `sociologia`,
+        catLabel: `Sociología crítica`,
+        def: `Efecto de falsa identificación o error de percepción a escala nacional e internacional mediante el cual se toman por universales discursos que en realidad responden a particularidades locales (como querellas universitarias estadounidenses o modelos económicos importados).`
+      },
+      {
+        term: `Violencia simbólica`,
+        cat: `sociologia`,
+        catLabel: `Sociología crítica`,
+        def: `Capacidad de los agentes en posición dominante de imponer sus producciones culturales y esquemas de percepción haciendo caso omiso de su arbitrariedad, de modo que sean aceptados como legítimos y naturales por los propios dominados.`
+      },
+      {
+        term: `Revolución conservadora`,
+        cat: `economia`,
+        catLabel: `Economía y política`,
+        def: `Restauración neoconservadora inédita que, en lugar de apelar a un pasado agrario arcaico como en 1930, invoca el progreso, la razón matemática y la ciencia económica para presentar el reino de los mercados financieros y la ley del más fuerte como modernidad.`
+      },
+      {
+        term: `Campos sociales`,
+        cat: `sociologia`,
+        catLabel: `Sociología crítica`,
+        def: `Subespacios sociales diferenciados y relativamente autónomos (artístico, político, periodístico, científico) que poseen jerarquías propias y están atravesados por luchas dinámicas entre agentes dominantes y dominados.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `¿Qué dato empírico cita Pierre Bourdieu para refutar el discurso fatalista de la «globalización» en Europa?`,
+        options: [
+          `Que las importaciones europeas no europeas representan menos del 10 % del PBI y los intercambios con el sudeste asiático menos del 1 % del PBI.`,
+          `Que el comercio con Asia supera el 45 % del PBI europeo desde el tratado de Maastricht.`,
+          `Que Estados Unidos y Gran Bretaña alcanzaron el pleno empleo gracias a la desregulación total.`,
+          `Que la reducción del tiempo de trabajo aumentó las importaciones no europeas en un 30 %.`
+        ],
+        correct: 0,
+        explanation: `En su diálogo de 1997, Bourdieu señala que las importaciones provenientes de países no europeos son inferiores al 10 % del PBI europeo (con un aumento cercano al 1 % en treinta años) y el comercio con los nuevos países industrializados del sudeste asiático es menor al 1 % del PBI.`
+      },
+      {
+        q: `¿En qué se distingue la «revolución conservadora» contemporánea de los conservadurismos de los años 1930 según el autor?`,
+        options: [
+          `En que rechaza cualquier uso de encuestas o técnicas de comunicación.`,
+          `En que adopta poses de modernidad e invoca la ciencia económica y las matemáticas para justificar la ley del mercado.`,
+          `En que defiende el retorno a temas agrarios y a la exaltación tradicional de la tierra y la sangre.`,
+          `En que promueve la ampliación obligatoria de los servicios públicos gratuitos.`
+        ],
+        correct: 1,
+        explanation: `Mientras los movimientos de 1930 exaltaban un pasado agrario arcaico, la nueva restauración conservadora apela al progreso, las ecuaciones económicas y las técnicas modernas de management, marketing y encuestas para desplazarse como si fuera modernidad.`
+      },
+      {
+        q: `¿Qué motivó la fundación de la editorial y grupo de trabajo «Raisons d'agir» tras diciembre de 1995?`,
+        options: [
+          `Obtener subvenciones estatales para financiar campañas electorales parlamentarias.`,
+          `Crear un «intelectual colectivo» que publique libros baratos y rigurosos como armas intelectuales internacionales para las luchas sociales.`,
+          `Competir por puntos de rating en los programas televisivos de debate político.`,
+          `Reemplazar a todos los sindicatos europeos por comités académicos universitarios.`
+        ],
+        correct: 1,
+        explanation: `«Raisons d'agir» nació inmediatamente después de las huelgas de 1995 para materializar una solidaridad práctica entre investigadores y militantes mediante libros económicos, rigurosos y traducidos a varias lenguas, comenzando por «Sur la télévision».`
+      },
+      {
+        q: `¿Cómo define Bourdieu las consecuencias sociales conocidas como «estado de anomia»?`,
+        options: [
+          `Como una fase pasajera de crecimiento acelerado que fortalece las solidaridades familiares.`,
+          `Como el resultado de una desmoralización profunda ligada al desempleo en masa, la precariedad y el derrumbe de solidaridades elementales.`,
+          `Como la pérdida temporal de autonomía técnica de los bancos centrales europeos.`,
+          `Como un fenómeno limitado exclusivamente a los trabajadores ferroviarios de la SNCF.`
+        ],
+        correct: 1,
+        explanation: `La anomia aparece por la inseguridad permanente —que alcanza incluso a las capas medias— y la ruptura de solidaridades elementales, derivando en delincuencia juvenil, crimen, droga, alcoholismo y regreso de movimientos fascistas.`
+      },
+      {
+        q: `¿Qué papel cumplen las figuras del «experto» y del «consejero en comunicación del príncipe» en el imperialismo neoliberal?`,
+        options: [
+          `Denuncian la concentración mediática y defienden la autonomía del campo artístico.`,
+          `Elaboran documentos técnico-matemáticos en think tanks y traducen el proyecto dominante al lenguaje mediático común.`,
+          `Organizan las huelgas de hambre de los indocumentados de Saint-Bernard.`,
+          `Supervisan que la Carta de derechos fundamentales tenga sanciones jurídicas contra las multinacionales.`
+        ],
+        correct: 1,
+        explanation: `El experto prepara informes técnicos en bastidores ministeriales o think tanks, y el consejero en comunicación —desertor universitario al servicio de los dominantes— traduce esa doctrina en fórmulas mediáticas que actúan como profecía autocumplida.`
+      },
+      {
+        q: `¿Cuándo comenzaron realmente las intervenciones públicas de Pierre Bourdieu según el Prólogo de la obra?`,
+        options: [
+          `Recién en diciembre de 1995, durante la manifestación en la estación de Lyon.`,
+          `En 1998, con la carta abierta a la misión de las Naciones Unidas en Argelia.`,
+          `A comienzos de los años sesenta, al ingresar en la vida intelectual a propósito de la guerra de Argelia.`,
+          `En 2001, con el llamado dirigido a la UNESCO frente al AGCS de la OMC.`
+        ],
+        correct: 2,
+        explanation: `El Prólogo aclara que, frente a las acusaciones de intervención tardía, Bourdieu participó en el espacio público desde comienzos de los años '60 con motivo de la guerra de Argelia, reflexionando siempre sobre las condiciones sociales del compromiso político.`
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO DE LA APLICACIÓN Y PERSISTENCIA
+    // =========================================================================
+
+    let appState = {
+      timelineIndex: 0,
+      matrixFilter: `todas`,
+      glossaryQuery: ``,
+      glossaryCategory: `todas`,
+      quizIndex: 0,
+      quizAnswers: {} // { questionIdx: selectedOptionIdx }
+    };
+
+    function getStateSnapshot() {
+      return {
+        timelineIndex: appState.timelineIndex,
+        matrixFilter: appState.matrixFilter,
+        glossaryQuery: appState.glossaryQuery,
+        glossaryCategory: appState.glossaryCategory,
+        quizIndex: appState.quizIndex,
+        quizAnswers: appState.quizAnswers
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(getStateSnapshot());
+        } catch (err) {
+          // Silencioso en caso de entorno sin host activo
+        }
+      }
+    }
+
+    // =========================================================================
+    // LÍNEA DE TIEMPO INTERACTIVA
+    // =========================================================================
+
+    function renderTimeline() {
+      const stage = document.getElementById(`timeline-stage`);
+      const counter = document.getElementById(`timeline-counter`);
+      const prevBtn = document.getElementById(`timeline-prev`);
+      const nextBtn = document.getElementById(`timeline-next`);
+      if (!stage) return;
+
+      const idx = Math.max(0, Math.min(TIMELINE_DATA.length - 1, appState.timelineIndex));
+      const item = TIMELINE_DATA[idx];
+
+      if (counter) {
+        counter.textContent = `HITO 0${idx + 1} / 0${TIMELINE_DATA.length}`;
+      }
+
+      stage.innerHTML = `
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-sm);">
+            <span class="tag-amber">${item.year}</span>
+            <span class="index-num">${item.tag}</span>
+          </div>
+          <h4 style="font-size: 1.35rem; margin-bottom: var(--space-sm);">${item.title}</h4>
+          <p>${item.body}</p>
+        </div>
+        <aside class="timeline-aside">
+          <span class="index-num">CLAVE DE LECTURA</span>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">${item.impact}</p>
+        </aside>
+      `;
+
+      const buttons = document.querySelectorAll(`.timeline-step-btn`);
+      buttons.forEach((btn, bIdx) => {
+        const isActive = bIdx === idx;
+        btn.classList.toggle(`active`, isActive);
+        btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+      });
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === TIMELINE_DATA.length - 1;
+    }
+
+    function selectTimeline(index, btnEl) {
+      appState.timelineIndex = index;
+      renderTimeline();
+      persistState();
+    }
+
+    function stepTimeline(delta) {
+      const next = appState.timelineIndex + delta;
+      if (next >= 0 && next < TIMELINE_DATA.length) {
+        appState.timelineIndex = next;
+        renderTimeline();
+        persistState();
+      }
+    }
+
+    // =========================================================================
+    // DETALLES EXPANDIBLES DE CASOS HISTÓRICOS Y FAQ
+    // =========================================================================
+
+    function toggleCaseDetail(detailId, btnEl) {
+      const detail = document.getElementById(detailId);
+      if (!detail || !btnEl) return;
+      const isHidden = detail.hasAttribute(`hidden`);
+      if (isHidden) {
+        detail.removeAttribute(`hidden`);
+        btnEl.setAttribute(`aria-expanded`, `true`);
+        btnEl.textContent = `Ocultar detalle`;
+      } else {
+        detail.setAttribute(`hidden`, ``);
+        btnEl.setAttribute(`aria-expanded`, `false`);
+        btnEl.textContent = `Ver detalle completo`;
+      }
+    }
+
+    function toggleFaq(panelId, btnEl) {
+      const panel = document.getElementById(panelId);
+      if (!panel || !btnEl) return;
+      const isHidden = panel.hasAttribute(`hidden`);
+      const indicator = btnEl.querySelector(`.index-num`);
+      if (isHidden) {
+        panel.removeAttribute(`hidden`);
+        btnEl.setAttribute(`aria-expanded`, `true`);
+        if (indicator) indicator.textContent = `− CERRAR`;
+      } else {
+        panel.setAttribute(`hidden`, ``);
+        btnEl.setAttribute(`aria-expanded`, `false`);
+        if (indicator) indicator.textContent = `+ VER`;
+      }
+    }
+
+    // =========================================================================
+    // MATRIZ COMPARATIVA
+    // =========================================================================
+
+    function renderMatrix() {
+      const tbody = document.getElementById(`matrix-body`);
+      if (!tbody) return;
+      const filter = appState.matrixFilter || `todas`;
+      const rows = filter === `todas`
+        ? MATRIX_ROWS
+        : MATRIX_ROWS.filter((r) => r.cat === filter);
+
+      tbody.innerHTML = rows.map((row) => `
+        <tr>
+          <td class="matrix-dim">${row.dim}</td>
+          <td class="matrix-neo">${row.neo}</td>
+          <td class="matrix-soc">${row.soc}</td>
+        </tr>
+      `).join(``);
+    }
+
+    function filterMatrix(cat, btnEl) {
+      appState.matrixFilter = cat;
+      const buttons = document.querySelectorAll(`.filter-btn`);
+      buttons.forEach((b) => b.classList.remove(`active`));
+      if (btnEl) btnEl.classList.add(`active`);
+      renderMatrix();
+      persistState();
+    }
+
+    // =========================================================================
+    // GLOSARIO BUSCABLE
+    // =========================================================================
+
+    function normalizeText(str) {
+      return (str || ``)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``);
+    }
+
+    function renderGlossary() {
+      const searchEl = document.getElementById(`glossary-search`);
+      const catEl = document.getElementById(`glossary-category`);
+      const grid = document.getElementById(`glossary-grid`);
+      const countEl = document.getElementById(`glossary-count`);
+      if (!grid) return;
+
+      if (searchEl) appState.glossaryQuery = searchEl.value;
+      if (catEl) appState.glossaryCategory = catEl.value;
+
+      const qNorm = normalizeText(appState.glossaryQuery.trim());
+      const cat = appState.glossaryCategory;
+
+      const filtered = GLOSSARY_TERMS.filter((item) => {
+        const matchesCat = cat === `todas` || item.cat === cat;
+        const matchesText = !qNorm ||
+          normalizeText(item.term).includes(qNorm) ||
+          normalizeText(item.def).includes(qNorm);
+        return matchesCat && matchesText;
+      });
+
+      if (countEl) {
+        countEl.textContent = filtered.length === 1
+          ? `Mostrando 1 concepto`
+          : `Mostrando ${filtered.length} conceptos`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3>No hay conceptos que coincidan con «${appState.glossaryQuery}»</h3>
+            <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+              Prueba con términos presentes en el libro como «anomia», «allodoxia», «dumping» o «utopismo», o restablece los filtros para ver todo el glosario.
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="clearGlossaryFilter()">Mostrar los 8 conceptos</button>
+            </div>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map((item) => `
+          <article class="glossary-card">
+            <div>
+              <span class="tag-slate">${item.catLabel}</span>
+              <h3 style="margin-top: var(--space-sm);">${item.term}</h3>
+            </div>
+            <p style="font-size: 0.96875rem; color: var(--on-surface-variant);">${item.def}</p>
+          </article>
+        `).join(``);
+      }
+
+      persistState();
+    }
+
+    function clearGlossaryFilter() {
+      const searchEl = document.getElementById(`glossary-search`);
+      const catEl = document.getElementById(`glossary-category`);
+      if (searchEl) searchEl.value = ``;
+      if (catEl) catEl.value = `todas`;
+      appState.glossaryQuery = ``;
+      appState.glossaryCategory = `todas`;
+      renderGlossary();
+    }
+
+    // =========================================================================
+    // CUESTIONARIO DE AUTOEVALUACIÓN
+    // =========================================================================
+
+    function computeQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((item, idx) => {
+        if (appState.quizAnswers[idx] === item.correct) {
+          score += 1;
+        }
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const stage = document.getElementById(`quiz-stage`);
+      const stepLabel = document.getElementById(`quiz-step-label`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const bar = document.getElementById(`quiz-progress-bar`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (!stage) return;
+
+      const total = QUIZ_QUESTIONS.length;
+      const idx = Math.max(0, Math.min(total - 1, appState.quizIndex));
+      const qObj = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[idx];
+      const hasAnswered = typeof chosen === `number`;
+      const score = computeQuizScore();
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+
+      if (stepLabel) stepLabel.textContent = `PREGUNTA 0${idx + 1} / 0${total}`;
+      if (scoreBadge) scoreBadge.textContent = `ACIERTOS: ${score} / ${total}`;
+      if (bar) bar.style.width = `${((idx + 1) / total) * 100}%`;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optionsHtml = qObj.options.map((opt, optIdx) => {
+        let cls = `quiz-option`;
+        if (hasAnswered) {
+          if (optIdx === qObj.correct) {
+            cls += ` selected-correct`;
+          } else if (optIdx === chosen && chosen !== qObj.correct) {
+            cls += ` selected-wrong`;
+          }
+        }
+        return `
+          <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${idx}, ${optIdx})">
+            <span class="index-num">${letters[optIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        const isCorrect = chosen === qObj.correct;
+        feedbackHtml = `
+          <div class="quiz-feedback ${isCorrect ? `correct` : `wrong`}">
+            <strong>${isCorrect ? `Respuesta correcta.` : `Revisa la respuesta correcta (${letters[qObj.correct]}).`}</strong>
+            <p style="margin-top: var(--space-xs);">${qObj.explanation}</p>
+          </div>
+        `;
+      }
+
+      let summaryBanner = ``;
+      if (answeredCount === total) {
+        summaryBanner = `
+          <div class="exec-summary-card" style="margin-top: var(--space-lg);">
+            <span class="tag-amber">Autoevaluación completada</span>
+            <p style="margin-top: var(--space-xs);">
+              Obtuviste <strong>${score} de ${total} aciertos</strong>. Puedes recorrer de nuevo las preguntas o descargar tu ficha de estudio en la sección final.
+            </p>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <h3>${qObj.q}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+        ${summaryBanner}
+      `;
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === total - 1;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function moveQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function resetQuizInline(btnEl) {
+      if (!btnEl) return;
+      if (btnEl.dataset.armed !== `true`) {
+        btnEl.dataset.armed = `true`;
+        btnEl.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btnEl.dataset.armed = `false`;
+      btnEl.textContent = `Reiniciar cuestionario`;
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // EXPORTAR FICHA DE ESTUDIO (SIN DEPENDENCIAS EXTERNAS)
+    // =========================================================================
+
+    function exportStudySummary() {
+      const statusEl = document.getElementById(`export-status`);
+      const score = computeQuizScore();
+      const total = QUIZ_QUESTIONS.length;
+      const lines = [
+        `PENSAMIENTO Y ACCIÓN — PIERRE BOURDIEU (FICHA DE ESTUDIO)`,
+        `==========================================================`,
+        ``,
+        `1. TESIS CENTRALES`,
+        `- El neoliberalismo funciona como una «revolución conservadora» con ropaje científico-matemático.`,
+        `- Produce desempleo en masa, precariedad e inseguridad permanente, generando un estado de anomia.`,
+        `- El comercio extraeuropeo (<10% del PBI) y asiático (<1% del PBI) desmiente el fatalismo de la globalización.`,
+        `- La televisión sometida al rating, los think tanks y los consejeros del príncipe imponen una nueva vulgata.`,
+        `- Frente a ello, el «intelectual colectivo» (Raisons d'agir) y el «utopismo reflexivo» articulan resistencia transnacional.`,
+        ``,
+        `2. GLOSARIO DE CONCEPTOS`,
+        ...GLOSSARY_TERMS.map((t) => `- ${t.term}: ${t.def}`),
+        ``,
+        `3. RESULTADO DE AUTOEVALUACIÓN EN ESTE DOSSIER`,
+        `- Puntaje actual: ${score} / ${total} aciertos.`
+      ];
+      const textContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'ficha_pensamiento_y_accion_bourdieu.txt'
+        });
+        if (statusEl) {
+          statusEl.textContent = `Ficha descargada: ficha_pensamiento_y_accion_bourdieu.txt`;
+        }
+      } else {
+        const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'ficha_pensamiento_y_accion_bourdieu.txt';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        if (statusEl) {
+          statusEl.textContent = `Ficha generada y descargada como archivo de texto.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // REVELACIÓN SUAVE AL SCROLL + INICIALIZACIÓN
+    // =========================================================================
+
+    function setupScrollReveal() {
+      const targets = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        targets.forEach((el) => el.classList.add(`visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.timelineIndex === 'number') appState.timelineIndex = saved.timelineIndex;
+            if (typeof saved.matrixFilter === 'string') appState.matrixFilter = saved.matrixFilter;
+            if (typeof saved.glossaryQuery === 'string') appState.glossaryQuery = saved.glossaryQuery;
+            if (typeof saved.glossaryCategory === 'string') appState.glossaryCategory = saved.glossaryCategory;
+            if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          // Continuar con estado inicial si no hay estado previo
+        }
+      }
+
+      // Sincronizar controles restaurados
+      const searchEl = document.getElementById(`glossary-search`);
+      const catEl = document.getElementById(`glossary-category`);
+      if (searchEl) searchEl.value = appState.glossaryQuery;
+      if (catEl) catEl.value = appState.glossaryCategory;
+
+      const matrixBtns = document.querySelectorAll(`.filter-btn`);
+      const filterOrder = [`todas`, `economia`, `estado`, `conocimiento`, `europa`];
+      matrixBtns.forEach((b, i) => {
+        b.classList.toggle(`active`, filterOrder[i] === appState.matrixFilter);
+      });
+
+      renderTimeline();
+      renderMatrix();
+      renderGlossary();
+      renderQuiz();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
