@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>Ninfas — Giorgio Agamben | Guía interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Atelier palette, fonts, radii, and rules */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* 2. Shared semantic, focus, scale, spacing, and motion tokens */
+      --positive: #355843;
+      --warning: #805315;
+      --focus: #111111;
+
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      color: var(--on-surface);
+      margin: 0;
+      font-optical-sizing: auto;
+    }
+
+    .display {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+    }
+    .display em, h2 em, h3 em { font-style: italic; }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: clamp(1.22rem, 1.12rem + 0.35vw, 1.42rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 60ch;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+
+    .kicker {
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    .note {
+      font-size: clamp(0.92rem, 0.9rem + 0.1vw, 0.98rem);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .tabular {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Links */
+    a {
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      color: var(--secondary);
+      text-decoration-color: var(--secondary);
+    }
+
+    /* Buttons */
+    button, input, select {
+      font-family: inherit;
+      border-radius: var(--rounded);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      cursor: pointer;
+      border: var(--rule-ink);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary[aria-pressed="true"],
+    .btn-filter.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Header & gallery masthead */
+    .site-header {
+      padding: var(--space-lg) var(--space-xl) 0;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-xl);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-stone);
+      align-items: center;
+    }
+
+    .top-nav a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      padding-block: var(--space-xs);
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    .title-block {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      border-bottom: var(--rule-ink);
+    }
+
+    .epigraph-plate {
+      border-left: var(--rule-ink);
+      padding-left: var(--space-md);
+      max-width: 52ch;
+    }
+    .epigraph-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    /* Ruled key figures */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .ruled-top .value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .ruled-top .figure-note {
+      color: var(--secondary);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    /* Section framing */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+
+    .section-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .section-header-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .key-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .key-points li {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .tag-taupe {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: inline-block;
+    }
+
+    /* Asymmetric split layout */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Card grid for searchable concepts */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-xl) var(--space-lg);
+    }
+
+    .concept-item {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Search and input controls */
+    .search-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-line {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xs);
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .input-line:focus {
+      border-bottom-color: var(--secondary);
+    }
+
+    .select-line {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-xs);
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      cursor: pointer;
+    }
+
+    /* Stone gallery object plate (rare inset surface) */
+    .stone-plate {
+      background-color: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .plate-meta-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-stone);
+      padding-top: var(--space-md);
+    }
+
+    /* Exhibition label caption */
+    figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive slider */
+    .range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--outline);
+      cursor: pointer;
+      margin: var(--space-md) 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      background: var(--primary);
+      border: 2px solid var(--background);
+      outline: 1px solid var(--outline);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      background: var(--primary);
+      border: 2px solid var(--background);
+      outline: 1px solid var(--outline);
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    /* Expandable details (curatorial notes & FAQ) */
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-ink);
+    }
+
+    details.curatorial-detail {
+      border-bottom: var(--rule-stone);
+      padding-block: var(--space-md);
+    }
+
+    details.curatorial-detail summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding-block: var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    details.curatorial-detail summary::-webkit-details-marker {
+      display: none;
+    }
+    details.curatorial-detail summary::after {
+      content: "+";
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    details.curatorial-detail[open] summary::after {
+      content: "−";
+    }
+
+    .detail-body {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Timeline */
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-sm) var(--space-md);
+      min-height: 64px;
+      background: transparent;
+      border: 0;
+      border-top: var(--rule-stone);
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .timeline-step:hover {
+      border-top-color: var(--outline);
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+    .timeline-step.is-active {
+      border-top: 2px solid var(--outline);
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+    .timeline-year {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      color: var(--on-surface);
+    }
+
+    .timeline-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-ink);
+      align-items: start;
+    }
+
+    /* Comparison columns & Atelier table */
+    .comparison-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+    }
+    .comparison-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .comparison-col + .comparison-col {
+      border-left: var(--rule-stone);
+      padding-left: var(--space-xl);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.atelier-table thead th {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    table.atelier-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    /* Quiz styles */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 48px;
+      background: var(--background);
+      border: var(--rule-stone);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-correct {
+      border-color: var(--positive);
+      border-left: 4px solid var(--positive);
+      background: var(--background);
+    }
+    .quiz-option.is-wrong {
+      border-color: var(--error);
+      border-left: 4px solid var(--error);
+      background: var(--background);
+    }
+    .quiz-feedback {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-status-ok { color: var(--positive); }
+    .feedback-status-err { color: var(--error); }
+
+    /* Empty state */
+    .empty-state {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-stone);
+      padding: var(--space-xl) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Scroll reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive container & mobile rules */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .timeline-stage,
+      .comparison-cols {
+        grid-template-columns: 1fr;
+      }
+      .comparison-col + .comparison-col {
+        border-left: 0;
+        border-top: var(--rule-stone);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .section-intro,
+      .split-editorial,
+      .timeline-stage,
+      .comparison-cols,
+      .search-toolbar,
+      .site-footer {
+        grid-template-columns: 1fr;
+      }
+      .comparison-col + .comparison-col {
+        border-left: 0;
+        border-top: var(--rule-stone);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: var(--space-md) var(--space-md) 0;
+      }
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-block {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .stone-plate {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Índice de secciones">
+      <a href="#buscador">Conceptos</a>
+      <a href="#fantasmata">Fantasmata</a>
+      <a href="#warburg">Pathosformel</a>
+      <a href="#dialectica">Dialéctica y Ninfa</a>
+      <a href="#cronologia">Línea de tiempo</a>
+      <a href="#comparaciones">Comparaciones</a>
+      <a href="#cuestionario">Cuestionario y FAQ</a>
+    </nav>
+
+    <div class="title-block">
+      <div>
+        <h1 class="display">Ninfas y la vida <em>póstuma</em> de las imágenes</h1>
+        <p class="label kicker">Lectura analítica de Ninfas · Giorgio Agamben (2007)</p>
+      </div>
+
+      <p class="lede">
+        Las imágenes que heredamos no son objetos inertes fijados en un pasado clausurado: están hechas de tiempo y memoria histórica. Su supervivencia —lo que Aby Warburg llamó <em>Nachleben</em>— exige que un sujeto vivo se confronte con ellas en el umbral entre la inmovilidad y el movimiento.
+      </p>
+
+      <div class="epigraph-plate">
+        <p class="epigraph-quote">«Egli è vero que tutte son femine, ma non pisciano.»</p>
+        <p class="note">(Es verdad que todas son mujeres, pero no mean) — Boccaccio, <em>Corbaccio</em>, citado en el umbral de <em>Ninfas</em></p>
+      </div>
+
+      <div class="figures-grid" aria-label="Cifras clave de la obra">
+        <div class="ruled-top">
+          <span class="label">Plancha 46 · Mnemosyne</span>
+          <span class="value tabular">26</span>
+          <span class="figure-note">Fotografías de la <em>Pathosformel</em> Ninfa: desde un relieve longobardo del s. VII hasta Ghirlandaio y Rafael.</span>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Coreografía · S. XV</span>
+          <span class="value tabular">6</span>
+          <span class="figure-note">Elementos de la danza en Domenico de Piacenza, cifrados en la pausa súbita de <em>fantasmata</em>.</span>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Getty Museum · 2003</span>
+          <span class="value tabular">~20 min</span>
+          <span class="figure-note">Duración de la extrema lentificación en los vídeos <em>Passions</em> de Bill Viola.</span>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Chicago · 1972</span>
+          <span class="value tabular">~30 000</span>
+          <span class="figure-note">Páginas de <em>In the Realms of the Unreal</em>, donde Henry Darger multiplica su <em>nympha dargeriana</em>.</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a href="#simulador" class="btn btn-primary">Explorar el umbral fantasmata</a>
+        <a href="#cuestionario" class="btn btn-secondary">Evaluar tu comprensión</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECCIÓN BUSCABLE Y CONCEPTOS NUCLEARES -->
+    <section id="buscador" class="section-block reveal-item" aria-labelledby="heading-buscador">
+      <div class="section-header-stack">
+        <span class="tag-taupe">Archivo conceptual buscable</span>
+        <h2 id="heading-buscador">Vocabulario fundamental para descifrar a la <em>Ninfa</em></h2>
+        <p class="lede">
+          Filtra por eje temático o busca un autor, obra o concepto para revisar su definición exacta y su respaldo textual en el ensayo de Agamben.
+        </p>
+      </div>
+
+      <div class="search-toolbar">
+        <div class="field-group">
+          <label for="concept-search" class="label">Buscar concepto, autor u obra</label>
+          <input
+            id="concept-search"
+            type="search"
+            class="input-line"
+            placeholder="Ej.: fantasmata, Warburg, Darger, Stillstand, Paracelso…"
+            oninput="filterConcepts()"
+          >
+        </div>
+        <div class="btn-row" role="group" aria-label="Filtrar por eje temático">
+          <button type="button" class="btn btn-secondary btn-filter is-active" data-axis="todos" onclick="setAxisFilter('todos', this)">Todos</button>
+          <button type="button" class="btn btn-secondary btn-filter" data-axis="tiempo" onclick="setAxisFilter('tiempo', this)">Tiempo e Imagen</button>
+          <button type="button" class="btn btn-secondary btn-filter" data-axis="warburg" onclick="setAxisFilter('warburg', this)">Warburg y Nachleben</button>
+          <button type="button" class="btn btn-secondary btn-filter" data-axis="dialectica" onclick="setAxisFilter('dialectica', this)">Dialéctica y Símbolo</button>
+          <button type="button" class="btn btn-secondary btn-filter" data-axis="genealogia" onclick="setAxisFilter('genealogia', this)">Paracelso, Boccaccio y Averroes</button>
+        </div>
+      </div>
+
+      <p id="search-status" class="label kicker tabular" aria-live="polite">Mostrando 8 conceptos del archivo</p>
+
+      <div id="concepts-grid" class="card-grid"></div>
+    </section>
+
+    <!-- SECCIÓN I: BILL VIOLA Y FANTASMATA -->
+    <section id="fantasmata" class="section-block reveal-item" aria-labelledby="heading-fantasmata">
+      <div class="section-intro">
+        <div class="section-header-stack">
+          <span class="tag-taupe">Capítulos 1 y 2 · Tiempo y coreografía</span>
+          <h2 id="heading-fantasmata">Del vídeo lento a la danza por <em>fantasmata</em></h2>
+        </div>
+        <p class="note">
+          El verdadero paradigma moderno de la vida de las imágenes no es el movimiento físico, sino la saturación del tiempo dentro de la imagen misma.
+        </p>
+      </div>
+
+      <div class="split-editorial">
+        <div class="prose-stack">
+          <p>
+            En los primeros meses de 2003, la exposición <em>Passions</em> de Bill Viola en el Getty Museum de Los Ángeles expuso vídeos que a primera vista parecían cuadros inmóviles. Tras haber estudiado la codificación de las pasiones en Charles Le Brun (siglo XVII), Duchenne de Boulogne y Darwin (siglo XIX), Viola llevó las escenas hasta duraciones de unos veinte minutos mediante extrema lentificación.
+          </p>
+          <p>
+            El espectador reconocía en <em>Emergence</em> la <em>Piedad</em> de Masolino, en <em>Astonished</em> el <em>Cristo escarnecido</em> de El Bosco, en <em>Dolorosa</em> el díptico atribuido a Dieric Bouts (National Gallery de Londres) y en <em>Greetings</em> la <em>Visitación</em> de Pontormo en Carmignano. El <em>musée imaginaire</em> devenía <em>musée cinématographique</em>: Viola no inscribe las imágenes en el tiempo, sino <strong>el tiempo en las imágenes</strong>, cargándolas de una «saturación cairológica» en la que cada instante recuerda los gestos previos y anticipa los futuros.
+          </p>
+          <ul class="key-points">
+            <li>
+              <span class="label">Domenico de Piacenza (mitad del s. XV)</span>
+              <span>Autor de <em>De la arte di bailare et danzare</em> en las cortes de los Sforza (Milán) y Gonzaga (Ferrara). Distingue seis elementos: medida, memoria, agilidad, manera, cálculo del espacio y <em>fantasmata</em>.</span>
+            </li>
+            <li>
+              <span class="label">La «cabeza de Medusa» y el halcón</span>
+              <span><em>Fantasmata</em> es una súbita detención entre dos movimientos —quedarse como de piedra, como ante la cabeza de Medusa— que concentra en su tensión interna toda la serie coreográfica antes de alzar el vuelo «como el halcón atraído por su presa».</span>
+            </li>
+            <li>
+              <span class="label">Raíz aristotélica de la memoria</span>
+              <span>Según <em>Acerca de la memoria y la reminiscencia</em> de Aristóteles, sólo perciben el recuerdo los seres que perciben el tiempo mediante la imaginación. La imagen mnémica (<em>phantasma</em>) es una afección corpórea (<em>pathos</em>) cargada de energía dinámica.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- SIMULADOR INTERACTIVO DE FANTASMATA Y STILLSTAND -->
+        <div id="simulador" class="stone-plate" aria-label="Simulador de la pausa tensiva">
+          <div class="section-header-stack">
+            <span class="label">Dispositivo interactivo · El umbral tensivo</span>
+            <h3>La pausa cargada entre memoria y <em>vuelo</em></h3>
+          </div>
+
+          <figure>
+            <svg id="fantasmata-svg" viewBox="0 0 560 250" width="100%" height="250" role="img" aria-label="Esquema dinámico de la pausa fantasmata y el Stillstand">
+              <!-- Línea base y ejes de penumbra -->
+              <line x1="36" y1="196" x2="524" y2="196" stroke="var(--outline)" stroke-width="1" />
+              <line x1="280" y1="24" x2="280" y2="210" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+
+              <!-- Zona de penumbra / die Mitte -->
+              <rect id="sim-zone" x="232" y="34" width="96" height="162" fill="var(--surface-container-high)" opacity="0.55" />
+
+              <!-- Balanza / eje de Focillon -->
+              <line id="sim-beam" x1="120" y1="88" x2="440" y2="88" stroke="var(--outline)" stroke-width="1.5" />
+              <polygon points="274,196 286,196 280,174" fill="var(--outline)" />
+
+              <!-- Vectores de memoria (pasado) y anticipación (futuro) -->
+              <line id="sim-vec-past" x1="80" y1="140" x2="280" y2="140" stroke="var(--secondary)" stroke-width="1.5" />
+              <line id="sim-vec-future" x1="280" y1="140" x2="480" y2="140" stroke="var(--data-4)" stroke-width="1.5" />
+
+              <!-- Punto móvil (el instante / fantasma) -->
+              <rect id="sim-node" x="272" y="132" width="16" height="16" fill="var(--primary)" />
+              <circle id="sim-orbit" cx="280" cy="140" r="34" fill="none" stroke="var(--secondary)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Etiquetas directas dentro del diagrama -->
+              <text x="40" y="216" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" letter-spacing="1.5">PASADO · MEMORIA</text>
+              <text x="280" y="216" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" letter-spacing="1.5">UMBRAL · DIE MITTE</text>
+              <text x="520" y="216" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" letter-spacing="1.5">FUTURO · VUELO</text>
+              <text id="sim-svg-status" x="280" y="54" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-style="italic" font-size="15">Fantasmata · Stillstand</text>
+            </svg>
+            <figcaption>
+              <span class="label">Figura 1 · Diagrama bipolar del instante</span>
+              <span id="sim-caption">En el punto medio (50%), el movimiento se suspende como ante la cabeza de Medusa: la imagen no muere, sino que concentra la memoria precedente y la energía del salto futuro.</span>
+            </figcaption>
+          </figure>
+
+          <div class="range-wrap">
+            <label for="phase-slider" class="label">Posición en la serie temporal / coreográfica (<span id="phase-val" class="tabular">50%</span>)</label>
+            <input id="phase-slider" type="range" min="0" max="100" value="50" oninput="updateSimulator(this.value)">
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Estados del simulador">
+            <button type="button" class="btn btn-secondary" onclick="setSimPreset(15)">1. Fuga continua</button>
+            <button type="button" class="btn btn-primary" onclick="setSimPreset(50)">2. Pausa fantasmata</button>
+            <button type="button" class="btn btn-secondary" onclick="setSimPreset(92)">3. Fijeza espectral</button>
+          </div>
+
+          <div class="plate-meta-row">
+            <div>
+              <span class="label">Régimen de la imagen</span>
+              <p id="sim-regime" class="note">Umbral tensivo («ni A ni B»)</p>
+            </div>
+            <div>
+              <span class="label">Carga cairológica</span>
+              <p id="sim-charge" class="note tabular">Máxima (100% de condensación)</p>
+            </div>
+            <div>
+              <span class="label">Referente textual</span>
+              <p id="sim-ref" class="note">Domenico / Benjamin / Focillon</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN II: WARBURG, PATHOSFORMEL Y DARGER -->
+    <section id="warburg" class="section-block reveal-item" aria-labelledby="heading-warburg">
+      <div class="section-intro">
+        <div class="section-header-stack">
+          <span class="tag-taupe">Capítulos 3, 4 y 5 · Memoria histórica</span>
+          <h2 id="heading-warburg">La <em>Pathosformel</em> Ninfa, Henry Darger y el nacimiento del cine</h2>
+        </div>
+        <p class="note">
+          Las <em>Pathosformeln</em> son cristales de memoria histórica donde no cabe distinguir entre original y copia, entre creación y ejecución.
+        </p>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Aby Warburg introduce el concepto de <em>Pathosformel</em> («fórmula de <em>pathos</em>») en su ensayo de 1905 sobre <em>Dürer e l'antichità italiana</em> para nombrar las fórmulas gestuales que expresan la «vida en movimiento» (<em>bewegtes Leben</em>) desde la Antigüedad hasta el Renacimiento. A la Ninfa dedica la <strong>plancha 46 del <em>Atlas Mnemosyne</em></strong>, reuniendo veintiséis fotografías —desde un relieve longobardo del siglo VII hasta la «señorita presurosa» pintada por Ghirlandaio en Santa Maria Novella, la portadora de agua de Rafael o una campesina toscana fotografiada en Settignano— sin que ninguna sea el arquetipo original ni una simple copia.
+        </p>
+        <p>
+          En la correspondencia florentina de 1900, André Jolles pregunta «¿Quién es la ninfa, de dónde viene?», describiéndola como un sueño que deviene «pesadilla fascinante». Warburg responde que en su realidad corporal pudo ser una esclava tártara liberada, pero según su verdadera esencia es un espíritu elemental (<em>Elementargeist</em>), «una diosa pagana en el exilio». Estas imágenes transmitidas son dinamogramas dotados de <em>Nachleben</em> (supervivencia o vida póstuma), amenazadas sin cesar de fijarse en espectros que esclavizan al sujeto si éste no las devuelve a la vida.
+        </p>
+      </div>
+
+      <div class="accordion-stack" aria-label="Profundizaciones sobre Warburg, Darger y el cine">
+        <details class="curatorial-detail">
+          <summary>Plancha 46 del Atlas Mnemosyne y el estilo formular homérico (Milman Parry)</summary>
+          <div class="detail-body">
+            <p>
+              Agamben vincula la noción de «fórmula» en Warburg con las investigaciones contemporáneas de Milman Parry en París sobre la composición oral de la <em>Odisea</em> (epítetos como <em>podas okys</em> «pie veloz», <em>korythaiolos</em> «yelmo deslumbrante», <em>polytropos</em> «de muchas tretas»).
+            </p>
+            <p>
+              Como demostraron Albert Lord y Gregory Nagy, en la poesía formular «el poema no se compone para la ejecución, sino en la ejecución». De igual modo, la Ninfa es un indiscernible de originariedad y repetición, de forma y materia; y un ser cuyo origen coincide con su devenir es precisamente lo que llamamos tiempo.
+            </p>
+          </div>
+        </details>
+
+        <details class="curatorial-detail">
+          <summary>El caso extremo de Henry Darger: «In the Realms of the Unreal» (1972)</summary>
+          <div class="detail-body">
+            <p>
+              En noviembre de 1972, el fotógrafo Nathan Lerner abrió en el 851 de Webster Avenue (Chicago) la habitación que Henry Darger —lavaplatos solitario que había vivido al borde de la miseria durante cuarenta años— acababa de dejar. Halló una quincena de volúmenes mecanografiados de casi treinta mil páginas (<em>In the Realms of the Unreal</em>) junto a enormes paneles de acuarela y collage de más de tres metros de largo.
+            </p>
+            <p>
+              Como Darger no sabía dibujar, recortaba niñas de periódicos y álbumes, las ampliaba fotográficamente y las calcaba en papel cebolla para componer variaciones seriales de una misma <em>Pathosformel</em>: la <em>nympha dargeriana</em> (las siete niñas <em>Vivian girls</em>, a veces con pequeño sexo masculino, jugando entre flores y serpientes aladas <em>Bengiglomen</em> o torturadas por los adultos <em>Glandolinians</em>). Tanto Darger como Warburg —al límite del riesgo psíquico— libran la batalla por restituir a la vida unas imágenes capturadas en espectros.
+            </p>
+          </div>
+        </details>
+
+        <details class="curatorial-detail">
+          <summary>Aparatos ópticos del siglo XIX: persistencia retiniana y Nachleben histórico</summary>
+          <div class="detail-body">
+            <p>
+              Los precursores del cinematógrafo —el fenaquitoscopio de Plateau, el zootropo de Stampfer y el taumátropo de París— explotaban el <em>Nachleben</em> fisiológico: la impresión retiniana dura cerca de un octavo de segundo, por lo que al girar un disco con un pájaro en una cara y una jaula en la otra, el ojo ve al pájaro entrar en la jaula.
+            </p>
+            <p>
+              El hallazgo de Warburg consiste en advertir que existe también un <em>Nachleben</em> histórico de las imágenes (distinto de los arquetipos metahistóricos de Klages y Jung). La supervivencia no es un dato pasivo: requiere una operación del sujeto histórico para reactivar la energía temporal contenida en la <em>Pathosformel</em>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN III: BENJAMIN, VISCHER Y GENEALOGÍA -->
+    <section id="dialectica" class="section-block reveal-item" aria-labelledby="heading-dialectica">
+      <div class="section-intro">
+        <div class="section-header-stack">
+          <span class="tag-taupe">Capítulos 6 al 10 · Dialéctica e imaginación</span>
+          <h2 id="heading-dialectica">Imagen dialéctica, penumbra y <em>genealogía</em> de la ninfa</h2>
+        </div>
+        <p class="note">
+          La historia de la ambigua relación entre los hombres y las ninfas es la historia de la difícil relación entre el hombre y sus imágenes.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="concept-item">
+          <span class="tag-taupe">Capítulo 6 · Walter Benjamin</span>
+          <h3>La imagen dialéctica en <em>suspensión</em> (Stillstand)</h3>
+          <p class="note">
+            En el fragmento N 3,1 del libro sobre los <em>Pasajes de París</em>, Benjamin distingue las imágenes dialécticas de las esencias de Husserl: la verdad se presenta históricamente como «muerte de la <em>intentio</em>», cuando lo que ha sido se une de modo fulmíneo con el ahora (<em>Jetzt</em>) en una constelación.
+          </p>
+          <p class="note">
+            Frente a la mediación hegeliana hacia la <em>Aufhebung</em> defendida por Adorno en 1935, la <em>Dialektik im Stillstand</em> responde a la fórmula «ni A ni B» (Melandri): una tensión bipolar en el umbral, como la balanza casi inmóvil de Focillon (<em>akmé</em>), su grabado <em>La dialectique</em> (1937, un acróbata en trapecio) o el ejército que se detiene en los <em>Segundos analíticos</em> de Aristóteles.
+          </p>
+        </article>
+
+        <article class="concept-item">
+          <span class="tag-taupe">Capítulo 7 · F. T. Vischer</span>
+          <h3>La zona media y la <em>penumbra</em> del símbolo</h3>
+          <p class="note">
+            El ensayo de Friedrich Theodor Vischer sobre el símbolo sitúa su espacio en el centro (<em>die Mitte</em>) o penumbra (<em>Zwielicht</em>) entre la oscuridad mítico-religiosa y la claridad de la razón: un estado suspensivo (<em>vorbehaltende</em>) donde ya no se cree mágicamente en la imagen, pero se la mantiene con vida mediante un acto donador.
+          </p>
+          <p class="note">
+            De ahí nace en Warburg la noción de «ambivalencia latente no polarizada» y su lema «<em>das Problem liegt in der Mitte</em>». El artista o estudioso —el funámbulo <em>K</em> (<em>Künstler</em>) o el «nigromante» evocado a propósito de Burckhardt— actúa en una «indiferencia creativa» para despolarizar y repolarizar los dinamogramas del pasado (en sintonía con Giordano Bruno y <em>De umbris idearum</em>).
+          </p>
+        </article>
+
+        <article class="concept-item">
+          <span class="tag-taupe">Capítulos 8–10 · Paracelso, Boccaccio y Averroes</span>
+          <h3>Doble carne, escisión literaria e <em>intelecto</em> posible</h3>
+          <p class="note">
+            En Paracelso (<em>De nymphis…</em>), las ninfas poseen una carne sutil no adánica: comen, hablan y ríen como hombres, pero carecen de alma salvo si se unen sexualmente con un hombre y engendran un hijo bajo el signo de Venus.
+          </p>
+          <p class="note">
+            Boccaccio seculariza la figura estilnovista y dantesca (<em>Purgatorio</em>) en la <em>Comedia delle ninfe fiorentine</em> (1341), oscilando entre elogiar a las mujeres reales (<em>Decamerón</em>, IV) y abrir una cesura burlesca frente a las Musas que «no mean» (<em>Corbaccio</em>). Detrás yace Averroes: los individuos se unen (<em>copulantur</em>) al intelecto único mediante los fantasmas de la imaginación, exponiendo al amante al riesgo de la angustia (<em>dottanza</em>).
+          </p>
+        </article>
+      </div>
+
+      <div class="accordion-stack" aria-label="Detalles sobre Paracelso, Adorno y Averroes">
+        <details class="curatorial-detail">
+          <summary>Los cuatro espíritus elementales en el tratado de Paracelso</summary>
+          <div class="detail-body">
+            <p>
+              Paracelso asigna cada especie de espíritu elemental a uno de los cuatro elementos: las ninfas u ondinas al agua, los silfos al aire, los pigmeos o gnomos a la tierra y las salamandras al fuego. Aunque racionales y mortales, quedaron fuera de la redención cristiana al no descender de Adán.
+            </p>
+            <div class="table-wrap">
+              <table class="atelier-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Criatura</th>
+                    <th scope="col">Elemento</th>
+                    <th scope="col">Estatuto en Paracelso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ninfa / Ondina</td>
+                    <td>Agua</td>
+                    <td>Puede adquirir un alma y hacerse humana al unirse carnalmente con un hombre y engendrar un hijo (bajo el «Monte de Venus»).</td>
+                  </tr>
+                  <tr>
+                    <td>Silfo</td>
+                    <td>Aire</td>
+                    <td>Espíritu elemental de carne sutil no adánica; sin alma, mortal como los animales aunque dotado de razón.</td>
+                  </tr>
+                  <tr>
+                    <td>Pigmeo / Gnomo</td>
+                    <td>Tierra</td>
+                    <td>Criatura no adánica ligada al elemento terrestre; vive en comunidad y habla, privada de alma.</td>
+                  </tr>
+                  <tr>
+                    <td>Salamandra</td>
+                    <td>Fuego</td>
+                    <td>Híbrido de cuerpo sutil y espíritu ligado al fuego; fuera de la economía de la salvación.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="curatorial-detail">
+          <summary>¿Por qué el Atlas Mnemosyne nombra finalmente «lo sin imagen»?</summary>
+          <div class="detail-body">
+            <p>
+              Para Warburg —cuya historiografía acerca a Clío y Melpómene según sugería Jolles en 1925—, la historia de la humanidad es siempre historia de fantasmas porque la fractura entre lo individual y lo colectivo, lo sensible y lo inteligible, ocurre en la imaginación (como subrayaba Dante en el <em>De Monarchia</em> al proyectar el intelecto posible sobre la <em>multitudo</em> histórica).
+            </p>
+            <p>
+              Por eso el <em>Atlas Mnemosyne</em> cumple una doble tarea: conservar la memoria de las imágenes y, a la vez, liberar al hombre de la esclavitud de los espectros y del destino astrológico (como en el <em>vir niger</em> del palacio Schifanoia), abriendo el espacio de una imaginación ya sin imágenes: «lo sin imagen, que es la despedida —y el refugio— de todas las imágenes».
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN IV: LÍNEA DE TIEMPO INTERACTIVA -->
+    <section id="cronologia" class="section-block reveal-item" aria-labelledby="heading-cronologia">
+      <div class="section-header-stack">
+        <span class="tag-taupe">Línea de tiempo interactiva</span>
+        <h2 id="heading-cronologia">Genealogía histórica de la <em>Ninfa</em> y el fantasma</h2>
+        <p class="lede">
+          Recorre los diez hitos temporales que articulan el ensayo de Agamben, desde la teoría aristotélica de la memoria hasta los vídeos de Bill Viola.
+        </p>
+      </div>
+
+      <div id="timeline-rail" class="timeline-rail" role="tablist" aria-label="Hitos históricos de Ninfas"></div>
+
+      <article id="timeline-stage" class="timeline-stage card-wrapper" role="tabpanel" aria-live="polite">
+        <div class="section-header-stack">
+          <span id="tl-period" class="label kicker"></span>
+          <h3 id="tl-title"></h3>
+          <p id="tl-author" class="note"></p>
+          <div class="btn-row">
+            <button type="button" id="tl-prev" class="btn btn-secondary" onclick="stepTimeline(-1)">Anterior</button>
+            <button type="button" id="tl-next" class="btn btn-secondary" onclick="stepTimeline(1)">Siguiente</button>
+          </div>
+        </div>
+        <div class="prose-stack">
+          <p id="tl-desc"></p>
+          <div class="ruled-top">
+            <span class="label">Aporte al problema de la Ninfa</span>
+            <p id="tl-impact" class="figure-note"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECCIÓN V: COMPARACIONES LADO A LADO -->
+    <section id="comparaciones" class="section-block reveal-item" aria-labelledby="heading-comparaciones">
+      <div class="section-header-stack">
+        <span class="tag-taupe">Comparación estructural</span>
+        <h2 id="heading-comparaciones">Cinco tensiones polares en la lectura de <em>Ninfas</em></h2>
+        <p class="lede">
+          Selecciona un par conceptual para contrastar sus presupuestos, su relación con el tiempo y su papel en la supervivencia de las imágenes.
+        </p>
+      </div>
+
+      <div class="field-group" style="max-width: 560px;">
+        <label for="comparison-select" class="label">Seleccionar par comparativo</label>
+        <select id="comparison-select" class="select-line" onchange="renderComparison(this.value)">
+          <option value="fantasmata_pathos">1. Fantasmata (Domenico) frente a Pathosformel (Warburg)</option>
+          <option value="benjamin_hegel">2. Dialéctica en Stillstand (Benjamin) frente a Aufhebung (Hegel / Adorno)</option>
+          <option value="paracelso_boccaccio">3. Ninfa de Paracelso frente a Ninfa-Musa de Boccaccio</option>
+          <option value="fisiologico_historico">4. Nachleben fisiológico (Taumátropo) frente a Nachleben histórico (Atlas)</option>
+          <option value="viola_darger">5. Bill Viola (Passions) frente a Henry Darger (Vivian Girls)</option>
+        </select>
+      </div>
+
+      <div id="comparison-panel" class="comparison-cols card-wrapper" aria-live="polite"></div>
+    </section>
+
+    <!-- SECCIÓN VI: CUESTIONARIO Y PREGUNTAS FRECUENTES -->
+    <section id="cuestionario" class="section-block reveal-item" aria-labelledby="heading-cuestionario">
+      <div class="section-intro">
+        <div class="section-header-stack">
+          <span class="tag-taupe">Cuestionario de lectura y FAQ</span>
+          <h2 id="heading-cuestionario">Comprueba tu lectura y resuelve los <em>enigmas</em> del ensayo</h2>
+        </div>
+        <p class="note">
+          Seis preguntas basadas estrictamente en los capítulos 1–10 de <em>Ninfas</em>, seguidas de respuestas a las dudas clave de lectura.
+        </p>
+      </div>
+
+      <div class="stone-plate" aria-label="Cuestionario interactivo sobre Ninfas">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-md);">
+          <span id="quiz-progress" class="label">Pregunta 1 de 6</span>
+          <span id="quiz-score" class="label kicker tabular">Aciertos: 0 / 6</span>
+        </div>
+
+        <h3 id="quiz-question"></h3>
+
+        <div id="quiz-options" class="quiz-options"></div>
+
+        <div id="quiz-feedback" class="quiz-feedback" hidden>
+          <p id="quiz-feedback-status" class="label"></p>
+          <p id="quiz-feedback-text" class="note"></p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="quiz-next-btn" class="btn btn-primary" onclick="nextQuizQuestion()" hidden>Siguiente pregunta</button>
+          <button type="button" id="quiz-reset-btn" class="btn btn-secondary" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+        </div>
+
+        <div id="quiz-summary" class="ruled-top" hidden>
+          <span class="label">Resultado final</span>
+          <p id="quiz-summary-title" class="value"></p>
+          <p id="quiz-summary-note" class="note"></p>
+        </div>
+      </div>
+
+      <div class="section-header-stack">
+        <span class="tag-taupe">Preguntas frecuentes (FAQ)</span>
+        <h3>Claves rápidas sobre el argumento de <em>Agamben</em></h3>
+      </div>
+
+      <div class="accordion-stack" aria-label="Preguntas frecuentes">
+        <details class="curatorial-detail">
+          <summary>¿Por qué dice Agamben que Bill Viola «inscribe el tiempo en las imágenes»?</summary>
+          <div class="detail-body">
+            <p>
+              Porque, a diferencia de las reproducciones que se consumen con distracción (Benjamin), los vídeos de <em>Passions</em> se dilatan hasta unos veinte minutos mediante extrema lentificación. Cuando al final recomponen una obra clásica (como la <em>Visitación</em> de Pontormo en <em>Greetings</em>), la aparente detención está cargada de saturación cairológica: recuerda los gestos previos y anticipa los futuros.
+            </p>
+          </div>
+        </details>
+
+        <details class="curatorial-detail">
+          <summary>¿En qué se distingue el Nachleben de Warburg de los arquetipos de Jung o Klages?</summary>
+          <div class="detail-body">
+            <p>
+              Klages y Jung se ocupan de arquetipos metahistóricos. Warburg, en cambio, descubre una vida póstuma estrictamente histórica de las imágenes: las <em>Pathosformeln</em> son dinamogramas cargados de memoria transmitidos de generación en generación, que el sujeto histórico debe reactivar para devolverles su temporalidad.
+            </p>
+          </div>
+        </details>
+
+        <details class="curatorial-detail">
+          <summary>¿Por qué abre el libro la cita de Boccaccio «todas son mujeres, pero no mean»?</summary>
+          <div class="detail-body">
+            <p>
+              La frase del <em>Corbaccio</em> marca la ruptura moderna dentro de la <em>imago</em> medieval. Mientras los poetas amorosos (Dante y los estilnovistas) buscaban suturar realidad e imaginación en la figura de la amada-ninfa, Boccaccio introduce una cesura burlesca entre las Musas ideales (imágenes que «no mean») y las mujeres reales, fundando la tensión moderna entre vida y literatura.
+            </p>
+          </div>
+        </details>
+
+        <details class="curatorial-detail">
+          <summary>¿Qué riesgo entraña encontrarse con las imágenes heredadas?</summary>
+          <div class="detail-body">
+            <p>
+              Al igual que las uniones con las ninfas-ondinas de Paracelso o la fijación obsesiva de Henry Darger y la amenaza psíquica en Warburg, las imágenes históricas tienden a cristalizarse en espectros o pesadillas que esclavizan al sujeto. Por eso Warburg concibe su <em>Atlas Mnemosyne</em> como «historias de fantasmas para adultos» y una brújula frente a la esquizofrenia de la propia imaginación.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FOOTER / LLAMADA FINAL Y FUENTE -->
+    <footer class="site-footer reveal-item">
+      <div class="prose-stack">
+        <span class="label">Nota de procedencia y rigor</span>
+        <p class="note">
+          Todo el contenido, citas, fechas y conceptos de esta guía interactiva proceden exclusivamente de la fuente proporcionada: Giorgio Agamben, <em>Ninfas</em> (título original: <em>Ninfe</em>, 2007; traducción de Antonio Gimeno Cuspinera; edición digital Titivillus, 2018). No se ha añadido información externa sin respaldo textual.
+        </p>
+      </div>
+      <div class="btn-row" style="justify-content: flex-start;">
+        <a href="#simulador" class="btn btn-primary">Volver al simulador</a>
+        <a href="#buscador" class="btn btn-secondary">Consultar archivo</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* DATA: Conceptos buscables */
+    const CONCEPTS_DATA = [
+      {
+        id: `tiempo-imagen`,
+        axis: `tiempo`,
+        axisLabel: `Tiempo e Imagen`,
+        title: `Tiempo en la imagen (Saturación cairológica)`,
+        summary: `En los vídeos Passions (2003) de Bill Viola, la lentificación extrema de hasta ~20 minutos transforma la tela inmóvil en una imagen cargada de tiempo casi hasta estallar.`,
+        example: `Emergence (Piedad de Masolino), Astonished (El Bosco), Dolorosa (Dieric Bouts) y Greetings (Visitación de Pontormo).`,
+        detail: `Viola afirma que «somos databases vivientes de imágenes». El verdadero paradigma de la vida de las imágenes en lo moderno no es el movimiento sino el tiempo: cada instante recuerda sus gestos anteriores y anticipa su desarrollo futuro.`
+      },
+      {
+        id: `fantasmata`,
+        axis: `tiempo`,
+        axisLabel: `Tiempo e Imagen`,
+        title: `Danza por fantasmata (Domenico de Piacenza)`,
+        summary: `Súbita detención entre dos movimientos —como haber visto la cabeza de Medusa— que concentra en su tensión interna la medida y memoria de toda la serie coreográfica.`,
+        example: `Tratado De la arte di bailare et danzare (mitad del s. XV, cortes Sforza y Gonzaga): tras quedar como de piedra, el bailarín alza el vuelo como el halcón.`,
+        detail: `Procede de Aristóteles (Acerca de la memoria y la reminiscencia): el phantasma es una afección corpórea (pathos). La esencia de la danza no es el movimiento, sino el tiempo articulado mediante fantasmas.`
+      },
+      {
+        id: `pathosformel`,
+        axis: `warburg`,
+        axisLabel: `Warburg y Nachleben`,
+        title: `Pathosformel (Fórmula de pathos)`,
+        summary: `Híbrido indiscernible de materia y forma, creación y repetición, con el que el artista expresa la «vida en movimiento» (bewegtes Leben) a lo largo de los siglos.`,
+        example: `Acuñada en Dürer e l'antichità italiana (1905) y encarnada en las 26 fotografías de la Plancha 46 del Atlas Mnemosyne (Ninfa de Ghirlandaio, Rafael, Settignano).`,
+        detail: `Paralela al estilo formular homérico estudiado por Milman Parry y Albert Lord: ninguna de las veintiséis epifanías de la ninfa es el arquetipo original ni una mera copia; están hechas de tiempo.`
+      },
+      {
+        id: `nachleben`,
+        axis: `warburg`,
+        axisLabel: `Warburg y Nachleben`,
+        title: `Nachleben (Supervivencia o vida póstuma)`,
+        summary: `Vida especial y rebajada de las imágenes transmitidas como dinamogramas cargados de memoria, siempre amenazadas de petrificarse en espectros.`,
+        example: `Junto al Nachleben fisiológico del taumátropo (1/8 s de persistencia retiniana), existe un Nachleben histórico que exige al sujeto devolverle su energía.`,
+        detail: `A diferencia de los arquetipos metahistóricos de Klages y Jung, el Nachleben warburguiano requiere una operación histórica para liberar las imágenes —tarea compartida por Henry Darger con su nympha dargeriana.`
+      },
+      {
+        id: `stillstand`,
+        axis: `dialectica`,
+        axisLabel: `Dialéctica y Símbolo`,
+        title: `Imagen dialéctica (Dialektik im Stillstand)`,
+        summary: `Constelación fulmínea entre lo que ha sido y el ahora (Jetzt) captada en un umbral de suspensión entre inmovilidad y movimiento, marcada por la «muerte de la intentio».`,
+        example: `Fragmento N 3,1 del Libro de los Pasajes y Tesis XVII de Walter Benjamin; grabado La dialectique de Henri Focillon (1937).`,
+        detail: `Frente a la Aufhebung hegeliana reclamada por Adorno en 1935, su mecanismo es analógico y bipolar («ni A ni B», según Melandri), similar al ejército que se detiene en los Segundos analíticos de Aristóteles.`
+      },
+      {
+        id: `zwielicht`,
+        axis: `dialectica`,
+        axisLabel: `Dialéctica y Símbolo`,
+        title: `Penumbra del símbolo (Zwielicht / die Mitte)`,
+        summary: `Zona intermedia y suspensiva (vorbehaltende) entre la conciencia mítico-religiosa y la razón, donde el observador mantiene viva la imagen sin creer ya mágicamente en ella.`,
+        example: `Ensayo sobre el símbolo de Friedrich Theodor Vischer; el lema de Warburg «das Problem liegt in der Mitte» y el funámbulo K (Künstler).`,
+        detail: `Las Pathosformeln llegan en «ambivalencia latente no polarizada». El Atlas actúa como estación de despolarización y repolarización, evocando también las sombras mnemotécnicas de Giordano Bruno (De umbris idearum).`
+      },
+      {
+        id: `paracelso`,
+        axis: `genealogia`,
+        axisLabel: `Paracelso, Boccaccio y Averroes`,
+        title: `Espíritus elementales y «doble carne» (Paracelso)`,
+        summary: `Criaturas no adánicas ligadas a los elementos (ninfa al agua) que comen, hablan y mueren como animales, pero adquieren alma si se unen carnalmente con un hombre.`,
+        example: `Tratado De nymphis, silphis, pygmeis et salamandris et caeteris spiritibus; la sociedad de las ninfas llamada «Monte de Venus».`,
+        detail: `Creadas a imagen del hombre —como sombra o imago suya—, buscan sin descanso al ser humano para vivir de verdad. Su relación cifra el vínculo difícil entre el hombre y sus propias imágenes.`
+      },
+      {
+        id: `averroes-boccaccio`,
+        axis: `genealogia`,
+        axisLabel: `Paracelso, Boccaccio y Averroes`,
+        title: `Imago escindida y copulatio (Boccaccio y Averroes)`,
+        summary: `La imaginación es el umbral aporético donde los fantasmas individuales se unen al intelecto posible (Averroes) y donde Boccaccio escinde vida y literatura.`,
+        example: `Comedia delle ninfe fiorentine (1341), Decamerón (IV) frente al Corbaccio («todas son mujeres, pero no mean»); De Monarchia de Dante.`,
+        detail: `Mientras Dante y los estilnovistas situaban allí el amor expuesto a la angustia (dottanza), Boccaccio convierte la cesura entre Musas y mujeres reales en el nacimiento de la literatura moderna.`
+      }
+    ];
+
+    /* DATA: Línea de tiempo (10 hitos verificados) */
+    const TIMELINE_DATA = [
+      {
+        year: `s. IV a. C.`,
+        period: `Antigüedad · Filosofía griega`,
+        title: `Memoria, imaginación y la parada del pensamiento`,
+        author: `Aristóteles · Acerca de la memoria y la reminiscencia / Segundos analíticos`,
+        desc: `Aristóteles vincula estrechamente memoria, tiempo e imaginación: sólo recuerdan los seres que perciben el tiempo mediante una imagen (phantasma), entendida como una afección corpórea (pathos). En los Segundos analíticos compara la súbita parada en que se produce lo universal con un ejército en fuga donde un soldado se detiene y restituye la unidad.`,
+        impact: `Proporciona tanto el fundamento psicológico del «danzar por fantasmata» renacentista como el arquetipo filosófico de la dialéctica en suspensión de Benjamin.`
+      },
+      {
+        year: `s. XII–XIII`,
+        period: `Filosofía medieval y estilnovismo`,
+        title: `La imaginación como vértice entre individuo e intelecto`,
+        author: `Averroes, poetas estilnovistas y Dante Alighieri`,
+        desc: `Para Averroes, los individuos singulares se unen (copulantur) al intelecto posible —único y separado— mediante los fantasmas de la virtud imaginativa y la memoria. Los poetas del amor interpretan esta copulatio como amor de una imago irreal expuesta a la angustia (dottanza); Dante llama ninfa al objeto de amor en el Purgatorio y sitúa la realización intelectual en la multitudo histórica (De Monarchia).`,
+        impact: `La imaginación queda definida como el principio específico de lo humano: un umbral entre lo corpóreo y lo incorpóreo, lo singular y lo colectivo.`
+      },
+      {
+        year: `1341`,
+        period: `Primer Renacimiento literario`,
+        title: `La «ninfa florentina» y la cesura moderna`,
+        author: `Giovanni Boccaccio · Comedia delle ninfe fiorentine, Decamerón y Corbaccio`,
+        desc: `Boccaccio convierte la ninfa en figura central de sus prosas y poesías amorosas, secularizando el módulo teológico-filosófico de Dante y Cavalcanti. Oscila entre defender a las mujeres reales frente a las Musas (introducción a la cuarta jornada del Decamerón) y abrir una cesura feroz en el Corbaccio: «es verdad que todas son mujeres, pero no mean».`,
+        impact: `La literatura moderna nace de esta escisión de la imago medieval: la ninfa se debate entre estar demasiado viva o permanecer inanimada.`
+      },
+      {
+        year: `~1450`,
+        period: `Mitad del siglo XV · Cortes de Milán y Ferrara`,
+        title: `El tratado de danza por fantasmata`,
+        author: `Domenico de Piacenza (Domenichino) · De la arte di bailare et danzare`,
+        desc: `Maestro de danza de los Sforza y los Gonzaga, Domenico enumera seis elementos del arte coreográfico culminados por fantasmata: detenerse súbitamente entre dos movimientos como si se hubiera visto la cabeza de Medusa, concentrando en esa piedra tensa la medida y memoria de la serie antes de alzar el vuelo como un halcón.`,
+        impact: `Demuestra que la esencia de la danza no es el movimiento continuo, sino el tiempo condensado en una pausa dinámica: antecedente directo de la Pathosformel.`
+      },
+      {
+        year: `s. XVI`,
+        period: `Renacimiento esotérico y mnemotécnico`,
+        title: `Ninfas de carne no adánica y sellos de memoria`,
+        author: `Paracelso (De nymphis…) y Giordano Bruno (De umbris idearum)`,
+        desc: `Paracelso describe a los espíritus elementales (ninfas en el agua, silfos en el aire, pigmeos en la tierra, salamandras en el fuego) como criaturas mortales sin alma, salvo las ninfas, que pueden recibir un alma uniéndose carnalmente con un hombre. Décadas después, Giordano Bruno diseña tratados mágico-mnemotécnicos con sellos en forma de constelaciones astrológicas.`,
+        impact: `Paracelso convierte a la ninfa en sombra o imago del hombre necesitada de unión viva; Bruno inspira a Warburg en el dominio de las imágenes del destino.`
+      },
+      {
+        year: `s. XIX`,
+        period: `Estética alemana y precinema óptico`,
+        title: `Penumbra del símbolo y persistencia retiniana`,
+        author: `Friedrich Theodor Vischer · Plateau, Stampfer y el taumátropo`,
+        desc: `Vischer ubica el símbolo en una zona intermedia o penumbra (Zwielicht, estado vorbehaltende) entre el mito y la razón. Paralelamente, aparatos como el fenaquitoscopio de Plateau, el zootropo de Stampfer y el taumátropo de París descubren que la impresión retiniana dura cerca de un octavo de segundo, fusionando imágenes separadas como un pájaro y su jaula.`,
+        impact: `Vischer nutre la «ambivalencia latente» de Warburg; el taumátropo ofrece el correlato fisiológico del Nachleben histórico.`
+      },
+      {
+        year: `1900–1929`,
+        period: `Florencia y Hamburgo`,
+        title: `De la «señorita presurosa» al Atlas Mnemosyne`,
+        author: `Aby Warburg (correspondencia con André Jolles, ensayo de 1905, Plancha 46)`,
+        desc: `En 1900 Warburg y Jolles debaten sobre la figura femenina en movimiento pintada por Ghirlandaio en la capilla Tornabuoni («una diosa pagana en el exilio»). En 1905 acuña el término Pathosformel, y en la Plancha 46 de Mnemosyne reúne 26 fotografías de la Ninfa junto a la fórmula de «historias de fantasmas para adultos».`,
+        impact: `Funda una ciencia sin nombre sobre la vida póstuma de las imágenes como cristales de memoria colectiva que exigen ser liberados de su forma espectral.`
+      },
+      {
+        year: `1935–1937`,
+        period: `París · Teoría crítica e historia del arte`,
+        title: `Dialektik im Stillstand y el acróbata del trapecio`,
+        author: `Walter Benjamin (Libro de los Pasajes, cartas a Adorno) y Henri Focillon`,
+        desc: `En el verano de 1935 Adorno critica la ambigüedad de la imagen dialéctica, pero Benjamin insiste (N 3,1) en la detención (Stillstand) donde lo que ha sido se une al ahora en constelación y «muere la intentio». Cita a Focillon sobre la akmé clásica —la balanza que oscila levemente—, quien en 1937 graba La dialectique: un acróbata suspendido en su trapecio.`,
+        impact: `Consolida una dialéctica no hegeliana («ni A ni B»), analógica y tensiva, hermana del fantasmata de Domenico y de la Pathosformel.`
+      },
+      {
+        year: `1972`,
+        period: `Noviembre de 1972 · Chicago`,
+        title: `El hallazgo de la «nympha dargeriana»`,
+        author: `Henry Darger (descubierto por Nathan Lerner en el 851 de Webster Avenue)`,
+        desc: `Al vaciar la habitación de Darger, Lerner descubre casi 30 000 páginas de In the Realms of the Unreal y paneles de más de tres metros de largo. Incapaz de dibujar, Darger recortaba niñas de periódicos, las ampliaba y calcaba variaciones seriales de las Vivian girls para rescatarlas de los crueles adultos Glandolinians.`,
+        impact: `Representa el caso extremo de composición artística exclusiva mediante Pathosformeln y la lucha vital por dar un cuerpo libre a la imagen.`
+      },
+      {
+        year: `2003–2007`,
+        period: `Los Ángeles y publicación del ensayo`,
+        title: `El musée cinématographique y la síntesis de Ninfas`,
+        author: `Bill Viola (Passions, Getty Museum, 2003) y Giorgio Agamben (Ninfe, 2007)`,
+        desc: `Los vídeos de extrema lentificación de Viola reactivan temas iconográficos de Masolino, El Bosco, Dieric Bouts y Pontormo, cargando la imagen detenida de saturación temporal. A partir de esta experiencia, Agamben publica en 2007 Ninfas, tejiendo cine, danza, historia del arte, filosofía medieval y teología elemental.`,
+        impact: `Culmina la tesis del libro: Mnemosyne nombra finalmente «lo sin imagen», despedida y refugio donde el hombre puede encontrarse o liberarse de sus imágenes.`
+      }
+    ];
+
+    /* DATA: Comparaciones lado a lado */
+    const COMPARISONS_DATA = {
+      fantasmata_pathos: {
+        leftTag: `Domenico de Piacenza · s. XV`,
+        leftTitle: `Danzar por fantasmata`,
+        leftPoints: [
+          `Nace en el tratado cortesano De la arte di bailare et danzare (Milán y Ferrara).`,
+          `Es una detención súbita entre dos movimientos («como haber visto la cabeza de Medusa»).`,
+          `Concentra en la tensión corporal del bailarín toda la serie previa antes de «alzar el vuelo como el halcón».`,
+          `Su esencia no es el movimiento espacial, sino el tiempo condensado en la memoria aristotélica.`
+        ],
+        rightTag: `Aby Warburg · s. XX`,
+        rightTitle: `Pathosformel (Fórmula de pathos)`,
+        rightPoints: [
+          `Nace en la historiografía artística (Dürer, 1905) y en la Plancha 46 del Atlas Mnemosyne (26 imágenes de la Ninfa).`,
+          `Es una fijeza espectral y estereotipada que condensa la energía de la «vida en movimiento» (bewegtes Leben).`,
+          `Híbrido indiscernible de originalidad y repetición, análogo a las fórmulas orales homéricas estudiadas por Milman Parry.`,
+          `Está hecha de tiempo y memoria colectiva; requiere un sujeto histórico que la devuelva a la vida.`
+        ]
+      },
+      benjamin_hegel: {
+        leftTag: `Walter Benjamin · Dialektik im Stillstand`,
+        leftTitle: `Imagen dialéctica en suspensión`,
+        leftPoints: [
+          `Definida en el fragmento N 3,1 del Libro de los Pasajes y en la Tesis XVII.`,
+          `Su mecanismo es analógico y paradigmático (como en Platón); su fórmula es «ni A ni B» (Melandri).`,
+          `Lo esencial es la parada (Stillstand): un umbral bipolar y tensivo donde el pasado y el ahora (Jetzt) forman constelación.`,
+          `Acepta la ambigüedad y la «muerte de la intentio» en el vacío semántico de las cosas vaciadas.`
+        ],
+        rightTag: `Matriz hegeliana · Crítica de Adorno (1935)`,
+        rightTitle: `Dialéctica lógica de la mediación`,
+        rightPoints: [
+          `Expresada en el intercambio epistolar de Adorno con Benjamin durante el verano de 1935.`,
+          `Su mecanismo es lógico y busca superar la contradicción mediante la mediación hacia la síntesis (Aufhebung).`,
+          `Rechaza la permanencia de la ambigüedad en la imagen dialéctica («ésta no debe en absoluto permanecer así»).`,
+          `No percibe que para Benjamin los objetos pierden su identidad y permanecen como dos polos de una misma tensión inmóvil.`
+        ]
+      },
+      paracelso_boccaccio: {
+        leftTag: `Paracelso · De nymphis…`,
+        leftTitle: `Criatura de carne sutil sin alma`,
+        leftPoints: [
+          `Pertenece a una segunda creación no adánica ligada al elemento del agua (ondinas).`,
+          `Come, bebe, habla, teje y ríe como el hombre, pero muere como ganado al carecer de alma.`,
+          `Creada a imagen del hombre (como su sombra o imago), sólo adquiere alma uniéndose sexualmente con él y engendrando un hijo.`,
+          `Toda la sociedad de las ninfas está bajo el signo del «Monte de Venus», condenada a buscar el encuentro humano.`
+        ],
+        rightTag: `Boccaccio · Comedia, Decamerón y Corbaccio`,
+        rightTitle: `Escisión literaria entre Musa y mujer`,
+        rightPoints: [
+          `Seculariza el módulo filosófico-teológico de Dante y los estilnovistas (donde la ninfa unía imagen e intelecto posible).`,
+          `Plantea el problema moderno de la relación entre vida y poesía en la «ninfa florentina».`,
+          `Se divide entre la defensa de las mujeres reales (Decamerón, IV) y la cesura burlesca frente a las Musas que «no mean» (Corbaccio).`,
+          `La literatura moderna brota de esta ruptura: la imago queda demasiado viva e inanimada a la vez.`
+        ]
+      },
+      fisiologico_historico: {
+        leftTag: `Óptica del s. XIX · Precursores del cine`,
+        leftTitle: `Nachleben fisiológico (Persistencia retiniana)`,
+        leftPoints: [
+          `Base experimental del fenaquitoscopio (Plateau), zootropo (Stampfer) y taumátropo (París).`,
+          `La impresión visual persiste en la retina cerca de un octavo de segundo tras retirar la imagen.`,
+          `Permite fusionar dos imágenes separadas (el pájaro y la jaula en el disco giratorio) produciendo movimiento ilusorio.`,
+          `Exige el dispositivo cinematográfico para transformar esa persistencia orgánica en movimiento continuo.`
+        ],
+        rightTag: `Ciencia sin nombre · Atlas Mnemosyne`,
+        rightTitle: `Nachleben histórico (Supervivencia mnémica)`,
+        rightPoints: [
+          `Descubrimiento simultáneo al nacimiento del cine por parte de Aby Warburg.`,
+          `Ligado a la persistencia de la carga mnéstica en las imágenes transmitidas entre generaciones («dinamogramas»).`,
+          `A diferencia de los arquetipos metahistóricos de Jung y Klages, su vida póstuma es estrictamente histórica.`,
+          `Exige una operación del sujeto histórico (historiador o artista) para liberar la temporalidad sellada en el pasado.`
+        ]
+      },
+      viola_darger: {
+        leftTag: `Bill Viola · Passions (Getty, 2003)`,
+        leftTitle: `Saturación cairológica en el museo`,
+        leftPoints: [
+          `Opera mediante vídeos de extrema lentificación (hasta unos 20 minutos) que reaniman pinturas clásicas (Masolino, El Bosco, Bouts, Pontormo).`,
+          `Exige al espectador una atención prolongada frente al consumo distraído descrito por Benjamin.`,
+          `Cuando la composición iconográfica culmina al final, parece detenerse cargada de tiempo hasta el punto de estallar.`,
+          `Convierte el musée imaginaire en musée cinématographique.`
+        ],
+        rightTag: `Henry Darger · Chicago (descubierto en 1972)`,
+        rightTitle: `Composición serial por Pathosformeln`,
+        rightPoints: [
+          `Trabaja en soledad durante cuarenta años en una novela de casi 30 000 páginas y paneles de más de tres metros.`,
+          `Recorta niñas de prensa y cómics, las amplía y calca variaciones combinatorias de una misma nympha dargeriana.`,
+          `Alterna paisajes idílicos con escenas sádicas donde los adultos Glandolinians torturan a las Vivian girls.`,
+          `Lucha por dar un cuerpo libre a la imagen cautiva, análogo al riesgo psíquico afrontado por Warburg.`
+        ]
+      }
+    };
+
+    /* DATA: Cuestionario (6 preguntas) */
+    const QUIZ_DATA = [
+      {
+        q: `1. ¿Qué transformación fundamental producen los vídeos Passions (2003) de Bill Viola según Agamben?`,
+        options: [
+          `Sustituyen la pintura religiosa por efectos digitales abstractos sin referente iconográfico.`,
+          `Inscriben el tiempo en las imágenes mediante extrema lentificación, cargándolas de saturación cairológica.`,
+          `Aceleran los gestos pasionales para imitar el montaje rápido del cine comercial.`
+        ],
+        correct: 1,
+        explanation: `Correcto: Agamben señala que los vídeos de Viola (de hasta ~20 minutos) no inscriben las imágenes en el tiempo, sino el tiempo en las imágenes, de modo que cada instante recuerda el pasado y anticipa el futuro.`
+      },
+      {
+        q: `2. En el tratado de Domenico de Piacenza (siglo XV), ¿qué significa «danzar por fantasmata»?`,
+        options: [
+          `Ejecutar giros ininterrumpidos evitando cualquier pausa corporal.`,
+          `Imitar espectros teatrales con máscaras de la mitología griega.`,
+          `Detenerse súbitamente entre dos movimientos —como ante la cabeza de Medusa— para concentrar la memoria de toda la serie antes de alzar el vuelo.`
+        ],
+        correct: 2,
+        explanation: `Correcto: Para Domenico, fantasmata es una súbita detención tensa («quedarse como de piedra») antes de lanzarse «como el halcón atraído por su presa», revelando que la esencia de la danza es el tiempo.`
+      },
+      {
+        q: `3. ¿Qué enseña la Plancha 46 del Atlas Mnemosyne de Aby Warburg sobre la Pathosformel Ninfa?`,
+        options: [
+          `Que el fresco de Ghirlandaio es el único arquetipo original del que todas las demás imágenes son copias inferiores.`,
+          `Que ninguna de las 26 fotografías es el original ni simple copia: la ninfa es un indiscernible de originariedad y repetición hecho de tiempo.`,
+          `Que las ninfas pertenecen a arquetipos metahistóricos invariables idénticos a los de Carl Jung.`
+        ],
+        correct: 1,
+        explanation: `Correcto: En paralelo a las fórmulas homéricas estudiadas por Milman Parry y Albert Lord, ninguna de las 26 epifanías de la Plancha 46 es arquetipo puro; las Pathosformeln son cristales de memoria histórica.`
+      },
+      {
+        q: `4. ¿En qué disiente la «imagen dialéctica» (Stillstand) de Walter Benjamin frente a la lectura hegeliana de Adorno?`,
+        options: [
+          `Benjamin rechaza la síntesis lógica (Aufhebung) y concibe la imagen en suspensión como una tensión bipolar («ni A ni B») entre pasado y ahora.`,
+          `Benjamin sostiene que las imágenes carecen de índice histórico y equivalen a las esencias intemporales de Husserl.`,
+          `Benjamin afirma que la imagen dialéctica debe eliminar toda ambigüedad mediante la razón progresiva.`
+        ],
+        correct: 0,
+        explanation: `Correcto: Mientras Adorno criticaba la ambigüedad pidiendo mediación hegeliana, Benjamin define la Dialektik im Stillstand (N 3,1) como el umbral suspensivo donde «muere la intentio» y coexisten los dos polos.`
+      },
+      {
+        q: `5. Según el tratado de Paracelso sobre los espíritus elementales, ¿qué rasgo hace única a la ninfa respecto a silfos, pigmeos y salamandras?`,
+        options: [
+          `Es inmortal desde su creación y desciende directamente de Adán.`,
+          `Carece de cuerpo físico y nunca come ni bebe.`,
+          `Aunque carece de alma al nacer, puede recibir un alma y hacerse verdaderamente humana si se une carnalmente con un hombre y engendra un hijo.`
+        ],
+        correct: 2,
+        explanation: `Correcto: Creada a imagen del hombre (como su sombra o imago), la ninfa lleva una existencia paralela sin alma hasta que la unión amorosa estable con el hombre le confiere humanidad.`
+      },
+      {
+        q: `6. ¿Cómo se conectan Averroes, Boccaccio y el nombre final del Atlas Mnemosyne?`,
+        options: [
+          `Averroes sitúa la unión (copulatio) con el intelecto posible en los fantasmas de la imaginación; Boccaccio escinde esa imago entre Musas y mujeres reales, y Mnemosyne nombra finalmente «lo sin imagen».`,
+          `Averroes prohíbe las imágenes en la memoria, Boccaccio vuelve al mito pagano literal y Mnemosyne recopila únicamente retratos de artistas.`,
+          `Boccaccio rechaza a Dante porque en su época ya no existía la noción medieval de imaginación.`
+        ],
+        correct: 0,
+        explanation: `Correcto: La imaginación es en Averroes el umbral aporético de lo humano; Boccaccio transforma la unión amorosa con el fantasma en la ruptura moderna entre literatura y vida; y Mnemosyne cierra el ciclo nombrando «lo sin imagen», despedida y refugio de todas las imágenes.`
+      }
+    ];
+
+    /* STATE */
+    let activeAxis = `todos`;
+    let activeTimelineIndex = 0;
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    /* SEARCH & FILTER */
+    function setAxisFilter(axis, btnEl) {
+      activeAxis = axis;
+      const buttons = document.querySelectorAll('.btn-filter');
+      buttons.forEach(function (b) {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('is-active');
+        btnEl.setAttribute('aria-pressed', 'true');
+      }
+      filterConcepts();
+    }
+
+    function resetSearchFilters() {
+      const input = document.getElementById('concept-search');
+      if (input) input.value = ``;
+      const allBtn = document.querySelector('.btn-filter[data-axis="todos"]');
+      setAxisFilter(`todos`, allBtn);
+    }
+
+    function filterConcepts() {
+      const grid = document.getElementById('concepts-grid');
+      const status = document.getElementById('search-status');
+      const input = document.getElementById('concept-search');
+      if (!grid || !status) return;
+
+      const query = input ? input.value.trim().toLowerCase() : ``;
+
+      const filtered = CONCEPTS_DATA.filter(function (item) {
+        const matchesAxis = activeAxis === `todos` || item.axis === activeAxis;
+        if (!matchesAxis) return false;
+        if (!query) return true;
+        const haystack = (item.title + ` ` + item.summary + ` ` + item.example + ` ` + item.detail + ` ` + item.axisLabel).toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      status.textContent = filtered.length === 1
+        ? `Mostrando 1 concepto del archivo`
+        : `Mostrando ` + filtered.length + ` conceptos del archivo`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          <span class="label">Sin coincidencias</span>
+          <p>Ningún concepto coincide con «` + escapeHtml(query) + `» dentro de esta categoría.</p>
+          <button type="button" class="btn btn-secondary" onclick="resetSearchFilters()">Restablecer búsqueda y filtros</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (item) {
+        return `<article class="concept-item">
+          <span class="tag-taupe">` + escapeHtml(item.axisLabel) + `</span>
+          <h3>` + escapeHtml(item.title) + `</h3>
+          <p class="note">` + escapeHtml(item.summary) + `</p>
+          <p class="note"><strong>Ejemplos:</strong> ` + escapeHtml(item.example) + `</p>
+          <details class="curatorial-detail" style="border-top: var(--rule-stone); border-bottom: 0; padding-top: var(--space-sm); padding-bottom: 0;">
+            <summary style="font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; letter-spacing: var(--label-tracking);">Profundizar en la fuente</summary>
+            <div class="detail-body">
+              <p>` + escapeHtml(item.detail) + `</p>
+            </div>
+          </details>
+        </article>`;
+      }).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    /* FANTASMATA / STILLSTAND SIMULATOR */
+    function setSimPreset(val) {
+      const slider = document.getElementById('phase-slider');
+      if (slider) slider.value = String(val);
+      updateSimulator(val);
+    }
+
+    function updateSimulator(rawVal) {
+      const val = Math.max(0, Math.min(100, Number(rawVal)));
+      const phaseValEl = document.getElementById('phase-val');
+      if (phaseValEl) phaseValEl.textContent = val + `%`;
+
+      const node = document.getElementById('sim-node');
+      const orbit = document.getElementById('sim-orbit');
+      const beam = document.getElementById('sim-beam');
+      const vecPast = document.getElementById('sim-vec-past');
+      const vecFuture = document.getElementById('sim-vec-future');
+      const svgStatus = document.getElementById('sim-svg-status');
+
+      const regimeEl = document.getElementById('sim-regime');
+      const chargeEl = document.getElementById('sim-charge');
+      const refEl = document.getElementById('sim-ref');
+      const captionEl = document.getElementById('sim-caption');
+
+      const xPos = 80 + (val / 100) * 400;
+      const distFromMid = Math.abs(val - 50) / 50;
+      const tensionPct = Math.round((1 - distFromMid) * 100);
+      const tilt = ((val - 50) / 50) * 26;
+
+      if (node) node.setAttribute(`x`, String(xPos - 8));
+      if (orbit) {
+        orbit.setAttribute(`cx`, String(xPos));
+        orbit.setAttribute(`r`, String(16 + (1 - distFromMid) * 24));
+      }
+      if (beam) {
+        beam.setAttribute(`y1`, String(88 - tilt));
+        beam.setAttribute(`y2`, String(88 + tilt));
+      }
+      if (vecPast) vecPast.setAttribute(`x2`, String(xPos));
+      if (vecFuture) vecFuture.setAttribute(`x1`, String(xPos));
+
+      if (val >= 40 && val <= 60) {
+        if (svgStatus) svgStatus.textContent = `Fantasmata · Stillstand`;
+        if (regimeEl) regimeEl.textContent = `Umbral tensivo («ni A ni B»)`;
+        if (chargeEl) chargeEl.textContent = `Alta (` + tensionPct + `% de condensación)`;
+        if (refEl) refEl.textContent = `Domenico / Benjamin / Focillon`;
+        if (captionEl) captionEl.textContent = `En la zona media (die Mitte), el movimiento se detiene como ante la cabeza de Medusa: la balanza oscila levemente y la imagen condensa pasado y futuro en pura tensión.`;
+      } else if (val < 40) {
+        if (svgStatus) svgStatus.textContent = `Movimiento continuo`;
+        if (regimeEl) regimeEl.textContent = `Flujo mecánico sin detención`;
+        if (chargeEl) chargeEl.textContent = `Dispersa (` + tensionPct + `% de condensación)`;
+        if (refEl) refEl.textContent = `Espectador distraído / fuga`;
+        if (captionEl) captionEl.textContent = `Sin pausa mnémica, el gesto se desliza en sucesión distraída y no cristaliza aún en mónada ni en imagen cargada de tiempo.`;
+      } else {
+        if (svgStatus) svgStatus.textContent = `Fijeza espectral`;
+        if (regimeEl) regimeEl.textContent = `Inmovilidad petrificada`;
+        if (chargeEl) chargeEl.textContent = `Bloqueada (` + tensionPct + `% de condensación)`;
+        if (refEl) refEl.textContent = `Espectro histórico / Warburg`;
+        if (captionEl) captionEl.textContent = `Desconectada de la tensión dialéctica, la imagen corre el riesgo de convertirse en un espectro inerte que esclaviza al sujeto hasta que éste la reactive.`;
+      }
+    }
+
+    /* TIMELINE */
+    function buildTimelineRail() {
+      const rail = document.getElementById('timeline-rail');
+      if (!rail) return;
+      rail.innerHTML = TIMELINE_DATA.map(function (item, idx) {
+        const activeClass = idx === activeTimelineIndex ? ` is-active` : ``;
+        return `<button type="button" role="tab" aria-selected="` + (idx === activeTimelineIndex ? `true` : `false`) + `" class="timeline-step` + activeClass + `" onclick="selectTimeline(` + idx + `)">
+          <span class="label">Hito ` + (idx + 1) + `</span>
+          <span class="timeline-year tabular">` + escapeHtml(item.year) + `</span>
+          <span class="note" style="font-size: 0.85rem;">` + escapeHtml(item.period.split(`·`)[0].trim()) + `</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function selectTimeline(index) {
+      if (index < 0 || index >= TIMELINE_DATA.length) return;
+      activeTimelineIndex = index;
+      buildTimelineRail();
+
+      const item = TIMELINE_DATA[index];
+      const periodEl = document.getElementById('tl-period');
+      const titleEl = document.getElementById('tl-title');
+      const authorEl = document.getElementById('tl-author');
+      const descEl = document.getElementById('tl-desc');
+      const impactEl = document.getElementById('tl-impact');
+      const prevBtn = document.getElementById('tl-prev');
+      const nextBtn = document.getElementById('tl-next');
+
+      if (periodEl) periodEl.textContent = item.year + ` · ` + item.period;
+      if (titleEl) titleEl.textContent = item.title;
+      if (authorEl) authorEl.textContent = item.author;
+      if (descEl) descEl.textContent = item.desc;
+      if (impactEl) impactEl.textContent = item.impact;
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === TIMELINE_DATA.length - 1;
+    }
+
+    function stepTimeline(delta) {
+      selectTimeline(activeTimelineIndex + delta);
+    }
+
+    /* COMPARISONS */
+    function renderComparison(key) {
+      const panel = document.getElementById('comparison-panel');
+      const data = COMPARISONS_DATA[key];
+      if (!panel || !data) return;
+
+      const leftList = data.leftPoints.map(function (p) {
+        return `<li><span>` + escapeHtml(p) + `</span></li>`;
+      }).join(``);
+
+      const rightList = data.rightPoints.map(function (p) {
+        return `<li><span>` + escapeHtml(p) + `</span></li>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="comparison-col">
+          <span class="tag-taupe">` + escapeHtml(data.leftTag) + `</span>
+          <h3>` + escapeHtml(data.leftTitle) + `</h3>
+          <ul class="key-points">` + leftList + `</ul>
+        </div>
+        <div class="comparison-col">
+          <span class="tag-taupe">` + escapeHtml(data.rightTag) + `</span>
+          <h3>` + escapeHtml(data.rightTitle) + `</h3>
+          <ul class="key-points">` + rightList + `</ul>
+        </div>
+      `;
+    }
+
+    /* QUIZ */
+    function renderQuizQuestion() {
+      const qData = QUIZ_DATA[quizIndex];
+      const progressEl = document.getElementById('quiz-progress');
+      const scoreEl = document.getElementById('quiz-score');
+      const qEl = document.getElementById('quiz-question');
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const summaryEl = document.getElementById('quiz-summary');
+
+      if (!qData || !qEl || !optsEl) return;
+
+      quizAnswered = false;
+      if (progressEl) progressEl.textContent = `Pregunta ` + (quizIndex + 1) + ` de ` + QUIZ_DATA.length;
+      if (scoreEl) scoreEl.textContent = `Aciertos: ` + quizScore + ` / ` + QUIZ_DATA.length;
+      if (qEl) qEl.textContent = qData.q;
+      if (fbEl) fbEl.hidden = true;
+      if (nextBtn) nextBtn.hidden = true;
+      if (summaryEl) summaryEl.hidden = true;
+
+      optsEl.innerHTML = qData.options.map(function (optText, idx) {
+        return `<button type="button" class="quiz-option" onclick="selectQuizOption(` + idx + `, this)">
+          <span class="label tabular" style="flex-shrink: 0;">0` + (idx + 1) + `</span>
+          <span>` + escapeHtml(optText) + `</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function selectQuizOption(selectedIdx, btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const qData = QUIZ_DATA[quizIndex];
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const fbStatus = document.getElementById('quiz-feedback-status');
+      const fbText = document.getElementById('quiz-feedback-text');
+      const scoreEl = document.getElementById('quiz-score');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (!qData || !optsEl) return;
+
+      const buttons = optsEl.querySelectorAll('.quiz-option');
+      buttons.forEach(function (b, idx) {
+        b.disabled = true;
+        if (idx === qData.correct) b.classList.add('is-correct');
+      });
+
+      const isCorrect = selectedIdx === qData.correct;
+      if (isCorrect) {
+        quizScore += 1;
+        if (fbStatus) {
+          fbStatus.textContent = `Respuesta acertada`;
+          fbStatus.className = `label feedback-status-ok`;
+        }
+      } else {
+        if (btnEl) btnEl.classList.add('is-wrong');
+        if (fbStatus) {
+          fbStatus.textContent = `Revisión necesaria`;
+          fbStatus.className = `label feedback-status-err`;
+        }
+      }
+
+      if (fbText) fbText.textContent = qData.explanation;
+      if (fbEl) fbEl.hidden = false;
+      if (scoreEl) scoreEl.textContent = `Aciertos: ` + quizScore + ` / ` + QUIZ_DATA.length;
+
+      if (quizIndex < QUIZ_DATA.length - 1) {
+        if (nextBtn) {
+          nextBtn.textContent = `Siguiente pregunta`;
+          nextBtn.hidden = false;
+        }
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (quizIndex < QUIZ_DATA.length - 1) {
+        quizIndex += 1;
+        renderQuizQuestion();
+      }
+    }
+
+    function showQuizSummary() {
+      const summaryEl = document.getElementById('quiz-summary');
+      const titleEl = document.getElementById('quiz-summary-title');
+      const noteEl = document.getElementById('quiz-summary-note');
+      if (!summaryEl || !titleEl || !noteEl) return;
+
+      titleEl.textContent = quizScore + ` de ` + QUIZ_DATA.length + ` aciertos`;
+      if (quizScore >= 5) {
+        noteEl.textContent = `Dominas la arquitectura conceptual de Ninfas: desde la carga temporal de Bill Viola y el fantasmata de Domenico hasta la Pathosformel de Warburg, el Stillstand benjaminiano y la imago en Paracelso y Boccaccio.`;
+      } else if (quizScore >= 3) {
+        noteEl.textContent = `Buena comprensión general. Te recomendamos repasar las comparaciones entre Benjamin y Hegel o el apartado sobre Paracelso y Boccaccio para afinar las distinciones.`;
+      } else {
+        noteEl.textContent = `Conviene recorrer de nuevo el archivo conceptual y la línea de tiempo interactiva para fijar los conceptos clave de cada capítulo.`;
+      }
+      summaryEl.hidden = false;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar cuestionario`;
+      }
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    }
+
+    /* SCROLL REVEALS */
+    function initScrollReveals() {
+      const targets = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      targets.forEach(function (el) { observer.observe(el); });
+    }
+
+    /* BOOTSTRAP */
+    document.addEventListener('DOMContentLoaded', function () {
+      filterConcepts();
+      updateSimulator(50);
+      selectTimeline(0);
+      renderComparison(`fantasmata_pathos`);
+      renderQuizQuestion();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>

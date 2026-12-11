@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>La comunidad que viene — Giorgio Agamben | Guía interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Atelier tokens */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* 2. Shared semantic & focus tokens */
+      --positive: #27533c;
+      --warning: #7c5218;
+      --focus: var(--primary);
+
+      /* 3. Narrative type scale */
+      --display-size: clamp(2.65rem, 1.5rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2.1vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .display em,
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      line-height: 1.4;
+    }
+
+    .kicker {
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+      display: block;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
+      line-height: 1.6;
+      max-width: 62ch;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .caption-text {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Gallery Title Block & Nav */
+    .title-block {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: var(--rule-ink);
+    }
+
+    .gallery-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-xl);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      border-bottom-color: var(--outline);
+    }
+
+    .nav-link:hover {
+      color: var(--secondary);
+    }
+
+    /* Ruled top figure row */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+    }
+
+    .ruled-top .value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .ruled-top .note {
+      color: var(--secondary);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Section Structure */
+    .editorial-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+
+    .section-header-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+      margin-bottom: var(--space-xl);
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-stone);
+      margin: var(--space-lg) 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Inputs & Controls */
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .input-line,
+    .select-line {
+      background-color: transparent;
+      border: 0;
+      border-bottom: var(--rule-ink);
+      border-radius: 0;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xs);
+      color: var(--on-surface);
+      width: 100%;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .select-line {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+      background-color: var(--background);
+    }
+
+    .input-line:focus,
+    .select-line:focus {
+      background-color: var(--surface-container-low);
+      border-bottom-color: var(--secondary);
+    }
+
+    /* Asymmetric Points + Diagram layout */
+    .theses-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .points-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .point-item {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+
+    .point-item:first-child {
+      border-top: var(--rule-ink);
+    }
+
+    .point-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      color: var(--secondary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .point-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .point-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+      line-height: 1.58;
+    }
+
+    /* Exhibition Figure / SVG Schematic */
+    .exhibition-figure {
+      margin: 0;
+      position: sticky;
+      top: var(--space-lg);
+    }
+
+    .svg-stage {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--rule-ink);
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Conceptual Comparison Section */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .comparison-selectors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: end;
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-stone);
+    }
+
+    .comparison-wrapper {
+      container-type: inline-size;
+    }
+
+    .comparison-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+
+    @container (max-width: 620px) {
+      .comparison-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .compare-col {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+
+    .compare-meta {
+      color: var(--secondary);
+      margin-bottom: var(--space-md);
+      display: block;
+    }
+
+    .compare-row {
+      border-top: var(--rule-stone);
+      padding: var(--space-sm) 0;
+    }
+
+    .compare-row-label {
+      display: block;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .compare-row-text {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.58;
+    }
+
+    /* Hairline Editorial Table */
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+    }
+
+    .atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .atelier-table thead th {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+
+    .atelier-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .atelier-table tbody tr.is-highlighted td {
+      background-color: var(--surface-container-low);
+      padding-left: var(--space-sm);
+    }
+
+    .table-concept {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .note-box {
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-xs) 0 var(--space-xs) var(--space-md);
+      margin: var(--space-lg) 0 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Search & Expandable Chapters */
+    .search-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+      margin-bottom: var(--space-xl);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+
+    .results-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-bottom: var(--space-md);
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-xl) var(--space-lg);
+    }
+
+    .chapter-entry {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .chapter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .chapter-roman {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      color: var(--secondary);
+      font-variant-numeric: lining-nums;
+    }
+
+    .chapter-tag {
+      color: var(--secondary);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .chapter-summary {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .disclosure-btn {
+      background: transparent;
+      border: 0;
+      border-top: var(--rule-stone);
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      color: var(--on-surface);
+      text-align: left;
+      transition: color var(--dur-short) var(--ease-out);
+    }
+
+    .disclosure-btn:hover {
+      color: var(--secondary);
+    }
+
+    .disclosure-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .disclosure-btn[aria-expanded="true"] .disclosure-icon {
+      transform: rotate(45deg);
+    }
+
+    .chapter-detail {
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      border-top: var(--rule-stone);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .chapter-detail[hidden] {
+      display: none;
+    }
+
+    .detail-block-title {
+      display: block;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .detail-quote {
+      font-style: italic;
+      margin: 0;
+      padding-left: var(--space-md);
+      border-left: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-size: 0.96rem;
+    }
+
+    .empty-state {
+      border-top: var(--rule-ink);
+      padding: var(--space-xl) 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* FAQ Section */
+    .faq-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 72ch;
+    }
+
+    .faq-item {
+      border-top: var(--rule-stone);
+    }
+
+    .faq-item:first-child {
+      border-top: var(--rule-ink);
+    }
+
+    .faq-item:last-child {
+      border-bottom: var(--rule-ink);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 54px;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-lg);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+
+    .faq-trigger:hover .faq-question {
+      color: var(--secondary);
+    }
+
+    .faq-question {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 400;
+      transition: color var(--dur-short) var(--ease-out);
+    }
+
+    .faq-trigger[aria-expanded="true"] .disclosure-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      padding: 0 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* Interactive Philosophical Quiz */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .quiz-card {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+
+    .quiz-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-stone);
+    }
+
+    .quiz-question-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-option {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background-color: transparent;
+      border: 1px solid var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 1.8rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    .quiz-option.is-correct {
+      border-color: var(--positive);
+      background-color: var(--surface-container-low);
+    }
+
+    .quiz-option.is-wrong {
+      border-color: var(--error);
+      background-color: var(--surface-container-low);
+    }
+
+    .quiz-option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-feedback.is-positive {
+      border-left-color: var(--positive);
+    }
+
+    .quiz-feedback.is-error {
+      border-left-color: var(--error);
+    }
+
+    .quiz-feedback[hidden] {
+      display: none;
+    }
+
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reflection-panel {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--rule-ink);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .textarea-line {
+      width: 100%;
+      min-height: 92px;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .textarea-line:focus {
+      border-color: var(--outline);
+    }
+
+    .copy-status {
+      font-size: 0.9rem;
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+
+    /* CTA & Footer */
+    .cta-section {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .site-footer {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive rules */
+    @media (max-width: 900px) {
+      .section-header-grid,
+      .theses-layout,
+      .quiz-layout,
+      .cta-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .exhibition-figure {
+        position: static;
+      }
+
+      .search-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .category-pills {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+
+      .title-block {
+        padding: var(--space-lg) 0 var(--space-md);
+      }
+
+      .point-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & OPENING TITLE BLOCK -->
+    <header>
+      <div class="title-block">
+        <span class="label kicker">Giorgio Agamben · 1990 · Guía interactiva de lectura</span>
+        <h1 class="display">La comunidad que <em>viene</em></h1>
+        <p class="lede">
+          Un recorrido estructurado por los diecinueve epígrafes y los fragmentos finales de <em>Lo irreparable</em>: cómo pensar la ética, el lenguaje y la política cuando las identidades y las pertenencias tradicionales se disuelven en el espectáculo y emerge el <strong>ser cualsea</strong>.
+        </p>
+
+        <div class="figures-grid">
+          <div class="ruled-top">
+            <span class="label">Estructura de la obra</span>
+            <p class="value">XIX + III</p>
+            <p class="note">Diecinueve epígrafes y tres secciones sobre lo irreparable</p>
+          </div>
+          <div class="ruled-top">
+            <span class="label">Término arquimédico</span>
+            <p class="value"><em>Quodlibet</em></p>
+            <p class="note">El ser tal que, sea cual sea, importa (vinculado a <em>libet</em>, deseo)</p>
+          </div>
+          <div class="ruled-top">
+            <span class="label">Experiencia ética</span>
+            <p class="value"><em>Adynamia</em></p>
+            <p class="note">Existir la propia posibilidad, incluida la potencia de no ser</p>
+          </div>
+          <div class="ruled-top">
+            <span class="label">Tarea política</span>
+            <p class="value"><em>Experimentum</em></p>
+            <p class="note">Habitar el ser-en-el-lenguaje sin condiciones de identidad</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="gallery-nav" aria-label="Navegación principal">
+        <a class="nav-link is-active" href="#puntos-clave">I. Puntos clave</a>
+        <a class="nav-link" href="#comparaciones">II. Comparaciones</a>
+        <a class="nav-link" href="#explorador">III. Capítulos expandibles</a>
+        <a class="nav-link" href="#preguntas-frecuentes">IV. Preguntas frecuentes</a>
+        <a class="nav-link" href="#cuestionario">V. Cuestionario filosófico</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- SECTION I: KEY POINTS & CONCEPTUAL DIAGRAM -->
+      <section id="puntos-clave" class="editorial-section reveal-item">
+        <div class="section-header-grid">
+          <div>
+            <span class="label kicker">Sección I · Síntesis fundamental</span>
+            <h2 class="section-title">Cinco tesis sobre la <em>singularidad</em> venidera</h2>
+          </div>
+          <p class="caption-text">
+            Frente al dilema occidental entre lo universal del concepto y lo inefable del individuo, Agamben propone una figura que no se define por propiedades compartidas ni por pura carencia, sino por la exposición de su propio ser-tal.
+          </p>
+        </div>
+
+        <div class="theses-layout">
+          <ol class="points-list">
+            <li class="point-item">
+              <span class="point-num">01</span>
+              <div>
+                <h3 class="point-title">El ser cualsea (<em>quodlibet ens</em>) nace del deseo</h3>
+                <p class="point-desc">
+                  La traducción habitual de <em>quodlibet</em> como «indiferentemente» invierte el latín: significa «el ser tal que, sea cual sea, importa». Remite a <em>libet</em> (deseo, querer). El amor no quiere un predicado aislado ni una abstracción universal, sino la cosa tal cual es, con todos sus predicados.
+                </p>
+              </div>
+            </li>
+            <li class="point-item">
+              <span class="point-num">02</span>
+              <div>
+                <h3 class="point-title">La ética comienza en la potencia de no ser</h3>
+                <p class="point-desc">
+                  El ser humano no tiene que realizar ninguna esencia biológica ni vocación histórica. Su única experiencia ética es existir como posibilidad y potencia —incluyendo su impotencia (<em>adynamia</em>)—, tal como el escribiente Bartleby o el pianista Glenn Gould cuando conservan en el acto su potencia de no hacer.
+                </p>
+              </div>
+            </li>
+            <li class="point-item">
+              <span class="point-num">03</span>
+              <div>
+                <h3 class="point-title">El Limbo y lo irreparable superan el juicio</h3>
+                <p class="point-desc">
+                  Como los niños no bautizados en Tomás de Aquino o las criaturas de Robert Walser, el ser que viene habita una alegría sin destinación, más allá de la salvación y la condena. En el mundo después del juicio, nada cambia materialmente: todo queda tal cual es, aureolado apenas en sus límites.
+                </p>
+              </div>
+            </li>
+            <li class="point-item">
+              <span class="point-num">04</span>
+              <div>
+                <h3 class="point-title">El espectáculo aísla el lenguaje de las cosas</h3>
+                <p class="point-desc">
+                  Retomando a Guy Debord y la cábala del «aislamiento de la Shejiná», Agamben diagnostica la alienación de la naturaleza lingüístico-comunicativa humana. Hoy resulta posible por primera vez vivir el <em>experimentum linguae</em>: llevar al lenguaje mismo aquello que nos une y separa.
+                </p>
+              </div>
+            </li>
+            <li class="point-item">
+              <span class="point-num">05</span>
+              <div>
+                <h3 class="point-title">Comunidad sin identidad frente al Estado</h3>
+                <p class="point-desc">
+                  El Estado puede negociar con cualquier identidad definida, incluso con el terrorismo, pero no tolera que las singularidades formen comunidad sin condición representable de pertenencia. Allí donde esa co-pertenencia pacífica aparece, como en Tienanmen, el Estado responde con la fuerza.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <figure class="exhibition-figure">
+            <div class="svg-stage">
+              <svg class="schematic-svg" viewBox="0 0 420 340" role="img" aria-labelledby="svg-title svg-desc">
+                <title id="svg-title">Esquema topológico del ser cualsea</title>
+                <desc id="svg-desc">Diagrama conceptual que muestra cómo el ser cualsea y el ejemplo escapan al falso dilema entre lo Universal (clase/propiedad) y lo Particular (individuo inefable) situándose en el umbral de la pura exposición.</desc>
+
+                <!-- Universal Pole -->
+                <rect x="28" y="34" width="150" height="72" fill="none" stroke="var(--outline)" stroke-width="1"/>
+                <text x="40" y="58" font-family="Jost, sans-serif" font-size="10" letter-spacing="2" fill="var(--secondary)">POLO UNIVERSAL</text>
+                <text x="40" y="80" font-family="Bodoni Moda, serif" font-size="16" fill="var(--on-surface)">Concepto / Clase</text>
+                <text x="40" y="96" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Sinonimia (pertenecer a E)</text>
+
+                <!-- Particular Pole -->
+                <rect x="242" y="34" width="150" height="72" fill="none" stroke="var(--outline)" stroke-width="1"/>
+                <text x="254" y="58" font-family="Jost, sans-serif" font-size="10" letter-spacing="2" fill="var(--secondary)">POLO PARTICULAR</text>
+                <text x="254" y="80" font-family="Bodoni Moda, serif" font-size="16" fill="var(--on-surface)">Individuo inefable</text>
+                <text x="254" y="96" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Ostensión sin lenguaje</text>
+
+                <!-- Dilemma Line -->
+                <line x1="178" y1="70" x2="242" y2="70" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3"/>
+                <text x="210" y="62" text-anchor="middle" font-family="Jost, sans-serif" font-size="9" letter-spacing="1.5" fill="var(--on-surface-variant)">DILEMA</text>
+
+                <!-- Arrows down to Threshold -->
+                <line x1="103" y1="106" x2="175" y2="178" stroke="var(--secondary)" stroke-width="1"/>
+                <line x1="317" y1="106" x2="245" y2="178" stroke="var(--secondary)" stroke-width="1"/>
+
+                <!-- Threshold / Aureole Ring -->
+                <rect x="64" y="178" width="292" height="122" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+                <rect x="70" y="184" width="280" height="110" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+
+                <text x="210" y="208" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="2.2" fill="var(--secondary)">UMBRAL · GRENZE · AFUERA</text>
+                <text x="210" y="236" text-anchor="middle" font-family="Bodoni Moda, serif" font-style="italic" font-size="23" fill="var(--on-surface)">El ser cualsea</text>
+                <text x="210" y="260" text-anchor="middle" font-family="Jost, sans-serif" font-size="12" fill="var(--on-surface)">Exposición del ser-tal · Ejemplo · Solaz (agio)</text>
+                <text x="210" y="280" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Homonimia respecto a la Idea: la cosa misma en el lenguaje</text>
+              </svg>
+            </div>
+            <figcaption>
+              <span class="label">Lámina 01 · Topología de la singularidad</span>
+              El ser cualsea rompe la dicotomía entre el individuo mudo y la clase conceptual: se sitúa al lado de sí mismo (<em>paradeigma</em>), en la pura exterioridad de su tener lugar.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION II: CONCEPTUAL COMPARISONS -->
+      <section id="comparaciones" class="editorial-section reveal-item">
+        <div class="section-header-grid">
+          <div>
+            <span class="label kicker">Sección II · Comparaciones conceptuales</span>
+            <h2 class="section-title">Cinco constelaciones frente a la <em>ontología</em> clásica</h2>
+          </div>
+          <p class="caption-text">
+            Selecciona dos conceptos para contrastar directamente qué impugnan, cómo operan en el lenguaje y qué figura histórica o literaria los encarna en el libro, o revisa la tabla comparativa completa.
+          </p>
+        </div>
+
+        <div class="comparison-selectors">
+          <div class="control-field">
+            <label for="compare-left" class="control-label">Concepto A (Columna izquierda)</label>
+            <select id="compare-left" class="select-line" onchange="updateComparisonView()">
+              <option value="cualsea" selected>1. El ser cualsea (quodlibet)</option>
+              <option value="solaz">2. El solaz (agio)</option>
+              <option value="irreparable">3. Lo irreparable</option>
+              <option value="limbo">4. El Limbo</option>
+              <option value="paradoja">5. Paradoja, seudónimo y simulacro</option>
+            </select>
+          </div>
+          <div class="control-field">
+            <label for="compare-right" class="control-label">Concepto B (Columna derecha)</label>
+            <select id="compare-right" class="select-line" onchange="updateComparisonView()">
+              <option value="cualsea">1. El ser cualsea (quodlibet)</option>
+              <option value="solaz" selected>2. El solaz (agio)</option>
+              <option value="irreparable">3. Lo irreparable</option>
+              <option value="limbo">4. El Limbo</option>
+              <option value="paradoja">5. Paradoja, seudónimo y simulacro</option>
+            </select>
+          </div>
+          <div class="filter-strip" style="margin-bottom: 0;">
+            <button type="button" class="btn btn-secondary" onclick="setComparisonPair('limbo', 'irreparable')">Limbo vs. Irreparable</button>
+            <button type="button" class="btn btn-secondary" onclick="setComparisonPair('cualsea', 'paradoja')">Cualsea vs. Paradoja</button>
+          </div>
+        </div>
+
+        <div class="comparison-wrapper">
+          <div id="comparison-output" class="comparison-columns" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <p class="note-box">
+          <strong>Nota de fidelidad textual sobre «la parodia»:</strong> En los fragmentos analizados de <em>La comunidad que viene</em>, Agamben no utiliza la palabra «parodia» como categoría técnica autónoma, sino que examina sus mecanismos afines —la inversión lúdica del sentido, la máscara mediática y el desvío de la referencia— a través de tres nociones documentadas en el libro: la <strong>paradoja</strong> (el ejemplo y los homónimos), el <strong>seudónimo</strong> (la prosa de Walser que evita proferir el nombre) y el <strong>simulacro espectacular</strong> (el truco publicitario de <em>Collants Dim</em>).
+        </p>
+
+        <div class="table-scroll">
+          <table class="atelier-table">
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th>Raíz y capítulo</th>
+                <th>Polo tradicional superado</th>
+                <th>Núcleo conceptual en Agamben</th>
+                <th>Figuras y ejemplos de la obra</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION III: SEARCHABLE & EXPANDABLE CHAPTERS -->
+      <section id="explorador" class="editorial-section reveal-item">
+        <div class="section-header-grid">
+          <div>
+            <span class="label kicker">Sección III · Archivo expandible de la obra</span>
+            <h2 class="section-title">Senderos numerados y <em>ejemplos</em> del texto</h2>
+          </div>
+          <p class="caption-text">
+            Explora los diecinueve epígrafes y el tratado final sobre <em>Lo irreparable</em>. Filtra por eje filosófico o busca términos clave como «Bartleby», «aura», «Spinoza» o «Shejiná».
+          </p>
+        </div>
+
+        <div class="search-toolbar">
+          <div class="control-field">
+            <label for="chapter-search" class="control-label">Buscar concepto, autor o capítulo</label>
+            <input type="search" id="chapter-search" class="input-line" placeholder="Ej. Walser, potencia, umbral, Debord…" oninput="filterChapters()">
+          </div>
+
+          <div class="category-pills" role="group" aria-label="Filtrar capítulos por eje temático">
+            <button type="button" class="btn btn-secondary is-selected" data-cat="all" aria-pressed="true" onclick="setCategoryFilter('all', this)">Todos (20)</button>
+            <button type="button" class="btn btn-secondary" data-cat="ontologia" aria-pressed="false" onclick="setCategoryFilter('ontologia', this)">Ontología</button>
+            <button type="button" class="btn btn-secondary" data-cat="etica" aria-pressed="false" onclick="setCategoryFilter('etica', this)">Ética y Limbo</button>
+            <button type="button" class="btn btn-secondary" data-cat="lenguaje" aria-pressed="false" onclick="setCategoryFilter('lenguaje', this)">Lenguaje y Paradoja</button>
+            <button type="button" class="btn btn-secondary" data-cat="politica" aria-pressed="false" onclick="setCategoryFilter('politica', this)">Política y Espectáculo</button>
+          </div>
+        </div>
+
+        <div class="results-status" id="results-count" aria-live="polite">Mostrando 20 de 20 secciones</div>
+
+        <div id="chapters-container" class="chapters-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="chapters-empty" class="empty-state" hidden>
+          <p class="prose">Ningún epígrafe coincide con la búsqueda actual. Prueba con un término más amplio o restablece los filtros.</p>
+          <button type="button" class="btn btn-primary" onclick="resetChapterFilters()">Mostrar todas las secciones</button>
+        </div>
+      </section>
+
+      <!-- SECTION IV: FREQUENTLY ASKED QUESTIONS -->
+      <section id="preguntas-frecuentes" class="editorial-section reveal-item">
+        <div class="section-header-grid">
+          <div>
+            <span class="label kicker">Sección IV · Preguntas frecuentes</span>
+            <h2 class="section-title">Cuestiones <em>decisivas</em> para la lectura</h2>
+          </div>
+          <p class="caption-text">
+            Respuestas concisas y fundamentadas en el texto ante las dudas más habituales sobre el léxico escolástico, literario y político de Agamben.
+          </p>
+        </div>
+
+        <div id="faq-container" class="faq-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION V: INTERACTIVE PHILOSOPHICAL QUIZ & REFLECTION -->
+      <section id="cuestionario" class="editorial-section reveal-item">
+        <div class="section-header-grid">
+          <div>
+            <span class="label kicker">Sección V · Cuestionario de reflexión filosófica</span>
+            <h2 class="section-title">Poner a prueba el <em>pensamiento</em> cualsea</h2>
+          </div>
+          <p class="caption-text">
+            Seis preguntas de discernimiento sobre las tesis centrales de la obra, acompañadas de un cuaderno breve de reflexión personal sobre la identidad, el lenguaje y lo común.
+          </p>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="quiz-card" id="quiz-box">
+            <div class="quiz-progress-row">
+              <span class="label" id="quiz-step-label">Pregunta 1 de 6</span>
+              <span class="label" id="quiz-score-label" style="color: var(--secondary);">Aciertos: 0 / 6</span>
+            </div>
+
+            <div id="quiz-stage" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="quiz-controls">
+              <div>
+                <button type="button" id="quiz-prev-btn" class="btn btn-secondary" onclick="prevQuizQuestion()" disabled>Anterior</button>
+                <button type="button" id="quiz-next-btn" class="btn btn-primary" onclick="nextQuizQuestion()">Siguiente</button>
+              </div>
+              <button type="button" id="quiz-reset-btn" class="btn btn-secondary" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+            </div>
+          </div>
+
+          <aside class="reflection-panel" aria-label="Cuaderno de síntesis y reflexión personal">
+            <span class="label" style="color: var(--secondary);">Síntesis de reflexión</span>
+            <h3 class="subhead" style="margin-bottom: 0;">¿Qué queda tras suspender la identidad?</h3>
+            <p class="caption-text" id="quiz-summary-text">
+              Responde las seis cuestiones para obtener un diagnóstico de tu recorrido filosófico por la obra, o anota aquí tu propia reflexión sobre los textos.
+            </p>
+
+            <div class="control-field">
+              <label for="reflection-input-1" class="control-label">1. Tu reflexión sobre el ser-tal y la identidad</label>
+              <textarea id="reflection-input-1" class="textarea-line" placeholder="¿Qué rasgo sueles usar para definir quién eres, y cómo cambiaría al asumirlo no como esencia sino como mera exposición?"></textarea>
+            </div>
+
+            <div class="control-field">
+              <label for="reflection-input-2" class="control-label">2. Tu apunte sobre potencia de no hacer (Bartleby)</label>
+              <textarea id="reflection-input-2" class="textarea-line" placeholder="¿En qué ámbito actual pesa más la exigencia de actuar sin pausa que la libertad de «preferir no hacerlo»?"></textarea>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-primary" onclick="copyStudySummary()">Copiar resumen de estudio</button>
+              <p class="copy-status" id="copy-status" aria-live="polite"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CALL TO ACTION & SOURCE ATTRIBUTION -->
+      <section class="cta-section reveal-item" aria-label="Acciones de cierre">
+        <div>
+          <span class="label kicker">Continuar la lectura</span>
+          <h2 class="section-title">Habitar el <em>umbral</em> de la lengua</h2>
+          <p class="prose">
+            Como recuerda Agamben al cierre de <em>Shejiná</em>, solo quienes llevan el lenguaje al lenguaje mismo —sin dejarlo oculto tras los simulacros de la comunicación— pueden entrar y salir ilesos del paraíso del lenguaje, como el rabino Akiba en la parábola del Talmud.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="#explorador">Revisar los XX epígrafes</a>
+            <a class="btn btn-secondary" href="#comparaciones">Contrastar conceptos</a>
+          </div>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Nota de procedencia</span>
+          <p class="note" style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+            Todo el contenido de esta guía interactiva se basa estrictamente en el texto fuente de <em>La comunidad que viene</em> (<em>La comunità che viene</em>, 1990) de Giorgio Agamben, en la traducción al castellano de José Luis Villacañas y Claudio La Rocca y sus notas críticas.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p style="margin: 0;">
+        Guía conceptual interactiva · Fuente: Giorgio Agamben, <em>La comunidad que viene</em> (edición española, trad. J. L. Villacañas y C. La Rocca).
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const comparisonData = {
+      cualsea: {
+        id: `cualsea`,
+        name: `El ser cualsea`,
+        subtitle: `Quodlibet ens · Capítulos I, V y XVI`,
+        root: `Del latín quodlibet («el ser tal que, sea cual sea, importa»), conectado etimológicamente con libet (voluntad, deseo).`,
+        opposes: `Se opone tanto a la indiferencia genérica como al falso dilema entre lo Universal del concepto y lo Particular inefable.`,
+        mechanism: `Recobra la singularidad no respecto a una propiedad común (ser rojo, francés, musulmán) ni a la ausencia de pertenencia, sino respecto a su propio ser-tal, a la pertenencia misma. Es una singularidad más un espacio vacío (umbral / Grenze).`,
+        examples: `El amante en Platón (que desea al amado con todos sus predicados, tal cual es), la fórmula de Jean Gerson sobre lo inteligible, y el rostro humano donde lo común y lo propio son indistinguibles.`,
+        political: `Funda una comunidad inesencial sin presupuestos ni condiciones representables de identidad.`
+      },
+      solaz: {
+        id: `solaz`,
+        name: `El solaz (agio)`,
+        subtitle: `Adjacens · Capítulo VI`,
+        root: `Del italiano agio (latín adjacens, adjacentia: «el espacio de al lado»), traducido por los provenzales como aizi / aizimen.`,
+        opposes: `Se opone a la ficción hipócrita de la «insustituibilidad» individual que nuestra cultura usa para legitimar la representación política.`,
+        mechanism: `Nombra el lugar vacío adyacente donde cada ser puede moverse libremente y estar en lugar del otro. En la aggada del Talmud, todo justo y malvado recibe en el más allá su sitio más el sitio de su vecino.`,
+        examples: `La comunidad Badaliya («sustitución») fundada por Louis Massignon para ofrecer hospitalidad en el lugar del otro; los saludos de los amantes en Jaufré Rudel («Mout mi selblatz de bel aizin»); el «libre uso de lo propio» en Hölderlin.`,
+        political: `Abre la posibilidad de una comunidad absolutamente irrepresentable, basada en la hospitalidad y la sustitución incondicionada.`
+      },
+      irreparable: {
+        id: `irreparable`,
+        name: `Lo irreparable`,
+        subtitle: `Post iudicium · Capítulo X y Lo irreparable (I–III)`,
+        root: `Del estado del mundo tras el juicio universal (Tomás de Aquino, De qualitate mundi post iudicium) y los versos tardíos de Hölderlin-Scardanelli.`,
+        opposes: `Supera las dos grandes cruces de la metafísica occidental: la necesidad («no poder no ser») y la contingencia («poder no ser»).`,
+        mechanism: `Las cosas quedan consignadas sin remedio a su puro ser-así. No es un defecto ni una fatalidad inmutable, sino una contingencia elevada a segunda potencia («puede no no-ser»): la revelación del carácter irreparablemente profano del mundo.`,
+        examples: `El paseo walseriano por la «buena y generosa tierra» (el barbero, la habitación de la señora Wilke), la proposición 6.44 del Tractatus de Wittgenstein, el § 9 de Ser y tiempo de Heidegger y el «sí» eterno de Nietzsche.`,
+        political: `La redención no vuelve sagrado lo profano; salva lo profano precisamente como tal, tocando su límite o aureola.`
+      },
+      limbo: {
+        id: `limbo`,
+        name: `El Limbo`,
+        subtitle: `Pena privativa sin dolor · Capítulo II`,
+        root: `De las cuestiones teológicas de Tomás de Aquino sobre los niños no bautizados, muertos sin otra culpa que el pecado original.`,
+        opposes: `Se sitúa más allá del par binario salvación/perdición, cielo/infierno y de la maquinaria de la «oeconomia» teológica de la redención.`,
+        mechanism: `Los habitantes del Limbo carecen de la visión de Dios, pero como solo poseen conocimiento natural, no sufren por esa carencia ni caen en desesperación. La pena se vuelca en alegría natural y perfecta impasibilidad frente a la justicia divina.`,
+        examples: `Cartas que han quedado sin destinatario («inesitabile»), las criaturas ambiguas de Robert Walser (orgullosas de su nulidad) y el condenado liberado de En la colonia penal de Kafka tras destruirse la máquina.`,
+        political: `Representa la vida humana que comienza en la tierra tras el último día: una vida en la que «no hay nada que salvar» y por ello es inapropiable por el juicio.`
+      },
+      paradoja: {
+        id: `paradoja`,
+        name: `Paradoja, seudónimo y simulacro`,
+        subtitle: `Homonimia, lenguaje y espectáculo · Capítulos III, XII, XIV, XVII y XVIII`,
+        root: `De la antinomia de las clases (Russell y Frege), el seudónimo en Walser (qui et vocatur) y el espectáculo mediático (Debord, Kracauer).`,
+        opposes: `Cuestiona la pretensión de que todo concepto funde una clase cerrada y la ilusión de un lenguaje que nombra esencias sustanciales o vende cuerpos gloriosos.`,
+        mechanism: `En la paradoja del ejemplo y de los homónimos, un elemento pertenece y no pertenece a la clase, exhibiendo su puro «ser-dicho». El seudónimo recuesta la palabra «sobre la espalda» (el supino) y el simulacro publicitario separa la imagen gloriosa del cuerpo mortal.`,
+        examples: `La paradoja de Russell («el concepto caballo no es un concepto»), Aristóteles sobre sinónimos y homónimos, la prosa «cansada de morir» de Walser y el anuncio parisino de los collants Dim.`,
+        political: `La tarea política actual consiste en arrancar a la mercancía espectacular ese cuerpo cualsea donde imagen y cuerpo ya no puedan separarse.`
+      }
+    };
+
+    const chaptersData = [
+      {
+        num: `I`,
+        title: `Cualsea`,
+        cat: `ontologia`,
+        catLabel: `Ontología`,
+        summary: `El término escolástico quodlibet revela que la singularidad no es indiferencia, sino el ser tal que, sea cual sea, importa y se relaciona con el deseo.`,
+        thesis: `El ser cualsea rompe el dilema entre lo individual inefable y lo universal del concepto. Al salir a la luz el «ser-tal» que estaba oculto en la pertenencia a una clase, la singularidad aparece como amable.`,
+        example: `El amor no ama un atributo aislado (ser blanco, pequeño, cojo) ni una abstracción universal: desea la cosa entera tal cual es, con todos sus predicados.`,
+        quote: `«Quodlibet ens no es "el ser, no importa cuál", sino "el ser tal que, sea cual sea, importa".»`
+      },
+      {
+        num: `II`,
+        title: `Del Limbo`,
+        cat: `etica`,
+        catLabel: `Ética y Limbo`,
+        summary: `Los habitantes del Limbo viven sin dolor en el abandono divino, encarnando una vida neutral respecto a la máquina de la salvación y la culpa.`,
+        thesis: `Según Tomás de Aquino, los niños no bautizados sufren solo una pena privativa sin aflicción. Al olvidar a Dios desde siempre, su carencia se vuelve alegría natural sin destinación.`,
+        example: `Las criaturas de Robert Walser, orgullosas de su nulidad, y el condenado de Kafka que sobrevive a la destrucción de la máquina penal.`,
+        quote: `«Como cartas que han quedado sin destinatarios, estos resucitados han quedado sin destino.»`
+      },
+      {
+        num: `III`,
+        title: `Ejemplo`,
+        cat: `lenguaje`,
+        catLabel: `Lenguaje y Paradoja`,
+        summary: `Ni particular ni universal, el ejemplo (paradeigma) es una singularidad que se muestra al lado de sí misma y vive puramente en el lenguaje.`,
+        thesis: `La palabra «árbol» transforma la singularidad en miembro de una clase, creando las paradojas lógicas de los conjuntos. El ejemplo escapa a esta antinomia porque no se define por ninguna propiedad real, sino por «ser dicho».`,
+        example: `Los tricksters, haraganes, ayudantes de Walser o toons, que comunican en el espacio vacío del ejemplo sin identidad común.`,
+        quote: `«Ejemplar es esto que no viene definido por ninguna propiedad excepto la de ser dicho.»`
+      },
+      {
+        num: `IV`,
+        title: `Tener lugar`,
+        cat: `etica`,
+        catLabel: `Ética y Limbo`,
+        summary: `El bien no es una cosa aparte del mal, sino el autoasimiento del mal y la exposición de cada ente en su propio tener lugar.`,
+        thesis: `Frente a la moral que separa el paraíso del abismo infernal, la ética auténtica asume la impropiedad. Como enseñaba Amalrico de Bene con la Chora platónica, lo trascendente es simplemente el tener lugar de cada cosa.`,
+        example: `«Divino es el ser gusano del gusano, el ser piedra de la piedra»: el mal consiste en olvidar esa trascendencia ínsita en el existir de las cosas.`,
+        quote: `«Dios, o el bien, o el lugar, no tiene lugar, sino que es el tener lugar de los entes, su íntima exterioridad.»`
+      },
+      {
+        num: `V`,
+        title: `Principium individuationis`,
+        cat: `ontologia`,
+        catLabel: `Ontología`,
+        summary: `La individuación no es una esencia fija ni una adición puntual (haecitas), sino una oscilación continua entre lo común y lo propio.`,
+        thesis: `Frente a Duns Scoto, Agamben recurre a Spinoza (una comunidad inesencial) y a los medievales: el paso de la potencia al acto es una linea generationis substantiae donde común y singular intercambian sus papeles.`,
+        example: `El trazo de la escritura a mano y la caligrafía del príncipe Myshkin en El Idiota de Dostoyevski, capaz de imitar cualquier firma sin esfuerzo.`,
+        quote: `«La manera en que pasa del común al propio y de lo propio a lo común se llama uso, o también ethos.»`
+      },
+      {
+        num: `VI`,
+        title: `Solaz`,
+        cat: `etica`,
+        catLabel: `Ética y Limbo`,
+        summary: `El agio o solaz designa el espacio vacío de al lado (adjacens) donde es posible la hospitalidad, la sustitución y el libre uso de lo propio.`,
+        thesis: `Cada ser humano es sustituible: como en el Talmud, donde cada uno recibe su lugar más el de su vecino, la comunidad que viene se funda en la posibilidad de estar en el lugar del otro sin representarlo.`,
+        example: `La comunidad Badaliya de Louis Massignon (vivir en lugar de otro) y la poesía provenzal de Jaufré Rudel sobre el bel aizin.`,
+        quote: `«Frente a la hipócrita ficción de lo insustituible del singular, la Badaliya opone una comunidad absolutamente irrepresentable.»`
+      },
+      {
+        num: `VII`,
+        title: `Maneries`,
+        cat: `ontologia`,
+        catLabel: `Ontología`,
+        summary: `Las maneries medievales no derivan de permanecer (manere) sino de manar (manare): nombran un ser surgente que es su propio modo de ser.`,
+        thesis: `Superando la escisión entre esencia y existencia, la «manera manantial» une ontología y ética. Un ser generado según su propia manera no está fundado en una esencia previa: su hábito (ethos) es su felicidad.`,
+        example: `La definición de Ugución («la hierba de esta especie, esto es, manera, crece en mi huerto») y la libertad del Uno en Plotino.`,
+        quote: `«Ética es la manera que no nos sucede, ni nos funda, sino que nos genera.»`
+      },
+      {
+        num: `VIII`,
+        title: `Demoníaco`,
+        cat: `etica`,
+        catLabel: `Ética y Limbo`,
+        summary: `En Kafka y Walser desaparece el diablo tradicional: el elemento demoníaco es nuestra impotencia o posibilidad de no ser que pide ayuda.`,
+        thesis: `Siguiendo a Spinoza, el demonio es la criatura más débil y necesitada de socorro. El mal surge únicamente cuando huimos asustados de nuestra propia potencia de no ser y erigimos un poder opresivo.`,
+        example: `La banalidad de Eichmann, tentado por el poder del derecho y la ley, frente a la inocencia de la tentación en Walser y Kafka.`,
+        quote: `«El demonio es, en todo ser que es, la posibilidad de no ser que silenciosamente implora nuestro socorro.»`
+      },
+      {
+        num: `IX`,
+        title: `Bartleby`,
+        cat: `ontologia`,
+        catLabel: `Ontología`,
+        summary: `La maestría suprema no consiste en pasar ciegamente al acto, sino en conservar dentro del acto la potencia de no hacer (adynamia).`,
+        thesis: `Para Aristóteles, toda potencia es tanto potencia de ser como potencia de no ser. El intelecto agente es como una tablilla de cera no escrita (rasum tabulae) que escribe su propia pasividad.`,
+        example: `Glenn Gould, que hace sonar el piano con su potencia de no tocarlo, y el escribiente Bartleby de Melville, que «prefiere no hacerlo».`,
+        quote: `«Bartleby, un escribiente que no cesa jamás de escribir, pero "prefiere no hacerlo", es la figura extrema de este ángel.»`
+      },
+      {
+        num: `X`,
+        title: `Irreparable`,
+        cat: `ontologia`,
+        catLabel: `Ontología`,
+        summary: `Tras el juicio, las cosas quedan entregadas sin remedio a su ser así, gozando de una caducidad incorruptible envuelta en un nimbo profano.`,
+        thesis: `En el mundo post iudicium desaparecen necesidad y contingencia. Surge el «puede no no-ser»: las criaturas ya no se lamentan porque están completas en su ser irreparable.`,
+        example: `El paseo de Robert Walser por los campos, el barbero y el cuarto de la señora Wilke, junto a los versos de Hölderlin-Scardanelli.`,
+        quote: `«Irreparable significa que las cosas son consignadas sin remedio en su ser así.»`
+      },
+      {
+        num: `XI`,
+        title: `Ética`,
+        cat: `etica`,
+        catLabel: `Ética y Limbo`,
+        summary: `No hay ética posible si el hombre tuviera una esencia que cumplir; la experiencia ética es existir la propia posibilidad sin culpa moral.`,
+        thesis: `El ser humano está siempre en deuda porque su ser propio es posibilidad (puede no ser). La moral convierte esa falta ontológica en culpa pasada, mientras la ética asume existir la potencia.`,
+        example: `Perceval en la novela de Chrétien de Troyes, culpable por lo que le falta sin haber cometido un acto culpable.`,
+        quote: `«La única experiencia ética es ser la propia potencia, existir la propia posibilidad.»`
+      },
+      {
+        num: `XII`,
+        title: `Collants Dim`,
+        cat: `politica`,
+        catLabel: `Política y Espectáculo`,
+        summary: `La mercantilización y la publicidad liberan la imagen del cuerpo de su fundamento teológico, pero la separan del cuerpo mortal real.`,
+        thesis: `En los bailes de las girls (Kracauer) y los anuncios, el cuerpo deviene semejanza sin arquetipo. El capitalismo confina esta promesa en el espectáculo; la tarea es reunir imagen y cuerpo en el cuerpo cualsea.`,
+        example: `El anuncio francés de los años setenta para los collants Dim, donde cada bailarina se filmaba sola y se montaban juntas con una leve asimetría.`,
+        quote: `«Cualsea es una semejanza sin arquetipo, esto es, una Idea.»`
+      },
+      {
+        num: `XIII`,
+        title: `Aureola`,
+        cat: `ontologia`,
+        catLabel: `Ontología`,
+        summary: `El mundo mesiánico será idéntico a éste, pero «un poco diverso»: un temblor imperceptible en los límites de cada cosa, como una aureola.`,
+        thesis: `Tomás de Aquino admite que a la bienaventuranza perfecta puede añadirse un premio accidental (la aureola) que no cambia la esencia sino que indetermina sus límites (actus confusionis).`,
+        example: `La parábola cabalística narrada por Scholem a Benjamin y transcrita por Bloch: «basta empujar solo un poquito esta taza o este arbusto».`,
+        quote: `«Un paradójico individuarse por indeterminación.»`
+      },
+      {
+        num: `XIV`,
+        title: `Seudónimo`,
+        cat: `lenguaje`,
+        catLabel: `Lenguaje y Paradoja`,
+        summary: `La prosa de Walser renuncia al lamento y a la alabanza del nombre: toda palabra actúa como un apodo o seudónimo recostado sobre sí.`,
+        thesis: `Frente al lenguaje occidental usado para fundar un poder referencial absoluto, la escritura walseriana depone la pretensión de nombrar. Su forma gramatical es el supino: una palabra neutralizada y expuesta.`,
+        example: `Las inscripciones tardías con la fórmula «qui et vocatur…» y la carta de Walser a Rychner sobre el «fascinio de no proferir una cosa de forma absoluta».`,
+        quote: `«Es como si toda palabra estuviera precedida por un invisible "así llamado" o "pseudo".»`
+      },
+      {
+        num: `XV`,
+        title: `Sin clases`,
+        cat: `politica`,
+        catLabel: `Política y Espectáculo`,
+        summary: `Hoy existe una única pequeña burguesía planetaria sin identidad propia: esto anuncia tanto la destrucción como una ocasión inaudita.`,
+        thesis: `La pequeña burguesía mundial ha heredado el planeta disolviendo las viejas clases y diferencias culturales en un vacío publicitario. Si deja de buscar una identidad perdida y asume su impropiedad como singularidad común, nacerá una comunidad sin presupuestos.`,
+        example: `La vida humana convertida en un reportaje publicitario del que se ha borrado toda huella del producto anunciado.`,
+        quote: `«Remover el diafragma sutil que separa la mala publicidad mediática de la perfecta exterioridad: ésta es la tarea política de nuestra generación.»`
+      },
+      {
+        num: `XVI`,
+        title: `Afuera`,
+        cat: `ontologia`,
+        catLabel: `Ontología`,
+        summary: `El ser cualsea no está encerrado en un límite (Schranke), sino expuesto en un umbral (Grenze) que lo abre a una pura exterioridad.`,
+        thesis: `Cualsea es una singularidad más un espacio vacío. No remite a otro mundo detrás de la puerta, sino al paso mismo, al estar «a las puertas» (fores / thyrathen): su rostro o eidos.`,
+        example: `La distinción kantiana entre límite (Schranke) y umbral (Grenze) aplicada a la relación de la singularidad con todo lo posible.`,
+        quote: `«El umbral es, por así decirlo, la experiencia del límite mismo, el ser-dentro de un afuera.»`
+      },
+      {
+        num: `XVII`,
+        title: `Homónimos`,
+        cat: `lenguaje`,
+        catLabel: `Lenguaje y Paradoja`,
+        summary: `La paradoja de Russell muestra que toda palabra pertenece y no pertenece a su clase; solo la idea platónica transforma los sinónimos en homónimos.`,
+        thesis: `Frente a la teoría de los tipos de Russell y la angustia de Frege, Agamben recupera la frase de Aristóteles (Met. 987b10): los objetos sinónimos bajo un concepto son homónimos respecto a la idea, exhibiendo su puro habitar en el lenguaje.`,
+        example: `La carta de Russell a Frege (1902), el zapato frente a su «ser-llamado-zapato», y la paradoja de Meister Eckhart sobre la imagen cognitiva.`,
+        quote: `«La idea de una cosa es la cosa misma. Esta anónima homonimia es la idea.»`
+      },
+      {
+        num: `XVIII`,
+        title: `Shejiná`,
+        cat: `politica`,
+        catLabel: `Política y Espectáculo`,
+        summary: `El espectáculo de Debord equivale al pecado cabalístico de aislar la Shejiná: la comunicabilidad misma queda separada y se vuelve contra nosotros.`,
+        thesis: `El capitalismo tardío expropia no solo el trabajo, sino la esencia lingüística del hombre (el logos común). Sin embargo, en esa alienación extrema queda expuesta por primera vez la experiencia del lenguaje mismo (experimentum linguae).`,
+        example: `La aggada talmúdica de los cuatro rabinos en el Pardes: Aher corta los arbustos aislando la Shejiná; solo el rabino Akiba sale ileso.`,
+        quote: `«Lo que impide la comunicación es la comunicabilidad misma; los hombres están separados por aquello que los une.»`
+      },
+      {
+        num: `XIX`,
+        title: `Tienanmen`,
+        cat: `politica`,
+        catLabel: `Política y Espectáculo`,
+        summary: `La política venidera no opone partidos por el control del Estado, sino la co-pertenencia sin identidad frente a la organización estatal.`,
+        thesis: `Como señala Badiou, el Estado se funda en prohibir la disolución del vínculo representable. Puede tolerar identidades definidas, pero reacciona con tanques ante una comunidad pacífica que no reivindica ninguna identidad ni condición.`,
+        example: `Las manifestaciones de mayo de 1989 en la Plaza de Tienanmen, sin contenidos determinados tras la rápida rehabilitación de Hu Yao-Bang, y la figura romana del homo sacer.`,
+        quote: `«Allí donde estas singularidades manifiesten pacíficamente su ser común, allí habrá una Tienanmen y, antes o después, llegarán los carros blindados.»`
+      },
+      {
+        num: `Lo irreparable`,
+        title: `Fragmentos I, II y III`,
+        cat: `ontologia`,
+        catLabel: `Ontología`,
+        summary: `Comentario a Heidegger (§ 9) y Wittgenstein (6.44) sobre esencia y existencia: la salvación ocurre dentro del carácter profano y «así» del mundo.`,
+        thesis: `El «tal cual» contrae deixis y anáfora en pura exposición sin presupuestos. Lo irreparable es ver el mundo en su ser-así, más allá de esperar otro mundo: amar algo es verlo en su ser irreparable pero no necesario.`,
+        example: `El mundo de abejas y moscas en Uexküll (que no contiene el «así»), el «como» apofántico en Heidegger, la paracausa de Ático y el principio de razón suficiente (potius).`,
+        quote: `«Ver simplemente algo en su ser-así: irreparable, pero no por esto necesario; así, pero no por esto contingente, es el amor.»`
+      }
+    ];
+
+    const faqData = [
+      {
+        q: `¿Qué significa exactamente «cualsea» (quodlibet) y por qué no equivale a «indiferente»?`,
+        a: `En la tradición escolástica, quodlibet ens se suele traducir como «un ente cualquiera, no importa cuál». Agamben señala que esa traducción dice justo lo contrario del latín: quodlibet contiene una referencia directa a libet (deseo, querer, placer). Significa «el ser tal que, sea cual sea, importa». No prescinde de las cualidades del ser amado ni lo reduce a una abstracción universal, sino que lo acoge enteramente en su ser-tal.`
+      },
+      {
+        q: `¿Por qué los habitantes del Limbo no sufren por la falta de visión de Dios?`,
+        a: `Siguiendo las cuestiones teológicas de Tomás de Aquino, los niños muertos sin bautismo solo poseen conocimiento natural y no el conocimiento sobrenatural implantado por el bautismo. Por ello, no experimentan aflicción por carecer del sumo bien, del mismo modo que un ser humano razonable no se desespera por no poder volar. Su pena privativa se transforma así en una alegría natural sin destino, invulnerable al juicio.`
+      },
+      {
+        q: `¿Qué diferencia hay entre el límite (Schranke) y el umbral (Grenze) en el concepto de «Afuera»?`,
+        a: `A partir de Kant, Agamben distingue el límite (Schranke), que encierra una cosa sin conocer exterioridad, del umbral (Grenze), que es un punto de contacto con un espacio externo vacío. El «Afuera» (fores en latín, thyrathen en griego: «a las puertas») no es otro lugar oculto detrás de éste, sino el umbral mismo que da acceso a la cosa: su exposición pura, su rostro.`
+      },
+      {
+        q: `¿Cómo se relaciona el escribiente Bartleby con la ética y la potencia de no ser?`,
+        a: `Para Agamben, la ética no consiste en cumplir una esencia o tarea predeterminada, sino en existir la propia potencia. Siguiendo el De Anima de Aristóteles, toda potencia genuina es también potencia de no ser (adynamia). Bartleby, el escribiente de Melville que «prefiere no hacerlo», encarna esa potencia pura que no se agota en el paso automático al acto, comparable a la tablilla de cera aún sin escribir o al pianista Glenn Gould haciendo sonar su potencia de no tocar.`
+      },
+      {
+        q: `¿Por qué el Estado reacciona con violencia ante una comunidad sin identidad definida, como en Tienanmen?`,
+        a: `Apoyándose en Alain Badiou, Agamben explica que el Estado no se basa en el vínculo social vivo, sino en prohibir su disolución en formas no representables. El Estado puede negociar o combatir con cualquier identidad reconocible (nacional, ideológica o incluso terrorista), pero no puede tolerar que las singularidades se co-pertenezcan pacíficamente sin reivindicar ninguna condición de pertenencia.`
+      },
+      {
+        q: `¿Qué quiere decir que la salvación ocurre en un mundo «irreparablemente profano»?`,
+        a: `En los fragmentos de «Lo irreparable», Agamben sostiene que la revelación (del lenguaje) ha entregado el mundo de forma irrevocable a su profanidad y coseidad. Por eso yerran tanto quienes buscan resacralizar el mundo como quienes desesperan de su profanación: la salvación no vuelve sagrado lo profano ni crea otro mundo, sino que salva el ser-así del mundo profano precisamente cuando dejamos de querer ser salvados de él.`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        prompt: `En el primer epígrafe, Agamben corrige la traducción habitual de «quodlibet ens». ¿A qué raíz latina remite este concepto?`,
+        options: [
+          { text: `A «indifferens», porque la singularidad carece de rasgos propios.`, correct: false },
+          { text: `A «libet» (deseo/voluntad): el ser tal que, sea cual sea, importa.`, correct: true },
+          { text: `A «substantia», porque permanece idéntica bajo todos los accidentes.`, correct: false },
+          { text: `A «necessitas», pues todo ente está determinado por su género.`, correct: false }
+        ],
+        explanation: `Capítulo I (Cualsea): Quodlibet no significa «no importa cuál», sino «el ser tal que, sea cual sea, importa», manteniendo una relación originaria con el deseo y el amor.`
+      },
+      {
+        prompt: `¿Qué tienen en común las criaturas de Robert Walser, el condenado de Kafka y los niños del Limbo de Tomás de Aquino?`,
+        options: [
+          { text: `Sufren eternamente una culpa que no pueden expiar con obras.`, correct: false },
+          { text: `Esperan una redención futura que les devuelva su identidad perdida.`, correct: false },
+          { text: `Habitan una alegría sin destino, más allá de la salvación y la condena.`, correct: true },
+          { text: `Han alcanzado la contemplación sobrenatural mediante el ascetismo.`, correct: false }
+        ],
+        explanation: `Capítulo II (Del Limbo): Su nulidad es neutralidad frente a la máquina teológica de la salvación; viven una «impasibilidad límbica» comparable a la vida humana que comienza tras el último día.`
+      },
+      {
+        prompt: `¿Qué distingue al «solaz» (agio) o a la comunidad «Badaliya» de Massignon frente a la cultura moderna del individuo?`,
+        options: [
+          { text: `Rechaza la ficción del individuo «insustituible» para abrir la sustitución y hospitalidad en lugar del otro.`, correct: true },
+          { text: `Exige que cada individuo defienda su propiedad privada frente al vecino.`, correct: false },
+          { text: `Propone compensar los pecados del prójimo mediante un sistema jurídico de indemnización.`, correct: false },
+          { text: `Identifica el solaz con el aislamiento solitario del filósofo fuera de la ciudad.`, correct: false }
+        ],
+        explanation: `Capítulo VI (Solaz): El agio (adjacens, espacio de al lado) y la Badaliya abren una comunidad absolutamente irrepresentable donde el tener lugar de cada uno es ya común.`
+      },
+      {
+        prompt: `¿Cómo define Agamben la maestría en el capítulo IX («Bartleby») usando el ejemplo de Glenn Gould?`,
+        options: [
+          { text: `Como la eliminación total de la duda mediante la repetición mecánica.`, correct: false },
+          { text: `Como la habilidad técnica que abandona por completo la posibilidad de fallar.`, correct: false },
+          { text: `Como conservar y ejercitar en el acto la propia potencia de no hacer (adynamia).`, correct: true },
+          { text: `Como la renuncia definitiva a toda acción en favor del silencio absoluto.`, correct: false }
+        ],
+        explanation: `Capítulo IX (Bartleby): Frente a la mera habilidad, que niega la potencia de no tocar, la maestría de Gould hace sonar el piano conservando dentro del acto su potencia de no hacerlo sonar.`
+      },
+      {
+        prompt: `En «Shejiná» (XVIII), ¿qué representa la culpa cabalística de Aher («podar los arbustos») en nuestro presente?`,
+        options: [
+          { text: `La prohibición religiosa de estudiar filosofía griega en el Talmud.`, correct: false },
+          { text: `El aislamiento del lenguaje y la comunicabilidad en la sociedad del espectáculo.`, correct: true },
+          { text: `La destrucción ecológica de los bosques en la modernidad industrial.`, correct: false },
+          { text: `La defensa de la propiedad estatal sobre los medios de comunicación.`, correct: false }
+        ],
+        explanation: `Capítulo XVIII (Shejiná): Al aislar la Shejiná (la palabra y revelación) de las demás Sefirot, Aher anticipa la sociedad del espectáculo de Debord, donde el lenguaje separado separa a los hombres por aquello mismo que los une.`
+      },
+      {
+        prompt: `Según el tratado final «Lo irreparable», ¿qué significa amar algo o a alguien?`,
+        options: [
+          { text: `Querer transformar sus defectos hasta que alcance un modelo ideal invisible.`, correct: false },
+          { text: `Aceptar con resignación que todo está determinado por una necesidad ciega.`, correct: false },
+          { text: `Verlo simplemente en su ser-así: irreparable pero no necesario, así pero no contingente.`, correct: true },
+          { text: `Separar su esencia inmortal de sus cualidades corporales pasajeras.`, correct: false }
+        ],
+        explanation: `Lo irreparable (III): El amor supera el par necesidad/contingencia y acoge el puro ser-así de las cosas, cuyo único cambio posible es la «aureola» que envuelve sus límites.`
+      }
+    ];
+
+    let activeCategory = `all`;
+    let currentQuizIndex = 0;
+    const quizAnswers = new Array(quizQuestions.length).fill(null);
+
+    function createPlusIconSvg() {
+      return `<svg class="disclosure-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>`;
+    }
+
+    function updateComparisonView() {
+      const leftSel = document.getElementById(`compare-left`);
+      const rightSel = document.getElementById(`compare-right`);
+      const output = document.getElementById(`comparison-output`);
+      const tableBody = document.getElementById(`comparison-table-body`);
+      if (!leftSel || !rightSel || !output) return;
+
+      const leftKey = leftSel.value;
+      const rightKey = rightSel.value;
+      const itemA = comparisonData[leftKey];
+      const itemB = comparisonData[rightKey];
+
+      if (!itemA || !itemB) return;
+
+      output.innerHTML = [itemA, itemB].map(function (item, idx) {
+        const slot = idx === 0 ? `Concepto A` : `Concepto B`;
+        return `
+          <article class="compare-col">
+            <span class="label compare-meta">${slot} · ${item.subtitle}</span>
+            <h3 class="subhead">${item.name}</h3>
+            <div class="compare-row">
+              <span class="label compare-row-label">Origen y raíz</span>
+              <p class="compare-row-text">${item.root}</p>
+            </div>
+            <div class="compare-row">
+              <span class="label compare-row-label">Qué impugna</span>
+              <p class="compare-row-text">${item.opposes}</p>
+            </div>
+            <div class="compare-row">
+              <span class="label compare-row-label">Operación filosófica</span>
+              <p class="compare-row-text">${item.mechanism}</p>
+            </div>
+            <div class="compare-row">
+              <span class="label compare-row-label">Ejemplos en la obra</span>
+              <p class="compare-row-text">${item.examples}</p>
+            </div>
+            <div class="compare-row">
+              <span class="label compare-row-label">Alcance ético-político</span>
+              <p class="compare-row-text">${item.political}</p>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      if (tableBody) {
+        const rows = Object.values(comparisonData).map(function (c) {
+          const isActive = (c.id === leftKey || c.id === rightKey);
+          return `
+            <tr class="${isActive ? `is-highlighted` : ``}">
+              <td class="table-concept">${c.name}</td>
+              <td>${c.subtitle}</td>
+              <td>${c.opposes}</td>
+              <td>${c.mechanism}</td>
+              <td>${c.examples}</td>
+            </tr>
+          `;
+        }).join(``);
+        tableBody.innerHTML = rows;
+      }
+    }
+
+    function setComparisonPair(leftId, rightId) {
+      const leftSel = document.getElementById(`compare-left`);
+      const rightSel = document.getElementById(`compare-right`);
+      if (!leftSel || !rightSel) return;
+      leftSel.value = leftId;
+      rightSel.value = rightId;
+      updateComparisonView();
+    }
+
+    function setCategoryFilter(cat, btnEl) {
+      activeCategory = cat;
+      const buttons = document.querySelectorAll(`.category-pills button`);
+      buttons.forEach(function (b) {
+        const isCurrent = (b === btnEl);
+        b.classList.toggle(`is-selected`, isCurrent);
+        b.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
+      });
+      filterChapters();
+    }
+
+    function filterChapters() {
+      const searchInput = document.getElementById(`chapter-search`);
+      const container = document.getElementById(`chapters-container`);
+      const emptyEl = document.getElementById(`chapters-empty`);
+      const countEl = document.getElementById(`results-count`);
+      if (!container) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+
+      const filtered = chaptersData.filter(function (ch) {
+        const matchesCat = (activeCategory === `all` || ch.cat === activeCategory);
+        if (!matchesCat) return false;
+        if (!query) return true;
+        const haystack = `${ch.num} ${ch.title} ${ch.summary} ${ch.thesis} ${ch.example} ${ch.quote} ${ch.catLabel}`.toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ${filtered.length} de ${chaptersData.length} secciones`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = ``;
+        if (emptyEl) emptyEl.hidden = false;
+        return;
+      }
+
+      if (emptyEl) emptyEl.hidden = true;
+
+      container.innerHTML = filtered.map(function (ch, idx) {
+        const detailId = `chapter-detail-${idx}`;
+        return `
+          <article class="chapter-entry">
+            <div>
+              <div class="chapter-head">
+                <span class="chapter-roman">${ch.num}</span>
+                <span class="label chapter-tag">${ch.catLabel}</span>
+              </div>
+              <h3 class="chapter-title">${ch.title}</h3>
+              <p class="chapter-summary" style="margin-top: var(--space-sm);">${ch.summary}</p>
+            </div>
+            <div>
+              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="${detailId}" onclick="toggleDisclosure('${detailId}', this)">
+                <span class="label">Ver tesis y ejemplo</span>
+                ${createPlusIconSvg()}
+              </button>
+              <div id="${detailId}" class="chapter-detail" hidden>
+                <div>
+                  <span class="label detail-block-title">Tesis central</span>
+                  <p class="caption-text" style="color: var(--on-surface);">${ch.thesis}</p>
+                </div>
+                <div>
+                  <span class="label detail-block-title">Ejemplo en el texto</span>
+                  <p class="caption-text">${ch.example}</p>
+                </div>
+                <blockquote class="detail-quote">${ch.quote}</blockquote>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function resetChapterFilters() {
+      const searchInput = document.getElementById(`chapter-search`);
+      if (searchInput) searchInput.value = ``;
+      const allBtn = document.querySelector(`.category-pills button[data-cat="all"]`);
+      setCategoryFilter(`all`, allBtn);
+    }
+
+    function toggleDisclosure(targetId, btnEl) {
+      const panel = document.getElementById(targetId);
+      if (!panel || !btnEl) return;
+      const isExpanded = btnEl.getAttribute(`aria-expanded`) === `true`;
+      btnEl.setAttribute(`aria-expanded`, isExpanded ? `false` : `true`);
+      panel.hidden = isExpanded;
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById(`faq-container`);
+      if (!container) return;
+
+      container.innerHTML = faqData.map(function (item, idx) {
+        const panelId = `faq-panel-${idx}`;
+        return `
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="${panelId}" onclick="toggleDisclosure('${panelId}', this)">
+              <span class="faq-question">${item.q}</span>
+              ${createPlusIconSvg()}
+            </button>
+            <div id="${panelId}" class="faq-panel" hidden>
+              <p style="margin: 0;">${item.a}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderQuizQuestion() {
+      const stage = document.getElementById(`quiz-stage`);
+      const stepLabel = document.getElementById(`quiz-step-label`);
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (!stage) return;
+
+      const q = quizQuestions[currentQuizIndex];
+      const chosenIdx = quizAnswers[currentQuizIndex];
+      const totalAnswered = quizAnswers.filter(function (v) { return v !== null; }).length;
+      const totalCorrect = quizAnswers.reduce(function (acc, val, i) {
+        if (val !== null && quizQuestions[i].options[val] && quizQuestions[i].options[val].correct) {
+          return acc + 1;
+        }
+        return acc;
+      }, 0);
+
+      if (stepLabel) {
+        stepLabel.textContent = `Pregunta ${currentQuizIndex + 1} de ${quizQuestions.length}`;
+      }
+      if (scoreLabel) {
+        scoreLabel.textContent = `Aciertos: ${totalCorrect} / ${quizQuestions.length}`;
+      }
+      if (prevBtn) {
+        prevBtn.disabled = currentQuizIndex === 0;
+      }
+      if (nextBtn) {
+        nextBtn.textContent = currentQuizIndex === quizQuestions.length - 1 ? `Ver síntesis` : `Siguiente`;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optionsHtml = q.options.map(function (opt, idx) {
+        let extraClass = ``;
+        if (chosenIdx !== null) {
+          if (opt.correct) {
+            extraClass = `is-correct`;
+          } else if (idx === chosenIdx) {
+            extraClass = `is-wrong`;
+          }
+        }
+        return `
+          <button type="button" class="quiz-option ${extraClass}" ${chosenIdx !== null ? `disabled` : ``} onclick="selectQuizOption(${idx})">
+            <span class="quiz-option-letter">${letters[idx]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = `<div class="quiz-feedback" hidden></div>`;
+      if (chosenIdx !== null) {
+        const isCorrect = q.options[chosenIdx].correct;
+        feedbackHtml = `
+          <div class="quiz-feedback ${isCorrect ? `is-positive` : `is-error`}">
+            <span class="label" style="display: block; margin-bottom: var(--space-xs); color: ${isCorrect ? `var(--positive)` : `var(--error)`};">
+              ${isCorrect ? `Respuesta precisa` : `Revisión conceptual`}
+            </span>
+            <p style="margin: 0; font-size: 0.96rem;">${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <h3 class="quiz-question-title">${q.prompt}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+      `;
+
+      updateQuizSummary(totalAnswered, totalCorrect);
+    }
+
+    function selectQuizOption(optionIdx) {
+      if (quizAnswers[currentQuizIndex] !== null) return;
+      quizAnswers[currentQuizIndex] = optionIdx;
+      renderQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIndex < quizQuestions.length - 1) {
+        currentQuizIndex += 1;
+        renderQuizQuestion();
+      } else {
+        const summaryEl = document.getElementById(`quiz-summary-text`);
+        if (summaryEl) {
+          summaryEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+      }
+    }
+
+    function prevQuizQuestion() {
+      if (currentQuizIndex > 0) {
+        currentQuizIndex -= 1;
+        renderQuizQuestion();
+      }
+    }
+
+    function updateQuizSummary(answered, correct) {
+      const summaryEl = document.getElementById(`quiz-summary-text`);
+      if (!summaryEl) return;
+      if (answered === 0) {
+        summaryEl.textContent = `Responde las seis cuestiones para obtener un diagnóstico de tu recorrido filosófico por la obra, o anota aquí tu propia reflexión sobre los textos.`;
+        return;
+      }
+      if (answered < quizQuestions.length) {
+        summaryEl.textContent = `Has respondido ${answered} de ${quizQuestions.length} cuestiones (${correct} aciertos). Completa el cuestionario para cerrar tu lectura crítica.`;
+        return;
+      }
+      if (correct >= 5) {
+        summaryEl.textContent = `Resultado: ${correct} de ${quizQuestions.length} aciertos. Dominas con solidez la arquitectura de «La comunidad que viene»: el paso de la identidad a la pura exposición del ser cualsea, el Limbo walseriano y la política del experimentum linguae.`;
+      } else if (correct >= 3) {
+        summaryEl.textContent = `Resultado: ${correct} de ${quizQuestions.length} aciertos. Buen punto de partida; te sugerimos contrastar «Bartleby» (IX) y «Homónimos» (XVII) en la sección de capítulos para profundizar en la potencia de no ser.`;
+      } else {
+        summaryEl.textContent = `Resultado: ${correct} de ${quizQuestions.length} aciertos. Explora primero los cinco puntos clave y la matriz comparativa antes de intentar de nuevo el cuestionario.`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      for (let i = 0; i < quizAnswers.length; i += 1) {
+        quizAnswers[i] = null;
+      }
+      currentQuizIndex = 0;
+      renderQuizQuestion();
+    }
+
+    function copyStudySummary() {
+      const r1 = document.getElementById(`reflection-input-1`);
+      const r2 = document.getElementById(`reflection-input-2`);
+      const statusEl = document.getElementById(`copy-status`);
+      const summaryEl = document.getElementById(`quiz-summary-text`);
+
+      const text1 = r1 ? r1.value.trim() : ``;
+      const text2 = r2 ? r2.value.trim() : ``;
+      const diag = summaryEl ? summaryEl.textContent : ``;
+
+      const payload = [
+        `GUÍA DE LECTURA — LA COMUNIDAD QUE VIENE (GIORGIO AGAMBEN)`,
+        ``,
+        `Diagnóstico del cuestionario:`,
+        diag,
+        ``,
+        `Reflexión sobre el ser-tal y la identidad:`,
+        text1 || `(Sin anotación)`,
+        ``,
+        `Apunte sobre potencia de no hacer (Bartleby):`,
+        text2 || `(Sin anotación)`
+      ].join(`\n`);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(function () {
+          if (statusEl) statusEl.textContent = `Resumen copiado al portapapeles.`;
+        }).catch(function () {
+          if (statusEl) statusEl.textContent = `No se pudo acceder al portapapeles en este visor; puedes seleccionar y copiar tus notas manualmente.`;
+        });
+      } else if (statusEl) {
+        statusEl.textContent = `Portapapeles no disponible en este entorno; conserva tus notas abiertas en pantalla.`;
+      }
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    function setupActiveNav() {
+      const navLinks = document.querySelectorAll(`.gallery-nav .nav-link`);
+      navLinks.forEach(function (link) {
+        link.addEventListener(`click`, function () {
+          navLinks.forEach(function (l) { l.classList.remove(`is-active`); });
+          link.classList.add(`is-active`);
+        });
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      updateComparisonView();
+      filterChapters();
+      renderFaqs();
+      renderQuizQuestion();
+      setupScrollReveal();
+      setupActiveNav();
+    });
+  </script>
+</body>
+</html>
