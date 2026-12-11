@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Pensar en sistemas — Manual interactivo sobre la obra de Donella Meadows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy palette & surface strata */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f7dddd;
+      --on-error-container: #7c1f1e;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+      --water-fill: rgba(75, 107, 120, 0.28);
+      --water-stroke: #4b6b78;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-sm: 0.25rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-strong: 2px solid var(--primary);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 3. Shared semantic, scale, spacing & motion tokens */
+      --positive: #2d6a4f;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.15rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      font-weight: 500;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 66ch;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: var(--space-lg);
+      max-width: 66ch;
+    }
+    li + li { margin-top: var(--space-xs); }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .standfirst {
+      font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.28rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+
+    /* Header & Canopy Almanac Strip */
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--border-soft);
+    }
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .season-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .nav-pill.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .nav-pill.is-peak:hover {
+      background: var(--on-primary-container);
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h2,
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight p,
+    .card.is-leaf-highlight li {
+      color: var(--on-primary-container);
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .card.is-interactive:hover {
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .ochre-note {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .ochre-note strong { color: var(--on-tertiary-container); }
+
+    /* Grids */
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section framing */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons & Controls */
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .btn-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-ochre:hover:not(:disabled) {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Tags & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-leaf {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-loam {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* Key Quote */
+    .quote-band {
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .quote-band blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      max-width: 62ch;
+    }
+    .quote-band cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Slinky Interactive Demo */
+    .slinky-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .slinky-box {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+    .slinky-svg {
+      width: 100%;
+      max-width: 150px;
+      height: 150px;
+    }
+    .slinky-coil {
+      transition: transform var(--dur-long) var(--ease-in-out);
+      transform-origin: center top;
+    }
+    .slinky-stage.is-released .slinky-coil {
+      transform: scaleY(1.38) translateY(8px);
+    }
+    .hand-lower {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+    }
+    .slinky-stage.is-released .hand-lower {
+      transform: translateY(22px);
+      opacity: 0.25;
+    }
+
+    /* Expandable Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .accordion-chevron {
+      flex-shrink: 0;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+    }
+    .accordion-item.is-open .accordion-panel {
+      display: block;
+    }
+
+    /* Diagnostic 4-question system check */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .check-tile:hover {
+      background: var(--surface-container);
+    }
+    .check-tile[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .check-box-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: var(--rounded-sm);
+      border: 2px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      background: var(--background);
+      color: var(--on-primary);
+    }
+    .check-tile[aria-pressed="true"] .check-box-icon {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Sliders & Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .control-value {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Bathtub Visualization */
+    .bathtub-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .bathtub-svg {
+      width: 100%;
+      max-width: 360px;
+      height: 200px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .kpi-cell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-cell .kpi-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Chart containers (explicit min-height per defensive JS) */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      height: 280px;
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    /* Segmented Tabs for Interactive Modules */
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Causal Loop SVG inside Loop Comparator */
+    .cld-wrap {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .cld-svg {
+      width: 100%;
+      max-width: 340px;
+      height: 170px;
+    }
+
+    /* Archetypes Selector Grid */
+    .archetype-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .archetype-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .archetype-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .archetype-btn:hover {
+      background: var(--surface-container);
+    }
+    .archetype-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .archetype-btn[aria-selected="true"] .mono-label {
+      color: var(--primary-container);
+    }
+    .detail-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .sub-panel {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+
+    /* Leverage Points Almanac Scale */
+    .leverage-bar {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .leverage-step {
+      min-height: 48px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded-sm);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .leverage-step:hover {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .leverage-step.is-high-tier {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .leverage-step[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Quiz Styling */
+    .quiz-option {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-selected {
+      box-shadow: inset 0 0 0 2px var(--primary);
+      background: var(--surface-container-low);
+    }
+    .quiz-option.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+    }
+    .quiz-feedback.is-ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .quiz-feedback.is-bad {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* SVG token classes */
+    .svg-ink { stroke: var(--on-surface); fill: none; }
+    .svg-primary { stroke: var(--primary); fill: none; }
+    .svg-primary-fill { fill: var(--primary); }
+    .svg-tertiary { stroke: var(--tertiary); fill: none; }
+    .svg-tertiary-fill { fill: var(--tertiary); }
+    .svg-water { fill: var(--water-fill); stroke: var(--water-stroke); }
+    .svg-text { fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; }
+    .svg-text-primary { fill: var(--primary); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+    .svg-text-tertiary { fill: var(--tertiary); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .detail-grid-2 { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 820px) {
+      .asymmetric-split,
+      .lab-split,
+      .archetype-grid {
+        grid-template-columns: 1fr;
+      }
+      .leverage-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .slinky-stage {
+        grid-template-columns: 1fr;
+      }
+      .detail-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- ENCABEZADO Y NAVEGACIÓN -->
+    <header class="hero-header" id="lente">
+      <div class="hero-top">
+        <span class="kicker">
+          <i data-lucide="compass" width="16" height="16" aria-hidden="true"></i>
+          Manual interactivo de iniciación · Dinámica de sistemas
+        </span>
+        <h1>Pensar en sistemas</h1>
+        <p class="standfirst">
+          Una guía interactiva basada en la obra póstuma de Donella Meadows para entrenar la «lente de los sistemas»: comprender cómo la estructura oculta genera el comportamiento que observamos a lo largo del tiempo.
+        </p>
+      </div>
+
+      <nav class="season-strip" aria-label="Recorrido por el manual">
+        <span class="mono-label">Ruta de lectura</span>
+        <div class="season-nav">
+          <a class="nav-pill is-peak" href="#componentes">01 Componentes</a>
+          <a class="nav-pill" href="#bucles">02 Bañera y bucles</a>
+          <a class="nav-pill" href="#trampas">03 Trampas</a>
+          <a class="nav-pill" href="#palancas">04 Puntos de influencia</a>
+          <a class="nav-pill" href="#practica">05 Lente sistémica</a>
+          <a class="nav-pill" href="#faq">06 FAQ</a>
+          <a class="nav-pill" href="#quiz">07 Autoevaluación</a>
+        </div>
+      </nav>
+
+      <div class="asymmetric-split">
+        <div class="card is-leaf-highlight">
+          <span class="badge badge-ochre">Tesis central del libro</span>
+          <h2 style="margin-top: var(--space-sm);">La estructura produce el comportamiento</h2>
+          <p style="margin-top: var(--space-sm);">
+            Los grandes dilemas persistentes —como el hambre, la pobreza, el deterioro ambiental o la guerra— no persisten porque alguien los desee, sino porque son fallos inherentes a la estructura de los sistemas que los generan.
+          </p>
+          <ul style="margin-top: var(--space-md);">
+            <li><strong>Sucesos frente a estructura:</strong> los hechos diarios son solo síntomas en la superficie de tendencias más profundas.</li>
+            <li><strong>Responsabilidad interna:</strong> las fuerzas externas activan un sistema, pero cada sistema responde según su propia arquitectura.</li>
+            <li><strong>Más allá de los culpables:</strong> cambiar a las personas sin cambiar el sistema suele reproducir los mismos resultados.</li>
+          </ul>
+        </div>
+
+        <!-- Ejemplo de apertura: La metáfora del Slinky -->
+        <div class="card is-interactive">
+          <span class="kicker">Ejemplo clave · El experimento del Slinky</span>
+          <h3 style="margin-top: var(--space-xs);">¿Qué hace que el muelle suba y baje?</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.96rem;">
+            Meadows sostenía un muelle Slinky entre sus manos y retiraba la mano inferior: el muelle oscilaba. Al repetir el gesto con la caja de cartón vacía, la caja quedaba inmóvil.
+          </p>
+          <div class="slinky-stage" id="slinky-stage" style="margin-top: var(--space-md);">
+            <div class="slinky-box">
+              <span class="mono-label">Muelle Slinky</span>
+              <svg class="slinky-svg" viewBox="0 0 140 150" aria-hidden="true">
+                <rect x="40" y="10" width="60" height="10" rx="4" class="svg-primary-fill"></rect>
+                <g class="slinky-coil svg-primary" stroke-width="2.5">
+                  <ellipse cx="70" cy="30" rx="26" ry="6"></ellipse>
+                  <ellipse cx="70" cy="42" rx="26" ry="6"></ellipse>
+                  <ellipse cx="70" cy="54" rx="26" ry="6"></ellipse>
+                  <ellipse cx="70" cy="66" rx="26" ry="6"></ellipse>
+                  <ellipse cx="70" cy="78" rx="26" ry="6"></ellipse>
+                </g>
+                <rect x="35" y="112" width="70" height="10" rx="4" class="hand-lower svg-tertiary-fill"></rect>
+                <text x="70" y="142" text-anchor="middle" class="svg-text" id="slinky-caption">Sujeto abajo</text>
+              </svg>
+            </div>
+            <div class="slinky-box">
+              <span class="mono-label">Caja de cartón</span>
+              <svg class="slinky-svg" viewBox="0 0 140 150" aria-hidden="true">
+                <rect x="40" y="10" width="60" height="10" rx="4" class="svg-primary-fill"></rect>
+                <rect x="42" y="24" width="56" height="58" rx="3" class="svg-ink" stroke-width="2"></rect>
+                <line x1="42" y1="42" x2="98" y2="42" class="svg-ink" stroke-width="1.5"></line>
+                <rect x="35" y="112" width="70" height="10" rx="4" class="hand-lower svg-tertiary-fill"></rect>
+                <text x="70" y="142" text-anchor="middle" class="svg-text">Sin oscilación</text>
+              </svg>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" id="btn-slinky" onclick="toggleSlinky()">
+              <i data-lucide="hand" width="18" height="18" aria-hidden="true"></i>
+              Quitar la mano de debajo
+            </button>
+          </div>
+          <p id="slinky-result" style="margin-top: var(--space-sm); font-size: 0.92rem; color: var(--on-surface-variant);">
+            Pulsa el botón para observar el suceso desencadenante y descubrir dónde reside realmente el comportamiento.
+          </p>
+        </div>
+      </div>
+
+      <div class="quote-band">
+        <blockquote>
+          «¡Los sistemas son, en gran medida, los responsables de su propio comportamiento! Los acontecimientos exteriores pueden provocar ese comportamiento, pero es probable que esos mismos acontecimientos exteriores aplicados a un sistema diferente tengan consecuencias diferentes».
+        </blockquote>
+        <cite>Donella Meadows · Introducción: La lente de los sistemas</cite>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 1: COMPONENTES FUNDAMENTALES -->
+    <section class="section-block" id="componentes">
+      <div class="section-head">
+        <span class="kicker">01 · Principios básicos</span>
+        <h2>Un sistema es más que la suma de sus partes</h2>
+        <p class="standfirst">
+          Para Meadows, todo sistema —desde nuestro aparato digestivo o un equipo de fútbol hasta un bosque o una economía— se compone de tres elementos esenciales. Explora cada uno para entender su peso real.
+        </p>
+      </div>
+
+      <div class="accordion-list" id="components-accordion">
+        <!-- Componente 1 -->
+        <article class="accordion-item is-open">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span class="accordion-title-wrap">
+              <span class="badge badge-loam">Componente 01</span>
+              <span class="accordion-title">Elementos — Las piezas visibles</span>
+            </span>
+            <i data-lucide="chevron-down" width="20" height="20" class="accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <div class="asymmetric-split">
+              <div>
+                <p>
+                  Son las partes que podemos ver, contar o tocar con mayor facilidad, aunque también pueden ser intangibles. A menudo son el componente menos determinante de la identidad de un sistema: si sustituyes a los jugadores de un equipo cada año, el equipo sigue funcionando de manera reconocible.
+                </p>
+                <ul style="margin-top: var(--space-sm);">
+                  <li><strong>En un árbol:</strong> raíces, tronco, ramas, hojas y células especializadas.</li>
+                  <li><strong>En un equipo de fútbol:</strong> jugadores, entrenador, campo y pelota.</li>
+                  <li><strong>En el sistema digestivo:</strong> dientes, enzimas, estómago e intestinos.</li>
+                </ul>
+              </div>
+              <div class="ochre-note">
+                <strong>Matiz clave:</strong> cambiar un elemento rara vez transforma el sistema, a menos que ese cambio altere también las interrelaciones o el propósito global (como cuando un nuevo líder redefine la meta de toda una institución).
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Componente 2 -->
+        <article class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="accordion-title-wrap">
+              <span class="badge badge-ochre">Componente 02</span>
+              <span class="accordion-title">Interrelaciones — Las reglas y los flujos que conectan</span>
+            </span>
+            <i data-lucide="chevron-down" width="20" height="20" class="accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <div class="asymmetric-split">
+              <div>
+                <p>
+                  Son los vínculos que mantienen unidos a los elementos: flujos físicos de materia y energía, señales de información, leyes de la naturaleza o reglas acordadas. Como dice el proverbio sufí citado por Meadows: «Crees que como entiendes el "uno", entenderás el "dos"... pero olvidas que también debes entender el "y"».
+                </p>
+                <ul style="margin-top: var(--space-sm);">
+                  <li><strong>En un árbol caducifolio:</strong> señales químicas cuando los días se acortan para trasladar nutrientes de las hojas al tronco y las raíces.</li>
+                  <li><strong>En un equipo de fútbol:</strong> reglas del juego, estrategia del entrenador, comunicación y leyes físicas del movimiento.</li>
+                  <li><strong>Impacto:</strong> si alteras las interrelaciones, el comportamiento del sistema suele cambiar de raíz.</li>
+                </ul>
+              </div>
+              <div class="ochre-note">
+                <strong>Observación práctica:</strong> muchas interrelaciones funcionan mediante flujos de información que gobiernan decisiones y percepciones, no solo mediante conexiones físicas.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Componente 3 -->
+        <article class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="accordion-title-wrap">
+              <span class="badge badge-leaf">Componente 03</span>
+              <span class="accordion-title">Función o propósito — El determinante más profundo</span>
+            </span>
+            <i data-lucide="chevron-down" width="20" height="20" class="accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <div class="asymmetric-split">
+              <div>
+                <p>
+                  Es la parte menos obvia, pues no se deduce de las declaraciones oficiales sino observando lo que el sistema hace realmente en el tiempo. Una función básica de casi todo sistema es asegurar su propia supervivencia.
+                </p>
+                <ul style="margin-top: var(--space-sm);">
+                  <li><strong>Termostato y caldera:</strong> mantener un edificio a una temperatura determinada.</li>
+                  <li><strong>Sistema digestivo:</strong> descomponer comida, pasar nutrientes a la sangre y desechar residuos.</li>
+                  <li><strong>Propósitos no deseados:</strong> las metas individuales de distintos actores pueden combinarse y producir un resultado global que nadie desea (como criminalidad o adicción).</li>
+                </ul>
+              </div>
+              <div class="ochre-note">
+                <strong>Jerarquía interna:</strong> los sistemas pueden anidarse dentro de sistemas mayores (célula &rarr; árbol &rarr; bosque &rarr; Tierra), y los estratos superiores evolucionan de abajo arriba para servir a los estratos inferiores.
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Prueba diagnóstica interactiva de 4 preguntas -->
+      <div class="card is-interactive">
+        <span class="kicker">Lista de verificación rápida</span>
+        <h3 style="margin-top: var(--space-xs);">¿Estamos ante un sistema o ante un simple conjunto de cosas?</h3>
+        <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+          Marca las cuatro preguntas diagnósticas de Meadows aplicadas a un fenómeno que estés analizando (por ejemplo, el tráfico de tu ciudad o la dinámica de un equipo):
+        </p>
+        <div class="check-grid" style="margin-top: var(--space-md);">
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleDiagnostic(this, 0)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>1.</strong> ¿Se pueden diferenciar distintas partes?</span>
+          </button>
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleDiagnostic(this, 1)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>2.</strong> ¿Se influyen estas partes entre sí?</span>
+          </button>
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleDiagnostic(this, 2)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>3.</strong> ¿La suma produce un efecto distinto al de cada parte aislada?</span>
+          </button>
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleDiagnostic(this, 3)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>4.</strong> ¿Persiste esa conducta en el tiempo cuando varían las circunstancias?</span>
+          </button>
+        </div>
+        <p id="diagnostic-status" style="margin-top: var(--space-md); font-weight: 600; color: var(--primary);">
+          0 de 4 criterios marcados. Selecciona los que se cumplan para confirmar si observas un sistema.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: BAÑERAS Y BUCLES DE RETROALIMENTACIÓN -->
+    <section class="section-block" id="bucles">
+      <div class="section-head">
+        <span class="kicker">02 · Reservas, flujos y retroalimentación</span>
+        <h2>Bañeras y bucles: cómo cambia un sistema en el tiempo</h2>
+        <p class="standfirst">
+          Una reserva es la base de todo sistema: lo que puedes contar o medir en un instante (agua, árboles, dinero o confianza). Los flujos de entrada y salida alteran esa reserva, y los bucles de retroalimentación regulan esos flujos.
+        </p>
+      </div>
+
+      <!-- LABORATORIO 1: LA BAÑERA -->
+      <div class="card is-interactive card-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <div>
+            <span class="badge badge-leaf">Simulador 1 · Modelo de la bañera (Fig. 5)</span>
+            <h3 style="margin-top: var(--space-xs);">Experimenta con un flujo de entrada y un flujo de salida</h3>
+          </div>
+          <span class="mono-label" id="bathtub-regime">Equilibrio dinámico</span>
+        </div>
+
+        <div class="lab-split" style="margin-top: var(--space-md);">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-inflow" class="control-label">Flujo de entrada (grifo)</label>
+                <span class="control-value" id="val-inflow">10 L/min</span>
+              </div>
+              <input type="range" id="slider-inflow" min="0" max="20" step="1" value="10" oninput="updateBathtubInputs()">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-outflow" class="control-label">Flujo de salida (desagüe)</label>
+                <span class="control-value" id="val-outflow">10 L/min</span>
+              </div>
+              <input type="range" id="slider-outflow" min="0" max="20" step="1" value="10" oninput="updateBathtubInputs()">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="setBathtubPreset(0, 12)">Quitar tapón (vaciar)</button>
+              <button type="button" class="btn btn-secondary" onclick="setBathtubPreset(15, 6)">Llenar rápido</button>
+              <button type="button" class="btn btn-secondary" onclick="setBathtubPreset(10, 10)">Equilibrio</button>
+            </div>
+
+            <ul>
+              <li><strong>Si entrada &gt; salida:</strong> el nivel de la reserva sube constantemente.</li>
+              <li><strong>Si salida &gt; entrada:</strong> la reserva disminuye hasta vaciarse por completo.</li>
+              <li><strong>Si entrada = salida:</strong> la reserva permanece constante aunque el agua siga circulando (equilibrio dinámico).</li>
+            </ul>
+          </div>
+
+          <div class="bathtub-figure">
+            <svg class="bathtub-svg" viewBox="0 0 340 190" aria-hidden="true">
+              <!-- Nube origen y grifo -->
+              <text x="48" y="20" text-anchor="middle" class="svg-text">Fuente</text>
+              <path d="M25,28 Q48,18 70,28 Q78,38 66,44 L30,44 Q18,38 25,28 Z" class="svg-ink" stroke-width="1.5"></path>
+              <line x1="70" y1="36" x2="120" y2="36" class="svg-primary" stroke-width="3"></line>
+              <line id="svg-in-stream" x1="120" y1="36" x2="120" y2="75" class="svg-primary" stroke-width="4" stroke-dasharray="5 3"></line>
+
+              <!-- Bañera (Reserva) -->
+              <rect x="85" y="72" width="170" height="78" rx="8" class="svg-ink" stroke-width="2.5"></rect>
+              <rect id="svg-water-rect" x="87" y="111" width="166" height="37" rx="5" class="svg-water"></rect>
+              <text x="170" y="100" text-anchor="middle" class="svg-text-primary" id="svg-level-label">Reserva: 50 L</text>
+
+              <!-- Desagüe y nube sumidero -->
+              <line x1="255" y1="138" x2="295" y2="138" class="svg-tertiary" stroke-width="3"></line>
+              <line id="svg-out-stream" x1="295" y1="138" x2="295" y2="158" class="svg-tertiary" stroke-width="4" stroke-dasharray="5 3"></line>
+              <text x="295" y="176" text-anchor="middle" class="svg-text">Sumidero</text>
+            </svg>
+
+            <div class="kpi-strip">
+              <div class="kpi-cell">
+                <span class="mono-label">Nivel final (10 min)</span>
+                <div class="kpi-num" id="kpi-bath-level">50 L</div>
+              </div>
+              <div class="kpi-cell">
+                <span class="mono-label">Cambio neto</span>
+                <div class="kpi-num" id="kpi-bath-net">0 L/min</div>
+              </div>
+              <div class="kpi-cell">
+                <span class="mono-label">Capacidad</span>
+                <div class="kpi-num">100 L</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LABORATORIO 2: COMPARADOR DE BUCLES Y EJEMPLOS CLÁSICOS -->
+      <div class="card is-interactive">
+        <span class="badge badge-ochre">Simulador 2 · Comparador de retroalimentación y casos del libro</span>
+        <h3 style="margin-top: var(--space-xs);">Bucles compensadores (C), reforzadores (R) y sorpresas dinámicas</h3>
+        <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+          Cuando los cambios en una reserva alteran sus propios flujos, nace un bucle de retroalimentación. Selecciona un modelo del libro para comparar su estructura causal y su curva temporal:
+        </p>
+
+        <div class="tab-strip" role="tablist" aria-label="Modelos de bucles de retroalimentación" style="margin-top: var(--space-md);">
+          <button type="button" role="tab" class="tab-btn" id="tab-loop-c" aria-selected="true" onclick="selectLoopModel('compensating')">
+            Bucle Compensador (C) · Termostato
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-loop-r" aria-selected="false" onclick="selectLoopModel('reinforcing')">
+            Bucle Reforzador (R) · Capital e intereses
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-loop-rc" aria-selected="false" onclick="selectLoopModel('mixed')">
+            Dominio cambiante (R + C) · Gusano y abeto
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-loop-delay" aria-selected="false" onclick="selectLoopModel('delay')">
+            Retrasos · Concesionario de coches
+          </button>
+        </div>
+
+        <div class="lab-split" style="margin-top: var(--space-lg);">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="cld-wrap">
+              <span class="mono-label" id="cld-title">Diagrama causal: Bucle compensador (C)</span>
+              <svg class="cld-svg" id="cld-svg" viewBox="0 0 340 170" aria-hidden="true"></svg>
+            </div>
+            <div id="loop-explanation">
+              <!-- Populated dynamically -->
+            </div>
+            <div id="loop-extra-control" class="control-group" style="display: none;">
+              <div class="control-label-row">
+                <label for="slider-loop-param" class="control-label" id="label-loop-param">Parámetro</label>
+                <span class="control-value" id="val-loop-param">Normal</span>
+              </div>
+              <input type="range" id="slider-loop-param" min="1" max="3" step="1" value="2" oninput="updateLoopChart()">
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div class="chart-wrap">
+              <canvas id="loopChart" aria-label="Gráfico de evolución temporal del sistema"></canvas>
+            </div>
+            <p class="mono-label" id="chart-caption" style="color: var(--on-surface-variant);">
+              Comportamiento de la reserva en el tiempo
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nota destacada sobre Gusanos, Abetos y Pesticidas + Resiliencia -->
+      <div class="asymmetric-split">
+        <div class="card">
+          <span class="kicker">Interludio · Procesos no lineales</span>
+          <h3 style="margin-top: var(--space-xs);">Gusanos, abetos y pesticidas</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.96rem;">
+            Durante siglos, el gusano de la yema de la pícea ha provocado brotes periódicos en los bosques de Norteamérica. Al multiplicarse de forma exponencial (bucle R), acaba con su alimento favorito —los abetos— y su población se desploma por inanición (bucle C).
+          </p>
+          <ul style="margin-top: var(--space-sm); font-size: 0.95rem;">
+            <li><strong>Estabilidad ecológica:</strong> las píceas y abedules ocupan el lugar del abeto y el ciclo se reinicia de forma sostenible.</li>
+            <li><strong>Inestabilidad económica:</strong> la industria maderera depende de un flujo constante, lo que motiva fumigar con pesticidas y perpetuar la vulnerabilidad.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="kicker">Por qué funcionan tan bien</span>
+          <h3 style="margin-top: var(--space-xs);">Tres propiedades de los sistemas sanos</h3>
+          <ul style="margin-top: var(--space-sm); font-size: 0.95rem;">
+            <li><strong>Resiliencia:</strong> capacidad de recuperar el estado tras una perturbación mediante múltiples bucles compensadores redundantes (su opuesto es la rigidez o fragilidad).</li>
+            <li><strong>Organización autónoma:</strong> capacidad de transformar su propia estructura y crear sistemas más complejos (evolución, aprendizaje o acción vecinal).</li>
+            <li><strong>Jerarquía:</strong> evolución de abajo arriba donde los estratos superiores existen para sostener el propósito de los inferiores.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: ARQUETIPOS SISTÉMICOS (TRAMPAS Y OPORTUNIDADES) -->
+    <section class="section-block" id="trampas">
+      <div class="section-head">
+        <span class="kicker">03 · Arquetipos estructurales</span>
+        <h2>Trampas… y oportunidades de los sistemas</h2>
+        <p class="standfirst">
+          Los teóricos llaman «arquetipos» a las estructuras comunes que producen conductas problemáticas repetitivas. Meadows los definió como trampas, pero añadió «oportunidades» porque comprender su arquitectura permite rediseñarlos.
+        </p>
+      </div>
+
+      <div class="archetype-grid">
+        <div class="archetype-list" role="tablist" aria-label="Selector de arquetipos sistémicos">
+          <button type="button" role="tab" class="archetype-btn" aria-selected="true" onclick="selectArchetype(0)">
+            <span><strong>01.</strong> Resistencia a las políticas</span>
+            <span class="mono-label">Soluciones fallidas</span>
+          </button>
+          <button type="button" role="tab" class="archetype-btn" aria-selected="false" onclick="selectArchetype(1)">
+            <span><strong>02.</strong> Tragedia de recursos comunes</span>
+            <span class="mono-label">Sobreexplotación</span>
+          </button>
+          <button type="button" role="tab" class="archetype-btn" aria-selected="false" onclick="selectArchetype(2)">
+            <span><strong>03.</strong> Deriva al rendimiento bajo</span>
+            <span class="mono-label">Erosión de metas</span>
+          </button>
+          <button type="button" role="tab" class="archetype-btn" aria-selected="false" onclick="selectArchetype(3)">
+            <span><strong>04.</strong> Escalada</span>
+            <span class="mono-label">Carrera exponencial</span>
+          </button>
+          <button type="button" role="tab" class="archetype-btn" aria-selected="false" onclick="selectArchetype(4)">
+            <span><strong>05.</strong> Desplazamiento de la carga</span>
+            <span class="mono-label">Adicción</span>
+          </button>
+          <button type="button" role="tab" class="archetype-btn" aria-selected="false" onclick="selectArchetype(5)">
+            <span><strong>06.</strong> Éxito que atrae al éxito</span>
+            <span class="mono-label">Exclusión</span>
+          </button>
+          <button type="button" role="tab" class="archetype-btn" aria-selected="false" onclick="selectArchetype(6)">
+            <span><strong>07.</strong> Evitación y objetivo erróneo</span>
+            <span class="mono-label">Distorsión</span>
+          </button>
+        </div>
+
+        <div class="card is-interactive card-wrapper" id="archetype-detail">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: PUNTOS DE INFLUENCIA -->
+    <section class="section-block" id="palancas">
+      <div class="section-head">
+        <span class="kicker">04 · Dónde intervenir en un sistema</span>
+        <h2>Puntos de influencia: de menor a mayor poder</h2>
+        <p class="standfirst">
+          Los puntos de influencia son lugares del sistema donde un cambio pequeño genera una gran transformación en el comportamiento. Explora la escala en orden creciente de eficacia —y recuerda la advertencia de Meadows: cuanto más alto el punto de influencia, más se resiste el sistema.
+        </p>
+      </div>
+
+      <div class="card is-interactive">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="mono-label">Escala de intervención (de parámetros físicos a paradigmas mentales)</span>
+          <span class="badge badge-ochre" id="leverage-tier-badge">Nivel 5 de 9</span>
+        </div>
+
+        <div class="leverage-bar" role="tablist" aria-label="Niveles de puntos de influencia">
+          <button type="button" role="tab" class="leverage-step" aria-selected="false" onclick="selectLeverage(0)">
+            <span>01</span>
+            <span>Parámetros</span>
+          </button>
+          <button type="button" role="tab" class="leverage-step" aria-selected="false" onclick="selectLeverage(1)">
+            <span>02</span>
+            <span>Retrasos</span>
+          </button>
+          <button type="button" role="tab" class="leverage-step" aria-selected="false" onclick="selectLeverage(2)">
+            <span>03</span>
+            <span>Compensador</span>
+          </button>
+          <button type="button" role="tab" class="leverage-step" aria-selected="false" onclick="selectLeverage(3)">
+            <span>04</span>
+            <span>Reforzador</span>
+          </button>
+          <button type="button" role="tab" class="leverage-step" aria-selected="true" onclick="selectLeverage(4)">
+            <span>05</span>
+            <span>Información</span>
+          </button>
+          <button type="button" role="tab" class="leverage-step is-high-tier" aria-selected="false" onclick="selectLeverage(5)">
+            <span>06</span>
+            <span>Reglas</span>
+          </button>
+          <button type="button" role="tab" class="leverage-step is-high-tier" aria-selected="false" onclick="selectLeverage(6)">
+            <span>07</span>
+            <span>Autoorganiz.</span>
+          </button>
+          <button type="button" role="tab" class="leverage-step is-high-tier" aria-selected="false" onclick="selectLeverage(7)">
+            <span>08</span>
+            <span>Metas</span>
+          </button>
+          <button type="button" role="tab" class="leverage-step is-high-tier" aria-selected="false" onclick="selectLeverage(8)">
+            <span>09</span>
+            <span>Paradigmas</span>
+          </button>
+        </div>
+
+        <div id="leverage-detail" style="margin-top: var(--space-lg);">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: LLAMADAS A LA ACCIÓN (DESARROLLAR UNA LENTE DE SISTEMAS) -->
+    <section class="section-block" id="practica">
+      <div class="section-head">
+        <span class="kicker">05 · Llamada a la acción · Bailar con los sistemas</span>
+        <h2>Desarrolla tu lente de sistemas en la práctica diaria</h2>
+        <p class="standfirst">
+          Los sistemas complejos no pueden controlarse rígidamente; Meadows propone aprender a «bailar con ellos». Marca las prácticas que quieras incorporar en tus proyectos o decisiones y guarda tu progreso.
+        </p>
+      </div>
+
+      <div class="card is-interactive">
+        <div class="check-grid" id="habits-grid">
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleHabit(0)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>Captar el ritmo antes de actuar:</strong> observar datos e historia temporal en lugar de reaccionar solo al suceso de hoy.</span>
+          </button>
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleHabit(1)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>Valorar lo importante, no solo lo medible:</strong> incluir factores cualitativos como calidad de vida o confianza.</span>
+          </button>
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleHabit(2)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>Buscar el beneficio del conjunto:</strong> evitar optimizar una sola pieza a costa de la resiliencia total.</span>
+          </button>
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleHabit(3)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>Respetar la sabiduría del sistema:</strong> respaldar las fuerzas de autoorganización de base antes de imponer control central.</span>
+          </button>
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleHabit(4)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>Localizar la responsabilidad intrínseca:</strong> hacer que quien decide reciba retroalimentación rápida y directa de sus actos.</span>
+          </button>
+          <button type="button" class="check-tile" aria-pressed="false" onclick="toggleHabit(5)">
+            <span class="check-box-icon" aria-hidden="true"></span>
+            <span><strong>No erosionar el objetivo de la bondad:</strong> fijar los criterios según nuestros mejores logros y no según el deterioro.</span>
+          </button>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-lg); justify-content: space-between;">
+          <span class="mono-label" id="habits-summary">0 de 6 prácticas seleccionadas</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="exportStudySummary()">
+              <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+              Descargar resumen de estudio
+            </button>
+            <a class="btn btn-primary" href="#quiz" style="text-decoration: none;">
+              <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+              Poner a prueba mi comprensión
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: PREGUNTAS FRECUENTES (FAQ) -->
+    <section class="section-block" id="faq">
+      <div class="section-head">
+        <span class="kicker">06 · Dudas clave resueltas</span>
+        <h2>Preguntas frecuentes sobre el pensamiento sistémico</h2>
+      </div>
+
+      <div class="accordion-list">
+        <article class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="accordion-title">¿Por qué fracasan tantas soluciones técnicas o políticas bienintencionadas?</span>
+            <i data-lucide="chevron-down" width="20" height="20" class="accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>
+              Porque nuestra racionalidad limitada suele enfocarse en sucesos inmediatos o síntomas visibles (como fumigar plagas o prohibir conductas) sin alterar la estructura subyacente. Al tirar de un sistema con múltiples actores hacia metas distintas (resistencia a las políticas) o aliviar síntomas atrofiando la capacidad propia (desplazamiento de la carga), el sistema absorbe o revierte la intervención.
+            </p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="accordion-title">¿Siempre conviene acelerar la respuesta para eliminar los retrasos?</span>
+            <i data-lucide="chevron-down" width="20" height="20" class="accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>
+              No. Como demuestra el ejemplo del concesionario de coches (Fig. 34 y 35), si existe un retraso físico inevitable (como el tiempo de envío desde la fábrica), acelerar demasiado las reacciones o la percepción a corto plazo provoca sobrerreacciones nerviosas y agrava las oscilaciones. De igual modo, acelerar transferencias en mercados financieros genera inestabilidad.
+            </p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="accordion-title">¿Son reales las «fronteras» que dibujamos alrededor de un sistema?</span>
+            <i data-lucide="chevron-down" width="20" height="20" class="accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>
+              No existen sistemas independientes; el mundo forma un continuo. Las nubes de los diagramas de flujo marcan fuentes y sumideros que decidimos ignorar temporalmente para poder analizar un problema. Si trazamos fronteras demasiado estrechas —como construir una autopista sin contar con los patrones de vivienda—, el sistema nos sorprenderá por donde menos lo esperamos.
+            </p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="accordion-title">¿Por qué sistemas tan distintos como una población y una fábrica se comportan parecido?</span>
+            <i data-lucide="chevron-down" width="20" height="20" class="accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>
+              Uno de los principios centrales de Meadows es que sistemas con estructuras de retroalimentación similares producen dinámicas similares aunque su apariencia exterior sea completamente diferente. Tanto una población humana como el capital industrial comparten una reserva gobernada por un bucle reforzador (nacimientos / inversión) y un bucle compensador de envejecimiento y pérdida (defunciones / depreciación).
+            </p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="accordion-title">¿Cómo podemos cambiar un paradigma social si está tan arraigado?</span>
+            <i data-lucide="chevron-down" width="20" height="20" class="accordion-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>
+              Siguiendo a Thomas Kuhn, Meadows señala que no exige fuerza física sino lucidez sostenida: exponer las anomalías y fallos del viejo paradigma, defender el nuevo con aplomo, situar a quienes lo impulsan en espacios de visibilidad y trabajar junto a los agentes abiertos al cambio sin perder el tiempo intentando convencer a los sectores reaccionarios.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7: CUESTIONARIO DE AUTOEVALUACIÓN -->
+    <section class="section-block" id="quiz">
+      <div class="section-head">
+        <span class="kicker">07 · Comprueba tu comprensión</span>
+        <h2>Cuestionario de autoevaluación sistémica</h2>
+        <p class="standfirst">
+          Pon a prueba lo aprendido con seis escenarios basados directamente en los ejemplos y principios de Donella Meadows. Tu progreso se guarda automáticamente.
+        </p>
+      </div>
+
+      <div class="card is-interactive">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="mono-label" id="quiz-progress-label">0 de 6 preguntas respondidas</span>
+          <span class="badge badge-leaf" id="quiz-score-badge">Puntuación: 0 / 6</span>
+        </div>
+
+        <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-lg); justify-content: space-between;">
+          <div id="quiz-summary-text" style="font-weight: 700; color: var(--primary);">
+            Responde todas las preguntas para conocer tu diagnóstico.
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            Reiniciar cuestionario
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Fuente principal:</strong> <em>Pensar en sistemas: Un manual de iniciación</em> (título original: <em>Thinking in Systems</em>, 2008), de Donella H. Meadows. Traducción de Jaime Blasco y nota editorial de Diana Wright.
+      </div>
+      <div>
+        Todo el contenido conceptual, los diagramas causales y los ejemplos de este recurso interactivo se fundamentan estrictamente en los pasajes de la obra citada.
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA CATALOG (Strictly grounded in Donella Meadows' Pensar en sistemas)
+       ========================================================================= */
+    var ARCHETYPES = [
+      {
+        id: `policy_resistance`,
+        title: `Resistencia a las políticas (soluciones fallidas)`,
+        tag: `Racionalidad limitada en conflicto`,
+        mechanism: `Varios actores vigilan la misma reserva con objetivos incompatibles. Cada uno tira de ella en una dirección diferente; si un actor intensifica su esfuerzo, los demás redoblan el suyo como una rueda dentada y el sistema queda atascado en un punto que nadie desea.`,
+        example: `En el suministro callejero de drogas, consumidores, policía, traficantes y ciudadanos tiran en sentidos opuestos. En Rumanía (1967), prohibir el aborto triplicó inicialmente la natalidad, pero disparó la resistencia social; en contraste, Suecia superó el problema alineando metas en torno a la calidad de atención infantil.`,
+        alert: `Se aplican reformas repetidas durante años sin lograr cambiar la tendencia del sistema.`,
+        opportunity: `Relajarse e integrar a todos los actores para redefinir un objetivo global superior en el que todos puedan cooperar.`
+      },
+      {
+        id: `tragedy_commons`,
+        title: `La tragedia de los recursos comunes`,
+        tag: `Fuente o sumidero compartido`,
+        mechanism: `Cuando un recurso limitado y erosionable es compartido, cada usuario obtiene todo el beneficio individual de explotar una unidad más, mientras el coste de la degradación se reparte entre toda la comunidad. El vínculo de retroalimentación entre estado del recurso y decisión es demasiado débil.`,
+        example: `Los pastos abiertos descritos por Garrett Hardin (donde cada pastor suma cabezas de ganado hasta erosionar el suelo) y los sumideros compartidos donde industrias o hogares vierten residuos contaminantes.`,
+        alert: `A medida que el recurso escasea, su capacidad de regeneración cae de forma no lineal.`,
+        opportunity: `Educar sobre los límites reales y restablecer la retroalimentación directa mediante privatización responsable o «coerción mutua de mutuo acuerdo» (semáforos, parquímetros, impuestos por residuos).`
+      },
+      {
+        id: `drifting_goals`,
+        title: `La deriva hacia el rendimiento bajo`,
+        tag: `Erosión de objetivos`,
+        mechanism: `Los actores comparan el estado percibido con el deseado, pero conceden más crédito a las malas noticias y rebajan el propio objetivo deseado para que coincida con el deterioro percibido. El bucle compensador que debía estabilizar el rendimiento es derrotado por un bucle reforzador descendente.`,
+        example: `Empeoramiento gradual del servicio hospitalario, caída de cuota de mercado, contaminación progresiva o abandono paulatino de un plan diario de ejercicio («no nos va mucho peor que el año pasado»).`,
+        alert: `Los resultados excelentes se descartan como excepciones y los malos se normalizan como el nuevo estándar.`,
+        opportunity: `Ceñirse a criterios absolutos invariables o anclar las metas en los mejores rendimientos pasados para invertir el bucle hacia la mejora continua.`
+      },
+      {
+        id: `escalation`,
+        title: `La escalada`,
+        tag: `Competencia exponencial`,
+        mechanism: `El estado de una reserva busca superar constantemente al de una reserva rival y viceversa. Esto activa un bucle reforzador mutuo que dispara el crecimiento exponencial hasta que uno o ambos contendientes alcanzan el límite o colapsan.`,
+        example: `Carreras armamentísticas, aumento del ruido en una fiesta, campañas de desprestigio o adquisición desmedida de maquinaria diagnóstica cara entre hospitales competidores.`,
+        alert: `Cada participante siente que reacciona defensivamente ante la ventaja del rival, acelerando la espiral.`,
+        opportunity: `Desarme unilateral deliberado (reducir el propio nivel para inducir la bajada del otro) o un acuerdo vinculante que desactive el bucle competitivo.`
+      },
+      {
+        id: `shifting_burden`,
+        title: `Desplazamiento de la carga hacia la intervención`,
+        tag: `Adicción sistémica`,
+        mechanism: `Una intervención externa alivia rápidamente un síntoma sin resolver su raíz. Con el tiempo, esa solución efímera atrofia la capacidad autónoma del sistema para mantenerse, exigiendo dosis cada vez mayores de intervención.`,
+        example: `Fumigar monocultivos con pesticidas (que destruye los controles naturales del ecosistema y genera brotes peores), aplicar fertilizantes en suelos sobreexplotados o sostener empresas improductivas con subsidios continuos.`,
+        alert: `Cada vez se requiere mayor cantidad de ayuda externa solo para mantener el mismo nivel precario.`,
+        opportunity: `Evitar parches de corto plazo y preguntar por qué fallan los mecanismos naturales de corrección para fortalecer la autonomía del sistema.`
+      },
+      {
+        id: `success_successful`,
+        title: `El éxito que atrae al éxito`,
+        tag: `Exclusión competitiva`,
+        mechanism: `Quien obtiene una ventaja inicial recibe más recursos, visibilidad o capacidad de influencia para volver a ganar, ampliando la brecha hasta expulsar a los competidores o llevarlos a destruir el tablero.`,
+        example: `Partidas donde los ganadores acumulan más propiedades o grandes compañías que usan su posición para influir sobre leyes que consolidan su ventaja.`,
+        alert: `Los perdedores pierden cualquier posibilidad realista de remontar dentro de las reglas actuales.`,
+        opportunity: `Nivelar periódicamente el terreno de juego (como reiniciar un Monopoly, aplicar hándicaps deportivos o ceremonias redistributivas como el potlatch).`
+      },
+      {
+        id: `rule_beating`,
+        title: `Evitación de reglas y objetivo equivocado`,
+        tag: `Obediencia literal dañina`,
+        mechanism: `En la evitación, los estratos inferiores sortean reglas rígidas o inviables fingiendo cumplirlas. En la persecución del objetivo equivocado, el sistema obedece literalmente un indicador mal definido y produce algo absurdo que nadie deseaba.`,
+        example: `Barcos de regata diseñados de forma extravagante e ingobernable solo para aprovechar cada milímetro de las normas de competición, o políticas obsesionadas con inflar el PNB (flujo de producción) descuidando la calidad real de las reservas de bienestar.`,
+        alert: `Se cumple la métrica o el reglamento al pie de la letra mientras empeora el propósito original.`,
+        opportunity: `Tratar la evitación como retroalimentación útil para rediseñar reglas y definir indicadores que midan resultados reales, no mero esfuerzo.`
+      }
+    ];
+
+    var LEVERAGE_POINTS = [
+      {
+        num: `01`,
+        name: `Parámetros y cifras`,
+        power: 15,
+        tier: `Bajo apalancamiento físico`,
+        summary: `Ajustar números como tasas de interés, porcentajes de impuestos o límites de velocidad. Rara vez cambia la conducta profunda de un sistema, salvo cuando cruza un umbral crítico que dispara bucles reforzadores.`,
+        example: `Pasar horas calculando el alquiler «exacto» de una casa cambia muy poco la dinámica general de la vivienda, aunque tasas de natalidad o interés extremas sí alteran bucles multiplicadores.`,
+        caution: `Suele ser donde más tiempo se invierte porque es lo más visible, pero rara vez transforma la estructura.`
+      },
+      {
+        num: `02`,
+        name: `Duración de los retrasos`,
+        power: 28,
+        tier: `Apalancamiento temporal`,
+        summary: `El tiempo que tarda una señal física o informativa en recorrer un bucle. Los retrasos condicionan la velocidad de reacción y son causa directa de excesos y oscilaciones.`,
+        example: `Tiempo entre el vertido de un contaminante y su llegada al acuífero, o los tres retrasos del concesionario de coches (percepción, respuesta y envío).`,
+        caution: `¡Cuidado con la dirección del cambio! Acortar los retrasos de transferencia financiera o de respuesta en exceso genera inestabilidad y oscilaciones más severas.`
+      },
+      {
+        num: `03`,
+        name: `Bucles de retroalimentación compensadores`,
+        power: 42,
+        tier: `Mecanismo de control`,
+        summary: `La fuerza de un bucle compensador debe guardar proporción con el impacto que intenta corregir para mantener las reservas dentro de límites seguros.`,
+        example: `Un termostato mantiene estable la habitación en invierno, pero falla si abrimos todas las ventanas; los controles pesqueros tradicionales dejaron de bastar al aparecer el sónar y las redes de arrastre.`,
+        caution: `Debilitar los bucles autocorrectores de los mercados o de la democracia (distorsionando precios o información pública) deteriora todo el sistema.`
+      },
+      {
+        num: `04`,
+        name: `Bucles de retroalimentación reforzadores`,
+        power: 55,
+        tier: `Motor de multiplicación`,
+        summary: `Reducir la ganancia de un bucle reforzador (frenar el crecimiento desbocado) suele ser mucho más eficaz que intentar reforzar continuamente los bucles compensadores.`,
+        example: `En el modelo Mundo, desacelerar el crecimiento poblacional y económico da tiempo extra para que actúen los frenos y adaptaciones del sistema, igual que levantar el pie del acelerador en lugar de exigir frenos más sensibles.`,
+        caution: `Dejar que un bucle reforzador domine sin freno conduce tarde o temprano a un choque contra límites físicos.`
+      },
+      {
+        num: `05`,
+        name: `Estructura de los flujos de información`,
+        power: 68,
+        tier: `Alto apalancamiento informativo`,
+        summary: `Entregar información oportuna, directa y persuasiva en el lugar donde se toman las decisiones repara bucles rotos a un coste sorprendentemente bajo.`,
+        example: `En una urbanización holandesa de casas idénticas, las familias que tenían el contador eléctrico en el vestíbulo consumían un tercio menos electricidad que las que lo tenían oculto en el sótano. También: que quien capta agua de un río coloque la toma aguas abajo de su propio desagüe.`,
+        caution: `No basta con informar si la señal no genera responsabilidad directa; en un acuífero compartido, avisar sin ajustar precios puede acelerar la extracción.`
+      },
+      {
+        num: `06`,
+        name: `Reglas del sistema`,
+        power: 78,
+        tier: `Arquitectura de incentivos`,
+        summary: `Los incentivos, castigos, límites y permisos definen las fronteras de acción de todos los actores y orientan su creatividad.`,
+        example: `Normas fiscales, reglas deportivas o requisitos de diseño de embarcaciones. Si las reglas son inviables o rígidas desde arriba, provocan evitación de reglas.`,
+        caution: `Pregúntate siempre quién escribe las reglas y a quién benefician, vigilando posibles distorsiones en los estratos inferiores.`
+      },
+      {
+        num: `07`,
+        name: `Capacidad de organización autónoma`,
+        power: 86,
+        tier: `Evolución estructural`,
+        summary: `Es la facultad más asombrosa de los sistemas vivos y sociales para cambiar su propia estructura, aprender y crear nuevas formas de organización (evolución biológica, innovación técnica o movilización vecinal).`,
+        example: `Una semilla que brota, la variabilidad genética de un ecosistema o unos vecinos que se organizan espontáneamente para frenar un vertido tóxico.`,
+        caution: `Imponer control uniforme desde arriba destruye la diversidad y la capacidad del sistema para reinventarse ante crisis futuras.`
+      },
+      {
+        num: `08`,
+        name: `Objetivos o propósito del sistema`,
+        power: 93,
+        tier: `Dirección suprema`,
+        summary: `El objetivo global somete a todos los parámetros, flujos, bucles, reglas y capacidades autoorganizativas del sistema para alinearse tras ese fin.`,
+        example: `Cuando un nuevo dirigente asume el liderazgo de una universidad o una nación y proclama un nuevo propósito, miles o millones de personas reorientan su conducta de inmediato.`,
+        caution: `Si el objetivo del sistema es someterlo todo a un control central uniforme, aplastará la diversidad y la resiliencia.`
+      },
+      {
+        num: `09`,
+        name: `Paradigmas y mentalidad compartida`,
+        power: 100,
+        tier: `Máximo punto de influencia`,
+        summary: `Las creencias profundas no cuestionadas de las que brotan los objetivos, reglas, retrasos y estructuras de la sociedad. En un individuo pueden cambiar en una milésima de segundo; en una sociedad requieren visibilidad y constancia.`,
+        example: `Los egipcios construyeron pirámides porque creían en la vida de ultratumba; nosotros rascacielos porque creemos en el valor del suelo céntrico. Copérnico, Einstein y Adam Smith transformaron la historia cambiando paradigmas.`,
+        caution: `Las sociedades defienden sus paradigmas con uñas y dientes; por eso suelen resistirse con fuerza a quienes proponen ver el mundo de otra manera.`
+      }
+    ];
+
+    var QUIZ_QUESTIONS = [
+      {
+        q: `1. En el experimento inicial del Slinky que relata Donella Meadows, ¿qué demuestra el contraste entre soltar el muelle y soltar la caja de cartón?`,
+        options: [
+          `Que la fuerza de la mano es la única responsable de las oscilaciones del sistema`,
+          `Que el suceso externo solo activa un comportamiento que ya reside en la estructura del sistema`,
+          `Que los sistemas físicos no pueden analizarse sin ecuaciones matemáticas`
+        ],
+        correct: 1,
+        explanation: `Correcto según la Introducción: retirar la mano es el suceso desencadenante, pero la oscilación proviene de la estructura helicoidal del propio Slinky.`
+      },
+      {
+        q: `2. ¿En qué condición el nivel de agua de la bañera (la reserva) alcanza un equilibrio dinámico?`,
+        options: [
+          `Cuando el flujo de entrada es exactamente igual al flujo de salida`,
+          `Cuando la reserva llega a cero y los grifos quedan abiertos`,
+          `Cuando el flujo de entrada supera constantemente al flujo de salida`
+        ],
+        correct: 0,
+        explanation: `Exacto (Capítulo 1): siempre que el flujo de entrada iguala al flujo de salida, la reserva permanece constante aunque el agua siga circulando.`
+      },
+      {
+        q: `3. ¿Qué sucedió en el modelo del concesionario de coches cuando la vendedora intentó reducir las oscilaciones reaccionando con mayor rapidez (repartiendo déficits en 2 días en lugar de 3)?`,
+        options: [
+          `Las existencias se estabilizaron de inmediato sin fluctuaciones`,
+          `El retraso de entrega de fábrica desapareció por completo`,
+          `Las oscilaciones se agravaron aún más, mostrando una conducta contraintuitiva`
+        ],
+        correct: 2,
+        explanation: `Así es (Figura 35): al existir un retraso de entrega fuera de su alcance, actuar con demasiada rapidez amplifica las oscilaciones («un buen recurso mal utilizado»).`
+      },
+      {
+        q: `4. ¿Cuál fue el hallazgo de la anécdota de los contadores de electricidad en las viviendas holandesas?`,
+        options: [
+          `Las casas con el contador visible en el vestíbulo consumían un tercio menos electricidad que las que lo tenían en el sótano`,
+          `Las viviendas con tarifas más caras redujeron el consumo gracias a multas automáticas`,
+          `El consumo eléctrico dependía exclusivamente del tamaño de cada familia`
+        ],
+        correct: 0,
+        explanation: `Exacto (Capítulo 4 y 6): restaurar o hacer visible un flujo de información en el lugar de decisión es un potente punto de influencia.`
+      },
+      {
+        q: `5. Si ante una plaga en un monocultivo se fumiga con pesticidas en lugar de revisar la pérdida de controles naturales del ecosistema, ¿en qué arquetipo se cae?`,
+        options: [
+          `La tragedia de los recursos comunes`,
+          `Desplazamiento de la carga hacia la intervención (adicción)`,
+          `La escalada armamentística`
+        ],
+        correct: 1,
+        explanation: `Correcto (Capítulo 5): aliviar el síntoma sin abordar la raíz atrofia los mecanismos propios del sistema y obliga a usar dosis mayores en el futuro.`
+      },
+      {
+        q: `6. En la lista de puntos de influencia de Meadows, ¿cuál ejerce mayor poder transformador sobre todo el sistema?`,
+        options: [
+          `Modificar parámetros numéricos como impuestos o precios`,
+          `Cambiar los elementos físicos individuales manteniendo las mismas reglas`,
+          `Intervenir en los objetivos globales y, por encima de todo, en los paradigmas`
+        ],
+        correct: 2,
+        explanation: `Correcto (Capítulo 6): de la mentalidad o paradigma compartido surgen los objetivos, las reglas, los retrasos y toda la estructura del sistema.`
+      }
+    ];
+
+    /* =========================================================================
+       PERSISTENT STATE
+       ========================================================================= */
+    var appState = {
+      slinkyReleased: false,
+      diagnosticChecked: [false, false, false, false],
+      inflow: 10,
+      outflow: 10,
+      loopModel: `compensating`,
+      loopParam: 2,
+      selectedArchetype: 0,
+      selectedLeverage: 4,
+      habits: [false, false, false, false, false, false],
+      quizAnswers: [-1, -1, -1, -1, -1, -1]
+    };
+
+    var loopChartInstance = null;
+
+    /* =========================================================================
+       HELPERS (CSS Tokens, API persistence)
+       ========================================================================= */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* =========================================================================
+       1. SLINKY INTERACTIVE DEMO
+       ========================================================================= */
+    function toggleSlinky() {
+      appState.slinkyReleased = !appState.slinkyReleased;
+      renderSlinky();
+      persistState();
+    }
+
+    function renderSlinky() {
+      var stage = document.getElementById('slinky-stage');
+      var btn = document.getElementById('btn-slinky');
+      var cap = document.getElementById('slinky-caption');
+      var res = document.getElementById('slinky-result');
+      if (!stage || !btn || !cap || !res) return;
+
+      if (appState.slinkyReleased) {
+        stage.classList.add('is-released');
+        btn.textContent = `Volver a sujetar abajo`;
+        cap.textContent = `¡Sube y baja!`;
+        res.textContent = `La mano no causó el rebote: solo liberó un comportamiento ya inscrito en la estructura elástica del Slinky. La caja rígida no oscila aunque repitas el mismo suceso.`;
+      } else {
+        stage.classList.remove('is-released');
+        btn.textContent = `Quitar la mano de debajo`;
+        cap.textContent = `Sujeto abajo`;
+        res.textContent = `Pulsa el botón para observar el suceso desencadenante y descubrir dónde reside realmente el comportamiento.`;
+      }
+    }
+
+    /* =========================================================================
+       2. ACCORDIONS & DIAGNOSTIC CHECKLIST
+       ========================================================================= */
+    function toggleAccordion(triggerBtn) {
+      if (!triggerBtn) return;
+      var item = triggerBtn.closest('.accordion-item');
+      if (!item) return;
+      var isOpen = item.classList.toggle('is-open');
+      triggerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function toggleDiagnostic(btn, index) {
+      if (!btn || index < 0 || index > 3) return;
+      appState.diagnosticChecked[index] = !appState.diagnosticChecked[index];
+      renderDiagnostic();
+      persistState();
+    }
+
+    function renderDiagnostic() {
+      var tiles = document.querySelectorAll('.check-grid .check-tile');
+      var count = 0;
+      for (var i = 0; i < tiles.length; i++) {
+        var active = Boolean(appState.diagnosticChecked[i]);
+        if (active) count++;
+        tiles[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+        var iconSpan = tiles[i].querySelector('.check-box-icon');
+        if (iconSpan) {
+          iconSpan.innerHTML = active ? `<i data-lucide="check" width="14" height="14" aria-hidden="true"></i>` : ``;
+        }
+      }
+      var status = document.getElementById('diagnostic-status');
+      if (status) {
+        if (count === 4) {
+          status.textContent = `4 de 4 criterios marcados: estás observando un sistema verdadero, con identidad y conducta propia en el tiempo.`;
+        } else {
+          status.textContent = count + ` de 4 criterios marcados. Si faltan interrelaciones o efecto emergente, solo observas una colección de cosas.`;
+        }
+      }
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       3. BATHTUB SIMULATOR
+       ========================================================================= */
+    function updateBathtubInputs() {
+      var inEl = document.getElementById('slider-inflow');
+      var outEl = document.getElementById('slider-outflow');
+      if (!inEl || !outEl) return;
+      appState.inflow = Number(inEl.value);
+      appState.outflow = Number(outEl.value);
+      renderBathtub();
+      persistState();
+    }
+
+    function setBathtubPreset(inVal, outVal) {
+      appState.inflow = inVal;
+      appState.outflow = outVal;
+      renderBathtub();
+      persistState();
+    }
+
+    function renderBathtub() {
+      var inEl = document.getElementById('slider-inflow');
+      var outEl = document.getElementById('slider-outflow');
+      var valIn = document.getElementById('val-inflow');
+      var valOut = document.getElementById('val-outflow');
+      var regime = document.getElementById('bathtub-regime');
+      var kpiLevel = document.getElementById('kpi-bath-level');
+      var kpiNet = document.getElementById('kpi-bath-net');
+      var waterRect = document.getElementById('svg-water-rect');
+      var levelLabel = document.getElementById('svg-level-label');
+      var inStream = document.getElementById('svg-in-stream');
+      var outStream = document.getElementById('svg-out-stream');
+
+      if (inEl) inEl.value = String(appState.inflow);
+      if (outEl) outEl.value = String(appState.outflow);
+      if (valIn) valIn.textContent = appState.inflow + ` L/min`;
+      if (valOut) valOut.textContent = appState.outflow + ` L/min`;
+
+      var net = appState.inflow - appState.outflow;
+      var projected = Math.max(0, Math.min(100, 50 + net * 5));
+
+      if (kpiNet) kpiNet.textContent = (net > 0 ? `+` : ``) + net + ` L/min`;
+      if (kpiLevel) kpiLevel.textContent = projected + ` L`;
+      if (levelLabel) levelLabel.textContent = `Reserva tras 5 min: ` + projected + ` L`;
+
+      if (regime) {
+        if (net > 0) regime.textContent = `Crecimiento de la reserva`;
+        else if (net < 0) regime.textContent = `Vaciado de la reserva`;
+        else regime.textContent = `Equilibrio dinámico`;
+      }
+
+      if (waterRect) {
+        var maxHeight = 74;
+        var h = Math.max(2, Math.round((projected / 100) * maxHeight));
+        var y = 148 - h;
+        waterRect.setAttribute('y', String(y));
+        waterRect.setAttribute('height', String(h));
+      }
+      if (inStream) {
+        inStream.setAttribute('stroke-width', String(appState.inflow === 0 ? 0 : Math.max(2, appState.inflow * 0.35)));
+      }
+      if (outStream) {
+        outStream.setAttribute('stroke-width', String(appState.outflow === 0 ? 0 : Math.max(2, appState.outflow * 0.35)));
+      }
+    }
+
+    /* =========================================================================
+       4. FEEDBACK LOOP COMPARATOR (Chart.js + SVG Causal Loop)
+       ========================================================================= */
+    function selectLoopModel(mode) {
+      appState.loopModel = mode;
+      if (mode === 'delay') appState.loopParam = 2;
+      renderLoopModule();
+      persistState();
+    }
+
+    function updateLoopChart() {
+      var slider = document.getElementById('slider-loop-param');
+      if (slider) {
+        appState.loopParam = Number(slider.value);
+      }
+      renderLoopModule();
+      persistState();
+    }
+
+    function renderLoopModule() {
+      var mode = appState.loopModel;
+      var tabs = {
+        compensating: document.getElementById('tab-loop-c'),
+        reinforcing: document.getElementById('tab-loop-r'),
+        mixed: document.getElementById('tab-loop-rc'),
+        delay: document.getElementById('tab-loop-delay')
+      };
+      for (var k in tabs) {
+        if (tabs[k]) tabs[k].setAttribute('aria-selected', k === mode ? 'true' : 'false');
+      }
+
+      var cldTitle = document.getElementById('cld-title');
+      var cldSvg = document.getElementById('cld-svg');
+      var explanation = document.getElementById('loop-explanation');
+      var extraCtrl = document.getElementById('loop-extra-control');
+      var extraLabel = document.getElementById('label-loop-param');
+      var extraVal = document.getElementById('val-loop-param');
+      var extraSlider = document.getElementById('slider-loop-param');
+      var caption = document.getElementById('chart-caption');
+
+      var labels = [];
+      var series1 = [];
+      var series2 = [];
+      var s1Name = ``;
+      var s2Name = ``;
+
+      if (mode === 'compensating') {
+        if (cldTitle) cldTitle.textContent = `Bucle compensador (C) · Termostato`;
+        if (cldSvg) {
+          cldSvg.innerHTML = `
+            <rect x="20" y="60" width="110" height="44" rx="6" class="svg-primary" stroke-width="2"></rect>
+            <text x="75" y="86" text-anchor="middle" class="svg-text-primary">Temperatura</text>
+            <rect x="210" y="60" width="110" height="44" rx="6" class="svg-ink" stroke-width="1.5"></rect>
+            <text x="265" y="86" text-anchor="middle" class="svg-text">Calor caldera</text>
+            <path d="M130,68 Q170,28 210,68" class="svg-primary" stroke-width="2" fill="none"></path>
+            <path d="M210,100 Q170,140 130,100" class="svg-tertiary" stroke-width="2" fill="none"></path>
+            <circle cx="170" cy="84" r="16" class="svg-primary" stroke-width="2"></circle>
+            <text x="170" y="89" text-anchor="middle" class="svg-text-primary">C</text>
+            <text x="170" y="34" text-anchor="middle" class="svg-text">Discrepancia vs meta</text>
+            <text x="170" y="144" text-anchor="middle" class="svg-text">Corrige el nivel</text>
+          `;
+        }
+        if (explanation) {
+          explanation.innerHTML = `
+            <p><strong>Función estabilizadora:</strong> todo bucle compensador busca un objetivo (por ejemplo, mantener 21 °C o enfriar una taza de café hasta la temperatura ambiente). Genera estabilidad y resistencia al cambio, aunque la señal siempre tarda en llegar y solo corrige el futuro.</p>
+          `;
+        }
+        if (extraCtrl) extraCtrl.style.display = 'none';
+
+        for (var t = 0; t <= 12; t++) {
+          labels.push(`t` + t);
+          var temp = 12 + 9 * (1 - Math.exp(-0.38 * t));
+          series1.push(Number(temp.toFixed(1)));
+          series2.push(21);
+        }
+        s1Name = `Temperatura habitación (°C)`;
+        s2Name = `Meta del termostato (21 °C)`;
+        if (caption) caption.textContent = `Aproximación asintótica hacia el equilibrio objetivo (Fig. termostato)`;
+      } else if (mode === 'reinforcing') {
+        if (cldTitle) cldTitle.textContent = `Bucle reforzador (R) · Reinversión de capital`;
+        if (cldSvg) {
+          cldSvg.innerHTML = `
+            <rect x="20" y="60" width="110" height="44" rx="6" class="svg-tertiary" stroke-width="2"></rect>
+            <text x="75" y="86" text-anchor="middle" class="svg-text-tertiary">Capital / Saldo</text>
+            <rect x="210" y="60" width="110" height="44" rx="6" class="svg-ink" stroke-width="1.5"></rect>
+            <text x="265" y="86" text-anchor="middle" class="svg-text">Interés / Inversión</text>
+            <path d="M130,68 Q170,28 210,68" class="svg-tertiary" stroke-width="2" fill="none"></path>
+            <path d="M210,100 Q170,140 130,100" class="svg-tertiary" stroke-width="2" fill="none"></path>
+            <circle cx="170" cy="84" r="16" class="svg-tertiary" stroke-width="2"></circle>
+            <text x="170" y="89" text-anchor="middle" class="svg-text-tertiary">R</text>
+            <text x="170" y="34" text-anchor="middle" class="svg-text">Más reserva (+)</text>
+            <text x="170" y="144" text-anchor="middle" class="svg-text">Más aportación (+)</text>
+          `;
+        }
+        if (explanation) {
+          explanation.innerHTML = `
+            <p><strong>Efecto bola de nieve:</strong> cuanto mayor es la reserva (dinero en una cuenta o máquinas de una fábrica), mayor es el rendimiento que regresa a la reserva. Potencia cualquier cambio inicial en crecimiento exponencial o colapso acelerado (Fig. 14).</p>
+          `;
+        }
+        if (extraCtrl) extraCtrl.style.display = 'none';
+
+        for (var i = 0; i <= 12; i++) {
+          labels.push(`Año ` + i);
+          series1.push(Number((10 * Math.pow(1.22, i)).toFixed(1)));
+          series2.push(Number((10 + 4.5 * i).toFixed(1)));
+        }
+        s1Name = `Crecimiento exponencial (Bucle R)`;
+        s2Name = `Referencia lineal`;
+        if (caption) caption.textContent = `Multiplicación exponencial frente a una progresión lineal constante`;
+      } else if (mode === 'mixed') {
+        if (cldTitle) cldTitle.textContent = `Dominio cambiante (R + C) · Población y límites`;
+        if (cldSvg) {
+          cldSvg.innerHTML = `
+            <rect x="115" y="60" width="110" height="44" rx="6" class="svg-primary" stroke-width="2"></rect>
+            <text x="170" y="86" text-anchor="middle" class="svg-text-primary">Reserva</text>
+            <circle cx="62" cy="82" r="22" class="svg-tertiary" stroke-width="2"></circle>
+            <text x="62" y="87" text-anchor="middle" class="svg-text-tertiary">R (+)</text>
+            <circle cx="278" cy="82" r="22" class="svg-primary" stroke-width="2"></circle>
+            <text x="278" y="87" text-anchor="middle" class="svg-text-primary">C (-)</text>
+            <text x="62" y="128" text-anchor="middle" class="svg-text">Nacimientos / Cría</text>
+            <text x="278" y="128" text-anchor="middle" class="svg-text">Límite / Inanición</text>
+          `;
+        }
+        if (explanation) {
+          explanation.innerHTML = `
+            <p><strong>Cambio de dominio:</strong> primero domina el bucle reforzador (natalidad o multiplicación del gusano de la yema), pero al acercarse a un límite o descender la tasa de entrada, el bucle compensador iguala o supera al reforzador (estabilización demográfica de la Fig. 24 o desplome del gusano tras agotar abetos).</p>
+          `;
+        }
+        if (extraCtrl) extraCtrl.style.display = 'none';
+
+        for (var j = 0; j <= 12; j++) {
+          labels.push(`Etapa ` + j);
+          var logistic = 100 / (1 + Math.exp(-0.55 * (j - 5)));
+          var budworm = 12 + 78 * Math.exp(-Math.pow((j - 6) / 2.6, 2));
+          series1.push(Number(logistic.toFixed(1)));
+          series2.push(Number(budworm.toFixed(1)));
+        }
+        s1Name = `Estabilización (Natalidad = Mortalidad)`;
+        s2Name = `Ciclo no lineal (Brote gusano-abeto)`;
+        if (caption) caption.textContent = `Curva sigmoide hacia equilibrio dinámico frente a desplome no lineal`;
+      } else if (mode === 'delay') {
+        if (cldTitle) cldTitle.textContent = `Retrasos en cascada · Concesionario de coches`;
+        if (cldSvg) {
+          cldSvg.innerHTML = `
+            <rect x="115" y="18" width="110" height="36" rx="6" class="svg-primary" stroke-width="2"></rect>
+            <text x="170" y="40" text-anchor="middle" class="svg-text-primary">Existencias</text>
+            <rect x="20" y="106" width="90" height="38" rx="6" class="svg-tertiary" stroke-width="1.5"></rect>
+            <text x="65" y="129" text-anchor="middle" class="svg-text">1. Percepción</text>
+            <rect x="125" y="106" width="90" height="38" rx="6" class="svg-tertiary" stroke-width="1.5"></rect>
+            <text x="170" y="129" text-anchor="middle" class="svg-text">2. Respuesta</text>
+            <rect x="230" y="106" width="90" height="38" rx="6" class="svg-ink" stroke-width="1.5"></rect>
+            <text x="275" y="129" text-anchor="middle" class="svg-text">3. Entrega</text>
+          `;
+        }
+        if (explanation) {
+          explanation.innerHTML = `
+            <p><strong>La paradoja de actuar más rápido:</strong> ante un alza del 10 % en la demanda, la dueña no controla el retraso de entrega de fábrica. Si intenta reducir su tiempo de reacción (corrigiendo déficits en 2 días en lugar de 3), ¡las oscilaciones empeoran (Fig. 35)!</p>
+          `;
+        }
+        if (extraCtrl && extraLabel && extraVal && extraSlider) {
+          extraCtrl.style.display = 'flex';
+          extraLabel.textContent = `Velocidad de reacción de la vendedora`;
+          extraSlider.value = String(appState.loopParam);
+          var speedLabels = {
+            1: `Pausada y equilibrada (6 días)`,
+            2: `Estándar (3 días · Fig. 31)`,
+            3: `Apresurada (2 días · Fig. 35)`
+          };
+          extraVal.textContent = speedLabels[appState.loopParam] || speedLabels[2];
+        }
+
+        var amp = appState.loopParam === 1 ? 6 : (appState.loopParam === 2 ? 18 : 34);
+        var decay = appState.loopParam === 1 ? 0.25 : (appState.loopParam === 2 ? 0.12 : 0.03);
+        for (var d = 0; d <= 16; d++) {
+          labels.push(`Día ` + d);
+          var val = d < 2 ? 100 : 100 - amp * Math.exp(-decay * (d - 2)) * Math.sin((d - 2) * 0.95);
+          series1.push(Number(val.toFixed(1)));
+          series2.push(100);
+        }
+        s1Name = `Existencias reales de coches`;
+        s2Name = `Inventario deseado (100)`;
+        if (caption) caption.textContent = `Efecto de cambiar el retraso de respuesta manteniendo fijo el retraso de entrega`;
+      }
+
+      drawLoopChart(labels, series1, series2, s1Name, s2Name);
+    }
+
+    function drawLoopChart(labels, s1, s2, s1Name, s2Name) {
+      var canvas = document.getElementById('loopChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      var c1 = getToken('--data-1') || '#366948';
+      var c2 = getToken('--data-2') || '#8f5822';
+      var gridC = getToken('--outline-variant') || '#cbc5b8';
+      var textC = getToken('--on-surface-variant') || '#4a524b';
+
+      if (loopChartInstance) {
+        loopChartInstance.destroy();
+      }
+
+      loopChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: s1Name,
+              data: s1,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              tension: 0.28,
+              pointRadius: 2.5
+            },
+            {
+              label: s2Name,
+              data: s2,
+              borderColor: c2,
+              backgroundColor: c2,
+              borderWidth: 2,
+              borderDash: [6, 4],
+              tension: 0.2,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: textC,
+                usePointStyle: true
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: textC }
+            },
+            y: {
+              grid: { color: gridC },
+              ticks: { color: textC }
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       5. ARCHETYPES EXPLORER
+       ========================================================================= */
+    function selectArchetype(idx) {
+      appState.selectedArchetype = idx;
+      renderArchetype();
+      persistState();
+    }
+
+    function renderArchetype() {
+      var btns = document.querySelectorAll('.archetype-list .archetype-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-selected', i === appState.selectedArchetype ? 'true' : 'false');
+      }
+      var panel = document.getElementById('archetype-detail');
+      var item = ARCHETYPES[appState.selectedArchetype] || ARCHETYPES[0];
+      if (!panel || !item) return;
+
+      panel.innerHTML = `
+        <span class="badge badge-ochre">` + escapeHtml(item.tag) + `</span>
+        <h3 style="margin-top: var(--space-sm);">` + escapeHtml(item.title) + `</h3>
+        <p style="margin-top: var(--space-sm);">` + escapeHtml(item.mechanism) + `</p>
+        <div class="detail-grid-2" style="margin-top: var(--space-md);">
+          <div class="sub-panel">
+            <span class="mono-label">Ejemplo del libro</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.94rem;">` + escapeHtml(item.example) + `</p>
+          </div>
+          <div class="sub-panel">
+            <span class="mono-label">Señal de alerta</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.94rem;">` + escapeHtml(item.alert) + `</p>
+          </div>
+        </div>
+        <div class="ochre-note" style="margin-top: var(--space-md);">
+          <strong>La oportunidad (cómo salir de la trampa):</strong> ` + escapeHtml(item.opportunity) + `
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       6. LEVERAGE POINTS EXPLORER
+       ========================================================================= */
+    function selectLeverage(idx) {
+      appState.selectedLeverage = idx;
+      renderLeverage();
+      persistState();
+    }
+
+    function renderLeverage() {
+      var steps = document.querySelectorAll('.leverage-bar .leverage-step');
+      for (var i = 0; i < steps.length; i++) {
+        steps[i].setAttribute('aria-selected', i === appState.selectedLeverage ? 'true' : 'false');
+      }
+      var item = LEVERAGE_POINTS[appState.selectedLeverage] || LEVERAGE_POINTS[4];
+      var badge = document.getElementById('leverage-tier-badge');
+      var detail = document.getElementById('leverage-detail');
+      if (badge) badge.textContent = `Nivel ` + (appState.selectedLeverage + 1) + ` de 9`;
+      if (!detail || !item) return;
+
+      detail.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+          <h3>` + escapeHtml(item.num) + `. ` + escapeHtml(item.name) + `</h3>
+          <span class="badge badge-leaf">` + escapeHtml(item.tier) + `</span>
+        </div>
+        <div style="margin-top: var(--space-sm);">
+          <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+            <span class="mono-label">Capacidad transformadora estimada</span>
+            <span class="mono-label">` + item.power + `%</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" style="width: ` + item.power + `%;"></div>
+          </div>
+        </div>
+        <div class="detail-grid-2" style="margin-top: var(--space-md);">
+          <div class="sub-panel">
+            <span class="mono-label">Cómo actúa en el sistema</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem;">` + escapeHtml(item.summary) + `</p>
+          </div>
+          <div class="sub-panel">
+            <span class="mono-label">Ejemplo de Meadows</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem;">` + escapeHtml(item.example) + `</p>
+          </div>
+        </div>
+        <div class="ochre-note" style="margin-top: var(--space-md);">
+          <strong>Precaución sistémica:</strong> ` + escapeHtml(item.caution) + `
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       7. HABITS CHECKLIST & EXPORT CTA
+       ========================================================================= */
+    function toggleHabit(idx) {
+      if (idx < 0 || idx > 5) return;
+      appState.habits[idx] = !appState.habits[idx];
+      renderHabits();
+      persistState();
+    }
+
+    function renderHabits() {
+      var tiles = document.querySelectorAll('#habits-grid .check-tile');
+      var count = 0;
+      for (var i = 0; i < tiles.length; i++) {
+        var active = Boolean(appState.habits[i]);
+        if (active) count++;
+        tiles[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+        var iconSpan = tiles[i].querySelector('.check-box-icon');
+        if (iconSpan) {
+          iconSpan.innerHTML = active ? `<i data-lucide="check" width="14" height="14" aria-hidden="true"></i>` : ``;
+        }
+      }
+      var summary = document.getElementById('habits-summary');
+      if (summary) {
+        summary.textContent = count + ` de 6 prácticas seleccionadas`;
+      }
+      refreshIcons();
+    }
+
+    function exportStudySummary() {
+      var chosen = [];
+      var tiles = document.querySelectorAll('#habits-grid .check-tile');
+      for (var i = 0; i < tiles.length; i++) {
+        if (appState.habits[i]) {
+          chosen.push(`- [x] ` + tiles[i].textContent.trim());
+        } else {
+          chosen.push(`- [ ] ` + tiles[i].textContent.trim());
+        }
+      }
+      var score = computeQuizScore();
+      var text = [
+        `PENSAR EN SISTEMAS — MI GUÍA DE PRÁCTICA SISTÉMICA`,
+        `Basado en la obra de Donella Meadows`,
+        ``,
+        `1. TRES COMPONENTES: Elementos, Interrelaciones y Función o propósito.`,
+        `2. REGLA DE ORO: La estructura produce el comportamiento.`,
+        `3. PRÁCTICAS DE LENTE SISTÉMICA:`,
+        chosen.join('\n'),
+        ``,
+        `4. PUNTUACIÓN EN AUTOEVALUACIÓN: ` + score.correct + ` / ` + QUIZ_QUESTIONS.length
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'guia_pensar_en_sistemas.txt'
+        });
+      }
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE QUIZ
+       ========================================================================= */
+    function answerQuiz(qIdx, optIdx) {
+      if (qIdx < 0 || qIdx >= QUIZ_QUESTIONS.length) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function computeQuizScore() {
+      var answered = 0;
+      var correct = 0;
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var ans = appState.quizAnswers[i];
+        if (ans >= 0) {
+          answered++;
+          if (ans === QUIZ_QUESTIONS[i].correct) correct++;
+        }
+      }
+      return { answered: answered, correct: correct };
+    }
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      var progLabel = document.getElementById('quiz-progress-label');
+      var scoreBadge = document.getElementById('quiz-score-badge');
+      var summaryText = document.getElementById('quiz-summary-text');
+      if (!container) return;
+
+      var html = ``;
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var item = QUIZ_QUESTIONS[i];
+        var chosen = appState.quizAnswers[i];
+        var isAnswered = chosen >= 0;
+
+        html += `<div class="sub-panel">`;
+        html += `<p style="font-weight: 700; margin-bottom: var(--space-sm);">` + escapeHtml(item.q) + `</p>`;
+        html += `<div style="display: flex; flex-direction: column; gap: var(--space-xs);">`;
+
+        for (var j = 0; j < item.options.length; j++) {
+          var cls = `quiz-option`;
+          if (isAnswered) {
+            if (j === item.correct) cls += ` is-correct`;
+            else if (j === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="` + cls + `" onclick="answerQuiz(` + i + `, ` + j + `)">`;
+          html += `<span>` + escapeHtml(item.options[j]) + `</span>`;
+          html += `</button>`;
+        }
+
+        html += `</div>`;
+        if (isAnswered) {
+          var ok = chosen === item.correct;
+          html += `<div class="quiz-feedback ` + (ok ? `is-ok` : `is-bad`) + `">`;
+          html += `<strong>` + (ok ? `Respuesta correcta: ` : `Revisión sistémica: `) + `</strong>`;
+          html += escapeHtml(item.explanation);
+          html += `</div>`;
+        }
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+
+      var stats = computeQuizScore();
+      if (progLabel) progLabel.textContent = stats.answered + ` de ` + QUIZ_QUESTIONS.length + ` preguntas respondidas`;
+      if (scoreBadge) scoreBadge.textContent = `Puntuación: ` + stats.correct + ` / ` + QUIZ_QUESTIONS.length;
+      if (summaryText) {
+        if (stats.answered < QUIZ_QUESTIONS.length) {
+          summaryText.textContent = `Responde todas las preguntas para conocer tu diagnóstico.`;
+        } else if (stats.correct >= 5) {
+          summaryText.textContent = `Nivel: Lente sistémica consolidada (` + stats.correct + `/6). Distingues estructura, retrasos y puntos de influencia.`;
+        } else if (stats.correct >= 3) {
+          summaryText.textContent = `Nivel: Explorador de estructuras (` + stats.correct + `/6). Revisa los simuladores de retrasos y arquetipos para afinar tu intuición.`;
+        } else {
+          summaryText.textContent = `Nivel: Observador de sucesos (` + stats.correct + `/6). Explora el Slinky, la bañera y los puntos de influencia e inténtalo de nuevo.`;
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Pulsa otra vez para confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i> Reiniciar cuestionario`;
+      appState.quizAnswers = [-1, -1, -1, -1, -1, -1];
+      renderQuiz();
+      persistState();
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       INITIALIZATION & API SHIM LIFECYCLE
+       ========================================================================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.slinkyReleased === 'boolean') appState.slinkyReleased = saved.slinkyReleased;
+            if (Array.isArray(saved.diagnosticChecked) && saved.diagnosticChecked.length === 4) appState.diagnosticChecked = saved.diagnosticChecked;
+            if (typeof saved.inflow === 'number') appState.inflow = saved.inflow;
+            if (typeof saved.outflow === 'number') appState.outflow = saved.outflow;
+            if (typeof saved.loopModel === 'string') appState.loopModel = saved.loopModel;
+            if (typeof saved.loopParam === 'number') appState.loopParam = saved.loopParam;
+            if (typeof saved.selectedArchetype === 'number') appState.selectedArchetype = saved.selectedArchetype;
+            if (typeof saved.selectedLeverage === 'number') appState.selectedLeverage = saved.selectedLeverage;
+            if (Array.isArray(saved.habits) && saved.habits.length === 6) appState.habits = saved.habits;
+            if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 6) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        /* Fallback gracefully to default state */
+      }
+
+      renderSlinky();
+      renderDiagnostic();
+      renderBathtub();
+      renderLoopModule();
+      renderArchetype();
+      renderLeverage();
+      renderHabits();
+      renderQuiz();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

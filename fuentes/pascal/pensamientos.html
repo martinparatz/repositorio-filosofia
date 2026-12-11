@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>Pensamientos de Blaise Pascal — Guía Interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sonnet style tokens */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
+
+      /* Ink */
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
+
+      /* Rules (gold is ornament only, never text) */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
+
+      /* Accents */
+      --primary: #6b1424;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
+      --secondary: #2f4a3a;
+      --tertiary: #a8843f;
+      --error: #9b2c1f;
+      --on-error: #f5efe0;
+
+      /* Data series */
+      --data-1: #6b1424;
+      --data-2: #2f4a3a;
+      --data-3: #a8843f;
+      --data-4: #3d5a73;
+      --data-context: #b9ad9c;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Crimson Pro', Georgia, serif;
+      --font-label: 'Cormorant Garamond', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-hairline: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --paper-vignette: inset 0 0 90px rgb(120 90 40 / 0.16);
+
+      /* 3. Shared semantic, focus, type scale, spacing, and motion tokens */
+      --positive: #2f4a3a;
+      --positive-container: #e3ebe5;
+      --warning: #7a4b12;
+      --warning-container: #f4ead6;
+      --focus: #6b1424;
+
+      /* Narrative type scale (stepped up slightly for Cormorant's small x-height) */
+      --display-size: clamp(2.65rem, 1.65rem + 3.8vw, 4.5rem);
+      --headline-size: clamp(1.85rem, 1.3rem + 1.9vw, 2.65rem);
+      --subhead-size: clamp(1.28rem, 1.12rem + 0.55vw, 1.58rem);
+      --body-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.14vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      min-height: 100vh;
+      box-shadow: var(--paper-vignette);
+      padding-block: var(--space-xl) var(--space-3xl);
+      padding-inline: var(--space-md);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography roles */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 500;
+      font-style: italic;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.005em;
+    }
+    h2 {
+      font-weight: 500;
+      font-style: italic;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.004em;
+    }
+    h3 {
+      font-weight: 600;
+      font-style: normal;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      font-variant-numeric: oldstyle-nums;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-style: normal;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+    }
+
+    .caption-voice {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Opening Title Block — ONLY gilt double frame on page */
+    .masthead {
+      text-align: center;
+      padding-block: var(--space-lg);
+    }
+    .gilt-frame {
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-xl) var(--space-lg);
+      background-color: var(--surface-container-low);
+    }
+    .masthead-kicker {
+      display: block;
+      margin-bottom: var(--space-md);
+    }
+    .masthead-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.38rem);
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: var(--space-md) auto var(--space-lg);
+      font-style: italic;
+    }
+
+    /* Centered index navigation separated by middots (Sonnet rule) */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--gilt-hairline);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+      padding: var(--space-xs) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover { color: var(--on-primary-container); }
+    .toc-dot {
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+
+    /* Key figures strip between gilt rules */
+    .figures-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-lg);
+      text-align: center;
+    }
+    .figure-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Section structure (Sonnet symmetry on openings, left-aligned body) */
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      text-align: center;
+      border-bottom: var(--gilt-hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-lede {
+      font-family: var(--font-body);
+      font-style: italic;
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+      margin: 0 auto;
+    }
+
+    .prose-column {
+      width: 100%;
+      max-width: 65ch;
+      margin: 0 auto;
+    }
+
+    /* Drop cap — max one per section */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 3.55em;
+      line-height: 0.84;
+      padding: 0.06em 0.09em 0 0;
+      color: var(--primary);
+    }
+
+    /* Verse block (Sonnet treatment 4) */
+    .verse {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.24em;
+      line-height: 1.48;
+      color: var(--secondary);
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-lg);
+      margin: var(--space-lg) auto;
+      max-width: 44ch;
+    }
+    .verse-source {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Stage Panels (used sparingly per Sonnet: --surface-container-low or --surface-container) */
+    .interactive-panel {
+      background-color: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .interactive-panel-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      border-bottom: var(--gilt-hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    /* Buttons (Sonnet: square corners, primary oxblood fill, secondary oxblood outline) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn[aria-pressed="true"], .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tags (Sonnet: 1px green outline, green tracked label, fully rounded) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: 0.18rem 0.75rem;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      line-height: 1.3;
+    }
+
+    /* Section 1: Pendulum & Reed Interactive */
+    .dialectic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .pendulum-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-right: var(--gilt-hairline);
+    }
+    .pendulum-svg-wrap {
+      width: 100%;
+      max-width: 320px;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dialectic-readout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dialectic-readout p {
+      max-width: 58ch;
+    }
+
+    /* Section 2: Diversion Inspector */
+    .diversion-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .diversion-case-btn {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .diversion-case-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .diversion-case-btn[aria-selected="true"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .diversion-detail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--gilt-hairline);
+    }
+    .diversion-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Section 3: Comparison Table (Sonnet: no vertical lines, gold hairlines under header and between rows) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .sonnet-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .sonnet-table th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      border-bottom: var(--gilt-rule);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: bottom;
+    }
+    .sonnet-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--gilt-hairline);
+      vertical-align: top;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .sonnet-table tr:last-child td {
+      border-bottom: var(--gilt-rule);
+    }
+    .faculty-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    /* Discernment mini-lab */
+    .discernment-card {
+      border-top: var(--gilt-hairline);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .discernment-feedback {
+      padding: var(--space-md);
+      border-left: 2px solid var(--secondary);
+      background-color: var(--background);
+    }
+
+    /* Section 4: Pascal's Wager Interactive Experience */
+    .wager-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .wager-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-right: var(--space-md);
+      border-right: var(--gilt-hairline);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--on-surface);
+    }
+    .tabular-readout {
+      font-family: var(--font-body);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .dual-control-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      background-color: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      width: 5.5rem;
+    }
+    input[type="number"]:focus, select:focus {
+      border-bottom-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 2x2 Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .matrix-head {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      padding: var(--space-sm);
+      text-align: center;
+      border-bottom: var(--gilt-rule);
+    }
+    .matrix-row-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      padding-right: var(--space-sm);
+    }
+    .matrix-cell {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      min-height: 88px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .matrix-cell:hover {
+      background-color: var(--surface-container);
+    }
+    .matrix-cell.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .matrix-outcome {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.35rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+    }
+    .matrix-outcome.is-neutral {
+      color: var(--on-surface-variant);
+    }
+
+    /* Comparison bar chart inside Wager */
+    .wager-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border-block: var(--gilt-hairline);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr) 90px;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .bar-track {
+      height: 14px;
+      background-color: var(--surface-container);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill-primary { background-color: var(--data-1); }
+    .bar-fill-secondary { background-color: var(--data-context); }
+
+    /* Section 5: FAQ Accordion */
+    .faq-list {
+      border-top: var(--gilt-rule);
+    }
+    .faq-item {
+      border-bottom: var(--gilt-hairline);
+    }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      min-height: 52px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--on-surface);
+    }
+    .faq-trigger:hover {
+      color: var(--primary);
+    }
+    .faq-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+      color: var(--primary);
+    }
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+    .faq-panel {
+      padding: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 6: Two Self-Assessment Modules */
+    .assessment-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-md);
+    }
+    .score-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .quiz-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--gilt-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.45;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 48px;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong {
+      background-color: var(--primary-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      border-left: 2px solid var(--primary);
+      background-color: var(--surface-container-low);
+      font-size: 0.98rem;
+    }
+    .feedback-box.is-right {
+      border-left-color: var(--positive);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer colophon */
+    .colophon {
+      border-top: var(--gilt-rule);
+      padding-top: var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .figures-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dialectic-grid { grid-template-columns: minmax(0, 1fr); }
+      .pendulum-visual { border-right: 0; border-bottom: var(--gilt-hairline); }
+      .diversion-detail { grid-template-columns: minmax(0, 1fr); }
+      .wager-layout { grid-template-columns: minmax(0, 1fr); }
+      .wager-controls { border-right: 0; padding-right: 0; border-bottom: var(--gilt-hairline); padding-bottom: var(--space-lg); }
+      .matrix-grid { grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1fr); }
+      .bar-row { grid-template-columns: 105px minmax(0, 1fr) 72px; gap: var(--space-sm); }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { padding-inline: var(--space-sm); }
+      .gilt-frame { padding: var(--space-lg) var(--space-md); }
+      .interactive-panel { padding: var(--space-lg) var(--space-md); }
+      .figures-strip { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+      .toc-dot { display: none; }
+      .toc-nav { gap: var(--space-xs) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-grid">
+
+      <!-- OPENING MASTHEAD (Single gilt double frame per view) -->
+      <header class="masthead">
+        <div class="gilt-frame">
+          <span class="label-voice masthead-kicker">Edición crítica de Gabriel Albiac · Legajos 1658–1662</span>
+          <h1>Pensamientos de Blaise Pascal</h1>
+          <p class="masthead-subtitle">
+            Entre el vértigo de dos infinitos y el silencio eterno del cosmos: la paradoja de la caña pensante, el artificio de la diversión, los límites de la razón y el cálculo de la apuesta.
+          </p>
+          <nav class="toc-nav" aria-label="Índice de secciones">
+            <a class="toc-link" href="#condicion-humana">Paradoja humana</a>
+            <span class="toc-dot" aria-hidden="true">·</span>
+            <a class="toc-link" href="#divertimiento">Divertimiento y yo</a>
+            <span class="toc-dot" aria-hidden="true">·</span>
+            <a class="toc-link" href="#facultades">Razón, corazón e imaginación</a>
+            <span class="toc-dot" aria-hidden="true">·</span>
+            <a class="toc-link" href="#apuesta">La Apuesta</a>
+            <span class="toc-dot" aria-hidden="true">·</span>
+            <a class="toc-link" href="#preguntas">Preguntas frecuentes</a>
+            <span class="toc-dot" aria-hidden="true">·</span>
+            <a class="toc-link" href="#autoevaluacion">Autoevaluación</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- KEY CONTEXT STRIP -->
+      <section aria-label="Cifras y hitos de la obra">
+        <div class="figures-strip">
+          <div class="figure-item">
+            <span class="label-voice">Conversión</span>
+            <span class="figure-value">23 nov. 1654</span>
+            <span class="caption-voice">Noche del Memorial y renuncia al mundo</span>
+          </div>
+          <div class="figure-item">
+            <span class="label-voice">Redacción</span>
+            <span class="figure-value">1658–1662</span>
+            <span class="caption-voice">Papeles recortados y cosidos en legajos</span>
+          </div>
+          <div class="figure-item">
+            <span class="label-voice">Edición póstuma</span>
+            <span class="figure-value">1670</span>
+            <span class="caption-voice">Publicación por los Señores de Port-Royal</span>
+          </div>
+          <div class="figure-item">
+            <span class="label-voice">Estructura</span>
+            <span class="figure-value">2 polos</span>
+            <span class="caption-voice">Miseria sin Dios y grandeza en el pensar</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTRODUCCIÓN BREVE -->
+      <section class="narrative-section reveal-item" aria-labelledby="intro-title">
+        <div class="section-header">
+          <span class="label-voice">Introducción · Pascal tachado</span>
+          <h2 id="intro-title">Un libro escrito al borde de la tumba</h2>
+          <p class="section-lede">
+            Lo que hoy leemos como <em>Pensamientos</em> no fue un tratado cerrado, sino el taller de combate de un geómetra enfermo que tachaba, recortaba y barajaba apuntes para su proyectada <em>Apología cristiana</em>.
+          </p>
+        </div>
+        <div class="prose-column">
+          <p class="drop-cap">
+            Tras la muerte de su padre en 1651, Blaise Pascal frecuentó durante unos años los salones mundanos del caballero de Méré, de Damien Mitton y del duque de Roannez, seducido por el ideal cortesano del <em>honnête-homme</em>. Sin embargo, en la noche del 23 de noviembre de 1654 —sellada en el célebre <em>Memorial</em>—, Pascal sufrió la sacudida radical que llamó «conversión»: no un simple cambio de opinión, sino la aniquilación (<em>anéantissement</em>) del orgullo autónomo frente al Dios de Abraham, Isaac y Jacob.
+          </p>
+          <p>
+            Retirado en torno al monasterio jansenista de Port-Royal, Pascal escribió febrilmente entre 1658 y 1662 fragmentos pensados para persuadir al incrédulo y al libertino ilustrado. No buscaba ofrecer pruebas geométricas ni metafísicas de la existencia de Dios —que consideraba estériles sin Cristo—, sino retratar primero al hombre entero para obligarlo a mirar sus propias contradicciones.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 1: PARADOJA DE LA CONDICIÓN HUMANA -->
+      <section id="condicion-humana" class="narrative-section reveal-item" aria-labelledby="s1-title">
+        <div class="section-header">
+          <span class="label-voice">Sección I · Grandeza y miseria</span>
+          <h2 id="s1-title">La paradoja humana: miseria, grandeza y la «caña pensante»</h2>
+          <p class="section-lede">
+            El ser humano no es ni ángel ni bestia, sino la colisión simultánea de una fragilidad mortal extrema y una conciencia capaz de abarcar el universo.
+          </p>
+        </div>
+
+        <div class="prose-column">
+          <p class="drop-cap">
+            En su conversación de enero de 1655 con el señor de Sacy en Port-Royal, Pascal enfrenta a los dos filósofos que mejor habían sondeado el alma humana: Epicteto y Montaigne. El estoico percibe los deberes y la nobleza del hombre, pero sucumbe a la soberbia de creer que la razón basta para igualarse a Dios. El escéptico —el pirrónico Montaigne— humilla magistralmente esa razón vanidosa y muestra nuestra debilidad animal, pero deja al sujeto abandonado a la duda y la inercia.
+          </p>
+          <p>
+            Frente a ambos extremos unilaterales, Pascal formula la ley de las «contrariedades»: miseria y grandeza no se anulan, sino que se prueban mutuamente (L122/B416). Cuanto más alto se ha caído, más honda es la miseria; pero saber que se es miserable demuestra una dignidad que ninguna otra criatura posee: «un árbol no se conoce miserable» (L114/B397). De ahí la imagen central de la antropología pascaliana, suspendida entre dos infinitos —lo infinitamente grande y lo infinitamente pequeño (L199/B72)— frente al «silencio eterno de estos espacios infinitos» (L201/B206).
+          </p>
+        </div>
+
+        <blockquote class="verse">
+          «El hombre no es más que una caña, la más débil de la naturaleza; pero es una caña pensante. […] Por el espacio, el universo me comprende y devora como un punto: por el pensamiento, lo comprendo.»
+          <span class="verse-source">Fragmento L113 / B348 · Edición de Gabriel Albiac</span>
+        </blockquote>
+
+        <!-- INTERACTIVE 1: DIALECTIC PENDULUM -->
+        <div class="interactive-panel" aria-labelledby="dialectic-panel-title">
+          <div class="interactive-panel-header">
+            <span class="label-voice">Explorador dialéctico · L130 / B420</span>
+            <h3 id="dialectic-panel-title">El vaivén contra el orgullo y la desesperación</h3>
+            <p class="caption-voice">
+              Selecciona una postura filosófica para comprobar cómo la refuta Pascal hasta revelar la paradoja humana.
+            </p>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Posturas filosóficas sobre la condición humana">
+            <button type="button" class="btn btn-secondary is-active" id="btn-pole-estoico" aria-pressed="true" onclick="selectDialecticPole('estoico')">
+              1. Se vanagloria (Estoicismo)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-pole-pirronico" aria-pressed="false" onclick="selectDialecticPole('pirronico')">
+              2. Se rebaja (Pirronismo)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-pole-sintesis" aria-pressed="false" onclick="selectDialecticPole('sintesis')">
+              3. Caña pensante (Síntesis)
+            </button>
+          </div>
+
+          <div class="dialectic-grid">
+            <div class="pendulum-visual">
+              <div class="pendulum-svg-wrap">
+                <svg id="pendulum-svg" viewBox="0 0 300 190" width="300" height="190" aria-hidden="true">
+                  <!-- Base and fulcrum -->
+                  <line x1="30" y1="165" x2="270" y2="165" stroke="var(--outline)" stroke-width="1.5" />
+                  <polygon points="150,145 140,165 160,165" fill="var(--outline)" />
+                  <!-- Arc guide -->
+                  <path d="M 45 100 Q 150 45 255 100" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+                  <!-- Tilting beam group -->
+                  <g id="scale-beam" transform="rotate(-14 150 145)">
+                    <line x1="45" y1="115" x2="255" y2="115" stroke="var(--on-surface)" stroke-width="2" />
+                    <circle cx="45" cy="115" r="7" fill="var(--primary)" />
+                    <circle cx="255" cy="115" r="7" fill="var(--secondary)" />
+                    <text x="45" y="98" text-anchor="middle" fill="var(--primary)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">GRANDEZA</text>
+                    <text x="255" y="98" text-anchor="middle" fill="var(--secondary)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">MISERIA</text>
+                  </g>
+                  <!-- Center state label -->
+                  <text id="scale-status-label" x="150" y="34" text-anchor="middle" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-style="italic" font-size="16" font-weight="600">Exceso de soberbia</text>
+                </svg>
+              </div>
+              <span class="tag" id="pole-tag">Epicteto · Libido dominandi</span>
+            </div>
+
+            <div class="dialectic-readout" aria-live="polite">
+              <span class="label-voice" id="pole-kicker">Movimiento I · Si el hombre se exalta</span>
+              <h3 id="pole-heading">«Si se vanagloria, lo rebajo»</h3>
+              <p id="pole-thesis">
+                Los filósofos estoicos ven al hombre capaz de virtud autónoma y orden racional. Proclaman su grandeza como si su naturaleza no estuviera herida ni sometida al azar del cuerpo.
+              </p>
+              <p id="pole-counter">
+                <strong>Réplica de Pascal:</strong> La presunción unida a la finitud es extrema injusticia (L625). Basta recordar la enfermedad, la muerte inevitable y el engaño de la imaginación para derribar al supuesto sabio y humillar su razón impotente.
+              </p>
+              <p class="caption-voice" id="pole-quote">
+                «Conoced pues, soberbio, qué paradoja sois para vos mismo. ¡Humillaos, razón impotente!» (L131/B434)
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: DIVERTIMIENTO Y HUIDA DEL YO -->
+      <section id="divertimiento" class="narrative-section reveal-item" aria-labelledby="s2-title">
+        <div class="section-header">
+          <span class="label-voice">Sección II · Legajo VIII y el «yo odioso»</span>
+          <h2 id="s2-title">El divertimiento y la huida de sí mismo</h2>
+          <p class="section-lede">
+            Toda la desdicha de los hombres procede de no saber permanecer en reposo dentro de una habitación; para olvidar la muerte y el hastío, fabricamos ficciones en las que extraviarnos.
+          </p>
+        </div>
+
+        <div class="prose-column">
+          <p class="drop-cap">
+            En el léxico de Pascal, <em>diversión</em> (<em>divertissement</em>) es el antónimo estricto de <em>conversión</em>. No designa una inocente alegría, sino un desvío estratégico: incapaces de curar la muerte, la miseria y la ignorancia, los hombres han convenido en no pensar en ello (L133/B168). La caza, el juego, la guerra, los cargos o la conversación galante cumplen la misma función hipnótica: impedir que el silencio nos enfrente con nuestra nada.
+          </p>
+          <p>
+            Incluso la moral amable del <em>honnête-homme</em> que defendía Damien Mitton es desenmascarada en los fragmentos sobre el amor propio. Para Pascal, «el yo es odioso» en su raíz misma (L597/B455) por dos razones: es injusto en sí porque se hace centro de todo, y es incómodo para los demás porque querría someterlos como tirano. La cortesía mundana se limita a enmascarar esa injusticia sin suprimirla; solo la caridad y la conversión aniquilan el yo.
+          </p>
+        </div>
+
+        <blockquote class="verse">
+          «El yo es odioso. Vos, Mitton, lo enmascaráis. Pero no lo suprimís. Seguís, pues, siendo odioso. […] Habréis suprimido la incomodidad, pero no la injusticia.»
+          <span class="verse-source">Fragmento L597 / B455 · Debate con Damien Mitton</span>
+        </blockquote>
+
+        <!-- INTERACTIVE 2: DIVERSION INSPECTOR -->
+        <div class="interactive-panel" aria-labelledby="diversion-panel-title">
+          <div class="interactive-panel-header">
+            <span class="label-voice">Anatomía del hastío · Legajo VIII</span>
+            <h3 id="diversion-panel-title">Cuatro escenas de la huida del yo</h3>
+            <p class="caption-voice">
+              Explora los ejemplos célebres de Pascal para distinguir lo que el hombre cree buscar de lo que realmente huye.
+            </p>
+          </div>
+
+          <div class="diversion-tabs" role="tablist" aria-label="Casos de divertimiento">
+            <button type="button" role="tab" class="diversion-case-btn" id="tab-jugador" aria-selected="true" onclick="selectDiversionCase('jugador')">
+              <span class="label-voice">Caso I · L136/B139</span>
+              <strong>El jugador y el envite</strong>
+            </button>
+            <button type="button" role="tab" class="diversion-case-btn" id="tab-cazador" aria-selected="false" onclick="selectDiversionCase('cazador')">
+              <span class="label-voice">Caso II · L136/B139</span>
+              <strong>El padre y el jabalí</strong>
+            </button>
+            <button type="button" role="tab" class="diversion-case-btn" id="tab-rey" aria-selected="false" onclick="selectDiversionCase('rey')">
+              <span class="label-voice">Caso III · L136/B139</span>
+              <strong>El rey sin distracción</strong>
+            </button>
+            <button type="button" role="tab" class="diversion-case-btn" id="tab-vanidad" aria-selected="false" onclick="selectDiversionCase('vanidad')">
+              <span class="label-voice">Caso IV · L627/B150</span>
+              <strong>El escritor contra la vanidad</strong>
+            </button>
+          </div>
+
+          <div class="diversion-detail" id="diversion-detail" aria-live="polite">
+            <div class="diversion-col">
+              <span class="label-voice">Escena mundana</span>
+              <p id="div-scene">
+                Un hombre pasa su vida sin hastío jugando cada día pequeñas cantidades. Si le ofrecéis cada mañana el dinero que podría ganar a cambio de no jugar, lo haréis desdichado; si lo hacéis jugar por nada, se aburrirá.
+              </p>
+            </div>
+            <div class="diversion-col">
+              <span class="label-voice">Mecanismo psicológico</span>
+              <p id="div-mechanism">
+                No busca ni el dinero solo ni la mera distracción lánguida: necesita autoengañarse formando un «objeto de pasión» (deseo, cólera, miedo) sobre el envite, como los niños que se aterrorizan del rostro que ellos mismos se han embadurnado.
+              </p>
+            </div>
+            <div class="diversion-col">
+              <span class="label-voice">Diagnóstico de Pascal</span>
+              <p id="div-diagnosis">
+                <strong>La agitación oculta la finitud:</strong> preferimos la caza a la presa. Sin un entretenimiento apasionado que mantenga el alma fuera de sí, el aburrimiento (<em>ennui</em>) abre la puerta a la visión de nuestra condición mortal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: RAZÓN, CORAZÓN E IMAGINACIÓN -->
+      <section id="facultades" class="narrative-section reveal-item" aria-labelledby="s3-title">
+        <div class="section-header">
+          <span class="label-voice">Sección III · Epistemología pascaliana</span>
+          <h2 id="s3-title">Razón, corazón e imaginación: tres potencias en conflicto</h2>
+          <p class="section-lede">
+            Frente al racionalismo cartesiano, Pascal delimita qué puede demostrar la razón discursiva, qué intuye el corazón y cómo la imaginación gobierna la opinión humana.
+          </p>
+        </div>
+
+        <div class="prose-column">
+          <p class="drop-cap">
+            Para Pascal, reducir el conocimiento humano al razonamiento lógico-deductivo es desconocer cómo pensamos en realidad. El <em>corazón</em> (<em>cœur</em>) —que no equivale a mero sentimentalismo romántico, sino a la facultad intuitiva de los primeros principios (espacio, tiempo, movimiento, número) y de la fe— es la base sobre la que opera toda demostración (L110/B282, L423/B277). La razón discursiva solo edifica a partir de esos principios que no puede demostrar por sí misma.
+          </p>
+          <p>
+            Pero entre la razón y el corazón se interpone una potencia usurpadora: la <em>imaginación</em> (L44/B82), «esta maestra de error y de falsedad», tanto más engañosa cuanto que no siempre miente y marca con idéntico sello lo verdadero y lo falso. Aliada con la <em>costumbre</em>, la imaginación determina el prestigio de jueces y médicos, fija qué es justo a un lado u otro de los Pirineos (L60/B294) y confunde a los hombres, que a menudo toman su fantasía por el sentimiento del corazón (L530/B274).
+          </p>
+        </div>
+
+        <!-- COMPARISON TABLE (Sonnet: no vertical borders, gold hairlines) -->
+        <div class="table-scroll">
+          <table class="sonnet-table">
+            <thead>
+              <tr>
+                <th scope="col">Potencia</th>
+                <th scope="col">Objeto y función</th>
+                <th scope="col">Alcance y virtud</th>
+                <th scope="col">Límite o trampa</th>
+                <th scope="col">Fragmento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="faculty-name">La Razón</span>
+                  <span class="caption-voice">Raison / Esprit géométrique</span>
+                </td>
+                <td>Deducción discursiva, análisis de las ciencias naturales e inteligibles a partir de principios dados.</td>
+                <td>Rigurosa en su dominio; su paso supremo es reconocer que hay una infinidad de cosas que la superan.</td>
+                <td>Impotente ante el infinito y la existencia de Dios sin mediador; «plegable en todos los sentidos» ante el deseo.</td>
+                <td>L182/B272<br>L530/B274</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="faculty-name">El Corazón</span>
+                  <span class="caption-voice">Cœur · Conocimiento directo</span>
+                </td>
+                <td>Intuición inmediata de los primeros principios (espacio, tiempo, número) y apertura receptiva a la fe y la caridad.</td>
+                <td>«El corazón tiene sus razones que la razón no conoce». Permite juzgar con certeza lo divino sin pruebas geométricas.</td>
+                <td>Puede endurecerse hacia el amor propio (<em>amor sui</em>) en lugar de abrirse al ser universal; requiere humildad e inspiración.</td>
+                <td>L423/B277<br>L382/B287</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="faculty-name">La Imaginación</span>
+                  <span class="caption-voice">Fantaisie · Segunda naturaleza</span>
+                </td>
+                <td>Potencia afectiva y social que atribuye valor, prestigio y miedo a las cosas mediante togas, ceremonias y apariencias.</td>
+                <td>Hace felices a sus huéspedes y sostiene el orden aparente de las jerarquías civiles frente a la guerra civil.</td>
+                <td>«Maestra de error y falsedad»; imita al sentimiento del corazón y hace creer a los hombres que ya se han convertido o que poseen justicia absoluta.</td>
+                <td>L44/B82<br>L975/B275</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- INTERACTIVE 3: DISCERNMENT MINI-LAB -->
+        <div class="interactive-panel" aria-labelledby="discern-title">
+          <div class="interactive-panel-header">
+            <span class="label-voice">Laboratorio de discernimiento · L44 / L60 / L382</span>
+            <h3 id="discern-title">¿Qué facultad gobierna cada fenómeno humano?</h3>
+            <p class="caption-voice">
+              Analiza tres situaciones extraídas de los <em>Pensamientos</em> y pon a prueba tu criterio antes de ver el veredicto pascaliano.
+            </p>
+          </div>
+
+          <div id="discernment-container" class="quiz-block">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: LA APUESTA DE PASCAL -->
+      <section id="apuesta" class="narrative-section reveal-item" aria-labelledby="s4-title">
+        <div class="section-header">
+          <span class="label-voice">Sección IV · Fragmento L418 / B233 («Infini-rien»)</span>
+          <h2 id="s4-title">La Apuesta de Pascal: cálculo de lo finito frente al infinito</h2>
+          <p class="section-lede">
+            «No es algo voluntario, estáis embarcados.» Si la razón no puede decidir si Dios existe, la prudencia del juego obliga a pesar ganancia, pérdida y puesta.
+          </p>
+        </div>
+
+        <div class="prose-column">
+          <p class="drop-cap">
+            Escrito en un pliego saturado de añadidos marginales, el célebre argumento de la apuesta traslada a la apologética la teoría matemática de <em>le parti</em> —el reparto equitativo en partidas interrumpidas— que Pascal había formulado en 1654 en su correspondencia con Fermat y en el <em>Traité du triangle arithmétique</em>. Puesto que vivimos ya dentro del tiempo y la muerte nos apremia, abstenerse de elegir equivale de hecho a apostar contra Dios.
+          </p>
+          <p>
+            Como subraya Gabriel Albiac, Pascal no pretende aquí demostrar que Dios exista —esa prueba racional es imposible—, sino mostrar que apostar por «Dios es» resulta la única decisión racionalmente ventajosa: arriesgamos algo finito (nuestra vida pasajera y sus placeres limitados) por una ganancia infinita («una infinidad de vida infinitamente feliz»). Y cuando el interlocutor objeta que su corazón se resiste a creer pese al cálculo, Pascal remite al trabajo de «la máquina» (<em>la Machine</em>): domar las pasiones mediante la costumbre y los gestos exteriores de piedad para disponer el alma a la gracia.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE 4: PASCAL'S WAGER SIMULATOR -->
+        <div class="interactive-panel" aria-labelledby="wager-title">
+          <div class="interactive-panel-header">
+            <span class="label-voice">Simulador de decisión · Le Parti (L418/B233)</span>
+            <h3 id="wager-title">Calculadora de la Apuesta: lo finito ante el infinito</h3>
+            <p class="caption-voice">
+              Ajusta tu grado de duda, lo que arriesgas en esta vida y el horizonte de la recompensa para observar por qué el infinito altera todo el cálculo.
+            </p>
+          </div>
+
+          <div class="wager-layout">
+            <div class="wager-controls">
+              <div class="btn-row" role="group" aria-label="Escenarios rápidos para la apuesta">
+                <button type="button" class="btn btn-secondary" onclick="applyWagerPreset(0.5, 50, 'infinite')">Escepticismo extremo (0.5%)</button>
+                <button type="button" class="btn btn-secondary" onclick="applyWagerPreset(50, 50, 'infinite')">Moneda al aire (50%)</button>
+                <button type="button" class="btn btn-secondary" onclick="applyWagerPreset(50, 50, 'finite')">Si la recompensa fuera finita</button>
+              </div>
+
+              <!-- Probability input (dual slider + number with dedicated handlers) -->
+              <div class="input-group">
+                <div class="input-label-row">
+                  <label class="input-label" for="wager-prob-slider">Probabilidad subjetiva de que Dios exista</label>
+                  <span class="tabular-readout" id="wager-prob-display">50%</span>
+                </div>
+                <div class="dual-control-row">
+                  <input type="range" id="wager-prob-slider" min="0.5" max="99.5" step="0.5" value="50" oninput="syncWagerProbFromSlider(this.value)">
+                  <input type="number" id="wager-prob-number" min="0.5" max="99.5" step="0.5" value="50" aria-label="Probabilidad numérica en porcentaje" oninput="syncWagerProbFromNumber(this.value)">
+                </div>
+                <span class="caption-voice">Incluso si estimas muy baja la probabilidad, mientras sea positiva (> 0%), el azar no la anula.</span>
+              </div>
+
+              <!-- Stake input (dual slider + number with dedicated handlers) -->
+              <div class="input-group">
+                <div class="input-label-row">
+                  <label class="input-label" for="wager-stake-slider">Puesta finita (placeres y autonomía mundana)</label>
+                  <span class="tabular-readout" id="wager-stake-display">50 u.</span>
+                </div>
+                <div class="dual-control-row">
+                  <input type="range" id="wager-stake-slider" min="1" max="100" step="1" value="50" oninput="syncWagerStakeFromSlider(this.value)">
+                  <input type="number" id="wager-stake-number" min="1" max="100" step="1" value="50" aria-label="Valor numérico de la puesta finita" oninput="syncWagerStakeFromNumber(this.value)">
+                </div>
+                <span class="caption-voice">Representa la vida finita que pones en juego —en todo caso mortal e incierta.</span>
+              </div>
+
+              <!-- Horizon Toggle -->
+              <div class="input-group">
+                <span class="input-label">Naturaleza de la recompensa si Dios existe</span>
+                <div class="btn-row" role="group" aria-label="Tipo de recompensa">
+                  <button type="button" class="btn btn-secondary is-active" id="btn-horizon-infinite" aria-pressed="true" onclick="setWagerHorizon('infinite')">
+                    Infinita (∞ vidas felices)
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btn-horizon-finite" aria-pressed="false" onclick="setWagerHorizon('finite')">
+                    Finita (300 u. — contraste)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <!-- Interactive 2x2 Matrix -->
+              <div class="matrix-grid" role="grid" aria-label="Matriz de resultados de la apuesta">
+                <div></div>
+                <div class="matrix-head" role="columnheader">Dios ES (p = <span id="matrix-p-yes">50%</span>)</div>
+                <div class="matrix-head" role="columnheader">Dios NO ES (1−p = <span id="matrix-p-no">50%</span>)</div>
+
+                <div class="matrix-row-label" role="rowheader">Apostar: Dios ES</div>
+                <button type="button" class="matrix-cell is-selected" id="cell-bet-yes" onclick="selectMatrixCell('bet-yes')">
+                  <span class="label-voice">Ganancia</span>
+                  <span class="matrix-outcome" id="val-bet-yes">+∞</span>
+                  <span class="caption-voice">Beatitud eterna y verdad</span>
+                </button>
+                <button type="button" class="matrix-cell" id="cell-bet-no" onclick="selectMatrixCell('bet-no')">
+                  <span class="label-voice">Pérdida</span>
+                  <span class="matrix-outcome is-neutral" id="val-bet-no">−50 u.</span>
+                  <span class="caption-voice">Vida finita (finito vs. nada)</span>
+                </button>
+
+                <div class="matrix-row-label" role="rowheader">Apostar: NO ES (o no elegir)</div>
+                <button type="button" class="matrix-cell" id="cell-nobet-yes" onclick="selectMatrixCell('nobet-yes')">
+                  <span class="label-voice">Pérdida</span>
+                  <span class="matrix-outcome" id="val-nobet-yes">−∞</span>
+                  <span class="caption-voice">Condena y pérdida del bien infinito</span>
+                </button>
+                <button type="button" class="matrix-cell" id="cell-nobet-no" onclick="selectMatrixCell('nobet-no')">
+                  <span class="label-voice">Retención</span>
+                  <span class="matrix-outcome is-neutral" id="val-nobet-no">+50 u.</span>
+                  <span class="caption-voice">Conservas un bien finito y caduco</span>
+                </button>
+              </div>
+
+              <!-- Visual expected value bars -->
+              <div class="wager-bars" aria-live="polite">
+                <div class="bar-row">
+                  <span class="label-voice">Valor esperado (Apostar SÍ)</span>
+                  <div class="bar-track"><div class="bar-fill bar-fill-primary" id="bar-bet-yes" style="width: 100%;"></div></div>
+                  <span class="tabular-readout" id="ev-bet-yes">+∞</span>
+                </div>
+                <div class="bar-row">
+                  <span class="label-voice">Valor esperado (No apostar)</span>
+                  <div class="bar-track"><div class="bar-fill bar-fill-secondary" id="bar-bet-no" style="width: 12%;"></div></div>
+                  <span class="tabular-readout" id="ev-bet-no">−∞</span>
+                </div>
+              </div>
+
+              <div class="feedback-box" id="wager-verdict" style="margin-top: var(--space-md);" aria-live="polite">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: PREGUNTAS FRECUENTES -->
+      <section id="preguntas" class="narrative-section reveal-item" aria-labelledby="s5-title">
+        <div class="section-header">
+          <span class="label-voice">Sección V · Cuestiones críticas y filológicas</span>
+          <h2 id="s5-title">Preguntas frecuentes sobre los <em>Pensamientos</em></h2>
+          <p class="section-lede">
+            Claves de lectura de la edición crítica de Gabriel Albiac sobre los manuscritos, el jansenismo y la recepción de la obra.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faq-container">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-ans-1" onclick="toggleFaq(this)">
+              <span>¿Por qué cada fragmento lleva dos códigos (L y B) y tiene un aspecto inacabado?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-ans-1">
+              <p>
+                Pascal murió en 1662 sin concluir su <em>Apología cristiana</em>, dejando cientos de papeles manuscritos, muchos cosidos en legajos temáticos y otros sueltos. Los códigos <strong>L</strong> remiten a la ordenación de Louis Lafuma (basada en las copias de los legajos originales), mientras que <strong>B</strong> corresponde a la clásica numeración temática de Léon Brunschvicg. La edición de Port-Royal de 1670 retocó varios fragmentos; hoy leemos el manuscrito con sus tachaduras y variantes reales.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2" onclick="toggleFaq(this)">
+              <span>¿Desprecia Pascal la razón y la ciencia al hablar de «las razones del corazón»?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-ans-2" hidden>
+              <p>
+                No. Pascal fue inventor de la máquina aritmética (<em>la roue Pascal</em>) y pionero en hidrostática y probabilidad. Lo que combate es la pretensión racionalista de que lo único real sea lo comprensible por demostración lógica (como critica en Descartes). Distinguir lo comprensible de lo racional permite aceptar la existencia matemática del infinito y reconocer que «nada hay tan conforme a la razón como la desautorización de la razón» ante los misterios de la fe.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3" onclick="toggleFaq(this)">
+              <span>¿Cuál es la diferencia entre el «Dios de los filósofos» y el Dios cristiano en Pascal?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-ans-3" hidden>
+              <p>
+                Desde el <em>Memorial</em> de 1654, Pascal contrapone al dios abstracto de la metafísica —propio del deísmo— el «Dios de Abraham, Dios de Isaac, Dios de Jacob». Según L449/B556, conocer a Dios sin reconocer la propia miseria conduce al orgullo de los filósofos, y conocer la miseria sin Dios lleva a la desesperación; solo mediante la figura de Jesucristo se conocen ambos a la vez. Además, Dios permanece como <em>Deus absconditus</em>: suficientemente visible para quien lo busca con todo el corazón, suficientemente oculto para cegar a quien lo tienta con soberbia.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4" onclick="toggleFaq(this)">
+              <span>¿Qué significa que «el hábito o la costumbre es nuestra naturaleza»?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-ans-4" hidden>
+              <p>
+                Siguiendo a Montaigne, Pascal advierte que gran parte de lo que llamamos «ley natural» o certeza jurídica no es sino repetición arraigada: «verdad de este lado de los Pirineos, error del otro lado» (L60/B294). Sin embargo, la costumbre no es solo fuente de ilusión política; en el plano espiritual («argumentar por la máquina»), inclina el automatismo del cuerpo para vencer la inercia de las pasiones y abrir paso a la creencia, junto a la razón y la inspiración (L808/B245).
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-5" onclick="toggleFaq(this)">
+              <span>¿Por qué sostiene Pascal que debemos obedecer leyes injustas como la sucesión hereditaria?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-ans-5" hidden>
+              <p>
+                Es uno de los ejemplos más agudos de su «razón de los efectos» (L977/B320). Elegir al primogénito de un rey para gobernar un Estado parece tan absurdo como entregar el timón de un navío al pasajero de mejor cuna. Pero si intentáramos elegir al «más virtuoso», todos reclamarían ese título y estallaría la guerra civil, «el más grande de los males». Por eso la costumbre fija una regla incuestionable, aunque arbitraria, que garantiza la paz exterior.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-6" onclick="toggleFaq(this)">
+              <span>¿Por qué se considera a Pascal un precursor del existencialismo moderno?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-ans-6" hidden>
+              <p>
+                Su énfasis en la finitud dramática del individuo concreto, la angustia ante la nada y el silencio cósmico, la crítica al optimismo racionalista y la exigencia ineludible de elegir y comprometerse («estáis embarcados») influyeron decisivamente en pensadores posteriores como Søren Kierkegaard y Friedrich Nietzsche.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6: MÓDULOS DE AUTOEVALUACIÓN -->
+      <section id="autoevaluacion" class="narrative-section reveal-item" aria-labelledby="s6-title">
+        <div class="section-header">
+          <span class="label-voice">Sección VI · Comprobación de lectura</span>
+          <h2 id="s6-title">Módulos de autoevaluación</h2>
+          <p class="section-lede">
+            Consolida tu comprensión con dos ejercicios complementarios: un cuestionario conceptual y un taller de reconocimiento de fragmentos textuales.
+          </p>
+        </div>
+
+        <!-- Score & Reset Bar -->
+        <div class="assessment-header-bar">
+          <div class="score-summary">
+            <div>
+              <span class="label-voice">Módulo A · Conceptos</span>
+              <div class="tabular-readout" id="score-module-a">0 / 6 respondidas (0 aciertos)</div>
+            </div>
+            <div>
+              <span class="label-voice">Módulo B · Fragmentos</span>
+              <div class="tabular-readout" id="score-module-b">0 / 4 clasificados (0 aciertos)</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetAssessments(this)">
+            Reiniciar autoevaluación
+          </button>
+        </div>
+
+        <!-- MÓDULO A: CUESTIONARIO CONCEPTUAL -->
+        <div class="interactive-panel" aria-labelledby="mod-a-title">
+          <div class="interactive-panel-header">
+            <span class="label-voice">Módulo A · Comprensión filosófica</span>
+            <h3 id="mod-a-title">Cuestionario sobre los ejes de los <em>Pensamientos</em></h3>
+            <p class="caption-voice">
+              Selecciona una respuesta en cada pregunta para obtener la justificación textual inmediata.
+            </p>
+          </div>
+          <div id="module-a-list" class="quiz-block">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- MÓDULO B: IDENTIFICACIÓN DE FRAGMENTOS -->
+        <div class="interactive-panel" aria-labelledby="mod-b-title">
+          <div class="interactive-panel-header">
+            <span class="label-voice">Módulo B · Lectura de fragmentos</span>
+            <h3 id="mod-b-title">¿A qué concepto pertenece cada fragmento?</h3>
+            <p class="caption-voice">
+              Lee cada cita literal de la traducción de Gabriel Albiac y asígnala al núcleo doctrinal correspondiente.
+            </p>
+          </div>
+          <div id="module-b-list" class="quiz-block">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- COLOPHON / SOURCES NOTE -->
+      <footer class="colophon">
+        <p style="margin: 0 auto;">
+          <strong>Fuente de referencia:</strong> Blaise Pascal, <em>Pensamientos</em> (<em>Pensées</em>, texto póstumo de 1669/1670), edición crítica, estudio preliminar («Pascal tachado»), traducción y notas de Gabriel Albiac (2018). Se conservan las concordancias de legajos entre las ediciones de Louis Lafuma (L) y Léon Brunschvicg (B).
+        </p>
+      </footer>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA STORES (All strings in backticks per defensive_js)
+       ============================================================ */
+    const DIALECTIC_POLES = {
+      estoico: {
+        angle: -14,
+        status: `Exceso de soberbia`,
+        tag: `Epicteto · Libido dominandi`,
+        kicker: `Movimiento I · Si el hombre se exalta`,
+        heading: `«Si se vanagloria, lo rebajo»`,
+        thesis: `Los filósofos estoicos ven al hombre capaz de virtud autónoma y autodominio racional. Proclaman su grandeza como si su naturaleza no estuviera caída ni sometida al azar del cuerpo.`,
+        counter: `Réplica de Pascal: La presunción unida a la finitud es extrema injusticia (L625). Basta recordar la enfermedad, la muerte inevitable y el engaño de la imaginación para derribar al supuesto sabio y humillar su razón impotente.`,
+        quote: `«Conoced pues, soberbio, qué paradoja sois para vos mismo. ¡Humillaos, razón impotente!» (L131/B434)`
+      },
+      pirronico: {
+        angle: 14,
+        status: `Exceso de abatimiento`,
+        tag: `Montaigne · Escepticismo pirrónico`,
+        kicker: `Movimiento II · Si el hombre se desprecia`,
+        heading: `«Si se rebaja, lo vanaglorio»`,
+        thesis: `El pirronismo —que Pascal lee en Montaigne— desnuda el orgullo de la razón y expone la fragilidad física, las leyes contradictorias y la semejanza del hombre con las bestias.`,
+        counter: `Réplica de Pascal: Aunque el escepticismo es valioso para demoler la soberbia, no puede tener la última palabra. El propio hecho de que el hombre se sepa miserable prueba una grandeza perdida que ni un árbol ni una bestia poseen (L114/B397).`,
+        quote: `«El hombre sabe que es miserable. Es miserable por serlo, pero muy grande por saberlo.» (L122/B416)`
+      },
+      sintesis: {
+        angle: 0,
+        status: `Paradoja incomprensible`,
+        tag: `L113/B348 · L130/B420`,
+        kicker: `Movimiento III · La tensión irresoluble sin la gracia`,
+        heading: `«Hasta que comprenda que es un monstruo incomprensible»`,
+        thesis: `El hombre se halla suspendido entre dos infinitos: demasiado pequeño frente al cosmos y demasiado grande para contentarse con la mera animalidad.`,
+        counter: `Síntesis de Pascal: Es una «caña pensante». El universo lo aplasta materialmente como a un punto, pero él supera al universo porque sabe que muere y comprende su desproporción. Solo la doctrina de la caída y la redención explica esa doble naturaleza (L149/B430).`,
+        quote: `«Aprended que el hombre va infinitamente más allá del hombre.» (L131/B434)`
+      }
+    };
+
+    const DIVERSION_CASES = {
+      jugador: {
+        scene: `Un hombre pasa su vida sin hastío jugando cada día pequeñas cantidades. Si le ofrecéis cada mañana el dinero que podría ganar a cambio de no jugar, lo haréis desdichado; si lo hacéis jugar por nada, se aburrirá.`,
+        mechanism: `No busca ni el dinero solo ni la mera distracción lánguida: necesita autoengañarse formando un «objeto de pasión» (deseo, cólera, miedo) sobre el envite, como los niños que se aterrorizan del rostro que ellos mismos se han embadurnado.`,
+        diagnosis: `La agitación oculta la finitud: preferimos la caza a la presa. Sin un entretenimiento apasionado que mantenga el alma fuera de sí, el aburrimiento (ennui) abre la puerta a la visión de nuestra condición mortal.`
+      },
+      cazador: {
+        scene: `Un hombre que perdió hace apenas unos meses a su único hijo y que esta mañana estaba abrumado de procesos y querellas, aparece de pronto completamente absorto viendo por dónde pasará un jabalí perseguido por los perros desde hace seis horas.`,
+        mechanism: `Por profunda que sea la tristeza, basta introducir al sujeto en un entretenimiento que absorba su atención inmediata para que olvide momentáneamente su duelo y se sienta feliz mientras dura la persecución.`,
+        diagnosis: `Frágil consuelo exterior: esa alegría depende de fuera y queda expuesta a mil accidentes (L132/B170). La diversión es la huida sistemática frente a la pregunta por lo que somos y hacia dónde vamos.`
+      },
+      rey: {
+        scene: `Un rey rodeado de todas las satisfacciones imaginables, si se queda sin diversión y se le deja meditar y reflexionar a solas acerca de lo que es, cae en las amenazas del porvenir, la enfermedad y la muerte inevitable.`,
+        mechanism: `Los cortesanos rodean al monarca de música, danza, caza y negocios públicos precisamente para impedir que piense en sí mismo. Divertir al rey equivale a sostener su ficción de poder.`,
+        diagnosis: `«Un rey sin diversión es un hombre lleno de miserias», más desdichado que el menor de sus súbditos que juega y se distrae. Pensar en sí mismo sin Dios destruye la calma mundana.`
+      },
+      vanidad: {
+        scene: `La vanidad está tan anclada en el corazón humano que un fámulo, un cocinero o un ganchero quieren admiradores, e incluso los filósofos que escriben tratados contra la vanidad buscan la gloria de haber escrito bien.`,
+        mechanism: `Quienes leen esos libros quieren la gloria de haberlos leído, y Pascal mismo confiesa con ironía: «yo, que escribo aquí, he tenido tal vez ese deseo, y tal vez quienes lo lean…» (L627/B150).`,
+        diagnosis: `El yo odioso reaparece bajo la máscara de la virtud o la erudición. Por eso la verdadera conversión exige la aniquilación (anéantissement) de ese yo que se finge centro de estima ajena.`
+      }
+    };
+
+    const DISCERNMENT_ITEMS = [
+      {
+        id: `disc-1`,
+        prompt: `«Tres grados de elevación del polo dan un vuelco a toda la jurisprudencia; un meridiano decide acerca de la verdad. Verdad de este lado de los Pirineos, error del otro lado.» (L60/B294)`,
+        options: [`La Razón pura`, `El Corazón`, `La Imaginación y la Costumbre`],
+        correct: 2,
+        explanation: `Correcto según L60/B294 y L44/B82: al ignorar la verdadera equidad, los hombres toman las fantasías locales y el hábito repetido por justicia universal.`
+      },
+      {
+        id: `disc-2`,
+        prompt: `«Aquellos a quienes vemos cristianos sin el conocimiento de las profecías ni de las pruebas, no dejan de juzgar igual de bien acerca de esto que los que tienen ese conocimiento. Lo juzgan mediante el corazón como los otros lo juzgan mediante la mente.» (L382/B287)`,
+        options: [`La Razón discursiva`, `El Corazón`, `La Imaginación`],
+        correct: 1,
+        explanation: `Así es: en L382/B287 Pascal muestra cómo el corazón juzga con certeza inmediata sobre la fe y los primeros principios, sin depender de demostraciones geométricas.`
+      },
+      {
+        id: `disc-3`,
+        prompt: `«Aunque un hombre estuviera persuadido de que las proporciones de los números son verdades inmateriales y eternas dependientes de Dios, eso no supondría un gran avance para su salvación.» (L449/B556)`,
+        options: [`Límite de la Razón sin Cristo`, `Fuerza del Corazón`, `Error de la Imaginación`],
+        correct: 0,
+        explanation: `Exacto: es el límite de la razón metafísica o geométrica (el deísmo). Sin reconocer a la vez a Dios y la propia miseria en Jesucristo, ese saber racional es «inútil y estéril».`
+      }
+    ];
+
+    const MATRIX_EXPLANATIONS = {
+      'bet-yes': `<strong>Escenario «Dios es» / Apuestas por Él:</strong> Ganas el bien infinito (la beatitud eterna). Frente a un valor infinito, la puesta finita que entregas (placeres caducos) se reduce a cero en proporción.`,
+      'bet-no': `<strong>Escenario «Dios no es» / Apuestas por Él:</strong> Pierdes una cantidad finita de placeres mundanos —de los que además la muerte te privará de todos modos— a cambio de una vida ordenada, sincera y sin presunción.`,
+      'nobet-yes': `<strong>Escenario «Dios es» / No apuestas o apuestas en contra:</strong> Pierdes el bien infinito por haber retenido una ilusión finita. El riesgo de pérdida es infinito.`,
+      'nobet-no': `<strong>Escenario «Dios no es» / No apuestas:</strong> Conservas únicamente el bien finito de tus ocupaciones pasajeras, que el tiempo y la enfermedad disuelven a cada instante.`
+    };
+
+    const MODULE_A_QUESTIONS = [
+      {
+        id: `qa-1`,
+        question: `1. ¿Qué demuestra, según L114/B397 y L122/B416, el hecho de que el ser humano reconozca su propia miseria?`,
+        options: [
+          `Que es inferior a los animales, pues estos no sufren conciencia del tiempo`,
+          `Su grandeza paradójica, pues un árbol o una bestia no se conocen miserables`,
+          `Que la razón puede curar la muerte si se entrena en la geometría`
+        ],
+        correct: 1,
+        feedback: `L114/B397 y L122/B416: «El hombre conoce que es miserable. Es pues miserable puesto que lo es, pero es muy grande puesto que lo conoce.»`
+      },
+      {
+        id: `qa-2`,
+        question: `2. En la metáfora de la «caña pensante» (L113/B348), ¿en qué reside la dignidad humana?`,
+        options: [
+          `En la posesión de tierras y el dominio espacial del mundo`,
+          `En la inmunidad física frente a los elementos naturales`,
+          `En la regulación del pensamiento, que comprende al universo que lo devora`
+        ],
+        correct: 2,
+        feedback: `L113/B348: «No es en el espacio en donde debo buscar mi dignidad, sino en la regulación de mi pensamiento.»`
+      },
+      {
+        id: `qa-3`,
+        question: `3. ¿Qué papel cumple el «divertimiento» (Legajo VIII) en la vida cotidiana?`,
+        options: [
+          `Es el método espiritual que prepara la conversión en Port-Royal`,
+          `Es una huida exterior para evitar pensar en la muerte, la miseria y el hastío`,
+          `Es la búsqueda desinteresada de la ganancia material pura`
+        ],
+        correct: 1,
+        feedback: `L133/B168 y comentarios de Albiac: «Diversión» es el antónimo de «conversión»; desvía la atención del alma hacia ficciones y juegos para no afrontar el silencio de su condición.`
+      },
+      {
+        id: `qa-4`,
+        question: `4. ¿Por qué critica Pascal el ideal humanista del honnête-homme de Damien Mitton?`,
+        options: [
+          `Porque la cortesía oculta e indemniza la incomodidad del yo, pero no suprime su injusticia`,
+          `Porque Mitton rechazaba por completo la existencia de los sentimientos`,
+          `Porque el cortesano no sabía jugar ni conversar en sociedad`
+        ],
+        correct: 0,
+        feedback: `L597/B455: «Vos, Mitton, lo enmascaráis. Pero no lo suprimís. Habréis suprimido la incomodidad, pero no la injusticia» de un yo que quiere hacerse centro de todo.`
+      },
+      {
+        id: `qa-5`,
+        question: `5. En L418/B233 (la Apuesta), ¿qué responde Pascal al interlocutor que dice «lo justo es no apostar»?`,
+        options: [
+          `Acepta que la abstención es la vía filosófica más prudente`,
+          `Sostiene que no apostar es imposible: «No es algo voluntario, estáis embarcados»`,
+          `Promete demostrar matemáticamente que Dios existe en cinco axiomas`
+        ],
+        correct: 1,
+        feedback: `L418/B233: Al existir en el tiempo, el ser humano ya está embarcado en la partida; abstenerse equivale de facto a vivir como si Dios no existiera.`
+      },
+      {
+        id: `qa-6`,
+        question: `6. ¿Cómo aconseja Pascal vencer la incredulidad de quien comprende el cálculo de la Apuesta pero «no puede creer»?`,
+        options: [
+          `Multiplicando las pruebas metafísicas cartesianas sobre la materia y el espacio`,
+          `Rebajando las pasiones mediante la costumbre y los actos exteriores («la máquina»)`,
+          `Abandonando Port-Royal para frecuentar el círculo libertino de Méré`
+        ],
+        correct: 1,
+        feedback: `L418/B233 y L808/B245: La razón sola no produce la fe salvífica; hay que domar el automatismo de las pasiones por la costumbre («la máquina») para abrirse a la inspiración.`
+      }
+    ];
+
+    const MODULE_B_FRAGMENTS = [
+      {
+        id: `qb-1`,
+        quote: `«Esta soberbia potencia enemiga de la razón, que se complace en controlarla y dominarla para mostrar cuán poco puede ella en toda cosa, ha establecido en el hombre una segunda naturaleza.»`,
+        code: `L44 / B82`,
+        options: [`La Imaginación`, `El Corazón`, `La Apuesta (le parti)`, `El Estoicismo`],
+        correct: 0,
+        explanation: `Pertenece al célebre fragmento sobre la Imaginación (L44/B82), «maestra de error y de falsedad», que hace felices a los locos y vence ante los jueces a la prudencia racional.`
+      },
+      {
+        id: `qb-2`,
+        quote: `«El corazón tiene sus razones que la razón no conoce; es sabido en mil cosas.»`,
+        code: `L423 / B277`,
+        options: [`La Imaginación`, `El Corazón vs. La Razón`, `El Divertimiento`, `El Yo odioso`],
+        correct: 1,
+        explanation: `L423/B277 distingue el orden intuitivo y afectivo del corazón (cœur) frente al razonamiento discursivo.`
+      },
+      {
+        id: `qb-3`,
+        quote: `«No es, pues, la diversión sola lo que busca. Una diversión lánguida y sin pasión lo aburrirá. Es preciso que se exalte, y que se engañe a sí mismo.»`,
+        code: `L136 / B139`,
+        options: [`Paradoja de los dos infinitos`, `El Divertimiento`, `La Razón de los efectos`, `El Pirronismo`],
+        correct: 1,
+        explanation: `Fragmento capital del Legajo VIII («Diversión»): el jugador necesita la pasión de la apuesta para olvidar el vacío interior.`
+      },
+      {
+        id: `qb-4`,
+        quote: `«En suma, el yo posee dos cualidades. Es injusto en sí, en tanto en cuanto se hace centro de todo. Es incómodo a los otros, porque trata de someterlos, ya que cada yo es el enemigo, y quisiera ser el tirano, de los otros.»`,
+        code: `L597 / B455`,
+        options: [`La Vanidad y el Yo odioso`, `La Caña pensante`, `El Corazón`, `Las Profecías`],
+        correct: 0,
+        explanation: `Pertenece al análisis del «yo odioso» (L597/B455) frente al ideal mundano de Damien Mitton: ni siquiera la cortesía elimina esa injusticia radical.`
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE (Persisted via notebookAppApi)
+       ============================================================ */
+    let appState = {
+      pole: `estoico`,
+      diversionCase: `jugador`,
+      discernmentAnswers: {},
+      wager: {
+        prob: 50,
+        stake: 50,
+        horizon: `infinite`,
+        selectedCell: `bet-yes`
+      },
+      moduleAAnswers: {},
+      moduleBAnswers: {}
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Fallback silent in standalone view */
+        }
+      }
+    }
+
+    /* ============================================================
+       SECTION 1: DIALECTIC POLE HANDLER
+       ============================================================ */
+    function selectDialecticPole(poleKey) {
+      const data = DIALECTIC_POLES[poleKey];
+      if (!data) return;
+      appState.pole = poleKey;
+
+      const beam = document.getElementById(`scale-beam`);
+      if (beam) beam.setAttribute(`transform`, `rotate(${data.angle} 150 145)`);
+
+      const statusEl = document.getElementById(`scale-status-label`);
+      if (statusEl) statusEl.textContent = data.status;
+
+      const tagEl = document.getElementById(`pole-tag`);
+      if (tagEl) tagEl.textContent = data.tag;
+
+      const kickerEl = document.getElementById(`pole-kicker`);
+      if (kickerEl) kickerEl.textContent = data.kicker;
+
+      const headEl = document.getElementById(`pole-heading`);
+      if (headEl) headEl.textContent = data.heading;
+
+      const thesisEl = document.getElementById(`pole-thesis`);
+      if (thesisEl) thesisEl.textContent = data.thesis;
+
+      const counterEl = document.getElementById(`pole-counter`);
+      if (counterEl) counterEl.textContent = data.counter;
+
+      const quoteEl = document.getElementById(`pole-quote`);
+      if (quoteEl) quoteEl.textContent = data.quote;
+
+      const keys = [`estoico`, `pirronico`, `sintesis`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`btn-pole-${k}`);
+        if (btn) {
+          const active = k === poleKey;
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+          btn.classList.toggle(`is-active`, active);
+        }
+      }
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 2: DIVERSION INSPECTOR HANDLER
+       ============================================================ */
+    function selectDiversionCase(caseKey) {
+      const data = DIVERSION_CASES[caseKey];
+      if (!data) return;
+      appState.diversionCase = caseKey;
+
+      const sceneEl = document.getElementById(`div-scene`);
+      if (sceneEl) sceneEl.textContent = data.scene;
+
+      const mechEl = document.getElementById(`div-mechanism`);
+      if (mechEl) mechEl.textContent = data.mechanism;
+
+      const diagEl = document.getElementById(`div-diagnosis`);
+      if (diagEl) diagEl.textContent = data.diagnosis;
+
+      const keys = [`jugador`, `cazador`, `rey`, `vanidad`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const tab = document.getElementById(`tab-${k}`);
+        if (tab) tab.setAttribute(`aria-selected`, k === caseKey ? `true` : `false`);
+      }
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 3: DISCERNMENT MINI-LAB
+       ============================================================ */
+    function renderDiscernmentLab() {
+      const container = document.getElementById(`discernment-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      for (let i = 0; i < DISCERNMENT_ITEMS.length; i++) {
+        const item = DISCERNMENT_ITEMS[i];
+        const chosen = appState.discernmentAnswers[item.id];
+        const card = document.createElement(`div`);
+        card.className = `discernment-card`;
+
+        const p = document.createElement(`p`);
+        p.style.fontStyle = `italic`;
+        p.textContent = item.prompt;
+        card.appendChild(p);
+
+        const grid = document.createElement(`div`);
+        grid.className = `options-grid`;
+
+        for (let j = 0; j < item.options.length; j++) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.textContent = item.options[j];
+          btn.setAttribute(`onclick`, `answerDiscernment('${item.id}', ${j})`);
+          if (chosen !== undefined) {
+            if (j === item.correct) btn.classList.add(`is-correct`);
+            else if (j === chosen) btn.classList.add(`is-wrong`);
+          }
+          grid.appendChild(btn);
+        }
+        card.appendChild(grid);
+
+        if (chosen !== undefined) {
+          const fb = document.createElement(`div`);
+          fb.className = `discernment-feedback`;
+          fb.textContent = item.explanation;
+          card.appendChild(fb);
+        }
+        container.appendChild(card);
+      }
+    }
+
+    function answerDiscernment(itemId, optionIndex) {
+      appState.discernmentAnswers[itemId] = optionIndex;
+      renderDiscernmentLab();
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 4: PASCAL'S WAGER SIMULATOR (Dedicated handlers)
+       ============================================================ */
+    function syncWagerProbFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      const clamped = Math.min(99.5, Math.max(0.5, num));
+      appState.wager.prob = clamped;
+      const numEl = document.getElementById(`wager-prob-number`);
+      if (numEl) numEl.value = clamped;
+      updateWagerUI();
+      persistState();
+    }
+
+    function syncWagerProbFromNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      const clamped = Math.min(99.5, Math.max(0.5, num));
+      appState.wager.prob = clamped;
+      const sliderEl = document.getElementById(`wager-prob-slider`);
+      if (sliderEl) sliderEl.value = clamped;
+      updateWagerUI();
+      persistState();
+    }
+
+    function syncWagerStakeFromSlider(val) {
+      const num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      const clamped = Math.min(100, Math.max(1, num));
+      appState.wager.stake = clamped;
+      const numEl = document.getElementById(`wager-stake-number`);
+      if (numEl) numEl.value = clamped;
+      updateWagerUI();
+      persistState();
+    }
+
+    function syncWagerStakeFromNumber(val) {
+      const num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      const clamped = Math.min(100, Math.max(1, num));
+      appState.wager.stake = clamped;
+      const sliderEl = document.getElementById(`wager-stake-slider`);
+      if (sliderEl) sliderEl.value = clamped;
+      updateWagerUI();
+      persistState();
+    }
+
+    function setWagerHorizon(mode) {
+      appState.wager.horizon = mode === `finite` ? `finite` : `infinite`;
+      updateWagerUI();
+      persistState();
+    }
+
+    function applyWagerPreset(prob, stake, horizon) {
+      appState.wager.prob = prob;
+      appState.wager.stake = stake;
+      appState.wager.horizon = horizon;
+
+      const pSlider = document.getElementById(`wager-prob-slider`);
+      const pNum = document.getElementById(`wager-prob-number`);
+      const sSlider = document.getElementById(`wager-stake-slider`);
+      const sNum = document.getElementById(`wager-stake-number`);
+      if (pSlider) pSlider.value = prob;
+      if (pNum) pNum.value = prob;
+      if (sSlider) sSlider.value = stake;
+      if (sNum) sNum.value = stake;
+
+      updateWagerUI();
+      persistState();
+    }
+
+    function selectMatrixCell(cellKey) {
+      appState.wager.selectedCell = cellKey;
+      updateWagerUI();
+      persistState();
+    }
+
+    function updateWagerUI() {
+      const pPct = appState.wager.prob;
+      const p = pPct / 100;
+      const q = 1 - p;
+      const stake = appState.wager.stake;
+      const isInf = appState.wager.horizon === `infinite`;
+
+      const probDisp = document.getElementById(`wager-prob-display`);
+      if (probDisp) probDisp.textContent = `${pPct}%`;
+      const stakeDisp = document.getElementById(`wager-stake-display`);
+      if (stakeDisp) stakeDisp.textContent = `${stake} u.`;
+
+      const pYesEl = document.getElementById(`matrix-p-yes`);
+      const pNoEl = document.getElementById(`matrix-p-no`);
+      if (pYesEl) pYesEl.textContent = `${pPct}%`;
+      if (pNoEl) pNoEl.textContent = `${(100 - pPct).toFixed(1).replace(/\.0$/, ``)}%`;
+
+      const btnInf = document.getElementById(`btn-horizon-infinite`);
+      const btnFin = document.getElementById(`btn-horizon-finite`);
+      if (btnInf) {
+        btnInf.setAttribute(`aria-pressed`, isInf ? `true` : `false`);
+        btnInf.classList.toggle(`is-active`, isInf);
+      }
+      if (btnFin) {
+        btnFin.setAttribute(`aria-pressed`, !isInf ? `true` : `false`);
+        btnFin.classList.toggle(`is-active`, !isInf);
+      }
+
+      const valBetYes = document.getElementById(`val-bet-yes`);
+      const valBetNo = document.getElementById(`val-bet-no`);
+      const valNobetYes = document.getElementById(`val-nobet-yes`);
+      const valNobetNo = document.getElementById(`val-nobet-no`);
+      const evBetYesEl = document.getElementById(`ev-bet-yes`);
+      const evBetNoEl = document.getElementById(`ev-bet-no`);
+      const barYes = document.getElementById(`bar-bet-yes`);
+      const barNo = document.getElementById(`bar-bet-no`);
+      const verdictEl = document.getElementById(`wager-verdict`);
+
+      if (valBetNo) valBetNo.textContent = `−${stake} u.`;
+      if (valNobetNo) valNobetNo.textContent = `+${stake} u.`;
+
+      if (isInf) {
+        if (valBetYes) valBetYes.textContent = `+∞`;
+        if (valNobetYes) valNobetYes.textContent = `−∞`;
+        if (evBetYesEl) evBetYesEl.textContent = `+∞`;
+        if (evBetNoEl) evBetNoEl.textContent = `−∞`;
+        if (barYes) barYes.style.width = `100%`;
+        if (barNo) barNo.style.width = `6%`;
+        if (verdictEl) {
+          verdictEl.innerHTML = `<p><strong>Resultado de <em>le parti</em> (p = ${pPct}%):</strong> Puesto que una ganancia infinita multiplicada por cualquier probabilidad finita positiva (${pPct}%) sigue siendo infinita, la esperanza matemática de apostar por «Dios es» (+∞) supera absolutamente a cualquier apuesta finita (${stake} u.). <br><span class="caption-voice">${MATRIX_EXPLANATIONS[appState.wager.selectedCell] || ``}</span></p>`;
+        }
+      } else {
+        const finitePrize = 300;
+        const evYes = (p * finitePrize) - (q * stake);
+        const evNo = (q * stake) - (p * finitePrize);
+        if (valBetYes) valBetYes.textContent = `+${finitePrize} u.`;
+        if (valNobetYes) valNobetYes.textContent = `−${finitePrize} u.`;
+        if (evBetYesEl) evBetYesEl.textContent = `${evYes >= 0 ? `+` : ``}${evYes.toFixed(1)} u.`;
+        if (evBetNoEl) evBetNoEl.textContent = `${evNo >= 0 ? `+` : ``}${evNo.toFixed(1)} u.`;
+
+        const yesPct = Math.min(100, Math.max(8, ((evYes + 300) / 600) * 100));
+        const noPct = Math.min(100, Math.max(8, ((evNo + 300) / 600) * 100));
+        if (barYes) barYes.style.width = `${yesPct}%`;
+        if (barNo) barNo.style.width = `${noPct}%`;
+
+        const better = evYes >= evNo ? `Apostar por Dios sigue siendo favorable (${evYes.toFixed(1)} u.)` : `Con premio finito y p = ${pPct}%, no apostar tiene mayor valor esperado (${evNo.toFixed(1)} u.)`;
+        if (verdictEl) {
+          verdictEl.innerHTML = `<p><strong>Contraste con premio finito (${finitePrize} u.):</strong> Aquí sí importa la proporción entre probabilidad (${pPct}%) y puesta (${stake} u.): ${better}. Precisamente por esto insiste Pascal en que la beatitud eterna es <em>infinita</em>, rompiendo la simetría de los juegos ordinarios. <br><span class="caption-voice">${MATRIX_EXPLANATIONS[appState.wager.selectedCell] || ``}</span></p>`;
+        }
+      }
+
+      const cellIds = [`bet-yes`, `bet-no`, `nobet-yes`, `nobet-no`];
+      for (let i = 0; i < cellIds.length; i++) {
+        const key = cellIds[i];
+        const cell = document.getElementById(`cell-${key}`);
+        if (cell) cell.classList.toggle(`is-selected`, appState.wager.selectedCell === key);
+      }
+    }
+
+    /* ============================================================
+       SECTION 5: FAQ ACCORDION
+       ============================================================ */
+    function toggleFaq(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      const panelId = btn.getAttribute(`aria-controls`);
+      const panel = panelId ? document.getElementById(panelId) : null;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      if (panel) panel.hidden = expanded;
+    }
+
+    /* ============================================================
+       SECTION 6: SELF-ASSESSMENT MODULES A & B
+       ============================================================ */
+    function renderModuleA() {
+      const list = document.getElementById(`module-a-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      for (let i = 0; i < MODULE_A_QUESTIONS.length; i++) {
+        const q = MODULE_A_QUESTIONS[i];
+        const chosen = appState.moduleAAnswers[q.id];
+        const card = document.createElement(`div`);
+        card.className = `question-card`;
+
+        const title = document.createElement(`h4`);
+        title.style.fontFamily = `var(--font-body)`;
+        title.style.fontWeight = `600`;
+        title.style.fontSize = `1.12rem`;
+        title.textContent = q.question;
+        card.appendChild(title);
+
+        const opts = document.createElement(`div`);
+        opts.className = `options-grid`;
+
+        for (let j = 0; j < q.options.length; j++) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.textContent = q.options[j];
+          btn.setAttribute(`onclick`, `answerModuleA('${q.id}', ${j})`);
+          if (chosen !== undefined) {
+            if (j === q.correct) btn.classList.add(`is-correct`);
+            else if (j === chosen) btn.classList.add(`is-wrong`);
+          }
+          opts.appendChild(btn);
+        }
+        card.appendChild(opts);
+
+        if (chosen !== undefined) {
+          const isRight = chosen === q.correct;
+          const fb = document.createElement(`div`);
+          fb.className = `feedback-box${isRight ? ` is-right` : ``}`;
+          fb.innerHTML = `<strong>${isRight ? `Acierto:` : `Revisión:`}</strong> ${q.feedback}`;
+          card.appendChild(fb);
+        }
+        list.appendChild(card);
+      }
+      updateScoreSummary();
+    }
+
+    function renderModuleB() {
+      const list = document.getElementById(`module-b-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      for (let i = 0; i < MODULE_B_FRAGMENTS.length; i++) {
+        const f = MODULE_B_FRAGMENTS[i];
+        const chosen = appState.moduleBAnswers[f.id];
+        const card = document.createElement(`div`);
+        card.className = `question-card`;
+
+        const bq = document.createElement(`blockquote`);
+        bq.className = `verse`;
+        bq.style.margin = `0`;
+        bq.textContent = f.quote;
+        card.appendChild(bq);
+
+        const opts = document.createElement(`div`);
+        opts.className = `options-grid`;
+
+        for (let j = 0; j < f.options.length; j++) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.textContent = f.options[j];
+          btn.setAttribute(`onclick`, `answerModuleB('${f.id}', ${j})`);
+          if (chosen !== undefined) {
+            if (j === f.correct) btn.classList.add(`is-correct`);
+            else if (j === chosen) btn.classList.add(`is-wrong`);
+          }
+          opts.appendChild(btn);
+        }
+        card.appendChild(opts);
+
+        if (chosen !== undefined) {
+          const isRight = chosen === f.correct;
+          const fb = document.createElement(`div`);
+          fb.className = `feedback-box${isRight ? ` is-right` : ``}`;
+          fb.innerHTML = `<strong>${isRight ? `Correcto` : `Fragmento ${f.code}`}:</strong> ${f.explanation}`;
+          card.appendChild(fb);
+        }
+        list.appendChild(card);
+      }
+      updateScoreSummary();
+    }
+
+    function answerModuleA(qId, optIdx) {
+      appState.moduleAAnswers[qId] = optIdx;
+      renderModuleA();
+      persistState();
+    }
+
+    function answerModuleB(fId, optIdx) {
+      appState.moduleBAnswers[fId] = optIdx;
+      renderModuleB();
+      persistState();
+    }
+
+    function updateScoreSummary() {
+      let aAnswered = 0;
+      let aCorrect = 0;
+      for (let i = 0; i < MODULE_A_QUESTIONS.length; i++) {
+        const q = MODULE_A_QUESTIONS[i];
+        if (appState.moduleAAnswers[q.id] !== undefined) {
+          aAnswered++;
+          if (appState.moduleAAnswers[q.id] === q.correct) aCorrect++;
+        }
+      }
+
+      let bAnswered = 0;
+      let bCorrect = 0;
+      for (let i = 0; i < MODULE_B_FRAGMENTS.length; i++) {
+        const f = MODULE_B_FRAGMENTS[i];
+        if (appState.moduleBAnswers[f.id] !== undefined) {
+          bAnswered++;
+          if (appState.moduleBAnswers[f.id] === f.correct) bCorrect++;
+        }
+      }
+
+      const elA = document.getElementById(`score-module-a`);
+      if (elA) elA.textContent = `${aAnswered} / ${MODULE_A_QUESTIONS.length} respondidas (${aCorrect} aciertos)`;
+
+      const elB = document.getElementById(`score-module-b`);
+      if (elB) elB.textContent = `${bAnswered} / ${MODULE_B_FRAGMENTS.length} clasificados (${bCorrect} aciertos)`;
+    }
+
+    function resetAssessments(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar autoevaluación`;
+      appState.moduleAAnswers = {};
+      appState.moduleBAnswers = {};
+      appState.discernmentAnswers = {};
+      renderDiscernmentLab();
+      renderModuleA();
+      renderModuleB();
+      persistState();
+    }
+
+    /* ============================================================
+       SCROLL REVEAL & INITIALIZATION
+       ============================================================ */
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < items.length; i++) items[i].classList.add(`is-visible`);
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries, obs) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-visible`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (let i = 0; i < items.length; i++) {
+        observer.observe(items[i]);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.pole && DIALECTIC_POLES[saved.pole]) appState.pole = saved.pole;
+            if (saved.diversionCase && DIVERSION_CASES[saved.diversionCase]) appState.diversionCase = saved.diversionCase;
+            if (saved.discernmentAnswers && typeof saved.discernmentAnswers === `object`) appState.discernmentAnswers = saved.discernmentAnswers;
+            if (saved.wager && typeof saved.wager === `object`) {
+              appState.wager.prob = typeof saved.wager.prob === `number` ? saved.wager.prob : 50;
+              appState.wager.stake = typeof saved.wager.stake === `number` ? saved.wager.stake : 50;
+              appState.wager.horizon = saved.wager.horizon === `finite` ? `finite` : `infinite`;
+              appState.wager.selectedCell = saved.wager.selectedCell || `bet-yes`;
+            }
+            if (saved.moduleAAnswers && typeof saved.moduleAAnswers === `object`) appState.moduleAAnswers = saved.moduleAAnswers;
+            if (saved.moduleBAnswers && typeof saved.moduleBAnswers === `object`) appState.moduleBAnswers = saved.moduleBAnswers;
+          }
+        } catch (err) {
+          /* Ignore load errors */
+        }
+      }
+
+      selectDialecticPole(appState.pole);
+      selectDiversionCase(appState.diversionCase);
+      applyWagerPreset(appState.wager.prob, appState.wager.stake, appState.wager.horizon);
+      renderDiscernmentLab();
+      renderModuleA();
+      renderModuleB();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

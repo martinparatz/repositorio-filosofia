@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>La simulación en la lucha por la vida — José Ingenieros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #780b2f;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Semantic (harmonized with Broadsheet) */
+      --positive: #1b6b3a;
+      --positive-container: #dcebe1;
+      --warning: #85520a;
+
+      /* Focus ring */
+      --focus: #990f3d;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.15rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.16rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page grid container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.18;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    /* Masthead */
+    .masthead-wrap {
+      padding-top: var(--space-sm);
+    }
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .masthead-meta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .masthead-nav a:hover,
+    .masthead-nav a.is-current {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.18rem, 1.05rem + 0.55vw, 1.38rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    /* Hairline columns */
+    .columns {
+      display: flex;
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .columns > * {
+      flex: 1 1 0;
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      margin-bottom: var(--space-xs);
+    }
+    .fig-note {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Buttons (square Broadsheet) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      padding: 0.7rem var(--space-lg);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Section openings */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .section-lede {
+      font-size: 1.1rem;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Two-column editorial split */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .key-points-box {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .key-points-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .key-points-list li {
+      line-height: 1.5;
+    }
+
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin: var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+      max-width: 48ch;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Expandable accordion */
+    .accordion {
+      border-top: var(--rule-ink);
+    }
+    .accordion-item {
+      border-bottom: var(--rule-column);
+    }
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) var(--space-sm) var(--space-md) 0;
+      min-height: 48px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      color: var(--primary);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      transition: transform var(--dur-short) var(--ease-in-out);
+      color: var(--primary);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      padding: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      animation: fadeReveal var(--dur-short) var(--ease-out);
+    }
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    /* Interactive Comparator */
+    .comparator-wrap {
+      container-type: inline-size;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .comparator-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .comparator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .comparator-col {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .comparator-col + .comparator-col {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      padding-right: 0;
+    }
+    @container (max-width: 620px) {
+      .comparator-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .comparator-col {
+        padding: var(--space-md) 0;
+      }
+      .comparator-col + .comparator-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+      }
+    }
+    .example-callout {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    /* Broadsheet Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+      text-align: left;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: bottom;
+    }
+    tbody td {
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: top;
+      line-height: 1.48;
+    }
+    tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+    .td-num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Typology explorer */
+    .typology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .typology-card {
+      padding: var(--space-lg);
+      border-left: var(--rule-column);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .typology-card:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .typology-card:last-child {
+      padding-right: 0;
+    }
+    .subtype-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .subtype-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .subtype-btn.is-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .typology-detail {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Pathological motives band */
+    .motives-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .motive-item {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+    }
+
+    /* Evolutionary SVG Diagram (Cap. VI) */
+    .diagram-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-container {
+      width: 100%;
+      min-height: 300px;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .stage-readout {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Assessment / Quiz panels */
+    .assessment-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-progress-bar {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      background-color: var(--primary-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .feedback-note {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background-color: var(--background);
+      font-size: 0.96rem;
+    }
+    .feedback-note.is-ok {
+      border-left-color: var(--positive);
+    }
+    .feedback-note.is-err {
+      border-left-color: var(--error);
+    }
+
+    /* Case classifier grid */
+    .classifier-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .classifier-item {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .classifier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Inputs & labels */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 420px;
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    input[type="text"],
+    select {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+    }
+    select {
+      padding-right: 2rem;
+    }
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    /* CTA / Footer */
+    .cta-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .source-footer {
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .status-inline {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+      min-height: 1.4em;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .editorial-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .key-points-box {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+      .typology-card {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .typology-card:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .columns {
+        flex-direction: column;
+        gap: var(--space-md);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .cta-panel,
+      .assessment-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead-wrap">
+      <div class="masthead-line">
+        <span class="masthead-meta">Ensayo biosociológico · Buenos Aires, 1900–1903 · José Ingenieros</span>
+        <nav class="masthead-nav" aria-label="Secciones principales">
+          <a href="#genesis" class="is-current">Génesis</a>
+          <a href="#comparacion">Biología vs. Sociedad</a>
+          <a href="#psicologia">Tipología</a>
+          <a href="#evolucion">Evolución</a>
+          <a href="#autoevaluacion">Autoevaluación</a>
+          <a href="#preguntas">Preguntas frecuentes</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <h1>La simulación en la lucha por la vida</h1>
+        <p class="standfirst">
+          Cómo la apariencia engañosa pasó de recurso biológico de supervivencia a estrategia central de adaptación en las sociedades humanas, según la tesis evolucionista de José Ingenieros.
+        </p>
+
+        <div class="columns" aria-label="Cifras y ejes clave de la obra">
+          <div>
+            <div class="fig-label">Origen editorial</div>
+            <div class="fig-value">1900–1903</div>
+            <p class="fig-note">Escrita como introducción a la tesis <em>Simulación de la locura</em> y editada por entregas médicas antes de aparecer como libro.</p>
+          </div>
+          <div>
+            <div class="fig-label">Alcance filogenético</div>
+            <div class="fig-value">3 reinos</div>
+            <p class="fig-note">Rastrea analogías en el mundo inorgánico, mimetismo vegetal y animal, y conductas conscientes en la vida social.</p>
+          </div>
+          <div>
+            <div class="fig-label">Eje funcional</div>
+            <div class="fig-value">Ofensa y defensa</div>
+            <p class="fig-note"><span class="tag">Ley común</span> Todo simulador busca mejorar su adaptación al medio por la vía de menor resistencia.</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <a href="#comparacion" class="btn btn-primary">Comparar mimetismo e hipocresía</a>
+          <a href="#autoevaluacion" class="btn btn-secondary">Ir al módulo de autoevaluación</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 1: GÉNESIS Y CONCEPTOS -->
+    <section id="genesis" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Introducción y definiciones · Cap. I</span>
+        <h2>Una noche leyendo a Molière reveló el vínculo entre biología y derecho</h2>
+        <p class="section-lede">
+          La observación fortuita de un insecto disfrazado permitió a Ingenieros unificar la historia natural con la psicología criminal.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Mientras leía <em>El enfermo imaginario</em> para despejar la mente y reflexionaba sobre delincuentes que fingen alienación mental para eludir la pena, Ingenieros notó un pequeño copo de algodón y polvo ascendiendo por la pared. Al desprenderlo, halló dentro un conducto resistente habitado por un gusano que arrastraba consigo ese disfraz para escapar a la vista de sus enemigos.
+          </p>
+          <p>
+            Guiado por la doctrina de Darwin, formuló entonces su hipótesis central: la simulación no es un vicio humano aislado, sino un medio fraudulento de lucha por la vida presente en toda la serie orgánica. En el ámbito social, donde la astucia reemplaza progresivamente a la fuerza bruta, para el común de las personas «saber vivir» equivale a «saber simular».
+          </p>
+
+          <blockquote class="pull-quote">
+            «Para ello no es necesario ser como los demás; basta con parecer. Eso es lo útil; para ello se simula.»
+            <cite>José Ingenieros · Cap. III, La simulación en las sociedades</cite>
+          </blockquote>
+        </div>
+
+        <aside class="key-points-box" aria-label="Puntos clave conceptuales">
+          <span class="tag">Distinciones esenciales</span>
+          <h3>Qué es y qué no es simular</h3>
+          <ul class="key-points-list">
+            <li><strong>Simulación frente a mentira:</strong> La mentira se dice mediante el lenguaje hablado o escrito; la simulación es una <em>mentira en acción</em> que adopta apariencias exteriores visibles.</li>
+            <li><strong>Simulación frente a imitación:</strong> Imitar consiste en ejecutar realmente un acto según un modelo; simular consiste en aparentar lo que no se es, no se tiene o no se hace.</li>
+            <li><strong>Simular y disimular:</strong> Son el anverso y el reverso de una misma moneda. Quien disimula una enfermedad simula salud; quien finge dormir disimula su acecho.</li>
+            <li><strong>Lucha violenta frente a fraudulenta:</strong> La evolución social atenúa los golpes físicos y desplaza la competencia hacia la astucia y la apariencia.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Explicaciones expandibles -->
+      <div>
+        <div class="fig-label" style="margin-bottom: var(--space-sm);">Explicaciones expandibles · Profundiza en tres conceptos clave</div>
+        <div class="accordion" id="concept-accordion">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>¿Qué significa la «selección invertida» (a rebours) en la sociedad?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>
+                En el reino animal, el mimetismo inconsciente suele favorecer la supervivencia biológica. En las sociedades humanas, en cambio, la simulación consciente y voluntaria permite que individuos débiles, inferiores o degenerados —descritos por Sergi— eludan las sanciones del medio, acumulen prestigio o exploten la solidaridad ajena. Ingenieros denomina a este fenómeno selección invertida: sobreviven y prosperan quienes mejor dominan el disfraz social, aunque carezcan de mérito real.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>¿Por qué menciona analogías en el mundo inorgánico y vegetal?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>
+                Retomando el sentido figurado de la «lucha por la existencia» de Darwin y De Lanessan, Ingenieros ilustra cómo una piedra irregular en la edad lítica podía escapar de ser convertida en hacha por su falsa apariencia exterior, sin atribuirle por ello valor selectivo biológico. Ya en el reino vegetal sí existe valor selectivo real: semillas verdosas que se ocultan en el césped ante las aves, semillas vistosas que necesitan pasar por el tubo digestivo de los pájaros para germinar, flores que imitan a otras nocivas para ahuyentar insectos y árboles maderables respetados por el leñador al parecer especies difíciles de cortar.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>¿Quiénes escapan a la necesidad de simular?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>
+                Aunque el «espíritu gregario» obliga al común de las personas a fingir cortesía, creencias o aptitudes para adaptarse, Ingenieros reconoce una excepción: los «hombres de carácter» o individuos superiores dotados de una personalidad firme capaz de imponerse al ambiente sin someterse a él. Aun así, incluso el talento suele pagar algún tributo de condescendencia para aplacar la envidia ajena.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Historia editorial de la obra y advertencia sobre las reimpresiones (1900–1917)</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>
+                Redactado antes de concluir sus estudios universitarios en 1900, el ensayo se publicó primero por capítulos en <em>La Semana Médica</em> y <em>Archivos de Psiquiatría</em> (1900–1902), apareció como libro en 1903 y tuvo una tercera edición española revisada en Valencia (Sempere, 1904), traducida al francés por Charles Barthez en 1905. Posteriormente circularon seis reimpresiones piratas españolas llenas de erratas tipográficas, alteraciones en el índice y cambios en las conclusiones y el título hacia 1917.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: COMPARACIÓN MIMETISMO ANIMAL VS. HIPOCRESÍA SOCIAL -->
+    <section id="comparacion" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Análisis comparativo · Caps. II y III</span>
+        <h2>Mimetismo biológico e hipocresía social cumplen la misma función adaptativa</h2>
+        <p class="section-lede">
+          Selecciona un eje de análisis para contrastar cómo opera la simulación desde la naturaleza animal hasta la vida civilizada.
+        </p>
+      </div>
+
+      <div class="comparator-wrap">
+        <div class="comparator-controls" role="group" aria-label="Ejes de comparación entre mimetismo animal e hipocresía social">
+          <button type="button" class="btn btn-secondary is-active" aria-pressed="true" data-axis="conciencia" onclick="selectComparisonAxis('conciencia', this)">1. Conciencia y voluntad</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" data-axis="defensa" onclick="selectComparisonAxis('defensa', this)">2. Función defensiva</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" data-axis="ofensa" onclick="selectComparisonAxis('ofensa', this)">3. Función ofensiva</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" data-axis="alcance" onclick="selectComparisonAxis('alcance', this)">4. Límite exterior y hábito</button>
+        </div>
+
+        <div class="comparator-grid" id="comparator-panel" aria-live="polite">
+          <!-- Contenido inicial renderizado por JS y presente como respaldo -->
+          <div class="comparator-col">
+            <span class="tag">Reino animal · Mimetismo</span>
+            <h3 id="comp-bio-title">De la selección pasiva al acto elegido</h3>
+            <p id="comp-bio-text">
+              Predominan la homocromía (color semejante al medio) y la homotipia (forma similar a objetos u otras especies) como resultado involuntario de la selección natural. Solo en especies de mayor desarrollo nervioso aparecen ficciones activas y voluntarias.
+            </p>
+            <div class="example-callout" id="comp-bio-example">
+              <strong>Ejemplo textual:</strong> Las mariposas comestibles que copian el patrón de los helicónidos tóxicos actúan sin conciencia; en cambio, el cangrejo <em>Dromia</em> coloca activamente una esponja no comestible sobre su dorso sujetándola con dos patas posteriores transformadas.
+            </div>
+          </div>
+
+          <div class="comparator-col">
+            <span class="tag">Sociedades humanas · Hipocresía y astucia</span>
+            <h3 id="comp-soc-title">Cálculo consciente y adaptación grupal</h3>
+            <p id="comp-soc-text">
+              Al crecer la cerebralidad superior entre el estímulo y la reacción, el fraude consciente desplaza a la fuerza física. Tanto grupos colectivos (clases, naciones, profesiones) como individuos moldean disfraces específicos para cada escenario de lucha.
+            </p>
+            <div class="example-callout" id="comp-soc-example">
+              <strong>Ejemplo textual:</strong> El periodista profesional adapta su pluma según la línea del diario que le paga —ayer conservador, mañana liberal o anarquista—, mientras el ciudadano común adopta las «mentiras convencionales» de cortesía para no ser excluido.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla comparativa de ejemplos prácticos -->
+      <div>
+        <div class="fig-label" style="margin-bottom: var(--space-sm);">Casos paralelos documentados en la obra</div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario biológico (Cap. II y V)</th>
+                <th>Escenario social humano (Cap. III y V)</th>
+                <th>Finalidad común</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gusano bajo el copo de polvo:</strong> se oculta en un conducto textil para recorrer la pared sin ser visto por enemigos.</td>
+                <td><strong>Delincuente ante la justicia:</strong> simula locura para obtener la irresponsabilidad penal.</td>
+                <td><span class="tag">Defensiva</span> Neutralizar al adversario superior.</td>
+              </tr>
+              <tr>
+                <td><strong>Araña-orquídea y zorro dormido:</strong> imitan una flor o fingen sueño para atraer e inspirar confianza a su presa.</td>
+                <td><strong>Político demagogo y simulador astuto:</strong> declaman virtudes o lloran ante el interlocutor para obtener voto o lucro.</td>
+                <td><span class="tag">Ofensiva</span> Captar ventaja o dominar sin violencia.</td>
+              </tr>
+              <tr>
+                <td><strong>Perrito ante el dulce de leche:</strong> recuerda haber recibido golosinas al enfermar y llora fingiendo dolencia para obtener el postre.</td>
+                <td><strong>Enfermo del Hospital de Buenos Aires (caso Ramos Mejía):</strong> tras curarse de una úlcera, imita los síntomas de ataxia de su vecino durante años.</td>
+                <td><span class="tag">Utilitaria</span> Explotar la compasión o el cuidado ajeno.</td>
+              </tr>
+              <tr>
+                <td><strong>Insecto <em>Cucullia</em> y ratón ante el gato:</strong> se inmovilizan simulando madera o muerte para frenar la agresión.</td>
+                <td><strong>Niño en casa o escuela:</strong> aprende del juego y del entorno adulto a fingir indisposición para eludir un deber.</td>
+                <td><span class="tag">Evasiva</span> Sustraerse a una obligación o ataque.</td>
+              </tr>
+              <tr>
+                <td><strong>Pato que arrastra el ala:</strong> finge estar herido para desviar al depredador lejos de su nido.</td>
+                <td><strong>Liga de Resistencia sindical:</strong> dos o tres obreros simulan ser un poderoso sindicato para atemorizar a los patrones.</td>
+                <td><span class="tag">Táctica colectiva</span> Engañar sobre la vulnerabilidad o fuerza real.</td>
+              </tr>
+              <tr>
+                <td><strong>Libélula sobre el tallo verde:</strong> cierra las alas y se confunde con una hoja para pasar inadvertida.</td>
+                <td><strong>Escritor con pseudónimo u obrero lento:</strong> ocultan su identidad o fingen trabajar apresurados sin avanzar en la tarea.</td>
+                <td><span class="tag">Camuflaje</span> Pasar desapercibido en el medio laboral o cultural.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: PSICOLOGÍA DE LOS SIMULADORES Y PATOLOGÍA -->
+    <section id="psicologia" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Psicología del carácter · Caps. IV y V</span>
+        <h2>No todos simulan por cálculo: los tres órdenes de simuladores característicos</h2>
+        <p class="section-lede">
+          Frente a la mayoría de «hombres sin carácter» que solo imitan las convenciones del entorno, Ingenieros clasifica a quienes hacen de la simulación el rasgo dominante de su personalidad. Haz clic en cualquier subtipo para leer su perfil clínico y ejemplo.
+        </p>
+      </div>
+
+      <div class="typology-grid" role="group" aria-label="Clasificación psicológica de los simuladores">
+        <div class="typology-card">
+          <span class="tag">Orden I · Mayoría</span>
+          <h3>Mesológicos (por adaptación al medio)</h3>
+          <p class="fig-note">Su simulación es estrictamente utilitaria: fingen cualidades provechosas y ocultan las perjudiciales para vencer resistencias sociales.</p>
+          <button type="button" class="subtype-btn is-selected" data-subtype="astutos" onclick="selectSubtype('astutos', this)">
+            <span>1. Astutos</span>
+            <span>Ver perfil →</span>
+          </button>
+          <button type="button" class="subtype-btn" data-subtype="serviles" onclick="selectSubtype('serviles', this)">
+            <span>2. Serviles</span>
+            <span>Ver perfil →</span>
+          </button>
+        </div>
+
+        <div class="typology-card">
+          <span class="tag">Orden II · Minoría</span>
+          <h3>Congénitos (por temperamento)</h3>
+          <p class="fig-note">Simulan por tendencia hereditaria o impulso orgánico; la ficción es un fin en sí misma o una vía de disonancia, no un medio de lucro.</p>
+          <button type="button" class="subtype-btn" data-subtype="fisgones" onclick="selectSubtype('fisgones', this)">
+            <span>3. Fisgones o fumistas</span>
+            <span>Ver perfil →</span>
+          </button>
+          <button type="button" class="subtype-btn" data-subtype="refractarios" onclick="selectSubtype('refractarios', this)">
+            <span>4. Refractarios</span>
+            <span>Ver perfil →</span>
+          </button>
+        </div>
+
+        <div class="typology-card">
+          <span class="tag">Orden III · Minoría</span>
+          <h3>Patológicos (terreno mórbido)</h3>
+          <p class="fig-note">La tendencia a fingir surge de trastornos de la fantasía, exhibicionismo mórbido o arrastre por sugestión de las masas.</p>
+          <button type="button" class="subtype-btn" data-subtype="psicopatas" onclick="selectSubtype('psicopatas', this)">
+            <span>5. Psicópatas</span>
+            <span>Ver perfil →</span>
+          </button>
+          <button type="button" class="subtype-btn" data-subtype="sugestionados" onclick="selectSubtype('sugestionados', this)">
+            <span>6. Sugestionados</span>
+            <span>Ver perfil →</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="typology-detail" id="typology-detail" aria-live="polite">
+        <div class="section-label" id="sub-order">Orden I · Adaptación al medio</div>
+        <h3 id="sub-title">El simulador astuto: educar el rostro para ocultar el alma</h3>
+        <p id="sub-desc">
+          Es el «príncipe de la simulación». Domina sus gestos fisiológicos para impedir que su fisonomía revele sus intenciones reales: puede palidecer y llorar ante el relato de una desgracia ajena para ganar confianza y tender sus redes. En sus formas mixtas origina al «simulador-mentiroso» y al «simulador-delincuente».
+        </p>
+        <p id="sub-example">
+          <strong>Casos citados:</strong> Pisístrato, quien según Heródoto se hirió a sí mismo para acusar a sus enemigos ante el pueblo; los augures romanos que no podían mirarse sin reír; y los falsos eruditos que ocultan su ignorancia tras un silencio solemne.
+        </p>
+      </div>
+
+      <!-- Simulación de enfermedades -->
+      <div>
+        <h3>Los tres móviles de la simulación de enfermedades (Cap. V)</h3>
+        <p>
+          Al desarrollarse la solidaridad social, el sentimiento de piedad hacia el dolor se vuelve el flanco vulnerable (<em>locus minoris resistentiae</em>) explotado por la simulación patológica.
+        </p>
+        <div class="motives-row">
+          <div class="motive-item">
+            <div class="fig-label">Móvil 01</div>
+            <strong>Explotar la beneficencia</strong>
+            <p class="fig-note">Fingir dolencias para obtener asilo hospitalario, cuidados gratuitos o cobros fraudulentos de seguros (Weir Mantton halló mayor mortalidad en los primeros 2–3 años de pólizas con primas bajas).</p>
+          </div>
+          <div class="motive-item">
+            <div class="fig-label">Móvil 02</div>
+            <strong>Eludir el servicio militar</strong>
+            <p class="fig-note">Simular incapacidades físicas o psíquicas para sustraerse a cargas obligatorias penosas o peligrosas impuestas por el Estado.</p>
+          </div>
+          <div class="motive-item">
+            <div class="fig-label">Móvil 03</div>
+            <strong>Simular la locura</strong>
+            <p class="fig-note">El recurso más relevante para la psiquiatría forense: fingir alienación mental para obtener la irresponsabilidad penal ante los tribunales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: EVOLUCIÓN HISTÓRICA (DIAGRAMA II) -->
+    <section id="evolucion" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Evolución en las sociedades humanas · Cap. VI</span>
+        <h2>La violencia decrece, el fraude asciende — pero la solidaridad puede revertirlo</h2>
+        <p class="section-lede">
+          Reconstrucción interactiva de la tesis evolutiva de Ingenieros (Diagrama II): la trayectoria de los medios violentos frente a los medios fraudulentos y la simulación.
+        </p>
+      </div>
+
+      <div class="diagram-panel">
+        <div class="comparator-controls" role="group" aria-label="Etapas evolutivas de la simulación">
+          <button type="button" class="btn btn-secondary is-active" aria-pressed="true" data-stage="0" onclick="selectEvoStage(0, this)">Etapa 1: Pueblos primitivos</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" data-stage="1" onclick="selectEvoStage(1, this)">Etapa 2: Transición social</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" data-stage="2" onclick="selectEvoStage(2, this)">Etapa 3: Civilización actual</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" data-stage="3" onclick="selectEvoStage(3, this)">Etapa 4: Porvenir solidario</button>
+        </div>
+
+        <div class="chart-container">
+          <svg id="evo-chart" viewBox="0 0 760 290" width="100%" height="290" role="img" aria-label="Gráfico evolutivo de los medios violentos, medios fraudulentos y solidaridad social según el Capítulo VI">
+            <!-- Gridlines horizontales -->
+            <line x1="60" y1="50" x2="720" y2="50" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="60" y1="110" x2="720" y2="110" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="60" y1="170" x2="720" y2="170" stroke="var(--outline-variant)" stroke-width="1" />
+            <!-- Línea base ink -->
+            <line x1="60" y1="230" x2="720" y2="230" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Franja de etapa seleccionada -->
+            <rect id="stage-band" x="60" y="30" width="165" height="200" fill="var(--surface-container-low)" opacity="0.85" />
+
+            <!-- Etiquetas de eje Y -->
+            <text x="50" y="54" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">ALTO</text>
+            <text x="50" y="144" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">MEDIO</text>
+            <text x="50" y="234" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">BAJO</text>
+
+            <!-- Curva de Solidaridad / Asociación (contexto) -->
+            <path d="M 90 218 C 220 210, 390 165, 690 52" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4" />
+            <text x="545" y="72" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface-variant)">ASOCIACIÓN Y SOLIDARIDAD</text>
+
+            <!-- Curva de Medios Violentos (Teal) -->
+            <path d="M 90 52 C 230 62, 410 148, 690 214" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-linecap="square" />
+            <text x="95" y="42" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--data-2)">MEDIOS VIOLENTOS</text>
+
+            <!-- Curva de Medios Fraudulentos / Simulación (Claret) -->
+            <path d="M 90 205 C 240 182, 390 58, 495 58 C 585 58, 635 128, 690 168" fill="none" stroke="var(--data-1)" stroke-width="2.8" stroke-linecap="square" />
+            <text x="415" y="45" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--data-1)">SIMULACIÓN Y FRAUDE</text>
+
+            <!-- Puntos interactivos por etapa -->
+            <g id="stage-markers">
+              <circle cx="142" cy="196" r="5" fill="var(--data-1)" />
+              <circle cx="142" cy="59" r="5" fill="var(--data-2)" />
+
+              <circle cx="307" cy="134" r="5" fill="var(--data-1)" />
+              <circle cx="307" cy="99" r="5" fill="var(--data-2)" />
+
+              <circle cx="472" cy="59" r="5" fill="var(--data-1)" />
+              <circle cx="472" cy="158" r="5" fill="var(--data-2)" />
+
+              <circle cx="637" cy="136" r="5" fill="var(--data-1)" />
+              <circle cx="637" cy="202" r="5" fill="var(--data-2)" />
+            </g>
+
+            <!-- Marcador activo resaltado -->
+            <line id="active-guide" x1="142" y1="30" x2="142" y2="230" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+            <!-- Etiquetas del eje X -->
+            <text x="142" y="256" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">1. PRIMITIVA</text>
+            <text x="307" y="256" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">2. TRANSICIÓN</text>
+            <text x="472" y="256" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">3. CIVILIZACIÓN</text>
+            <text x="637" y="256" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">4. PORVENIR</text>
+          </svg>
+        </div>
+
+        <div class="stage-readout" id="stage-readout" aria-live="polite">
+          <div class="section-label" id="stage-tag">Etapa 1 · Animalidad primitiva y pueblos violentos</div>
+          <h3 id="stage-title">El dominio de la fuerza física sobre la astucia</h3>
+          <p id="stage-desc">
+            En los grupos donde el antagonismo es máximo y el psiquismo es rudimentario, el individuo vence a golpes de maza o de hacha. Predominan figuras del tipo violento (como Alejandro o Nerón en el contraste histórico de Ingenieros) y la simulación tiene escaso desarrollo social.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: MÓDULOS DE AUTOEVALUACIÓN INTERACTIVA -->
+    <section id="autoevaluacion" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Comprobación de aprendizaje · Práctica guiada</span>
+        <h2>Módulos de autoevaluación: clasifica casos y verifica los conceptos</h2>
+        <p class="section-lede">
+          Aplica las categorías de José Ingenieros sobre ejemplos reales de su ensayo y comprueba tu comprensión en el cuestionario conceptual. Tu progreso se conserva automáticamente.
+        </p>
+      </div>
+
+      <!-- Módulo A: Clasificador de casos -->
+      <div class="assessment-box">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: baseline;">
+          <div>
+            <div class="section-label">Módulo A · Laboratorio de clasificación</div>
+            <h3>Asigna cada caso histórico o biológico a su categoría</h3>
+          </div>
+          <div class="fig-label" id="classifier-score">Aciertos: 0 / 5</div>
+        </div>
+
+        <div class="classifier-list" id="classifier-container">
+          <!-- Renderizado dinámico seguro por JS -->
+        </div>
+      </div>
+
+      <!-- Módulo B: Cuestionario conceptual -->
+      <div class="assessment-box">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: baseline;">
+          <div>
+            <div class="section-label">Módulo B · Cuestionario de síntesis</div>
+            <h3>Cinco preguntas fundamentales sobre la obra</h3>
+          </div>
+          <div class="fig-label" id="quiz-score-label">Respondidas: 0 / 5 · Puntuación: 0</div>
+        </div>
+
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div id="quiz-container" style="display: grid; gap: var(--space-lg);">
+          <!-- Preguntas renderizadas por JS -->
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="reset-assessment-btn" onclick="handleResetAssessment(this)">Reiniciar autoevaluación</button>
+          <span class="status-inline" id="assessment-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: PREGUNTAS FRECUENTES CON BÚSQUEDA -->
+    <section id="preguntas" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Preguntas frecuentes · Aclaraciones</span>
+        <h2>Respuestas directas sobre el ensayo y su contexto</h2>
+        <p class="section-lede">
+          Filtra por palabra clave o despliega cada pregunta para aclarar posibles malentendidos sobre la postura de Ingenieros.
+        </p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="faq-search">Buscar en las preguntas frecuentes</label>
+        <input type="text" id="faq-search" placeholder="Ej.: moral, mentira, locura, Darwin, futuro" oninput="filterFaq(this.value)">
+      </div>
+
+      <div class="accordion" id="faq-accordion">
+        <div class="accordion-item" data-faq-text="moral bueno malo etica vicio apologetico evolucionista">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>¿José Ingenieros defiende que simular es moralmente bueno?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-panel" hidden>
+            <p>
+              No formula un elogio moral ni un consejo cínico; adopta el método científico biosociológico para describir un hecho observable. Sostiene que el ambiente social presente impone la simulación como condición de adaptación para la mayoría, mientras reserva un lugar excepcional a los hombres superiores que logran imponer su personalidad sin disfrazarse.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item" data-faq-text="diferencia mentira imitacion simulacion lenguaje tarde">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>¿En qué se diferencia exactamente la simulación de la mentira y la imitación?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-panel" hidden>
+            <p>
+              Ambas pertenecen al tronco del fraude o del engaño, pero la mentira se exterioriza mediante palabras habladas o escritas, mientras la simulación se ejecuta mediante actos y apariencias exteriores. Frente a la imitación (estudiada por Gabriel Tarde), la diferencia radica en la realidad del hecho: imitar una buena acción es realizarla de verdad; simularla es producir solo su apariencia externa.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item" data-faq-text="gusano delincuente locura psiquiatria forense derecho penal moliere">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>¿Por qué un ensayo sobre psiquiatría criminal empieza observando un gusano?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-panel" hidden>
+            <p>
+              Ingenieros criticaba que los tratados médicos redujeran las enfermedades simuladas a un mero problema clínico o legal aislado. Al enlazar el gusano oculto en su capullo de polvo con el delincuente que finge alienación ante el tribunal, demuestra que la simulación de la locura es solo un caso particular de una ley general biológica y social: usar el disfraz para defenderse en la lucha por la existencia.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item" data-faq-text="wallace cinco condiciones mimetismo animal biologico">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>¿Cuáles son las cinco condiciones del mimetismo selectivo según Wallace?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-panel" hidden>
+            <p>
+              Alfred Russel Wallace estableció que: 1) la especie simuladora habita la misma región y sitios que la especie simulada; 2) es siempre más pobre en medios de defensa; 3) cuenta con menor número de individuos; 4) difiere del conjunto de sus especies aliadas; y 5) la simulación es estrictamente exterior y visible, sin alterar los caracteres internos.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item" data-faq-text="futuro porvenir disminucion solidaridad produccion capitalismo">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>¿Llegará a desaparecer la simulación en el futuro de las sociedades humanas?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-panel" hidden>
+            <p>
+              En el Capítulo VI, Ingenieros concluye que si nuevas formas de organización social incrementan la capacidad productiva humana y sustituyen el antagonismo entre grupos por la asociación solidaria contra la naturaleza, la lucha por la vida entre semejantes se atenuará. Al perder su utilidad adaptativa, la simulación tenderá a disminuir de manera regresiva.
+            </p>
+          </div>
+        </div>
+      </div>
+      <p id="faq-empty-msg" class="fig-note" hidden>No se encontraron preguntas que coincidan con ese término. Prueba con palabras como «locura», «mentira» o «futuro».</p>
+    </section>
+
+    <!-- LLAMADAS A LA ACCIÓN Y FUENTES -->
+    <section class="cta-panel" aria-label="Resumen y acciones finales">
+      <div>
+        <span class="section-label">Síntesis y estudio</span>
+        <h2>Lleva contigo la síntesis de La simulación en la lucha por la vida</h2>
+        <p style="margin-top: var(--space-xs);">
+          Descarga una ficha de estudio en texto plano con los principios, la tipología de simuladores y tus resultados actuales de autoevaluación, o vuelve a repasar los casos comparativos.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="exportStudySummary()">Descargar ficha de estudio (.txt)</button>
+        <a href="#autoevaluacion" class="btn btn-secondary">Revisar autoevaluación</a>
+        <a href="#genesis" class="btn btn-secondary">Volver al inicio</a>
+      </div>
+      <div class="status-inline" id="export-status" aria-live="polite"></div>
+
+      <footer class="source-footer">
+        <strong>Fuente documental utilizada:</strong>
+        <span>José Ingenieros, <em>La simulación en la lucha por la vida</em> (1903), introducción de su tesis doctoral <em>Simulación de la locura</em> (Facultad de Medicina de Buenos Aires, 1900; publicado originalmente en <em>La Semana Médica</em> y <em>Archivos de Psiquiatría</em>, 1900–1902; 3.ª edición revisada, Sempere, Valencia, 1904).</span>
+      </footer>
+    </section>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Datos de comparación (usando template literals para evitar errores de comillas)
+    const COMPARISON_DATA = {
+      conciencia: {
+        bioTitle: `De la selección pasiva al acto elegido`,
+        bioText: `Predominan la homocromía (color semejante al medio) y la homotipia (forma similar a objetos u otras especies) como resultado involuntario de la selección natural. Solo en especies de mayor desarrollo nervioso aparecen ficciones activas y voluntarias.`,
+        bioExample: `<strong>Ejemplo textual:</strong> Las mariposas comestibles que copian el patrón de los helicónidos tóxicos actúan sin conciencia; en cambio, el cangrejo <em>Dromia</em> coloca activamente una esponja no comestible sobre su dorso sujetándola con dos patas posteriores transformadas.`,
+        socTitle: `Cálculo consciente y adaptación grupal`,
+        socText: `Al crecer la cerebralidad superior entre el estímulo y la reacción, el fraude consciente desplaza a la fuerza física. Tanto grupos colectivos (clases, naciones, profesiones) como individuos moldean disfraces específicos para cada escenario de lucha.`,
+        socExample: `<strong>Ejemplo textual:</strong> El periodista profesional adapta su pluma según la línea del diario que le paga —ayer conservador, mañana liberal o anarquista—, mientras el ciudadano común adopta las «mentiras convencionales» de cortesía para no ser excluido.`
+      },
+      defensa: {
+        bioTitle: `Ocultarse o aparentar peligrosidad para sobrevivir`,
+        bioText: `Especies desprovistas de armas violentas sobreviven confundiéndose con el entorno inerte o imitando a animales temibles. También simulan estados de debilidad o muerte ante el ataque inminente de un depredador.`,
+        bioExample: `<strong>Ejemplo textual:</strong> El insecto <em>Cucullia</em> se deja caer al ser tocado tomando la apariencia exacta de un trozo de madera; muchas arañas miman a las hormigas menos perseguidas, y serpientes inofensivas imitan a las venenosas <em>Elaps</em>.`,
+        socTitle: `Proteger intereses y eludir sanciones`,
+        socText: `El individuo y las instituciones se cubren con apariencias virtuosas o vulnerables para frenar agresiones, evitar deberes penosos o conservar privilegios frente a grupos rivales.`,
+        socExample: `<strong>Ejemplo textual:</strong> El enfermo que disimula su dolencia para obtener una póliza de seguro de vida, las leyes que simulan proteger al obrero mientras defienden privilegios, o el delincuente que finge locura ante la justicia.`
+      },
+      ofensa: {
+        bioTitle: `El camuflaje al servicio del acecho y la captura`,
+        bioText: `El depredador utiliza la homogeneidad cromática o la ficción de inmovilidad para acercarse a su presa sin despertar alarma, reduciendo el gasto de energía en la persecución.`,
+        bioExample: `<strong>Ejemplo textual:</strong> El oso blanco sobre el hielo polar y el león sobre la arena del desierto pasan inadvertidos; la araña que imita una orquídea atrae insectos, y el zorro finge dormir para sorprender a su presa.`,
+        socTitle: `Seducción, prestigio y explotación de la piedad`,
+        socText: `Quien ataca mediante el fraude aparenta desinterés, sabiduría o sufrimiento para desarmar la desconfianza de su víctima y obtener bienes, votos, autoridad o asilo.`,
+        socExample: `<strong>Ejemplo textual:</strong> El simulador astuto que llora con quien le confía una pena para tenderle luego sus redes; el profesor que memoriza rarezas de revistas para simular erudición; y el falso enfermo que explota la beneficencia pública.`
+      },
+      alcance: {
+        bioTitle: `Límite estricto en los rasgos exteriores`,
+        bioText: `De acuerdo con la quinta regla de Wallace sobre el mimetismo selectivo, la semejanza protectora es exclusivamente exterior y visible: nunca modifica los caracteres anatómicos internos ni las funciones que no alteran la apariencia.`,
+        bioExample: `<strong>Ejemplo textual:</strong> Un himenóptero inofensivo puede lucir los colores premonitorios de una avispa temible, pero sigue careciendo de su aguijón y aparato venenoso interno.`,
+        socTitle: `De la máscara externa a la autosugestión`,
+        socText: `Aunque toda simulación social empieza siendo una apariencia externa para convencer a otros, la repetición habitual y el deseo de poseer la cualidad fingida pueden inducir al simulador a creer sinceramente su propia ficción.`,
+        socExample: `<strong>Ejemplo textual:</strong> Ingenieros señala que muchos mentirosos terminan creyendo sus propios embustes y muchos imitadores se convencen de su originalidad; además, en lo social el hábito fija normas de hipocresía colectiva.`
+      }
+    };
+
+    // Datos de tipología psicológica
+    const SUBTYPE_DATA = {
+      astutos: {
+        order: `Orden I · Adaptación al medio (Mesológicos)`,
+        title: `El simulador astuto: educar el rostro para ocultar el alma`,
+        desc: `Es el «príncipe de la simulación». Domina sus gestos fisiológicos para impedir que su fisonomía revele sus intenciones reales: puede palidecer y llorar ante el relato de una desgracia ajena para ganar confianza y tender sus redes. En sus formas mixtas origina al «simulador-mentiroso» y al «simulador-delincuente».`,
+        example: `<strong>Casos citados:</strong> Pisístrato, quien según Heródoto se hirió a sí mismo para acusar a sus enemigos ante el pueblo; los augures romanos que no podían mirarse sin reír; y los falsos eruditos que ocultan su ignorancia tras un silencio solemne.`
+      },
+      serviles: {
+        order: `Orden I · Adaptación al medio (Mesológicos)`,
+        title: `El simulador servil: someter la apariencia para medrar`,
+        desc: `Adapta su conducta simulando adhesión incondicional, cortesía exagerada, modestia o entusiasmo hacia quienes detentan autoridad o influencia en su medio social, ocultando sus verdaderos sentimientos de rechazo o indiferencia.`,
+        example: `<strong>Rasgo distintivo:</strong> Encarna la «cara de pascuas» ante la tontería o indignidad ajenas descrita por Ingenieros al analizar las hipocresías convencionales de la vida mundana y burocrática.`
+      },
+      fisgones: {
+        order: `Orden II · Temperamento (Congénitos)`,
+        title: `El fisgón o fumista: simular por exceso de salud y risa`,
+        desc: `No persigue lucro material ni ventajas utilitarias; simula desinteresadamente como un juego intelectual que consume energía sobrante. La simulación es el fin mismo de su conducta, acompañada de ingenio y superioridad irónica.`,
+        example: `<strong>Caso célebre:</strong> Gabriel Jogand Pagés («Leo Taxil»), quien durante doce años fingió ser ardiente católico e inventó un supuesto culto satánico paládico, logrando engañar hasta al papa León XIII antes de revelar públicamente la farsa.`
+      },
+      refractarios: {
+        order: `Orden II · Temperamento (Congénitos)`,
+        title: `El simulador refractario: fingir para disonar con el medio`,
+        desc: `Sujeto inadaptado o inadaptable que, en lugar de someterse pasivamente o integrarse, reacciona contra los prejuicios sociales simulando actitudes extremas destinadas a disgregar las ideas del entorno, aun cuando esa ficción lo perjudique.`,
+        example: `<strong>Trayectoria típica:</strong> El individuo que adopta poses ideológicas extremas —como fingir militancia anarquista para chocar con el ambiente— hasta que termina distanciándose del medio social cuyas hipocresías no sabe aceptar.`
+      },
+      psicopatas: {
+        order: `Orden III · Terreno mórbido (Patológicos)`,
+        title: `El simulador psicópata: trastornos de la fantasía`,
+        desc: `Observado en clínicas de patología mental (citando a Krafft-Ebing), combina credulidad, misticismo, vanidad y exhibicionismo para fingir síntomas aislados o cuadros clínicos completos de forma automática o semiconsciente.`,
+        example: `<strong>Caso observado por Ingenieros:</strong> Un literato inteligente pero degenerado que exhibía una irresistible tendencia a simular audaces perversidades eróticas mientras en su vida real practicaba la castidad.`
+      },
+      sugestionados: {
+        order: `Orden III · Terreno mórbido (Patológicos)`,
+        title: `El simulador sugestionado: fingir por contagio de la masa`,
+        desc: `Es un simulador de segunda mano cuyo impulso proviene de la sugestión colectiva del grupo en que participa. Llega a atribuirse actos violentos o heroicos contrarios a su propio temperamento y luego se asombra de haberlo hecho.`,
+        example: `<strong>Caso observado:</strong> Durante una asamblea de huelguistas, un obrero incapaz de hacer daño simuló heridas que dijo haber recibido al apalear a quienes no adherían a la huelga, repitiendo sin saberlo el ardid de Pisístrato.`
+      }
+    };
+
+    // Etapas del Diagrama II (Cap. VI)
+    const EVO_STAGES = [
+      {
+        bandX: 60,
+        guideX: 142,
+        tag: `Etapa 1 · Animalidad primitiva y pueblos violentos`,
+        title: `El dominio de la fuerza física sobre la astucia`,
+        desc: `En los grupos donde el antagonismo es máximo y el psiquismo es rudimentario, el individuo vence a golpes de maza o de hacha. Predominan figuras del tipo violento (como Alejandro o Nerón en el contraste histórico de Ingenieros) y la simulación tiene escaso desarrollo social.`
+      },
+      {
+        bandX: 225,
+        guideX: 307,
+        tag: `Etapa 2 · Transición hacia la vida asociada`,
+        title: `La solidaridad frena la violencia y nace la astucia`,
+        desc: `Conforme los individuos se asocian para cooperar, aparece el sentimiento de solidaridad social como freno a la agresión directa. La violencia comienza a ceder terreno y los conflictos se canalizan hacia formas tempranas de engaño y diplomacia.`
+      },
+      {
+        bandX: 390,
+        guideX: 472,
+        tag: `Etapa 3 · Civilización presente (antagonismo regulado)`,
+        title: `Apogeo de la simulación intelectual, política y comercial`,
+        desc: `En la sociedad civilizada predomina el tipo astuto (Maquiavelo o Bismarck frente al guerrero antiguo). Mientras persiste la lucha entre clases, profesiones e individuos, los medios fraudulentos y la simulación alcanzan su punto más alto.`
+      },
+      {
+        bandX: 555,
+        guideX: 637,
+        tag: `Etapa 4 · Porvenir de asociación productiva`,
+        title: `Disminución regresiva de la simulación`,
+        desc: `Ingenieros plantea que al aumentar la capacidad productiva y consolidarse la asociación de los seres humanos para luchar en común contra la naturaleza, se atenuará la lucha interpersonal y la simulación perderá gradualmente su utilidad adaptativa.`
+      }
+    ];
+
+    // Casos para Módulo A (Clasificador)
+    const CLASSIFIER_CASES = [
+      {
+        id: `c1`,
+        prompt: `Gabriel Jogand Pagés («Leo Taxil») finge durante 12 años un fervor católico inventando un falso culto satánico hasta engañar al papa León XIII, sin buscar lucro material.`,
+        correct: `cong_fumista`,
+        explanation: `Correcto: es el ejemplo máximo del simulador congénito «fisgón o fumista», que simula por juego, risa y derroche de energía intelectual, no por utilidad material.`
+      },
+      {
+        id: `c2`,
+        prompt: `El paciente del Hospital de Buenos Aires (referido por Ramos Mejía) que, tras sanar de una úlcera, imita durante años la ataxia de su vecino para seguir disfrutando de las comodidades gratuitas del hospital.`,
+        correct: `mes_astuto`,
+        explanation: `Correcto: corresponde a la simulación mesológica astuta aplicada a la explotación de la beneficencia para obtener una ventaja práctica en la lucha por la vida.`
+      },
+      {
+        id: `c3`,
+        prompt: `El cangrejo <em>Dromia</em>, que coloca activamente sobre su dorso una esponja no comestible sujetándola con dos patas traseras adaptadas para ocultarse de sus depredadores.`,
+        correct: `bio_voluntario`,
+        explanation: `Correcto: ilustra el mimetismo animal voluntario con fines defensivos, puente entre los reflejos biológicos y las simulaciones conscientes humanas.`
+      },
+      {
+        id: `c4`,
+        prompt: `El huelguista pacífico que, arrastrado por el entusiasmo colectivo de una asamblea, finge lesiones diciendo haber golpeado a rompehuelgas.`,
+        correct: `pat_sugestionado`,
+        explanation: `Correcto: es un simulador patológico «sugestionado» de segunda mano, cuyo impulso nace de la sugestión de la masa.`
+      },
+      {
+        id: `c5`,
+        prompt: `La araña que adopta el aspecto de una orquídea y espera inmóvil a que los insectos se posen en ella para cazarlos.`,
+        correct: `bio_ofensivo`,
+        explanation: `Correcto: representa la simulación ofensiva en el mundo biológico, donde la falsa apariencia sirve para atraer a la presa.`
+      }
+    ];
+
+    const CLASSIFIER_OPTIONS = [
+      { value: ``, label: `Selecciona una categoría…` },
+      { value: `mes_astuto`, label: `Simulador mesológico astuto (utilitario)` },
+      { value: `cong_fumista`, label: `Simulador congénito fisgón / fumista` },
+      { value: `pat_sugestionado`, label: `Simulador patológico sugestionado` },
+      { value: `bio_voluntario`, label: `Mimetismo animal voluntario defensivo` },
+      { value: `bio_ofensivo`, label: `Mimetismo animal ofensivo (acecho)` }
+    ];
+
+    // Preguntas para Módulo B (Cuestionario)
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        question: `1. ¿Qué distingue a la simulación de la mentira y de la imitación según el Capítulo I?`,
+        options: [
+          `La simulación se expresa siempre por escrito, mientras la mentira ocurre en actos.`,
+          `La mentira usa el lenguaje y la imitación ejecuta un acto real; la simulación es una «mentira en acción» que solo adopta apariencias exteriores.`,
+          `No existe diferencia alguna: los tres términos significan exactamente lo mismo en sociología.`
+        ],
+        correctIdx: 1,
+        explanation: `Ingenieros precisa que la mentira se dice (lenguaje hablado o escrito), la imitación hace algo real a semejanza de un modelo (Tarde) y la simulación crea la apariencia exterior de lo que no es.`
+      },
+      {
+        id: `q2`,
+        question: `2. Según la quinta condición de Alfred Russel Wallace, ¿qué alcance tiene el mimetismo entre especies animales?`,
+        options: [
+          `Transforma tanto la anatomía interna como la conducta consciente del animal.`,
+          `Solo ocurre en vertebrados superiores que habitan regiones geográficas distintas.`,
+          `Es exclusivamente exterior y visible, sin extenderse a los caracteres internos.`
+        ],
+        correctIdx: 2,
+        explanation: `Wallace demostró que el mimetismo selectivo es solo exterior y visible, beneficia a una especie más pobre en medios de defensa y con menor número de individuos en la misma región.`
+      },
+      {
+        id: `q3`,
+        question: `3. ¿Cuál de los siguientes NO figura entre los tres móviles más comunes de la simulación de estados patológicos (Cap. V)?`,
+        options: [
+          `La explotación de la beneficencia pública o seguros.`,
+          `Eludir el servicio militar obligatorio.`,
+          `Demostrar superioridad artística ante los tribunales civiles.`,
+          `Simular la locura para obtener irresponsabilidad penal.`
+        ],
+        correctIdx: 2,
+        explanation: `En las Conclusiones Sintéticas (V), Ingenieros enumera exactamente tres móviles principales: explotar la beneficencia, eludir el servicio militar y simular locura para obtener irresponsabilidad penal.`
+      },
+      {
+        id: `q4`,
+        question: `4. ¿Qué efecto produce la llamada «selección invertida» (a rebours) en las sociedades humanas?`,
+        options: [
+          `Permite que individuos débiles o inferiores sobrevivan y prosperen gracias al fraude y la simulación consciente.`,
+          `Elimina automáticamente a todos los simuladores en la primera generación.`,
+          `Obliga a todas las especies vegetales a desarrollar inteligencia voluntaria.`
+        ],
+        correctIdx: 0,
+        explanation: `Retomando a Sergi, Ingenieros explica que la simulación consciente e interesada puede invertir la selección natural, facilitando la supervivencia de individuos inferiores en el medio social.`
+      },
+      {
+        id: `q5`,
+        question: `5. Según el Capítulo VI, ¿qué ocurre con la simulación cuando aumenta la asociación solidaria contra la naturaleza?`,
+        options: [
+          `Aumenta indefinidamente hasta reemplazar todo trabajo productivo.`,
+          `Tiende a disminuir de manera regresiva al atenuarse la lucha por la vida entre humanos.`,
+          `Se convierte en violencia física primitiva de forma inevitable.`
+        ],
+        correctIdx: 1,
+        explanation: `Mientras predomina la lucha, el fraude sustituye a la violencia y crece; pero cuando predomina la asociación solidaria y crece la capacidad productiva, la simulación pierde utilidad y disminuye.`
+      }
+    ];
+
+    // Estado persistente de la sesión
+    let appState = {
+      classifier: {},
+      quiz: {},
+      activeAxis: `conciencia`,
+      activeSubtype: `astutos`,
+      activeStage: 0
+    };
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silencioso si el contenedor restringe la llamada fuera del host
+        }
+      }
+    }
+
+    // Funciones globales hoisted para manejadores inline
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      const panel = btn.nextElementSibling;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      if (panel) {
+        panel.hidden = expanded;
+      }
+    }
+
+    function selectComparisonAxis(axisKey, triggerBtn) {
+      const data = COMPARISON_DATA[axisKey];
+      if (!data) return;
+      appState.activeAxis = axisKey;
+
+      const allBtns = document.querySelectorAll(`[data-axis]`);
+      allBtns.forEach(function(b) {
+        const active = b === triggerBtn || b.getAttribute(`data-axis`) === axisKey;
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        b.classList.toggle(`is-active`, active);
+      });
+
+      const bioTitle = document.getElementById(`comp-bio-title`);
+      const bioText = document.getElementById(`comp-bio-text`);
+      const bioEx = document.getElementById(`comp-bio-example`);
+      const socTitle = document.getElementById(`comp-soc-title`);
+      const socText = document.getElementById(`comp-soc-text`);
+      const socEx = document.getElementById(`comp-soc-example`);
+
+      if (bioTitle) bioTitle.textContent = data.bioTitle;
+      if (bioText) bioText.textContent = data.bioText;
+      if (bioEx) bioEx.innerHTML = data.bioExample;
+      if (socTitle) socTitle.textContent = data.socTitle;
+      if (socText) socText.textContent = data.socText;
+      if (socEx) socEx.innerHTML = data.socExample;
+
+      persistAppState();
+    }
+
+    function selectSubtype(key, triggerBtn) {
+      const info = SUBTYPE_DATA[key];
+      if (!info) return;
+      appState.activeSubtype = key;
+
+      const btns = document.querySelectorAll(`[data-subtype]`);
+      btns.forEach(function(b) {
+        const selected = b === triggerBtn || b.getAttribute(`data-subtype`) === key;
+        b.classList.toggle(`is-selected`, selected);
+      });
+
+      const ordEl = document.getElementById(`sub-order`);
+      const titleEl = document.getElementById(`sub-title`);
+      const descEl = document.getElementById(`sub-desc`);
+      const exEl = document.getElementById(`sub-example`);
+
+      if (ordEl) ordEl.textContent = info.order;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (exEl) exEl.innerHTML = info.example;
+
+      persistAppState();
+    }
+
+    function selectEvoStage(idx, triggerBtn) {
+      const stage = EVO_STAGES[idx];
+      if (!stage) return;
+      appState.activeStage = idx;
+
+      const btns = document.querySelectorAll(`[data-stage]`);
+      btns.forEach(function(b) {
+        const active = b === triggerBtn || Number(b.getAttribute(`data-stage`)) === idx;
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        b.classList.toggle(`is-active`, active);
+      });
+
+      const band = document.getElementById(`stage-band`);
+      const guide = document.getElementById(`active-guide`);
+      const tag = document.getElementById(`stage-tag`);
+      const title = document.getElementById(`stage-title`);
+      const desc = document.getElementById(`stage-desc`);
+
+      if (band) band.setAttribute(`x`, String(stage.bandX));
+      if (guide) {
+        guide.setAttribute(`x1`, String(stage.guideX));
+        guide.setAttribute(`x2`, String(stage.guideX));
+      }
+      if (tag) tag.textContent = stage.tag;
+      if (title) title.textContent = stage.title;
+      if (desc) desc.textContent = stage.desc;
+
+      persistAppState();
+    }
+
+    function renderClassifier() {
+      const container = document.getElementById(`classifier-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      let correctCount = 0;
+
+      CLASSIFIER_CASES.forEach(function(item, index) {
+        const chosen = appState.classifier[item.id] || ``;
+        const isAnswered = chosen !== ``;
+        const isCorrect = chosen === item.correct;
+        if (isCorrect) correctCount += 1;
+
+        const card = document.createElement(`div`);
+        card.className = `classifier-item`;
+
+        const p = document.createElement(`p`);
+        p.innerHTML = `<strong>Caso ${index + 1}:</strong> ${item.prompt}`;
+        card.appendChild(p);
+
+        const row = document.createElement(`div`);
+        row.className = `classifier-actions`;
+
+        const fieldWrap = document.createElement(`div`);
+        fieldWrap.className = `field-group`;
+
+        const lbl = document.createElement(`label`);
+        lbl.className = `field-label`;
+        lbl.setAttribute(`for`, `select-${item.id}`);
+        lbl.textContent = `Categoría correspondiente`;
+        fieldWrap.appendChild(lbl);
+
+        const select = document.createElement(`select`);
+        select.id = `select-${item.id}`;
+        select.onchange = function() {
+          handleClassifierChange(item.id, this.value);
+        };
+
+        CLASSIFIER_OPTIONS.forEach(function(opt) {
+          const option = document.createElement(`option`);
+          option.value = opt.value;
+          option.textContent = opt.label;
+          if (opt.value === chosen) option.selected = true;
+          select.appendChild(option);
+        });
+
+        fieldWrap.appendChild(select);
+        row.appendChild(fieldWrap);
+        card.appendChild(row);
+
+        if (isAnswered) {
+          const fb = document.createElement(`div`);
+          fb.className = `feedback-note ${isCorrect ? `is-ok` : `is-err`}`;
+          fb.textContent = isCorrect
+            ? item.explanation
+            : `Revisa el rasgo central del caso: pregúntate si ocurre en el mundo animal o humano, y si responde a utilidad práctica, juego desinteresado o contagio colectivo.`;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+
+      const scoreEl = document.getElementById(`classifier-score`);
+      if (scoreEl) {
+        scoreEl.textContent = `Aciertos: ${correctCount} / ${CLASSIFIER_CASES.length}`;
+      }
+    }
+
+    function handleClassifierChange(caseId, value) {
+      if (value === ``) {
+        delete appState.classifier[caseId];
+      } else {
+        appState.classifier[caseId] = value;
+      }
+      renderClassifier();
+      persistAppState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const chosenIdx = appState.quiz[q.id];
+        const hasAnswered = typeof chosenIdx === `number`;
+        if (hasAnswered) {
+          answeredCount += 1;
+          if (chosenIdx === q.correctIdx) correctCount += 1;
+        }
+
+        const qBlock = document.createElement(`div`);
+        qBlock.style.display = `grid`;
+        qBlock.style.gap = `var(--space-sm)`;
+        qBlock.style.borderTop = `var(--rule-column)`;
+        qBlock.style.paddingTop = `var(--space-md)`;
+
+        const qTitle = document.createElement(`h4`);
+        qTitle.textContent = q.question;
+        qBlock.appendChild(qTitle);
+
+        const optsWrap = document.createElement(`div`);
+        optsWrap.className = `quiz-options`;
+
+        q.options.forEach(function(optText, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-option`;
+          if (hasAnswered) {
+            if (optIdx === q.correctIdx) {
+              btn.classList.add(`is-correct`);
+            } else if (optIdx === chosenIdx) {
+              btn.classList.add(`is-wrong`);
+            }
+          }
+          btn.textContent = optText;
+          btn.onclick = function() {
+            handleQuizAnswer(q.id, optIdx);
+          };
+          optsWrap.appendChild(btn);
+        });
+
+        qBlock.appendChild(optsWrap);
+
+        if (hasAnswered) {
+          const fb = document.createElement(`div`);
+          const isOk = chosenIdx === q.correctIdx;
+          fb.className = `feedback-note ${isOk ? `is-ok` : `is-err`}`;
+          fb.innerHTML = `<strong>${isOk ? `Respuesta correcta.` : `Respuesta incorrecta.`}</strong> ${q.explanation}`;
+          qBlock.appendChild(fb);
+        }
+
+        container.appendChild(qBlock);
+      });
+
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      if (scoreLabel) {
+        scoreLabel.textContent = `Respondidas: ${answeredCount} / ${QUIZ_QUESTIONS.length} · Puntuación: ${correctCount}`;
+      }
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      if (progressFill) {
+        const pct = Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100);
+        progressFill.style.width = `${pct}%`;
+      }
+    }
+
+    function handleQuizAnswer(questionId, optionIdx) {
+      appState.quiz[questionId] = optionIdx;
+      renderQuiz();
+      const status = document.getElementById(`assessment-status`);
+      if (status) status.textContent = ``;
+      persistAppState();
+    }
+
+    function handleResetAssessment(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para confirmar el reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar autoevaluación`;
+      appState.classifier = {};
+      appState.quiz = {};
+      renderClassifier();
+      renderQuiz();
+      const status = document.getElementById(`assessment-status`);
+      if (status) status.textContent = `Autoevaluación reiniciada.`;
+      persistAppState();
+    }
+
+    function filterFaq(query) {
+      const normalized = (query || ``).trim().toLowerCase();
+      const items = document.querySelectorAll(`#faq-accordion .accordion-item`);
+      let visibleCount = 0;
+
+      items.forEach(function(item) {
+        const searchable = (item.getAttribute(`data-faq-text`) || ``) + ` ` + (item.textContent || ``);
+        const match = normalized === `` || searchable.toLowerCase().indexOf(normalized) !== -1;
+        item.hidden = !match;
+        if (match) visibleCount += 1;
+      });
+
+      const emptyMsg = document.getElementById(`faq-empty-msg`);
+      if (emptyMsg) {
+        emptyMsg.hidden = visibleCount > 0;
+      }
+    }
+
+    function exportStudySummary() {
+      const classifierCorrect = CLASSIFIER_CASES.filter(function(c) {
+        return appState.classifier[c.id] === c.correct;
+      }).length;
+      const quizCorrect = QUIZ_QUESTIONS.filter(function(q) {
+        return appState.quiz[q.id] === q.correctIdx;
+      }).length;
+
+      const summaryText = [
+        `FICHA DE ESTUDIO: LA SIMULACIÓN EN LA LUCHA POR LA VIDA`,
+        `Autor: José Ingenieros (Buenos Aires, 1903)`,
+        `================================================================`,
+        ``,
+        `1. TESIS CENTRAL`,
+        `La simulación es un medio fraudulento de adaptación en la lucha por la vida.`,
+        `Nace como recurso defensivo u ofensivo en la naturaleza y se vuelve consciente`,
+        `en las sociedades humanas, donde para la mayoría «saber vivir» equivale a «saber simular».`,
+        ``,
+        `2. DISTINCIONES BÁSICAS (CAP. I)`,
+        `- Mentira: fraude exteriorizado mediante el lenguaje hablado o escrito.`,
+        `- Imitación (Tarde): ejecutar un acto real a semejanza de un modelo.`,
+        `- Simulación: «mentira en acción» que adopta apariencias externas sin realidad interna.`,
+        `- Disimulación: anverso complementario (ocultar lo que se es simulando lo contrario).`,
+        ``,
+        `3. MIMETISMO BIOLÓGICO (CAP. II)`,
+        `- Homocromía: semejanza de color con el ambiente.`,
+        `- Homotipia: semejanza de forma con objetos u otras especies.`,
+        `- Regla de Wallace: la simulación selectiva es exterior y visible, nunca interna.`,
+        ``,
+        `4. TIPOLOGÍA DE LOS SIMULADORES (CAP. IV)`,
+        `- Mesológicos (adaptación al medio): astutos y serviles.`,
+        `- Congénitos (temperamento): fisgones o fumistas y refractarios.`,
+        `- Patológicos (terreno mórbido): psicópatas y sugestionados.`,
+        ``,
+        `5. MÓVILES DE ENFERMEDADES SIMULADAS (CAP. V)`,
+        `Explotar la beneficencia, eludir el servicio militar y simular locura ante la justicia.`,
+        ``,
+        `6. EVOLUCIÓN HISTÓRICA (CAP. VI)`,
+        `La violencia disminuye y la simulación crece mientras domina el antagonismo;`,
+        `en el porvenir, el incremento productivo y la solidaridad contra la naturaleza`,
+        `atenúan la lucha interpersonal y reducen la simulación.`,
+        ``,
+        `TUS RESULTADOS EN ESTA SESIÓN`,
+        `- Clasificador de casos: ${classifierCorrect} de ${CLASSIFIER_CASES.length} aciertos`,
+        `- Cuestionario conceptual: ${quizCorrect} de ${QUIZ_QUESTIONS.length} aciertos`
+      ].join(`\n`);
+
+      const status = document.getElementById(`export-status`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: summaryText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `resumen_simulacion_jose_ingenieros.txt`
+        });
+        if (status) status.textContent = `Ficha descargada: resumen_simulacion_jose_ingenieros.txt`;
+        return;
+      }
+
+      try {
+        const blob = new Blob([summaryText], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `resumen_simulacion_jose_ingenieros.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (status) status.textContent = `Ficha descargada: resumen_simulacion_jose_ingenieros.txt`;
+      } catch (e) {
+        if (status) status.textContent = `No fue posible iniciar la descarga automática en este visor.`;
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.classifier && typeof saved.classifier === `object`) appState.classifier = saved.classifier;
+            if (saved.quiz && typeof saved.quiz === `object`) appState.quiz = saved.quiz;
+            if (typeof saved.activeAxis === `string` && COMPARISON_DATA[saved.activeAxis]) {
+              appState.activeAxis = saved.activeAxis;
+            }
+            if (typeof saved.activeSubtype === `string` && SUBTYPE_DATA[saved.activeSubtype]) {
+              appState.activeSubtype = saved.activeSubtype;
+            }
+            if (typeof saved.activeStage === `number` && EVO_STAGES[saved.activeStage]) {
+              appState.activeStage = saved.activeStage;
+            }
+          }
+        } catch (err) {
+          // Continuar con estado inicial por defecto
+        }
+      }
+
+      selectComparisonAxis(appState.activeAxis, null);
+      selectSubtype(appState.activeSubtype, null);
+      selectEvoStage(appState.activeStage, null);
+      renderClassifier();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

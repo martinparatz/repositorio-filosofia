@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Todo lo sólido se desvanece en el aire — Guía interactiva de aprendizaje</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --secondary-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e9f1f4;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae9;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e7f2ec;
+      --warning: #785008;
+      --warning-soft: #f5e6c4;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.3rem + 3.4vw, 3.875rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-weight: 600;
+      z-index: 100;
+      border-radius: var(--rounded);
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-sm);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.24;
+      margin-bottom: var(--space-xs);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+      max-width: 62ch;
+    }
+
+    .lede-prose {
+      color: var(--on-surface);
+      max-width: 64ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Quick Nav strip */
+    .index-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      text-decoration: none;
+      padding: 0.5rem 0.65rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Hero split layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.875rem;
+    }
+    .btn-pill-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-pill-active:hover:not(:disabled) {
+      background-color: var(--primary);
+    }
+
+    /* Cards and Containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .index-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .tag-amber {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .tag-petrol {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+
+    /* Progress Tracker Panel */
+    .tracker-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .tracker-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-lbl {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: var(--space-xs);
+      display: block;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Study toggle button on concept cards */
+    .concept-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .concept-card.studied {
+      background: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .study-toggle {
+      align-self: flex-start;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .study-toggle:hover {
+      background: var(--surface-container-high);
+    }
+    .study-toggle[aria-pressed="true"] {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Pull quote */
+    .quote-block {
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-lg);
+      margin: var(--space-lg) 0;
+      background: var(--surface-container);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .quote-cite {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Collapsible / Accordion blocks */
+    .accordion-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-trigger .chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+      color: var(--secondary);
+    }
+    .accordion-trigger[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .accordion-panel[hidden] {
+      display: none;
+    }
+    .accordion-panel-inner {
+      padding-top: var(--space-md);
+      color: var(--on-surface);
+    }
+    .example-callout {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      font-size: 0.9375rem;
+    }
+
+    /* Interactive Timeline */
+    .timeline-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .timeline-track-wrap {
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(150px, 1fr));
+      gap: var(--space-sm);
+      position: relative;
+    }
+    .timeline-node {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-node:hover {
+      background: var(--surface-container);
+    }
+    .timeline-node.active {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 3px 0 var(--primary-container), 0 0 0 1px var(--outline);
+    }
+    .timeline-node.dimmed {
+      opacity: 0.45;
+    }
+    .timeline-year {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+    .timeline-node-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+
+    .timeline-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .detail-meta-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+    }
+    .detail-meta-item {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .detail-meta-item dt {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+    .detail-meta-item dd {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    /* Authors Matrix */
+    .matrix-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+    .comparison-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      vertical-align: bottom;
+    }
+    .comparison-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .comparison-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .comparison-table tr.highlighted-row td {
+      background: var(--secondary-soft);
+    }
+    .comparison-table tr.highlighted-row th[scope="row"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .comparison-table th[scope="row"] {
+      font-family: var(--font-label);
+      font-weight: 600;
+      width: 170px;
+      background: var(--surface-container-low);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .author-header-title {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      display: block;
+    }
+    .author-header-work {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Cityscapes Comparison */
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .city-grid.single-focus {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .city-card.hidden-city {
+      display: none;
+    }
+    .city-points {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .city-points li {
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+      font-size: 0.95rem;
+    }
+    .city-points li strong {
+      color: var(--secondary);
+    }
+
+    /* Polarity SVG diagram container */
+    .diagram-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diagram-svg-wrap {
+      width: 100%;
+      min-height: 220px;
+      margin-top: var(--space-md);
+    }
+
+    /* Quiz Module */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-question-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .quiz-feedback.correct {
+      background: var(--positive-soft);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-soft);
+      border-left: 3px solid var(--error);
+    }
+    .quiz-summary-banner {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .timeline-detail,
+      .city-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-rail {
+        grid-template-columns: repeat(5, minmax(175px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card,
+      .quiz-card,
+      .tracker-card {
+        padding: var(--space-md);
+      }
+      .accordion-trigger {
+        padding: var(--space-md);
+      }
+      .accordion-panel {
+        padding: 0 var(--space-md) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <main id="contenido-principal" class="page-grid">
+
+    <!-- ENCABEZADO / DOSSIER DE APERTURA -->
+    <header aria-label="Introducción del libro">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Guía de estudio</span>
+        <span class="dossier-meta">Marshall Berman (1982) · Trad. Andrea Morales Vidal · 5 Partes</span>
+      </div>
+
+      <nav class="index-nav" aria-label="Navegación de secciones">
+        <a class="nav-link" href="#conceptos">01 Conceptos clave</a>
+        <a class="nav-link" href="#linea-tiempo">02 Fases de la modernidad</a>
+        <a class="nav-link" href="#autores">03 Autores comparados</a>
+        <a class="nav-link" href="#paisajes">04 Paisajes urbanos</a>
+        <a class="nav-link" href="#faq">05 Preguntas frecuentes</a>
+        <a class="nav-link" href="#autoevaluacion">06 Autoevaluación</a>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <h1>Todo lo sólido se desvanece en el aire</h1>
+          <p class="standfirst">La experiencia de la modernidad: entre el vértigo del cambio perpetuo y la lucha por hacer del mundo nuestro hogar.</p>
+          <p class="lede-prose">
+            Frente a la idea de que la revolución modernista ha concluido, Marshall Berman sostiene que sus tradiciones siguen activas. Su recorrido enlaza la literatura, la política y la vida urbana —del <em>Fausto</em> de Goethe y el París de Baudelaire al San Petersburgo de Dostoievski y el Bronx de su juventud— para explorar qué significa ser sujeto y objeto de la modernización.
+          </p>
+          <div class="btn-row">
+            <a href="#linea-tiempo" class="btn btn-primary">Explorar línea de tiempo</a>
+            <a href="#autoevaluacion" class="btn btn-secondary">Comenzar autoevaluación</a>
+          </div>
+        </div>
+
+        <aside class="tracker-card" aria-label="Panel de progreso de estudio">
+          <div class="index-header">
+            <span class="tag-amber">Progreso de lectura</span>
+            <span class="index-num" id="progress-status-label">Inicio</span>
+          </div>
+          <div class="tracker-metrics">
+            <div>
+              <div class="metric-val" id="metric-concepts">0 / 4</div>
+              <span class="metric-lbl">Ejes estudiados</span>
+            </div>
+            <div>
+              <div class="metric-val" id="metric-quiz">0 / 8</div>
+              <span class="metric-lbl">Quiz acertado</span>
+            </div>
+          </div>
+          <div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar" aria-label="Progreso total de estudio">
+              <div class="progress-fill" id="overall-progress-fill"></div>
+            </div>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">
+            Marca los ejes teóricos conforme los revises y responde las preguntas de autoevaluación para guardar tu avance.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudyGuide()">Descargar resumen (.txt)</button>
+          </div>
+          <div id="export-status" role="status" aria-live="polite" style="font-size: 0.8125rem; color: var(--positive);"></div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 01: CONCEPTOS CLAVE Y EXPLICACIONES DESPLEGABLES -->
+    <section id="conceptos" aria-labelledby="h-conceptos">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 · Fundamentos</span>
+        <span class="dossier-meta">Puntos clave y definiciones operativas</span>
+      </div>
+
+      <h2 id="h-conceptos">Ser sujetos y objetos en la vorágine de la modernización</h2>
+      <p>
+        Berman propone una mirada abierta e incluyente de la cultura moderna, opuesta al enfoque «curatorial» que separa la actividad humana en compartimentos cerrados por disciplina o época. Estas cuatro ideas estructuran todo el libro:
+      </p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card concept-card" id="concept-card-0">
+          <div>
+            <div class="index-header">
+              <span class="index-num">01</span>
+              <span class="tag-petrol">Proceso histórico</span>
+            </div>
+            <h3>Modernización</h3>
+            <p>
+              Conjunto de procesos sociales —industrialización, urbanización, formación de Estados y un mercado capitalista mundial en expansión fluctuante— que mantienen al mundo en perpetuo devenir desde hace cerca de cinco siglos.
+            </p>
+          </div>
+          <button type="button" class="study-toggle" aria-pressed="false" data-concept="0" onclick="toggleConceptStudied(0, this)">
+            Marcar como estudiado
+          </button>
+        </article>
+
+        <article class="figure-card concept-card" id="concept-card-1">
+          <div>
+            <div class="index-header">
+              <span class="index-num">02</span>
+              <span class="tag-petrol">Respuesta cultural</span>
+            </div>
+            <h3>Modernismo</h3>
+            <p>
+              Cualquier intento de hombres y mujeres modernos por ser tanto sujetos como objetos de la modernización: captar el mundo moderno, darle forma y llegar a sentirse cómodos en él, aun cuando siga cambiando.
+            </p>
+          </div>
+          <button type="button" class="study-toggle" aria-pressed="false" data-concept="1" onclick="toggleConceptStudied(1, this)">
+            Marcar como estudiado
+          </button>
+        </article>
+
+        <article class="figure-card concept-card" id="concept-card-2">
+          <div>
+            <div class="index-header">
+              <span class="index-num">03</span>
+              <span class="tag-amber">Tensión interna</span>
+            </div>
+            <h3>La doble experiencia</h3>
+            <p>
+              La vida moderna combina dos impulsos opuestos: el deseo ardiente de cambio, crecimiento y posibilidades ilimitadas, y el miedo a la desorientación, la desintegración y la ruptura de los vínculos pasados.
+            </p>
+          </div>
+          <button type="button" class="study-toggle" aria-pressed="false" data-concept="2" onclick="toggleConceptStudied(2, this)">
+            Marcar como estudiado
+          </button>
+        </article>
+
+        <article class="figure-card concept-card" id="concept-card-3">
+          <div>
+            <div class="index-header">
+              <span class="index-num">04</span>
+              <span class="tag-amber">Espacio público</span>
+            </div>
+            <h3>El modernismo en las calles</h3>
+            <p>
+              Lejos de confinarse a museos o aulas, el modernismo ocurre en las calles y la plaza pública: desde las multitudes parisinas y los bulevares hasta las luchas democráticas en Gdansk, Soweto, Seúl o Brasilia.
+            </p>
+          </div>
+          <button type="button" class="study-toggle" aria-pressed="false" data-concept="3" onclick="toggleConceptStudied(3, this)">
+            Marcar como estudiado
+          </button>
+        </article>
+      </div>
+
+      <blockquote class="quote-block">
+        <p class="quote-text">«Nuestras construcciones y logros más creativos se convertirán en prisiones y sepulcros blanqueados de los que nosotros, y nuestros hijos, habremos de escapar o que tendremos que transformar si es que la vida debe seguir.»</p>
+        <footer class="quote-cite">Marshall Berman — Todo lo sólido se desvanece en el aire</footer>
+      </blockquote>
+
+      <h3>Profundiza en los conceptos (explicaciones desplegables)</h3>
+      <div class="accordion-stack" style="margin-top: var(--space-md);">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-panel-1" id="exp-btn-1" onclick="toggleAccordion('exp-btn-1', 'exp-panel-1')">
+            <span>1. ¿Por qué Berman rescata el modernismo dialéctico del siglo XIX frente al siglo XX?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="exp-panel-1" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                En el siglo XX, el pensamiento sobre la modernidad quedó escindido en dos compartimentos cerrados: la «modernización» (economía y política) y el «modernismo» (arte y sensibilidad). A su vez, muchos redujeron lo moderno a dos extremos planos: la <strong>modernolatría</strong> (celebración acrítica de la máquina, desde el futurismo de Marinetti hasta Le Corbusier y McLuhan) o la <strong>desesperación cultural</strong> (el paradigma «unidimensional» de Marcuse o la tesis apocalíptica de Bernard James).
+              </p>
+              <div class="example-callout">
+                <strong>Ejemplo del texto:</strong> En 1914, los futuristas italianos glorificaron la guerra como «la única higiene del mundo» y buscaron crear un tipo «no-humano» libre de afectos; en dos años, Umberto Boccioni y Antonio Sant'Elia murieron a causa de las propias máquinas que adoraban.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-panel-2" id="exp-btn-2" onclick="toggleAccordion('exp-btn-2', 'exp-panel-2')">
+            <span>2. Desacralización y «pérdida de la aureola»: el vínculo entre Marx y Baudelaire</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="exp-panel-2" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                Tanto el <em>Manifiesto comunista</em> como <em>El spleen de París</em> muestran que una vivencia central de lo moderno es la desacralización: la caída súbita de las aureolas que protegían profesiones e instituciones tradicionales. Mientras Marx la narra como un drama trágico que obliga a mirarse sin ilusiones, Baudelaire la escenifica con ironía cómica en el tráfico callejero.
+              </p>
+              <div class="example-callout">
+                <strong>Ejemplo del texto:</strong> En «La pérdida de una aureola», al cruzar un bulevar lleno de «caos en movimiento», la aureola del poeta cae al fango del macadam; en vez de recogerla, decide perderla para moverse de incógnito entre la multitud.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-panel-3" id="exp-btn-3" onclick="toggleAccordion('exp-btn-3', 'exp-panel-3')">
+            <span>3. El Palacio de Cristal: símbolo de libertad racional o amenaza siniestra</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="exp-panel-3" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                Construido en Londres por Joseph Paxton para la exposición internacional de 1851, el Palacio de Cristal encendió un debate decisivo en Rusia. Para el crítico radical Nikolái Chernichevski en su novela <em>¿Qué hacer?</em>, representaba la promesa de libertad y felicidad racional si Rusia daba el salto a la modernidad. Para Fiódor Dostoievski en <em>Memorias del subsuelo</em> (1864), simbolizaba un orden mecánico siniestro frente al cual el individuo debía defender su voluntad.
+              </p>
+              <div class="example-callout">
+                <strong>Matiz clave de Berman:</strong> Aunque Dostoievski polemizó con las ideas de Chernichevski, fue casi la única figura respetable de Rusia que defendió públicamente su integridad y vitalidad cuando el régimen zarista lo encarceló y deportó a Siberia.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-panel-4" id="exp-btn-4" onclick="toggleAccordion('exp-btn-4', 'exp-panel-4')">
+            <span>4. ¿Por qué las democracias contemporáneas necesitan la plaza pública?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="exp-panel-4" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                Berman sostiene que las luchas democráticas son avances modernistas tan decisivos como <em>Guernica</em> o <em>La tierra baldía</em>, porque muestran a multitudes afirmando su dignidad en el presente y su derecho a controlar su futuro.
+              </p>
+              <div class="example-callout">
+                <strong>Ejemplo del texto:</strong> Al analizar Brasilia, Berman señala que su diseño monumental mantenía a la gente separada, algo funcional para una dictadura militar pero escandaloso para una democracia, que exige un espacio público donde reunirse y debatir. También recuerda movimientos como Solidaridad (Gdansk), Manila, Soweto, Seúl y la Ola Verde de Teherán (2009).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: LÍNEA DE TIEMPO INTERACTIVA -->
+    <section id="linea-tiempo" aria-labelledby="h-linea">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 · Línea de tiempo</span>
+        <span class="dossier-meta">Evolución histórica de la modernidad</span>
+      </div>
+
+      <h2 id="h-linea">Cinco fases y puntos de inflexión de la experiencia moderna</h2>
+      <p>
+        Berman advierte que quienes atraviesan la vorágine moderna suelen creer que son los primeros en vivirla, cuando en realidad lleva alrededor de quinientos años desarrollándose. Selecciona cualquier periodo o filtra por etapa para explorar sus rasgos y ejemplos.
+      </p>
+
+      <div class="timeline-shell">
+        <div class="timeline-controls">
+          <div class="btn-row" role="group" aria-label="Filtrar fases de la línea de tiempo">
+            <button type="button" class="btn btn-secondary btn-sm btn-pill-active" data-era="all" onclick="filterTimeline('all', this)">Todas las fases</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-era="origins" onclick="filterTimeline('origins', this)">Orígenes y XIX</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-era="early20" onclick="filterTimeline('early20', this)">Siglo XX temprano</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-era="postwar" onclick="filterTimeline('postwar', this)">Posguerra y años 70+</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="tl-prev-btn" onclick="stepTimeline(-1)">Anterior</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="tl-next-btn" onclick="stepTimeline(1)">Siguiente</button>
+          </div>
+        </div>
+
+        <div class="timeline-track-wrap">
+          <div class="timeline-rail" role="listbox" aria-label="Hitos históricos de la modernidad">
+            <button type="button" class="timeline-node active" role="option" aria-selected="true" data-index="0" data-era="origins" onclick="selectTimeline(0)">
+              <span class="timeline-year">c. 1500 – 1703</span>
+              <span class="timeline-node-title">La vorágine temprana y San Petersburgo</span>
+            </button>
+            <button type="button" class="timeline-node" role="option" aria-selected="false" data-index="1" data-era="origins" onclick="selectTimeline(1)">
+              <span class="timeline-year">1848 – 1864</span>
+              <span class="timeline-node-title">Bulevares, Manifiesto y Subsuelo</span>
+            </button>
+            <button type="button" class="timeline-node" role="option" aria-selected="false" data-index="2" data-era="early20" onclick="selectTimeline(2)">
+              <span class="timeline-year">1876 – 1920</span>
+              <span class="timeline-node-title">Calles revolucionarias y culto a la máquina</span>
+            </button>
+            <button type="button" class="timeline-node" role="option" aria-selected="false" data-index="3" data-era="postwar" onclick="selectTimeline(3)">
+              <span class="timeline-year">1930 – 1968</span>
+              <span class="timeline-node-title">De la autopista de Moses a Jane Jacobs</span>
+            </button>
+            <button type="button" class="timeline-node" role="option" aria-selected="false" data-index="4" data-era="postwar" onclick="selectTimeline(4)">
+              <span class="timeline-year">Años 70 – 2009</span>
+              <span class="timeline-node-title">Reciclaje, memoria y plazas democráticas</span>
+            </button>
+          </div>
+        </div>
+
+        <article class="figure-card timeline-detail" id="timeline-detail-panel" aria-live="polite">
+          <div>
+            <div class="index-header" style="justify-content: flex-start; gap: var(--space-sm);">
+              <span class="index-num" id="tl-badge">Fase 01</span>
+              <span class="tag-amber" id="tl-period">c. 1500 – 1703</span>
+            </div>
+            <h3 id="tl-title" style="margin-bottom: var(--space-sm);">La vorágine temprana y la fundación de San Petersburgo</h3>
+            <p id="tl-desc"></p>
+            <div class="example-callout" id="tl-example"></div>
+          </div>
+          <dl class="detail-meta-list">
+            <div class="detail-meta-item">
+              <dt>Escenarios principales</dt>
+              <dd id="tl-places"></dd>
+            </div>
+            <div class="detail-meta-item">
+              <dt>Obras y figuras de referencia</dt>
+              <dd id="tl-figures"></dd>
+            </div>
+            <div class="detail-meta-item">
+              <dt>Tensión predominante</dt>
+              <dd id="tl-tension"></dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: COMPARACIÓN DE AUTORES -->
+    <section id="autores" aria-labelledby="h-autores">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 · Autores clave</span>
+        <span class="dossier-meta">Goethe · Marx · Baudelaire</span>
+      </div>
+
+      <h2 id="h-autores">Goethe, Marx y Baudelaire: tres diagnósticos de la vida moderna</h2>
+      <p>
+        Aunque la crítica suele aislar a Marx en la economía y a Baudelaire o Goethe en las letras, Berman los sitúa en una misma constelación: todos encaran el júbilo, el horror y las ironías de un mundo en perpetua metamorfosis. Selecciona una dimensión para resaltarla en la matriz comparativa.
+      </p>
+
+      <div class="btn-row" role="group" aria-label="Resaltar dimensión comparativa" style="margin-bottom: var(--space-md);">
+        <button type="button" class="btn btn-secondary btn-sm btn-pill-active" data-axis="all" onclick="highlightAuthorAxis('all', this)">Ver todas las dimensiones</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-axis="idea" onclick="highlightAuthorAxis('idea', this)">Idea central</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-axis="paradox" onclick="highlightAuthorAxis('paradox', this)">Contradicción clave</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-axis="image" onclick="highlightAuthorAxis('image', this)">Imagen o escena emblemática</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-axis="legacy" onclick="highlightAuthorAxis('legacy', this)">Eco contemporáneo</button>
+      </div>
+
+      <div class="aside-box" id="author-axis-summary" style="margin-bottom: var(--space-md); border-radius: var(--rounded-lg);">
+        <strong style="color: var(--secondary);">Síntesis comparada:</strong>
+        <span id="author-axis-text">Mientras Goethe encarna la ambición trágica del desarrollo humano más allá del mero lucro, Marx desvela el motor económico que disuelve lo sólido y Baudelaire traduce esa vorágine en la experiencia íntima del peatón en la calle.</span>
+      </div>
+
+      <div class="matrix-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col">Dimensión</th>
+              <th scope="col">
+                <span class="author-header-title">Johann W. von Goethe</span>
+                <span class="author-header-work">Fausto</span>
+              </th>
+              <th scope="col">
+                <span class="author-header-title">Karl Marx</span>
+                <span class="author-header-work">Manifiesto comunista (1848) · Discurso (1856)</span>
+              </th>
+              <th scope="col">
+                <span class="author-header-title">Charles Baudelaire</span>
+                <span class="author-header-work">El pintor de la vida moderna · El spleen de París</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row="idea">
+              <th scope="row">Idea central</th>
+              <td>
+                El proyecto fáustico busca «abrir a millones de personas un espacio vital no exento de peligros» para la libertad y acción colectivas, distinto del afán de lucro inmediato encarnado por Mefisto.
+              </td>
+              <td>
+                La sociedad burguesa solo sobrevive revolucionando sin descanso la producción: «todo lo sólido se desvanece en el aire» y las personas se ven forzadas a mirar serenamente sus relaciones reales.
+              </td>
+              <td>
+                La modernidad es «lo efímero, lo contingente, la mitad del arte cuya otra mitad es eterna e inmutable»; el artista debe extraer el heroísmo y la belleza fugaz de la metrópoli cotidiana.
+              </td>
+            </tr>
+            <tr data-row="paradox">
+              <th scope="row">Contradicción clave</th>
+              <td>
+                Los horrores más profundos del desarrollo moderno nacen precisamente de sus objetivos más honorables; además, la tragedia de Margarita refuta cualquier nostalgia idílica de la comunidad cerrada premoderna.
+              </td>
+              <td>
+                El capitalismo usa la crisis y el caos como motor de crecimiento, pero se vuelve un grillete para el «individuo totalmente desarrollado». Además, si todo es volátil, la propia identidad individual corre riesgo de disolverse.
+              </td>
+              <td>
+                Oscila entre la «modernolatría» pastoral y la denuncia contrapastoral del «progreso», pero su postura más lúcida enfrenta las miserias y ansiedades de la ciudad sin refugiarse en el pasado ni en ilusiones tecnológicas.
+              </td>
+            </tr>
+            <tr data-row="image">
+              <th scope="row">Imagen o escena</th>
+              <td>
+                Fausto invocando al Espíritu de la Tierra para salir de la prisión de su mente y bregar con tempestades; el ruido de la construcción donde se declara plenamente vivo.
+              </td>
+              <td>
+                El «hombre desguarnecido» (desnudo ante el frío como el rey Lear en el páramo) tras el despojo de todas las aureolas sagradas de los oficios venerables.
+              </td>
+              <td>
+                El peatón cruzando el bulevar de macadam en medio de un «caos en movimiento», la caída de la aureola en el fango y la pareja frente al nuevo café en «Los ojos de los pobres».
+              </td>
+            </tr>
+            <tr data-row="legacy">
+              <th scope="row">Eco en el siglo XX</th>
+              <td>
+                Los veteranos del Proyecto Manhattan (como Leo Szilard) tras Alamogordo: una «conciencia fáustica» marcada por la culpa y la responsabilidad que luchó por el control civil y las restricciones nucleares.
+              </td>
+              <td>
+                Desmiente a críticos neoconservadores como Daniel Bell: no es el arte modernista el «seductor» que destruye el orden, sino el propio capitalismo quien mantiene el caldero en ebullición.
+              </td>
+              <td>
+                Prefigura la lucha urbana de Jane Jacobs en los años 60: defender la «familia de ojos» y el caos vital de la calle frente a las autopistas que la reducen al automóvil.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion-stack" style="margin-top: var(--space-md);">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="nietzsche-panel" id="nietzsche-btn" onclick="toggleAccordion('nietzsche-btn', 'nietzsche-panel')">
+            <span>Contrapunto del siglo XIX: Friedrich Nietzsche y los «trajes» de la historia</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="nietzsche-panel" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                Berman compara a Marx con Nietzsche (<em>Más allá del bien y del mal</em>), generalmente reconocido como fuente del modernismo. Nietzsche diagnostica un tiempo de peligro desplazado a la calle y al interior del individuo: algunos optan por la mediocridad para no vivir («Little Jack Horners») y otros parodian el pasado probándose el «armario» de trajes históricos (clásico, medieval, oriental) sin que ninguno les quede bien. Frente a ello, Nietzsche reclama valor para «crear nuevos valores» ante lo infinito.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: PAISAJES URBANOS COMPARADOS -->
+    <section id="paisajes" aria-labelledby="h-paisajes">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 · Paisajes urbanos</span>
+        <span class="dossier-meta">San Petersburgo · Nueva York y el Bronx · París como puente</span>
+      </div>
+
+      <h2 id="h-paisajes">De los pantanos del Neva a las autopistas del Bronx</h2>
+      <p>
+        Berman lee las calles y grandes obras urbanas con el mismo rigor que los textos literarios. El contraste entre el París de Haussmann, San Petersburgo y Nueva York revela una polaridad mundial entre el modernismo de las sociedades avanzadas y el modernismo del subdesarrollo.
+      </p>
+
+      <div class="diagram-card" style="margin-bottom: var(--space-lg);">
+        <div class="index-header">
+          <span class="tag-petrol">Esquema comparativo de polaridad</span>
+          <span class="dossier-meta">Modernización material vs. experiencia callejera</span>
+        </div>
+        <h3 style="margin-bottom: var(--space-xs);">Dos polos históricos del modernismo urbano</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Comparación estructural según Berman entre las metrópolis con economía burguesa dinámica (París, Nueva York) y el modernismo surgido del atraso y la imposición estatal (San Petersburgo).
+        </p>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 820 230" width="100%" height="230" role="img" aria-labelledby="svg-polarity-title svg-polarity-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="svg-polarity-title">Polaridad entre modernismo de naciones avanzadas y modernismo del subdesarrollo</title>
+            <desc id="svg-polarity-desc">Diagrama comparativo de tres columnas: París como transición burguesa, San Petersburgo como modernización desde arriba y subdesarrollo, y Nueva York entre la autopista de Robert Moses y la calle viva de Jane Jacobs.</desc>
+
+            <!-- Background panels -->
+            <rect x="10" y="16" width="250" height="196" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <rect x="285" y="16" width="250" height="196" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+            <rect x="560" y="16" width="250" height="196" rx="6" fill="var(--warning-soft)" stroke="var(--tertiary)" stroke-width="1.5"></rect>
+
+            <!-- Connectors -->
+            <line x1="260" y1="114" x2="285" y2="114" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="535" y1="114" x2="560" y2="114" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+
+            <!-- Col 1: Paris -->
+            <text x="28" y="46" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">PUENTE · SIGLO XIX</text>
+            <text x="28" y="72" font-family="var(--font-headline)" font-size="20" font-weight="600" fill="var(--on-surface)">París (Haussmann)</text>
+            <text x="28" y="100" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Bulevares como sistema arterial</text>
+            <text x="28" y="122" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Burguesía y Estado activos</text>
+            <text x="28" y="144" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Tráfico letal y multitudes</text>
+            <text x="28" y="166" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Contradicciones visibles en</text>
+            <text x="28" y="184" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">  la terraza del nuevo café</text>
+
+            <!-- Col 2: St Petersburg -->
+            <text x="303" y="46" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">POLO DEL SUBDESARROLLO</text>
+            <text x="303" y="72" font-family="var(--font-headline)" font-size="20" font-weight="600" fill="var(--on-surface)">San Petersburgo</text>
+            <text x="303" y="100" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Impuesta desde arriba (1703)</text>
+            <text x="303" y="122" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Estado contiene al pueblo</text>
+            <text x="303" y="144" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Espejismos e ironía intensa</text>
+            <text x="303" y="166" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• «Hombrecitos» emergen del</text>
+            <text x="303" y="184" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">  subsuelo hacia la Nevski</text>
+
+            <!-- Col 3: New York -->
+            <text x="578" y="46" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">POLO AVANZADO · SIGLO XX</text>
+            <text x="578" y="72" font-family="var(--font-headline)" font-size="20" font-weight="600" fill="var(--on-surface)">Nueva York y el Bronx</text>
+            <text x="578" y="100" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Selva de símbolos y demolición</text>
+            <text x="578" y="122" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Autopistas de Robert Moses</text>
+            <text x="578" y="144" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Respuesta vecinal: Jane Jacobs</text>
+            <text x="578" y="166" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Años 70: reciclaje de SoHo</text>
+            <text x="578" y="184" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">  y memoria urbana</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="Filtrar comparación de paisajes urbanos" style="margin-bottom: var(--space-md);">
+        <button type="button" class="btn btn-secondary btn-sm btn-pill-active" data-city="both" onclick="filterCities('both', this)">Comparar ambas ciudades</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-city="spb" onclick="filterCities('spb', this)">Enfocar San Petersburgo</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-city="ny" onclick="filterCities('ny', this)">Enfocar Nueva York y el Bronx</button>
+      </div>
+
+      <div class="city-grid" id="city-comparison-grid">
+        <article class="figure-card city-card" id="city-card-spb">
+          <div class="index-header">
+            <span class="index-num">Ciudad A</span>
+            <span class="tag-petrol">Modernización desde arriba</span>
+          </div>
+          <h3>San Petersburgo: la ciudad real e irreal</h3>
+          <p>
+            Fundada por Pedro I en 1703 sobre los pantanos del río Neva, fue diseñada por arquitectos extranjeros como «ventana abierta a Europa», dando la espalda al Moscú tradicional.
+          </p>
+          <ul class="city-points">
+            <li><strong>«El jinete de bronce» (Pushkin):</strong> Cristaliza la locura imperial de creer que la naturaleza puede domeñarse para siempre, la furia de la inundación y la osadía del empleado común que desafía al ídolo estatal.</li>
+            <li><strong>La Nevski Prospekt (Gogol):</strong> Arteria de sociabilidad y fantasmagoría donde la gente acude a ver y ser vista, mezclando deseos y realidad urbana.</li>
+            <li><strong>El Subsuelo en la calle (Dostoievski):</strong> En <em>Memorias del subsuelo</em> (1864), el antihéroe sufre al tener que apartarse siempre ante un oficial en la Nevski; en su lucha por la igualdad en la acera descubre cómo sentirse «más vivo».</li>
+            <li><strong>Protesta y siglo XX:</strong> En 1876, estudiantes <em>raznochintsi</em> y obreros se reúnen ante la catedral de Kazán con Plejánov («Tierra y Libertad»). El 9 de enero de 1905, 200 000 obreros marchan desarmados con el padre Gapon al Palacio de Invierno. Andrei Biely (<em>Petersburgo</em>) fragmenta la narración en una «cuarta dimensión» espectral, y Osip Mandelstam defiende la memoria del «hombrecito» incluso en la noche soviética.</li>
+          </ul>
+        </article>
+
+        <article class="figure-card city-card" id="city-card-ny">
+          <div class="index-header">
+            <span class="index-num">Ciudad B</span>
+            <span class="tag-amber">Selva de símbolos</span>
+          </div>
+          <h3>Nueva York y el Bronx: la autopista frente al barrio</h3>
+          <p>
+            Manhattan y sus alrededores concentran símbolos monumentales —Central Park, el puente de Brooklyn, Rockefeller Center— en una selva donde excavadoras y grúas derriban los edificios antes de que dé tiempo a tomarles cariño.
+          </p>
+          <ul class="city-points">
+            <li><strong>Robert Moses y las dos eras:</strong> En los años 30 convirtió el «Valle de las Cenizas» en Flushing Meadow Park. Pero tras la Segunda Guerra Mundial, impulsado por el Federal Highway Program y la FHA, el orden del automóvil trató a los barrios urbanos como obstáculos y vació ciudades enteras, desgarrando el Bronx natal de Berman.</li>
+            <li><strong>El «sueño de la movilidad»:</strong> Berman reconoce con honestidad que los propios jóvenes del Bronx compartían el impulso de ascender socialmente y marcharse: «temprano entró Moses en nuestras almas».</li>
+            <li><strong>Jane Jacobs (1961):</strong> En <em>The death and life of great American cities</em>, demostró que los espacios «ordenados» de la renovación urbana estaban socialmente muertos, mientras el «caos en movimiento» callejero sostenía la comunicación humana: para salvar lo moderno había que conservar lo antiguo.</li>
+            <li><strong>Años 70: reciclaje y memoria:</strong> Al detenerse el crecimiento económico, vecinos y artistas rescataron el viejo distrito fabril del <strong>SoHo</strong> mediante el reciclaje ecológico; Spalding Gray exploró el pasado familiar en <em>Rumstick Road</em> (1977) y la ciudad intervino con carteles la escultura <em>TWU</em> de Richard Serra.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg); border-radius: var(--rounded-lg);">
+        <h3 style="margin-bottom: var(--space-xs);">El contraste con París: los bulevares de Haussmann</h3>
+        <p>
+          A diferencia de la autocracia zarista de San Petersburgo, en el París de Napoleón III y el prefecto Georges Eugène Haussmann (décadas de 1850–1860) los bulevares fueron instrumentos de una burguesía dinámica: abrieron arterias de tráfico, demolieron barrios insalubres, crearon empleo masivo en obras públicas y facilitaron el paso de tropas contra barricadas. Al mismo tiempo, abrieron cafés luminosos que pusieron frente a frente —como en «Los ojos de los pobres» de Baudelaire— a enamorados burgueses y familias empobrecidas, haciendo visible la desigualdad moderna.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" aria-labelledby="h-faq">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 · Preguntas frecuentes</span>
+        <span class="dossier-meta">Aclaraciones basadas directamente en el texto</span>
+      </div>
+
+      <h2 id="h-faq">Preguntas frecuentes sobre la obra de Marshall Berman</h2>
+
+      <div class="accordion-stack">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-p-1" id="faq-b-1" onclick="toggleAccordion('faq-b-1', 'faq-p-1')">
+            <span>¿Por qué el libro no trata sobre Freud, Proust o ciudades como Berlín y Shanghái?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="faq-p-1" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                Berman explica que nunca intentó escribir una enciclopedia exhaustiva de la modernidad, sino poner un alto al libro mientras seguía estando vivo. Su objetivo fue desarrollar visiones y paradigmas abiertos para que cada lector pudiera explorar su propia experiencia e historia y «escribir sus propios capítulos».
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-p-2" id="faq-b-2" onclick="toggleAccordion('faq-b-2', 'faq-p-2')">
+            <span>¿Por qué critica Berman al posmodernismo y al estructuralismo?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="faq-p-2" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                Según Berman, el estructuralismo deja fuera del mapa la cuestión de la modernidad, del ser y de la historia, mientras cierta mística posmoderna cultiva la ignorancia de la historia moderna y habla como si la expresividad, el juego o la comunidad acabaran de inventarse. Para Berman, si el modernismo se desprende de sus vínculos —íntimos y antagónicos— con las modernidades pasadas, pierde su peso y repite el autoengaño de las élites que creen haber superado las crisis del pasado.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-p-3" id="faq-b-3" onclick="toggleAccordion('faq-b-3', 'faq-p-3')">
+            <span>¿Cómo responde Berman a las críticas neoconservadoras como la de Daniel Bell?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="faq-p-3" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                En <em>The cultural contradictions of capitalism</em>, Daniel Bell culpaba al modernismo de ser «el seductor» que quebranta la unidad cultural, presentando al capitalismo como un trabajador decente e inocente. Berman replica que es el propio capitalismo moderno —no el arte de vanguardia— quien mantiene el caldero social en ebullición continua; el supuesto nihilismo cultural es solo un reflejo en la superficie de esa dinámica económica.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-p-4" id="faq-b-4" onclick="toggleAccordion('faq-b-4', 'faq-p-4')">
+            <span>¿Por qué resulta insuficiente definir lo moderno solo como «lo efímero de cada época»?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="faq-p-4" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                Berman advierte que esa definición puramente formal de Baudelaire («todo viejo maestro tiene su propia modernidad») termina convirtiendo todas las épocas en «tiempos modernos», vaciando la idea de modernidad de su peso histórico concreto y alejándonos de las tensiones reales de los últimos siglos.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-p-5" id="faq-b-5" onclick="toggleAccordion('faq-b-5', 'faq-p-5')">
+            <span>¿Qué sentido tiene la figura del «hombrecito» en la tradición rusa de San Petersburgo?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="faq-p-5" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                Representa a la legión de funcionarios modestos («nómadas estatales sin hogar», en expresión de Nietzsche) y trabajadores atrapados en rutinas opresivas que, aunque desarraigados, echan raíces en la ciudad. A lo largo del siglo XIX pasan de ser víctimas pasivas a figuras audaces que salen de sus subsuelos a la calle para exigir respeto mutuo, solidaridad y derecho a la ciudad, sirviendo de clave incluso para ciudades contemporáneas del Tercer Mundo y metrópolis actuales.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-p-6" id="faq-b-6" onclick="toggleAccordion('faq-b-6', 'faq-p-6')">
+            <span>¿Cree Berman que la Época Moderna terminará pronto?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" id="faq-p-6" hidden>
+            <div class="accordion-panel-inner">
+              <p>
+                No. Ante la pregunta del posmodernista Ihab Hassan sobre cuándo terminará la Edad Moderna, Berman responde que quienes esperan ese final tienen «un trabajo fijo»: mientras la economía moderna siga transformándose y adaptándose a crisis energéticas y ambientales mediante agitaciones sociales, la cultura del modernismo seguirá renovándose para intentar hacer de este mundo cambiante un hogar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: MÓDULO DE AUTOEVALUACIÓN (QUIZ) -->
+    <section id="autoevaluacion" aria-labelledby="h-quiz">
+      <div class="dossier-bar">
+        <span class="dossier-pill">06 · Autoevaluación</span>
+        <span class="dossier-meta">8 preguntas de comprensión lectora</span>
+      </div>
+
+      <h2 id="h-quiz">Comprueba lo aprendido con el cuestionario interactivo</h2>
+      <p>
+        Pon a prueba tu comprensión de los conceptos, autores y paisajes urbanos del libro. Cada pregunta ofrece retroalimentación inmediata basada en el texto y guarda tu resultado automáticamente.
+      </p>
+
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="btn-row">
+            <span class="tag-petrol" id="quiz-progress-badge">0 de 8 respondidas</span>
+            <span class="tag-amber" id="quiz-score-badge">Puntuación: 0 / 8</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+          </div>
+        </div>
+
+        <div class="quiz-list" id="quiz-container"></div>
+
+        <div class="quiz-summary-banner" id="quiz-summary-box" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 07: LLAMADAS A LA ACCIÓN Y CIERRE -->
+    <section id="acciones" aria-labelledby="h-acciones">
+      <div class="dossier-bar">
+        <span class="dossier-pill">07 · Próximos pasos</span>
+        <span class="dossier-meta">Aplicación práctica y descarga</span>
+      </div>
+
+      <h2 id="h-acciones">Escribe tu propio capítulo sobre la modernidad</h2>
+      <p>
+        Berman concluye que el camino abierto del modernismo conduce a la plaza pública y espera que cada lector explore su propia experiencia e historia urbana. Elige cómo continuar tu estudio:
+      </p>
+
+      <div class="card-grid-2">
+        <article class="figure-card">
+          <div class="index-header">
+            <span class="index-num">Acción 01</span>
+            <span class="tag-amber">Práctica urbana</span>
+          </div>
+          <h3>Lee tu propia ciudad como un texto moderno</h3>
+          <p>
+            Recorre una avenida o plaza de tu entorno e identifica dónde chocan la planificación técnica «desde arriba» y la vida vecinal del «caos en movimiento» que describen Baudelaire y Jane Jacobs.
+          </p>
+          <a href="#paisajes" class="btn btn-secondary btn-sm">Repasar análisis urbano</a>
+        </article>
+
+        <article class="figure-card">
+          <div class="index-header">
+            <span class="index-num">Acción 02</span>
+            <span class="tag-petrol">Material de repaso</span>
+          </div>
+          <h3>Exporta tu guía personalizada de estudio</h3>
+          <p>
+            Descarga un archivo de texto con los conceptos fundamentales, las comparaciones de Goethe, Marx y Baudelaire, la cronología y tu desempeño actual en la autoevaluación.
+          </p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportStudyGuide()">Descargar guía completa (.txt)</button>
+        </article>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Fuente base: Marshall Berman, <em>Todo lo sólido se desvanece en el aire. La experiencia de la modernidad</em> (1982; traducción de Andrea Morales Vidal).</span>
+      <span>Todos los datos, citas y ejemplos provienen exclusivamente de los extractos suministrados.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TIMELINE_DATA = [
+      {
+        badge: `Fase 01`,
+        period: `c. 1500 – 1703`,
+        era: `origins`,
+        title: `La vorágine temprana y la fundación de San Petersburgo`,
+        desc: `Aunque muchas personas modernas creen ser las primeras en vivir la vorágine del cambio, este proceso lleva cerca de quinientos años transformando instituciones y tradiciones. En 1703, Pedro I inaugura la modernización draconiana desde arriba fundando San Petersburgo sobre los pantanos del río Neva.`,
+        example: `Ejemplo clave: San Petersburgo nació sobre una «tabla rasa» diseñada exclusivamente por arquitectos e ingenieros de Inglaterra, Francia, Holanda e Italia como «ventana abierta a Europa», dejando de lado al Moscú tradicional.`,
+        places: `Europa occidental y pantanos del Neva (San Petersburgo)`,
+        figures: `Pedro I, Pushkin («El jinete de bronce»)`,
+        tension: `Tradición local frente a imposición modernizadora del Estado`
+      },
+      {
+        badge: `Fase 02`,
+        period: `1848 – 1864`,
+        era: `origins`,
+        title: `Bulevares de París, Manifiesto comunista y Subsuelo ruso`,
+        desc: `El siglo XIX consolida las grandes visiones dialécticas de la modernidad. Marx describe cómo la economía burguesa disuelve toda relación estancada, Haussmann abre los bulevares parisinos y Baudelaire retrata al peatón en el tráfico. En Rusia emergen los raznochintsi y el debate sobre el Palacio de Cristal.`,
+        example: `Ejemplo clave: En 1856, Marx advierte que bajo la superficie europea aparentemente sólida bullen océanos y que la atmósfera moderna ejerce una presión de 20 000 libras sobre cada persona.`,
+        places: `París (bulevares de macadam), Londres (Palacio de Cristal), San Petersburgo`,
+        figures: `Karl Marx, Charles Baudelaire, Haussmann, Chernichevski, Dostoievski, Nietzsche`,
+        tension: `Desacralización, vértigo del progreso y lucha por el reconocimiento`
+      },
+      {
+        badge: `Fase 03`,
+        period: `1876 – 1920`,
+        era: `early20`,
+        title: `Calles revolucionarias y el culto futurista a la máquina`,
+        desc: `Los sueños literarios de encuentro político pasan a las calles reales en San Petersburgo, mientras en Europa Occidental el futurismo lleva la adoración de la tecnología al extremo autodestructivo de exaltar la guerra de 1914.`,
+        example: `Ejemplo clave: El 4 de diciembre de 1876, estudiantes y obreros convergen en la plaza de Kazán junto a Plejánov; el 9 de enero de 1905, 200 000 obreros marchan hacia el Palacio de Invierno encabezados por el padre Gapon.`,
+        places: `Plaza de Kazán y Nevski Prospekt (San Petersburgo); Europa industrial`,
+        figures: `Georgi Plejánov, Padre Gapon, Andrei Biely, Osip Mandelstam, Marinetti, Boccioni`,
+        tension: `Movilización obrera en la calle frente a modernolatría bélica y represión`
+      },
+      {
+        badge: `Fase 04`,
+        period: `1930 – 1968`,
+        era: `postwar`,
+        title: `De la autopista de Robert Moses al «modernismo en las calles»`,
+        desc: `Tras la ilusión cívica de los años 30 en Nueva York, el boom de posguerra impulsa la «pastoral motorizada» (autopistas federales y suburbanización) que fractura barrios como el Bronx. En los años 60 surge una potente reacción urbana y estudiantil.`,
+        example: `Ejemplo clave: Jane Jacobs publica en 1961 «The death and life of great American cities» para defender el orden vivo de las aceras; en 1968, la revuelta de la Universidad de Columbia recibe el nombre de «modernismo en las calles».`,
+        places: `Nueva York (Flushing Meadow Park, Bronx, Greenwich Village, Universidad de Columbia)`,
+        figures: `Robert Moses, Jane Jacobs, Lionel Trilling, Herbert Marcuse, Daniel Bell`,
+        tension: `Renovación urbana motorizada frente a comunidad vecinal y protesta pública`
+      },
+      {
+        badge: `Fase 05`,
+        period: `Años 70 – 2009`,
+        era: `postwar`,
+        title: `Crisis económica, reciclaje urbano y plazas democráticas`,
+        desc: `Con el fin del boom económico y la crisis energética de los años 70, las sociedades ya no pueden borrar su pasado: el modernismo se vuelve hacia el recuerdo y el reciclaje ecológico. En décadas posteriores, el espíritu modernista reaparece en luchas democráticas por el espacio público.`,
+        example: `Ejemplo clave: Rescate del distrito fabril de SoHo en Manhattan frente a la demolición; obra «Rumstick Road» (1977) de Spalding Gray; movimientos en Gdansk (Solidaridad), Soweto, Manila, Seúl y la Ola Verde de Teherán (2009).`,
+        places: `SoHo (Nueva York), Brasilia, Gdansk, Soweto, Seúl, Teherán`,
+        figures: `Spalding Gray, Richard Serra (escultura TWU), Rem Koolhaas, ciudadanos movilizados`,
+        tension: `Olvido posmoderno frente a memoria viva y conquista de la plaza pública`
+      }
+    ];
+
+    const AXIS_SUMMARIES = {
+      all: `Mientras Goethe encarna la ambición trágica del desarrollo humano más allá del mero lucro, Marx desvela el motor económico que disuelve lo sólido y Baudelaire traduce esa vorágine en la experiencia íntima del peatón en la calle.`,
+      idea: `En la idea central, los tres autores rechazan reducir la modernidad a un simple cálculo técnico: Goethe la liga a la libertad expansiva, Marx a la revolución productiva continua y Baudelaire al instante fugaz de la vida urbana.`,
+      paradox: `En su contradicción clave, cada uno identifica un precio humano: la destrucción que nace de metas nobles (Goethe), la volatilidad que amenaza la propia identidad (Marx) y la fractura entre esplendor urbano y miseria (Baudelaire).`,
+      image: `Sus imágenes emblemáticas —el Espíritu de la Tierra, el hombre desnudo ante el frío y el peatón sin aureola en el tráfico— muestran al sujeto moderno expuesto sin protecciones míticas al mundo real.`,
+      legacy: `Su eco contemporáneo demuestra la vigencia del siglo XIX: desde la ética de los físicos nucleares tras Alamogordo hasta la crítica al capitalismo de consumo y la defensa vecinal de las calles frente al automóvil.`
+    };
+
+    const QUIZ_DATA = [
+      {
+        id: 0,
+        topic: `Concepto central`,
+        question: `¿Cómo define Marshall Berman el «modernismo» en Todo lo sólido se desvanece en el aire?`,
+        options: [
+          `Como una escuela artística exclusiva de los museos de principios del siglo XX`,
+          `Como cualquier intento de mujeres y hombres modernos por ser sujetos y objetos de la modernización y sentirse cómodos en el mundo moderno`,
+          `Como la aceptación pasiva del progreso tecnológico y la superioridad de las máquinas`,
+          `Como la ruptura definitiva con toda historia moderna para inaugurar la posmodernidad`
+        ],
+        correct: 1,
+        explanation: `Berman adopta una definición amplia e incluyente opuesta al enfoque curatorial: ser a la vez sujetos y objetos de la modernización, comprender el mundo que cambia constantemente y abrirse camino en él.`
+      },
+      {
+        id: 1,
+        topic: `Goethe y el desarrollo`,
+        question: `Según Berman, ¿por qué resulta erróneo reducir el último acto del Fausto de Goethe a una simple alegoría del beneficio capitalista?`,
+        options: [
+          `Porque Fausto rechaza todo tipo de obras hidráulicas o construcciones materiales`,
+          `Porque los objetivos de Fausto buscan abrir un espacio vital libre para millones de personas a largo plazo, mientras el afán egoísta de dinero pertenece a Mefisto`,
+          `Porque Goethe situó la obra exclusivamente en la Edad Media preindustrial`,
+          `Porque Fausto defendía conservar intactas las pequeñas ciudades tradicionales`
+        ],
+        correct: 1,
+        explanation: `Berman distingue entre Mefisto (oportunista egoísta) y Fausto, cuya tragedia radica en que los horrores más profundos del desarrollo brotan precisamente de metas nobles y públicas.`
+      },
+      {
+        id: 2,
+        topic: `Marx y la modernidad`,
+        question: `¿Qué paradoja señala Berman sobre la visión de la estabilidad dentro de la sociedad burguesa moderna analizada por Marx?`,
+        options: [
+          `Que las clases dominantes solo pueden sobrevivir si prohíben toda innovación industrial`,
+          `Que la crisis y el caos movilizan e integran al sistema, mientras una estabilidad prolongada significaría entropía y muerte lenta`,
+          `Que Marx rechazó por completo la energía productiva y las imágenes dramáticas del modernismo`,
+          `Que el mercado mundial garantiza valores sólidos e inmutables para la burguesía`
+        ],
+        correct: 1,
+        explanation: `En la lectura modernista del Manifiesto comunista, la sociedad burguesa prospera en la «incesante conmoción»; el único fantasma que la amenaza es el estancamiento estable.`
+      },
+      {
+        id: 3,
+        topic: `Baudelaire en París`,
+        question: `En la escena primaria de «La pérdida de una aureola» de Baudelaire, ¿qué provoca que el protagonista pierda su aureola?`,
+        options: [
+          `Un decreto imperial de Napoleón III contra los poetas románticos`,
+          `El cruce apresurado de un bulevar de macadam en medio de un «caos en movimiento» lleno de tráfico letal`,
+          `Su ingreso voluntario a la corte aristocrática de San Petersburgo`,
+          `Una discusión académica dentro de la Universidad de Columbia`
+        ],
+        correct: 1,
+        explanation: `Los nuevos bulevares de Haussmann multiplicaron la velocidad del tráfico; al esquivar la muerte galopando por todos lados, la aureola resbala al fango y simboliza la desacralización moderna.`
+      },
+      {
+        id: 4,
+        topic: `San Petersburgo`,
+        question: `¿Qué distingue al modernismo del subdesarrollo en San Petersburgo frente al de París o Nueva York?`,
+        options: [
+          `Que San Petersburgo se desarrolló de abajo hacia arriba gracias a una burguesía comercial muy poderosa`,
+          `Que nació de una modernización impuesta draconianamente desde arriba en un país atrasado, nutriéndose de espejismos, autodesprecio, ironía e intensidad política desesperada`,
+          `Que careció por completo de literatura moderna hasta mediados del siglo XX`,
+          `Que evitó los conflictos callejeros gracias al diseño de la Nevski Prospekt`
+        ],
+        correct: 1,
+        explanation: `Desde Pedro I hasta la década de 1860, el Estado contenía al pueblo mientras la élite importaba consumo occidental sin transformar las fuerzas productivas, originando la intensidad de Dostoievski, Biely y Mandelstam.`
+      },
+      {
+        id: 5,
+        topic: `Nueva York y el Bronx`,
+        question: `¿Qué defendía Jane Jacobs en The death and life of great American cities (1961) frente a las obras de renovación urbana de Robert Moses?`,
+        options: [
+          `Que las autopistas elevadas eran la única vía para revitalizar el Bronx`,
+          `Que los espacios ordenados de la renovación moderna estaban socialmente muertos, mientras el aparente «caos en movimiento» de las calles tradicionales albergaba un rico orden humano`,
+          `Que había que demoler el distrito de SoHo para construir viviendas suburbanas`,
+          `Que el automóvil debía reemplazar por completo a la «familia de ojos» peatonal`
+        ],
+        correct: 1,
+        explanation: `Jacobs formuló la paradoja urbana clave: en nuestras ciudades, por el bien de la vida moderna, debemos conservar lo antiguo y oponernos a la destrucción motorizada.`
+      },
+      {
+        id: 6,
+        topic: `Los años setenta`,
+        question: `¿Cómo transformó el fin del boom económico en la década de 1970 la relación del modernismo con el pasado?`,
+        options: [
+          `Permitió demoler todos los barrios antiguos con mayor rapidez`,
+          `Al frenarse el crecimiento, los modernos tuvieron que encontrarse mediante el recuerdo y el reciclaje ecológico, como ocurrió en el rescate de SoHo`,
+          `Hizo que todos los artistas volvieran a la glorificación futurista de la guerra`,
+          `Eliminó cualquier interés por la memoria familiar o la historia urbana`
+        ],
+        correct: 1,
+        explanation: `Cuando las sociedades perdieron la capacidad económica de borrar su pasado, el reciclaje (SoHo) y la memoria personal (como «Rumstick Road» de Spalding Gray) se volvieron fuerzas creativas centrales.`
+      },
+      {
+        id: 7,
+        topic: `Debates contemporáneos`,
+        question: `¿Qué objeción plantea Berman contra la explicación neoconservadora de Daniel Bell sobre las crisis culturales?`,
+        options: [
+          `Que el arte modernista es irrelevante porque nunca ha influido en la sociedad`,
+          `Que Bell exculpa al capitalismo como un trabajador inocente, ocultando que es el propio capitalismo moderno quien mantiene el caldero social en ebullición`,
+          `Que Bell defendía la revolución socialista en las calles de Manhattan`,
+          `Que el posmodernismo ya había resuelto todas las contradicciones del mercado mundial`
+        ],
+        correct: 1,
+        explanation: `Berman sostiene que las erupciones culturales son borboteos en la superficie de un caldero económico que el capitalismo lleva más de un siglo calentando.`
+      }
+    ];
+
+    let appState = {
+      studiedConcepts: [false, false, false, false],
+      quizAnswers: {},
+      activeTimelineIndex: 0,
+      activeEraFilter: `all`,
+      activeAuthorAxis: `all`,
+      activeCityFilter: `both`
+    };
+
+    function getEl(id) {
+      return document.getElementById(id);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') {
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (e) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    function toggleAccordion(btnId, panelId) {
+      const btn = getEl(btnId);
+      const panel = getEl(panelId);
+      if (!btn || !panel) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.hidden = expanded;
+    }
+
+    function toggleConceptStudied(idx, btnEl) {
+      if (idx < 0 || idx >= appState.studiedConcepts.length) return;
+      const nextVal = !appState.studiedConcepts[idx];
+      appState.studiedConcepts[idx] = nextVal;
+      applyConceptVisuals();
+      updateProgressDashboard();
+      persistState();
+    }
+
+    function applyConceptVisuals() {
+      for (let i = 0; i < 4; i++) {
+        const card = getEl(`concept-card-${i}`);
+        const btn = document.querySelector(`.study-toggle[data-concept="${i}"]`);
+        const isDone = Boolean(appState.studiedConcepts[i]);
+        if (card) {
+          if (isDone) card.classList.add('studied');
+          else card.classList.remove('studied');
+        }
+        if (btn) {
+          btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+          btn.textContent = isDone ? 'Estudiado' : 'Marcar como estudiado';
+        }
+      }
+    }
+
+    function selectTimeline(index) {
+      if (index < 0 || index >= TIMELINE_DATA.length) return;
+      appState.activeTimelineIndex = index;
+      renderTimelineDetail(index);
+      persistState();
+    }
+
+    function stepTimeline(delta) {
+      const next = appState.activeTimelineIndex + delta;
+      if (next < 0 || next >= TIMELINE_DATA.length) return;
+      selectTimeline(next);
+    }
+
+    function filterTimeline(era, btnEl) {
+      appState.activeEraFilter = era;
+      const buttons = document.querySelectorAll('.timeline-controls [data-era]');
+      buttons.forEach(function (b) {
+        b.classList.remove('btn-pill-active');
+      });
+      if (btnEl) btnEl.classList.add('btn-pill-active');
+
+      const nodes = document.querySelectorAll('.timeline-node');
+      let firstVisible = -1;
+      nodes.forEach(function (node, idx) {
+        const match = era === 'all' || node.getAttribute('data-era') === era;
+        if (match) {
+          node.classList.remove('dimmed');
+          if (firstVisible === -1) firstVisible = idx;
+        } else {
+          node.classList.add('dimmed');
+        }
+      });
+
+      const currentNode = document.querySelector(`.timeline-node[data-index="${appState.activeTimelineIndex}"]`);
+      if (currentNode && currentNode.classList.contains('dimmed') && firstVisible !== -1) {
+        selectTimeline(firstVisible);
+      } else {
+        persistState();
+      }
+    }
+
+    function renderTimelineDetail(index) {
+      const item = TIMELINE_DATA[index];
+      if (!item) return;
+
+      const nodes = document.querySelectorAll('.timeline-node');
+      nodes.forEach(function (n, idx) {
+        if (idx === index) {
+          n.classList.add('active');
+          n.setAttribute('aria-selected', 'true');
+        } else {
+          n.classList.remove('active');
+          n.setAttribute('aria-selected', 'false');
+        }
+      });
+
+      const badge = getEl('tl-badge');
+      const period = getEl('tl-period');
+      const title = getEl('tl-title');
+      const desc = getEl('tl-desc');
+      const ex = getEl('tl-example');
+      const places = getEl('tl-places');
+      const figures = getEl('tl-figures');
+      const tension = getEl('tl-tension');
+
+      if (badge) badge.textContent = item.badge;
+      if (period) period.textContent = item.period;
+      if (title) title.textContent = item.title;
+      if (desc) desc.textContent = item.desc;
+      if (ex) ex.textContent = item.example;
+      if (places) places.textContent = item.places;
+      if (figures) figures.textContent = item.figures;
+      if (tension) tension.textContent = item.tension;
+
+      const prevBtn = getEl('tl-prev-btn');
+      const nextBtn = getEl('tl-next-btn');
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === TIMELINE_DATA.length - 1;
+    }
+
+    function highlightAuthorAxis(axis, btnEl) {
+      appState.activeAuthorAxis = axis;
+      const buttons = document.querySelectorAll('[data-axis]');
+      buttons.forEach(function (b) {
+        b.classList.remove('btn-pill-active');
+      });
+      if (btnEl) btnEl.classList.add('btn-pill-active');
+
+      const rows = document.querySelectorAll('.comparison-table tbody tr');
+      rows.forEach(function (row) {
+        if (axis !== 'all' && row.getAttribute('data-row') === axis) {
+          row.classList.add('highlighted-row');
+        } else {
+          row.classList.remove('highlighted-row');
+        }
+      });
+
+      const summaryEl = getEl('author-axis-text');
+      if (summaryEl && AXIS_SUMMARIES[axis]) {
+        summaryEl.textContent = AXIS_SUMMARIES[axis];
+      }
+      persistState();
+    }
+
+    function filterCities(mode, btnEl) {
+      appState.activeCityFilter = mode;
+      const buttons = document.querySelectorAll('[data-city]');
+      buttons.forEach(function (b) {
+        b.classList.remove('btn-pill-active');
+      });
+      if (btnEl) btnEl.classList.add('btn-pill-active');
+
+      const grid = getEl('city-comparison-grid');
+      const spb = getEl('city-card-spb');
+      const ny = getEl('city-card-ny');
+      if (!grid || !spb || !ny) return;
+
+      if (mode === 'both') {
+        grid.classList.remove('single-focus');
+        spb.classList.remove('hidden-city');
+        ny.classList.remove('hidden-city');
+      } else if (mode === 'spb') {
+        grid.classList.add('single-focus');
+        spb.classList.remove('hidden-city');
+        ny.classList.add('hidden-city');
+      } else {
+        grid.classList.add('single-focus');
+        spb.classList.add('hidden-city');
+        ny.classList.remove('hidden-city');
+      }
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = getEl('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      QUIZ_DATA.forEach(function (q, qIndex) {
+        const card = document.createElement('article');
+        card.className = 'quiz-card';
+        card.id = `quiz-q-${qIndex}`;
+
+        const head = document.createElement('div');
+        head.className = 'quiz-question-head';
+        const numSpan = document.createElement('span');
+        numSpan.className = 'index-num';
+        numSpan.textContent = `Pregunta 0${qIndex + 1}`;
+        const topicSpan = document.createElement('span');
+        topicSpan.className = 'tag-amber';
+        topicSpan.textContent = q.topic;
+        head.appendChild(numSpan);
+        head.appendChild(topicSpan);
+
+        const qTitle = document.createElement('h3');
+        qTitle.textContent = q.question;
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-options';
+
+        const chosen = appState.quizAnswers[String(qIndex)];
+        const isAnswered = typeof chosen === 'number';
+
+        q.options.forEach(function (optText, oIndex) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          if (isAnswered) {
+            btn.disabled = true;
+            if (oIndex === q.correct) {
+              btn.classList.add('is-correct');
+            } else if (oIndex === chosen && chosen !== q.correct) {
+              btn.classList.add('is-wrong');
+            }
+          }
+          btn.setAttribute('onclick', `answerQuiz(${qIndex}, ${oIndex})`);
+
+          const lSpan = document.createElement('span');
+          lSpan.className = 'opt-letter';
+          lSpan.textContent = `${letters[oIndex]}.`;
+          const tSpan = document.createElement('span');
+          tSpan.textContent = optText;
+
+          btn.appendChild(lSpan);
+          btn.appendChild(tSpan);
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(head);
+        card.appendChild(qTitle);
+        card.appendChild(optsWrap);
+
+        if (isAnswered) {
+          const fb = document.createElement('div');
+          const ok = chosen === q.correct;
+          fb.className = `quiz-feedback ${ok ? 'correct' : 'wrong'}`;
+          fb.setAttribute('role', 'status');
+          const strongPrefix = document.createElement('strong');
+          strongPrefix.textContent = ok ? 'Respuesta correcta. ' : `Incorrecto (correcta: ${letters[q.correct]}). `;
+          const expText = document.createTextNode(q.explanation);
+          fb.appendChild(strongPrefix);
+          fb.appendChild(expText);
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+
+      updateQuizStatus();
+    }
+
+    function answerQuiz(qIndex, oIndex) {
+      if (typeof appState.quizAnswers[String(qIndex)] === 'number') return;
+      appState.quizAnswers[String(qIndex)] = oIndex;
+      renderQuiz();
+      updateProgressDashboard();
+      persistState();
+    }
+
+    function updateQuizStatus() {
+      let answered = 0;
+      let score = 0;
+      QUIZ_DATA.forEach(function (q, idx) {
+        const val = appState.quizAnswers[String(idx)];
+        if (typeof val === 'number') {
+          answered += 1;
+          if (val === q.correct) score += 1;
+        }
+      });
+
+      const progBadge = getEl('quiz-progress-badge');
+      const scoreBadge = getEl('quiz-score-badge');
+      if (progBadge) progBadge.textContent = `${answered} de ${QUIZ_DATA.length} respondidas`;
+      if (scoreBadge) scoreBadge.textContent = `Puntuación: ${score} / ${QUIZ_DATA.length}`;
+
+      const summaryBox = getEl('quiz-summary-box');
+      if (summaryBox) {
+        if (answered === QUIZ_DATA.length) {
+          summaryBox.hidden = false;
+          let msg = '';
+          if (score >= 7) {
+            msg = `Excelente dominio (${score}/${QUIZ_DATA.length}): manejas con precisión la dialéctica entre modernización y modernismo, así como los contrastes entre autores y paisajes urbanos.`;
+          } else if (score >= 5) {
+            msg = `Buen avance (${score}/${QUIZ_DATA.length}): comprendes los ejes centrales de Berman. Revisa las explicaciones desplegables de las preguntas con error para afinar detalles.`;
+          } else {
+            msg = `Resultado inicial (${score}/${QUIZ_DATA.length}): te recomendamos repasar los cuatro conceptos clave de la sección 01 y la matriz comparativa de autores antes de reintentar.`;
+          }
+          summaryBox.innerHTML = '';
+          const h = document.createElement('h3');
+          h.textContent = `Autoevaluación completada`;
+          const p = document.createElement('p');
+          p.textContent = msg;
+          summaryBox.appendChild(h);
+          summaryBox.appendChild(p);
+        } else {
+          summaryBox.hidden = true;
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmar reinicio';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reiniciar cuestionario';
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressDashboard();
+      persistState();
+    }
+
+    function updateProgressDashboard() {
+      const conceptsDone = appState.studiedConcepts.filter(Boolean).length;
+      let quizCorrect = 0;
+      let quizAnswered = 0;
+      QUIZ_DATA.forEach(function (q, idx) {
+        const v = appState.quizAnswers[String(idx)];
+        if (typeof v === 'number') {
+          quizAnswered += 1;
+          if (v === q.correct) quizCorrect += 1;
+        }
+      });
+
+      const mConcepts = getEl('metric-concepts');
+      const mQuiz = getEl('metric-quiz');
+      const bar = getEl('overall-progress-bar');
+      const fill = getEl('overall-progress-fill');
+      const lbl = getEl('progress-status-label');
+
+      if (mConcepts) mConcepts.textContent = `${conceptsDone} / 4`;
+      if (mQuiz) mQuiz.textContent = `${quizCorrect} / 8`;
+
+      const totalSteps = 4 + QUIZ_DATA.length;
+      const doneSteps = conceptsDone + quizAnswered;
+      const pct = Math.round((doneSteps / totalSteps) * 100);
+
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
+      if (fill) fill.style.width = `${pct}%`;
+      if (lbl) {
+        if (pct === 0) lbl.textContent = 'Inicio';
+        else if (pct < 100) lbl.textContent = `${pct}% completado`;
+        else lbl.textContent = 'Completado';
+      }
+    }
+
+    function exportStudyGuide() {
+      const conceptsDone = appState.studiedConcepts.filter(Boolean).length;
+      let quizCorrect = 0;
+      let quizAnswered = 0;
+      QUIZ_DATA.forEach(function (q, idx) {
+        const v = appState.quizAnswers[String(idx)];
+        if (typeof v === 'number') {
+          quizAnswered += 1;
+          if (v === q.correct) quizCorrect += 1;
+        }
+      });
+
+      const lines = [
+        `GUÍA DE ESTUDIO — TODO LO SÓLIDO SE DESVANECE EN EL AIRE (MARSHALL BERMAN, 1982)`,
+        `=============================================================================`,
+        `Ejes estudiados: ${conceptsDone} / 4`,
+        `Autoevaluación: ${quizCorrect} aciertos de ${quizAnswered} respondidas (${QUIZ_DATA.length} totales)`,
+        ``,
+        `1. CONCEPTOS CLAVE`,
+        `- Modernización: Procesos sociales (industrialización, urbanización, mercado capitalista mundial, Estado) en perpetuo devenir.`,
+        `- Modernismo: Intentos por ser sujetos y objetos de la modernización, comprender el cambio y sentirse cómodos en él.`,
+        `- Doble experiencia: Deseo de crecimiento y cambio frente al miedo a la desorientación y la desintegración.`,
+        `- Modernismo en las calles: La calle y la plaza pública como escenarios reales de la modernidad.`,
+        ``,
+        `2. AUTORES COMPARADOS`,
+        `- Goethe (Fausto): Tragedia del desarrollo noble y público frente al oportunismo lucrativo de Mefisto.`,
+        `- Marx (Manifiesto comunista): «Todo lo sólido se desvanece en el aire»; dialéctica de creación y crisis capitalista.`,
+        `- Baudelaire (El pintor de la vida moderna / El spleen de París): Lo efímero y contingente en el caos en movimiento de los bulevares.`,
+        ``,
+        `3. PAISAJES URBANOS`,
+        `- San Petersburgo: Modernización desde arriba (Pedro I, 1703), modernismo del subdesarrollo, Pushkin, Gogol, Chernichevski, Dostoievski, Biely y Mandelstam.`,
+        `- Nueva York y el Bronx: Selva de símbolos, autopistas de Robert Moses frente a la calle viva de Jane Jacobs (1961) y el reciclaje de SoHo en los años 70.`,
+        ``,
+        `Fuente: Extractos de «Todo lo sólido se desvanece en el aire» (Marshall Berman, trad. Andrea Morales Vidal).`
+      ];
+
+      const content = lines.join('\n');
+      const statusEl = getEl('export-status');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'guia-estudio-marshall-berman.txt'
+        });
+        if (statusEl) statusEl.textContent = 'Resumen exportado correctamente.';
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'guia-estudio-marshall-berman.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = 'Resumen descargado.';
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.studiedConcepts) && saved.studiedConcepts.length === 4) {
+              appState.studiedConcepts = saved.studiedConcepts;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+            if (typeof saved.activeTimelineIndex === 'number') {
+              appState.activeTimelineIndex = saved.activeTimelineIndex;
+            }
+            if (typeof saved.activeEraFilter === 'string') {
+              appState.activeEraFilter = saved.activeEraFilter;
+            }
+            if (typeof saved.activeAuthorAxis === 'string') {
+              appState.activeAuthorAxis = saved.activeAuthorAxis;
+            }
+            if (typeof saved.activeCityFilter === 'string') {
+              appState.activeCityFilter = saved.activeCityFilter;
+            }
+          }
+        } catch (e) {
+          // Fallback to default state
+        }
+      }
+
+      applyConceptVisuals();
+
+      const eraBtn = document.querySelector(`.timeline-controls [data-era="${appState.activeEraFilter}"]`);
+      filterTimeline(appState.activeEraFilter, eraBtn);
+      selectTimeline(appState.activeTimelineIndex);
+
+      const axisBtn = document.querySelector(`[data-axis="${appState.activeAuthorAxis}"]`);
+      highlightAuthorAxis(appState.activeAuthorAxis, axisBtn);
+
+      const cityBtn = document.querySelector(`[data-city="${appState.activeCityFilter}"]`);
+      filterCities(appState.activeCityFilter, cityBtn);
+
+      renderQuiz();
+      updateProgressDashboard();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
