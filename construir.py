@@ -7,7 +7,7 @@ Salida: carpeta sitio/  (es lo que se publica)
 Para añadir un autor: copia sus HTML en fuentes/<slug-autor>/<slug-obra>.html,
 añade su bloque en catalogo.json y vuelve a ejecutar este script.
 """
-import html, json, re, shutil
+import html, json, re, shutil, unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
@@ -137,6 +137,11 @@ def tarjeta_obra(o, href, autor=None):
 def main():
     cat = json.loads((RAIZ / "catalogo.json").read_text(encoding="utf-8"))
     sitio = cat["sitio"]
+    # Autores en orden alfabético por apellido (última palabra del nombre), sin tildes.
+    def clave(a):
+        ap = a["nombre"].split()[-1]
+        return unicodedata.normalize("NFD", ap).encode("ascii", "ignore").decode().casefold()
+    cat["autores"].sort(key=clave)
     if SALIDA.exists():
         shutil.rmtree(SALIDA)
     SALIDA.mkdir()
