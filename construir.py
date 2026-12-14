@@ -58,6 +58,9 @@ h2{font:500 1.9rem/1.1 var(--serif);margin:0}
 .autor-card .meta{font:500 .82rem var(--sans);color:var(--muted);margin:0 0 .6rem}
 .autor-card p{margin:0;color:var(--muted)}
 .autores{display:grid;gap:1rem}
+.orden{display:flex;gap:.5rem;align-items:center;margin:0 0 1.2rem;font:500 .8rem var(--sans);color:var(--muted)}
+.orden button{font:500 .8rem var(--sans);background:none;border:1px solid var(--rule);color:var(--ink);padding:.4rem .8rem;cursor:pointer;border-radius:2px}
+.orden button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .vacio{display:none;color:var(--muted);padding:1rem 0}
 footer{border-top:1px solid var(--rule);margin-top:3rem;padding:1.6rem 0 2.4rem;color:var(--muted);font:.85rem/1.5 var(--sans)}
 .tema{font:500 .8rem var(--sans);background:none;border:1px solid var(--rule);color:var(--ink);padding:.4rem .7rem;cursor:pointer;border-radius:2px}
@@ -70,6 +73,19 @@ JS_TEMA = """<script>
 try{var t=localStorage.getItem('tema');if(t)r.dataset.theme=t;}catch(e){}
 b.onclick=function(){var d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
 r.dataset.theme=d?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme);}catch(e){}};})();
+</script>"""
+
+JS_ORDEN = """<script>
+(function(){var c=document.querySelector('.autores');if(!c)return;
+var bs=document.querySelectorAll('.orden button');if(!bs.length)return;
+var cmp={az:function(a,b){return +a.dataset.pos-+b.dataset.pos;},
+fecha:function(a,b){return (+a.dataset.nac-+b.dataset.nac)||(+a.dataset.pos-+b.dataset.pos);}};
+function aplicar(m){Array.prototype.slice.call(c.children).sort(cmp[m]).forEach(function(n){c.appendChild(n);});
+bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.orden===m));});
+try{localStorage.setItem('orden-autores',m);}catch(e){}}
+bs.forEach(function(b){b.addEventListener('click',function(){aplicar(b.dataset.orden);});});
+var m='az';try{m=localStorage.getItem('orden-autores')||'az';}catch(e){}
+if(!cmp[m])m='az';if(m!=='az')aplicar(m);})();
 </script>"""
 
 JS_BUSCAR = """<script>
@@ -109,6 +125,7 @@ def pagina(titulo, descripcion, raiz, miga, cuerpo, pie):
 <footer><div class="wrap">{e(pie)} · Guías elaboradas con NotebookLM a partir de las obras originales.</div></footer>
 {JS_TEMA}
 {JS_BUSCAR}
+{JS_ORDEN}
 </body>
 </html>
 """
@@ -182,7 +199,7 @@ def main():
             html_autor = html_autor.replace("</head>", f'<style>:root[data-theme="light"]{{--accent:{a["acento"]}}}@media (prefers-color-scheme:light){{:root:not([data-theme="dark"]){{--accent:{a["acento"]}}}}}</style>\n</head>')
         (dest / "index.html").write_text(html_autor, encoding="utf-8")
         tarjetas_autores.append(
-            f'<a class="autor-card" href="{a["slug"]}/index.html" data-buscar="{e(a["nombre"])}">'
+            f'<a class="autor-card" href="{a["slug"]}/index.html" data-buscar="{e(a["nombre"])}" data-nac="{(re.search(r"\d{4}", a["fechas"]) or [9999])[0]}" data-pos="{len(tarjetas_autores)}">'
             f'<span class="inicial">{e(a["nombre"].split()[-1][0])}</span><div><h3>{e(a["nombre"])}</h3>'
             f'<p class="meta">{e(a["fechas"])} · {n} obras</p><p>{e(a["resumen"])}</p></div></a>')
         print(f"  {a['nombre']}: {n} obras")
@@ -191,6 +208,9 @@ def main():
               f'<h1>{e(sitio["titulo"])}</h1><p class="lema">{e(sitio["lema"])}</p>'
               f'<div class="buscar"><input id="q" type="search" placeholder="Buscar un autor o una obra…" aria-label="Buscar"></div></section>'
               f'<section class="seccion" data-grupo><div class="seccion-cab"><h2>Autores</h2></div><p class="nota">Cada autor tiene su propio micrositio con sus obras ordenadas por período.</p>'
+              '<div class="orden" role="group" aria-label="Ordenar autores"><span>Ordenar:</span>'
+              '<button type="button" data-orden="az" aria-pressed="true">A–Z</button>'
+              '<button type="button" data-orden="fecha" aria-pressed="false">Por fecha de nacimiento</button></div>'
               f'<div class="autores">{"".join(tarjetas_autores)}</div></section>'
               f'<section class="seccion" data-grupo><div class="seccion-cab"><h2>Todas las obras</h2><span class="fechas">{len(todas)}</span></div>'
               f'<p class="nota">El catálogo completo del repositorio.</p><div class="grid">{"".join(todas)}</div></section>'
