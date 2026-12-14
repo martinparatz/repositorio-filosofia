@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>El abecedario de Gilles Deleuze — Base de conocimientos interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Additional harmonized semantic & UI tokens (zero inline hex in body) */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ec;
+      --error-bg: #fdeceb;
+      --warning: #d99000;
+      --tag-warm-bg: #f5e6c4;
+      --btn-secondary-border: #c8c4b8;
+      --secondary-tint: #eaf1f3;
+      --focus: #1f4e5f;
+
+      /* 3. Dashboard / Data Explorer type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      margin-bottom: 0;
+      line-height: 1.45;
+    }
+    .prose-lead {
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-accent {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-accent:hover {
+      background-color: var(--tag-warm-bg);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Navigation strip */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .progress-bar-track {
+      width: 72px;
+      height: 6px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Hero / Inicio grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Controls & Search Bar */
+    .controls-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Alphabet Keyboard Bar */
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .alpha-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .alpha-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .alpha-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+    .alpha-btn.explored::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: var(--badge-radius);
+      background-color: var(--positive);
+      position: absolute;
+      top: 4px;
+      right: 4px;
+    }
+    .alpha-btn.active.explored::after {
+      background-color: var(--primary-container);
+    }
+    .alpha-btn.dimmed {
+      opacity: 0.35;
+    }
+
+    /* Master-detail Abecedario Workspace */
+    .lexicon-workspace {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.55fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .entries-list-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .entries-list-header {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .entries-scroll {
+      max-height: 620px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .entry-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      min-height: 54px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .entry-row:last-child {
+      border-bottom: 0;
+    }
+    .entry-row:hover {
+      background-color: var(--surface-container);
+    }
+    .entry-row.active {
+      background-color: var(--secondary-tint);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .entry-letter-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      text-align: center;
+    }
+    .entry-row.active .entry-letter-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .entry-row-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+      font-size: 0.9375rem;
+    }
+    .entry-row-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--badge-radius);
+      background-color: var(--outline-variant);
+    }
+    .status-dot.done {
+      background-color: var(--positive);
+    }
+
+    /* Detail Card */
+    .detail-panel {
+      container-type: inline-size;
+    }
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+    .detail-letter-hero {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1;
+      color: var(--secondary);
+      margin-right: var(--space-sm);
+    }
+    .detail-title-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background-color: var(--tag-warm-bg);
+      color: var(--tertiary);
+    }
+    .tag-chip-slate {
+      background-color: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-chip-done {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .thesis-box {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .thesis-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .thesis-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .points-list {
+      margin: var(--space-md) 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .points-list li {
+      max-width: 65ch;
+    }
+
+    /* Expandable Disclosure */
+    .expand-box {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      margin-top: var(--space-md);
+      overflow: hidden;
+    }
+    .expand-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .expand-trigger:hover {
+      background-color: var(--surface-container-high);
+    }
+    .expand-icon {
+      transition: transform var(--dur-short) var(--ease-in-out);
+      flex-shrink: 0;
+    }
+    .expand-trigger[aria-expanded="true"] .expand-icon {
+      transform: rotate(180deg);
+    }
+    .expand-body {
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+    }
+    .expand-body.open {
+      display: block;
+    }
+    .source-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      color: var(--on-surface);
+      border-left: 2px solid var(--primary-container);
+      padding-left: var(--space-md);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .cross-refs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .detail-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Concept Comparator & Map */
+    .comparator-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .comp-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .comp-tab:hover {
+      background: var(--surface-container);
+    }
+    .comp-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-col {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border-top: 3px solid var(--secondary);
+    }
+    .compare-col.alt {
+      border-top-color: var(--warning);
+    }
+    .compare-col.third {
+      border-top-color: var(--positive);
+    }
+    .compare-col.fourth {
+      border-top-color: var(--data-4);
+    }
+
+    /* Constellation SVG Map */
+    .map-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .constellation-svg {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      display: block;
+    }
+    .const-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .const-node:hover rect, .const-node:hover circle {
+      stroke: var(--primary-container);
+      stroke-width: 2.5px;
+    }
+    .const-node.selected rect, .const-node.selected circle {
+      fill: var(--primary);
+    }
+    .const-node.selected text {
+      fill: var(--on-primary);
+    }
+
+    /* Timeline */
+    .timeline-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .editorial-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .editorial-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .editorial-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .year-cell {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .faq-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .faq-btn:hover {
+      background: var(--surface-container);
+    }
+    .faq-q-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .faq-ans {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      color: var(--on-surface);
+    }
+    .faq-ans.open {
+      display: block;
+    }
+    .faq-btn[aria-expanded="true"] .expand-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Quiz / Learning Lab */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .quiz-option {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.correct {
+      background-color: var(--positive-bg);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .quiz-option.incorrect {
+      background-color: var(--error-bg);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background-color: var(--positive-bg);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback.bad {
+      background-color: var(--error-bg);
+      border-left: 3px solid var(--error);
+    }
+
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .match-item {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .match-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    footer.dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 440px) {
+      .detail-header {
+        flex-direction: column;
+      }
+      .detail-nav-footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .lexicon-workspace,
+      .map-grid,
+      .quiz-grid,
+      .controls-panel {
+        grid-template-columns: 1fr;
+      }
+      .entries-scroll {
+        max-height: 300px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .alpha-btn {
+        min-width: 40px;
+        min-height: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- CABECERA Y NAVEGACIÓN -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Base de conocimientos · A–Z</span>
+          <span class="dossier-meta">Grabado 1988–1989 · Emitido en ARTE 1995 · 25 entradas</span>
+        </div>
+        <div class="progress-pill" id="progress-widget" aria-live="polite">
+          <span id="progress-text">0 / 25 exploradas</span>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <div class="nav-links">
+          <a class="nav-link" href="#inicio">Inicio</a>
+          <a class="nav-link" href="#abecedario">Abecedario A–Z</a>
+          <a class="nav-link" href="#comparaciones">Conceptos y Mapa</a>
+          <a class="nav-link" href="#cronologia">Cronología</a>
+          <a class="nav-link" href="#faq">Preguntas frecuentes</a>
+          <a class="nav-link" href="#laboratorio">Laboratorio</a>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reiniciar progreso</button>
+      </nav>
+    </header>
+
+    <!-- SECCIÓN 1: INICIO / PANORAMA -->
+    <section id="inicio" aria-labelledby="titulo-principal">
+      <div class="hero-grid">
+        <div>
+          <h1 class="title" id="titulo-principal">El abecedario de Gilles Deleuze</h1>
+          <p class="standfirst">Guía estructurada e interactiva de las conversaciones filmadas con Claire Parnet</p>
+          <p class="prose-lead">
+            En tres jornadas de grabación entre diciembre de 1988 y mayo de 1989, la periodista y exalumna
+            <strong>Claire Parnet</strong> propuso a <strong>Gilles Deleuze</strong> recorrer el alfabeto completo —de la
+            <em>A de Animal</em> a la <em>Z de Zigzag</em>— bajo una cláusula estricta: el archivo filmado por
+            Pierre-André Boutang y Michel Pamart solo se utilizaría de manera póstuma. Sin embargo, la cadena francoalemana
+            ARTE comenzó a emitirlo por entregas en el programa <em>Métropolis</em> el 15 de enero de 1995, meses antes del
+            fallecimiento del filósofo.
+          </p>
+          <div class="hero-actions">
+            <a href="#abecedario" class="btn btn-primary">Explorar las 25 entradas</a>
+            <button type="button" class="btn btn-accent" onclick="openRandomLetter()">Abrir letra al azar</button>
+            <a href="#laboratorio" class="btn btn-secondary">Poner a prueba lo aprendido</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid" aria-label="Datos clave de la obra">
+          <div class="figure-card">
+            <div class="kpi-label">Estructura alfabética</div>
+            <div class="value">25</div>
+            <div class="kpi-note">Entradas de la A a la Z (con X e Y agrupadas)</div>
+          </div>
+          <div class="figure-card">
+            <div class="kpi-label">Jornadas de rodaje</div>
+            <div class="value">3</div>
+            <div class="kpi-note">16 dic 1988, 19 ene 1989 y 25 may 1989</div>
+          </div>
+          <div class="figure-card">
+            <div class="kpi-label">Primera emisión</div>
+            <div class="value">1995</div>
+            <div class="kpi-note">Domingo 15 de enero en ARTE (<em>Métropolis</em>)</div>
+          </div>
+          <div class="figure-card">
+            <div class="kpi-label">Ejes temáticos</div>
+            <div class="value">4</div>
+            <div class="kpi-note">Vida, Filosofía, Arte y Política</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: ABECEDARIO INTERACTIVO A-Z -->
+    <section id="abecedario" aria-labelledby="titulo-abecedario">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Índice A–Z</span>
+          <span class="dossier-meta">Navegación por letra, buscador y filtro temático</span>
+        </div>
+        <span class="dossier-meta" id="filter-count-label">Mostrando 25 de 25 entradas</span>
+      </div>
+
+      <h2 class="section-title" id="titulo-abecedario">Diccionario vivo: de la A de Animal a la Z de Zigzag</h2>
+      <p class="standfirst">Selecciona una letra del tablero o filtra por eje para examinar tesis, ejemplos y conexiones</p>
+
+      <div class="controls-panel" role="search">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Buscar concepto, autor o ejemplo</label>
+          <input type="search" id="search-input" class="text-input" placeholder="Ej. garrapata, Spinoza, ritornello, jurisprudencia…" oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="axis-filter">Filtrar por eje temático</label>
+          <select id="axis-filter" class="select-input" onchange="handleAxisChange(this.value)">
+            <option value="all">Todos los ejes (25)</option>
+            <option value="vida">Vida y afectos</option>
+            <option value="filosofia">Filosofía y conceptos</option>
+            <option value="arte">Arte, estilo y escritura</option>
+            <option value="politica">Política, historia y mundo</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="clearLexiconFilters()">Limpiar filtros</button>
+      </div>
+
+      <div class="alpha-bar" id="alpha-bar" role="toolbar" aria-label="Selector rápido por letra"></div>
+
+      <div class="lexicon-workspace">
+        <div class="entries-list-panel">
+          <div class="entries-list-header">
+            <span class="field-label">Entradas del Abecedario</span>
+            <span class="index-num" id="list-counter">25</span>
+          </div>
+          <div class="entries-scroll" id="entries-list" role="listbox" aria-label="Lista de entradas del Abecedario"></div>
+        </div>
+
+        <article class="figure-card detail-panel" id="detail-panel" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: COMPARACIONES CONCEPTUALES Y MAPA -->
+    <section id="comparaciones" aria-labelledby="titulo-comparaciones">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Arquitectura conceptual</span>
+          <span class="dossier-meta">Distinciones clave y red de relaciones</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="titulo-comparaciones">Distinciones deleuzianas y mapa de resonancias</h2>
+      <p class="standfirst">Compara las oposiciones centrales que estructuran el diálogo y explora cómo dialogan las letras</p>
+
+      <div class="comparator-tabs" id="comparator-tabs" role="tablist" aria-label="Comparaciones conceptuales"></div>
+      <div id="comparator-view" role="tabpanel"></div>
+
+      <div class="map-grid" style="margin-top: var(--space-lg);">
+        <div class="svg-stage">
+          <svg class="constellation-svg" viewBox="0 0 640 340" role="img" aria-label="Diagrama interactivo de los cuatro ejes del Abecedario y el cierre A-Z">
+            <!-- Connection lines -->
+            <line x1="320" y1="170" x2="150" y2="75" stroke="var(--data-context)" stroke-width="2" />
+            <line x1="320" y1="170" x2="490" y2="75" stroke="var(--data-context)" stroke-width="2" />
+            <line x1="320" y1="170" x2="150" y2="265" stroke="var(--data-context)" stroke-width="2" />
+            <line x1="320" y1="170" x2="490" y2="265" stroke="var(--data-context)" stroke-width="2" />
+            <path d="M 150 75 Q 320 20 490 75" fill="none" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <path d="M 150 265 Q 320 320 490 265" fill="none" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="5 4" />
+
+            <!-- Center Node: A <-> Z -->
+            <g class="const-node selected" id="node-az" onclick="selectConstellation('az')" tabindex="0" role="button" aria-label="Bucle A Animal y Z Zigzag">
+              <circle cx="320" cy="170" r="54" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+              <text x="320" y="164" text-anchor="middle" font-family="Geist Mono, monospace" font-size="13" font-weight="600" fill="var(--on-surface)">A ↔ Z</text>
+              <text x="320" y="184" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Acecho y Zigzag</text>
+            </g>
+
+            <!-- Quadrant 1: Vida y afectos -->
+            <g class="const-node" id="node-vida" onclick="selectConstellation('vida')" tabindex="0" role="button" aria-label="Eje Vida y afectos">
+              <rect x="45" y="38" width="210" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2" />
+              <text x="150" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Vida y afectos</text>
+              <text x="150" y="88" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">A · B · E · F · J · M · P · T · V</text>
+            </g>
+
+            <!-- Quadrant 2: Filosofía y conceptos -->
+            <g class="const-node" id="node-filosofia" onclick="selectConstellation('filosofia')" tabindex="0" role="button" aria-label="Eje Filosofía y conceptos">
+              <rect x="385" y="38" width="210" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+              <text x="490" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Filosofía y conceptos</text>
+              <text x="490" y="88" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">D · H · I · K · N · U · W · XY · Z</text>
+            </g>
+
+            <!-- Quadrant 3: Arte, estilo y escritura -->
+            <g class="const-node" id="node-arte" onclick="selectConstellation('arte')" tabindex="0" role="button" aria-label="Eje Arte, estilo y escritura">
+              <rect x="45" y="228" width="210" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2" />
+              <text x="150" y="258" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Arte, estilo y escritura</text>
+              <text x="150" y="278" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">C · I · L · O · R · S · T</text>
+            </g>
+
+            <!-- Quadrant 4: Política, historia y mundo -->
+            <g class="const-node" id="node-politica" onclick="selectConstellation('politica')" tabindex="0" role="button" aria-label="Eje Política, historia y mundo">
+              <rect x="385" y="228" width="210" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2" />
+              <text x="490" y="258" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Política, historia y mundo</text>
+              <text x="490" y="278" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">C · D · G · Q · R</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="aside-box" id="constellation-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CRONOLOGÍA DE VIDA, OBRA Y RODAJES -->
+    <section id="cronologia" aria-labelledby="titulo-cronologia">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Trayectoria</span>
+          <span class="dossier-meta">Hitos biográficos, bibliografía y realización del Abecedario</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="titulo-cronologia">Cronología de una obra y su archivo oral</h2>
+      <p class="standfirst">Del primer libro sobre Hume (1953) a la emisión de 1995 en ARTE, según la fuente</p>
+
+      <div class="timeline-filters" id="timeline-filters">
+        <button type="button" class="comp-tab active" onclick="filterTimeline('all', this)">Todos los hitos</button>
+        <button type="button" class="comp-tab" onclick="filterTimeline('formacion', this)">Formación y primeros libros</button>
+        <button type="button" class="comp-tab" onclick="filterTimeline('guattari', this)">Años 68 y Guattari</button>
+        <button type="button" class="comp-tab" onclick="filterTimeline('abecedario', this)">Artes y El abecedario</button>
+      </div>
+
+      <div class="timeline-table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>Año / Fecha</th>
+              <th>Acontecimiento u obra</th>
+              <th>Eje filosófico en la fuente</th>
+            </tr>
+          </thead>
+          <tbody id="timeline-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: PREGUNTAS FRECUENTES -->
+    <section id="faq" aria-labelledby="titulo-faq">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Preguntas frecuentes</span>
+          <span class="dossier-meta">Claves de lectura y contexto</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="titulo-faq">Preguntas frecuentes sobre El abecedario</h2>
+      <p class="standfirst">Respuestas directas sustentadas en los testimonios de Gilles Deleuze y Claire Parnet</p>
+
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+    <!-- SECCIÓN 6: LABORATORIO DE APRENDIZAJE -->
+    <section id="laboratorio" aria-labelledby="titulo-laboratorio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Laboratorio de aprendizaje</span>
+          <span class="dossier-meta">Autoevaluación interactiva sobre el Abecedario</span>
+        </div>
+        <span class="dossier-meta" id="quiz-score-badge">Puntuación: 0 / 8</span>
+      </div>
+
+      <h2 class="section-title" id="titulo-laboratorio">Comprueba tu dominio del Abecedario deleuziano</h2>
+      <p class="standfirst">Responde las preguntas de comprensión o practica asociando conceptos clave con su letra</p>
+
+      <div class="quiz-grid">
+        <div class="figure-card" id="quiz-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="index-num" id="quiz-counter">PREGUNTA 01 DE 08</span>
+            <span class="tag-chip tag-chip-slate" id="quiz-letter-hint">Referencia: Letra A</span>
+          </div>
+          <h3 class="section-title" id="quiz-question" style="font-size: 1.2rem;"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+          <div class="detail-nav-footer">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="stepQuiz(-1)">Anterior</button>
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar test</button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Siguiente pregunta</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="aside-box">
+          <div class="kpi-label">Desafío rápido de asociación</div>
+          <h3 class="section-title" style="font-size: 1.15rem;">¿A qué letra pertenece cada noción?</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            Selecciona la letra correcta para cinco conceptos emblemáticos del diálogo.
+          </p>
+          <div class="match-list" id="match-list"></div>
+          <div id="match-summary" class="kpi-note" style="margin-top: var(--space-md); font-weight: 600;"></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <span>Fuente única: <em>El abecedario de Gilles Deleuze</em> (Gilles Deleuze y Claire Parnet; traducción de Raúl Sánchez Cedillo; emisión original de ARTE, 1995).</span>
+      <span>Sitio web estructurado de consulta filosófica.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const LETTERS_DATA = [
+      {
+        letter: `A`,
+        num: `01`,
+        title: `Animal`,
+        french: `Animal`,
+        axis: `vida`,
+        axisLabel: `Vida y afectos`,
+        summary: `Estar al acecho, tener un mundo propio, marcar un territorio y desterritorializarse.`,
+        thesis: `Todo animal posee un mundo singular y vive fundamentalmente al acecho; al salir de su territorio realiza un movimiento de desterritorialización análogo al del escritor.`,
+        points: [
+          `Deleuze rechaza los animales «familiares y de familia» (perros y gatos tratados como miembros domésticos), mientras siente fascinación por bichos como la garrapata o el piojo y por los animales salvajes.`,
+          `A diferencia de muchos humanos que «viven la vida de todo el mundo», cada animal tiene un mundo propio, aunque sea extraordinariamente limitado.`,
+          `El territorio (el dominio del «tener») se marca mediante color, canto y postura (como los driles al mostrar sus colores): para Deleuze, esto es «el arte en estado puro».`,
+          `Junto a Félix Guattari acuñó el concepto de desterritorialización (equivalente al «outlandish» de Melville): un territorio solo vale en relación con el movimiento por el que se sale de él.`,
+          `El escritor, el filósofo y el verdadero cazador comparten el «estar al acecho» y descifrar señales.`,
+          `Escribir para los animales o los analfabetos significa escribir «en lugar de» ellos (Artaud, Faulkner, Kafka en La metamorfosis y El pueblo de los ratones), empujando la sintaxis hacia el silencio, la música o el «pío doloroso».`
+        ],
+        deepTitle: `Notas de fuente: el límite del lenguaje y la muerte del gato`,
+        deepBody: `Claire Parnet recuerda la cita de W. C. Fields sobre los niños y los animales y pregunta por el bestiario del Anti-Edipo. Deleuze explica que la literatura empuja el lenguaje hasta el límite que lo separa del silencio, de la música o del pío doloroso de Gregorio Samsa. Añade además que no son los humanos quienes saben morir, sino los animales, evocando a un pequeño gato suyo que buscó un rincón propio —un territorio— para morir.`,
+        quote: `«Si me preguntaran qué es para usted un animal, respondería: es estar al acecho, es un ser fundamentalmente al acecho.»`,
+        related: [`D`, `S`, `Z`]
+      },
+      {
+        letter: `B`,
+        num: `02`,
+        title: `Bebida`,
+        french: `Boisson`,
+        axis: `vida`,
+        axisLabel: `Vida y afectos`,
+        summary: `La búsqueda del penúltimo vaso y la cresta estrecha entre crear y desplomarse.`,
+        thesis: `El alcohólico no busca el último vaso, sino el penúltimo —el límite máximo que puede soportar sin desplomarse para poder volver a empezar al día siguiente—.`,
+        points: [
+          `Beber es «no dejar de dejar de beber»: el bebedor evalúa cada día el umbral de su resistencia (en alusión a Péguy: «el último nenúfar no repite al primero»).`,
+          `El penúltimo vaso (avant-dernière) permite detenerse por hoy para reanudar mañana; superar esa medida y llegar al último real provoca el colapso y la necesidad de cambiar de agenciamiento.`,
+          `En la tradición literaria estadounidense (Fitzgerald, Thomas Wolfe, Malcolm Lowry), el alcohol responde al intento de soportar «algo demasiado fuerte, demasiado potente en la vida» y tener visiones.`,
+          `Deleuze confiesa haber creído durante un tiempo que la bebida le ayudaba a crear conceptos filosóficos, hasta advertir el peligro y comprobar que le impedía trabajar.`,
+          `La frontera es tajante: cuando el alcohol o la droga impiden trabajar, hay que renunciar por completo; todo lo que se creía hacer gracias a ellos podía hacerse sin ellos.`
+        ],
+        deepTitle: `Notas de fuente: sacrificio corporal y visiones`,
+        deepBody: `En diálogo con Henri Michaux, Deleuze equipara la lógica del alcohol y la de las drogas como un «desfiladero muy estrecho». Frente a la idea de que el alcohol crea la visión, precisa junto a Parnet que esos escritores percibieron previamente una potencia de la vida demasiado grande para ellos. Cuando Deleuze dejó de beber por completo, lo hizo en el instante en que notó que perdía las ganas de trabajar tras beber.`,
+        quote: `«Cuando todo se da la vuelta y beber impide trabajar, estamos ante el peligro absoluto. Todo lo que uno creía que podía hacer gracias a la droga o el alcohol, lo podía hacer sin ellos.»`,
+        related: [`D`, `M`, `J`]
+      },
+      {
+        letter: `C`,
+        num: `03`,
+        title: `Cultura`,
+        french: `Culture`,
+        axis: `arte`,
+        axisLabel: `Arte, estilo y escritura`,
+        summary: `Rechazo de la erudición hablada en favor de los encuentros con cuadros, películas e ideas.`,
+        thesis: `Frente a la «cultura» como acumulación enciclopédica y cháchara intelectual («hablar es algo sucio»), Deleuze defiende estar al acecho de encuentros con obras.`,
+        points: [
+          `No se considera un intelectual ni alguien culto (aunque admite el pasmo ante figuras enciclopédicas como Umberto Eco); solo lee y mira lo que necesita para un trabajo preciso.`,
+          `Los encuentros verdaderos no se producen con personas ni en debates («los encuentros con la gente siempre son catastróficos»), sino con obras: una exposición de Polke, una película de Minnelli o Losey, un aire musical.`,
+          `«Salir de la filosofía por la filosofía»: tras publicar El pliegue sobre Leibniz, recibió cartas de la Asociación de Papiroflexia (400 socios en Francia) y de surfistas que se reconocían en sus conceptos.`,
+          `No va al teatro (salvo casos extremos como Bob Wilson y Carmelo Bene) por su duración y por motivos de salud, pero acude los fines de semana al cine y a exposiciones en busca de una idea.`,
+          `Analiza la crisis cultural de finales de los 80 como un «periodo pobre» tras épocas ricas (la Liberación y los años 1960–1972) debido a tres causas: periodistas que conquistan el libro, peso de los anunciantes y editores sometidos a los distribuidores de rotación rápida (best-sellers) que aplastan la literatura creativa como la de Beckett.`
+        ],
+        deepTitle: `Notas de fuente: el optimismo de la flecha nietzscheana`,
+        deepBody: `A pesar de diagnosticar un «desierto» editorial y comparar la desaparición inadvertida de la literatura con el periodo estaliniano en Rusia, Deleuze se declara muy optimista: surgirán circuitos paralelos y, como decía Nietzsche, la creación funciona como una flecha lanzada al espacio que cae y más tarde alguien recoge para enviarla a otro lugar.`,
+        quote: `«Yo no creo en la cultura, pero sí creo en los encuentros, y los encuentros no se hacen con gente: se hacen con cosas, se hacen con obras.»`,
+        related: [`I`, `L`, `Q`]
+      },
+      {
+        letter: `D`,
+        num: `04`,
+        title: `Deseo`,
+        french: `Désir`,
+        axis: `filosofia`,
+        axisLabel: `Filosofía y conceptos`,
+        summary: `Desear no es carecer de un objeto aislado, sino construir un agenciamiento colectivo.`,
+        thesis: `«No deseáis nunca a alguien o algo, deseáis siempre en un conjunto»: el deseo es constructivismo, no carencia ni drama familiar edípico.`,
+        points: [
+          `En El Anti-Edipo (1972), escrito junto a Félix Guattari como un «agenciamiento de dos» por diferencia de potencial, propusieron un concepto concreto y no abstracto del deseo.`,
+          `Siguiendo a Proust, no se desea a una mujer o un vestido aislados, sino todo un paisaje envuelto y un contexto de vida: todo deseo fluye dentro de un agenciamiento.`,
+          `Oposición al psicoanálisis («los psicoanalistas son sacerdotes») en tres puntos: 1) rechazo de la castración; 2) el delirio es geográfico-político y cósmico (razas, tribus, desiertos, Rimbaud), no sobre papá y mamá; 3) el deseo opera en multiplicidades (un osario de mil huesos, una manada), no en un único factor familiar.`,
+          `Todo agenciamiento consta de cuatro dimensiones: estados de cosas, enunciados o estilos de enunciación, territorios y movimientos de desterritorialización.`,
+          `Desmiente los malentendidos de Vincennes tras 1968: el deseo no es ni el espontaneísmo (maos-spontex) ni la fiesta; la lección prudente del libro es experimentar agenciamientos sin convertirse en un «pingajo» ni en una «criatura de hospital». El inconsciente es una fábrica, no un teatro.`
+        ],
+        deepTitle: `Notas de fuente: el caballo que cae en la calle`,
+        deepBody: `Para mostrar cómo el delirio y el deseo infantiles son acontecimientos del mundo y no imágenes paternas, Deleuze recuerda la emoción perturbadora de un niño que veía caer a un caballo en la calle y ser azotado por un cochero antes de la era del automóvil. Asimismo, destaca que incluso muchos pacientes psiquiátricos en Vincennes tenían una disciplina y un agenciamiento propio en sus intervenciones.`,
+        quote: `«Si busco el término abstracto que corresponde al deseo, diría que es: constructivismo. Desear es construir un agenciamiento, construir un conjunto.»`,
+        related: [`A`, `G`, `P`]
+      },
+      {
+        letter: `E`,
+        num: `05`,
+        title: `Infancia`,
+        french: `Enfance`,
+        axis: `vida`,
+        axisLabel: `Vida y afectos`,
+        summary: `Rechazo de la memoria doméstica; escribir es devenir «un niño cualquiera» mediante el artículo indefinido.`,
+        thesis: `La tarea de la literatura no consiste en escarbar archivos familiares, sino en devenir niño y restaurar una infancia del mundo bajo la forma impersonal del artículo indefinido.`,
+        points: [
+          `Recuerdos de la drôle de guerre en Deauville: enviado a una pensión e instituto improvisado en un hotel, donde presenció la llegada de los primeros trabajadores con vacaciones pagadas viendo el mar por primera vez.`,
+          `Despertar decisivo gracias al joven profesor Pierre Halbwachs (hijo del sociólogo), quien le hizo descubrir y amar a Baudelaire, hasta que las sospechas infundadas de la hospedera interrumpieron su relación.`,
+          `En clase de filosofía con el profesor Vial (compañero de clase de Guy Môquet, futuro resistente asesinado por los nazis, al conocer la noticia de Oradour), descubrió los conceptos filosóficos con la misma emoción que ante grandes personajes novelescos (Charlus, Vautrin, Eugénie Grandet).`,
+          `Citando a Osip Mandelstam («mi memoria no es de amor, sino de hostilidad… no trabaja para reproducir, sino para descartar el pasado»), rechaza convertir la vida privada o amorosa en novela.`,
+          `Defiende la riqueza del artículo indefinido («un niño», «un caballo agotado», visto por Dostoievski, Nijinski y Nietzsche en Turín), que remite a la multiplicidad y no al yo privado.`
+        ],
+        deepTitle: `Notas de fuente: Frente Popular y recuerdos de clase`,
+        deepBody: `Claire Parnet observa que en la obra de Deleuze la infancia personal apenas aparece, salvo excepciones admiradas como Enfance de Nathalie Sarraute. Deleuze recuerda haber presenciado las manifestaciones del Frente Popular y visto a su padre debatirse entre la honestidad y su antisemitismo, pero insiste en que «el niño que fui no es nada»: lo interesante es ser «un niño cualquiera».`,
+        quote: `«Nadie digno de cualquier cosa se interesa por su infancia. Ésa es otra tarea: devenir niño mediante la escritura, ir hacia una infancia del mundo.»`,
+        related: [`D`, `L`, `P`]
+      },
+      {
+        letter: `F`,
+        num: `06`,
+        title: `Fidelidad`,
+        french: `Fidélité`,
+        axis: `vida`,
+        axisLabel: `Vida y afectos`,
+        summary: `La amistad como asunto de percepción, desciframiento de signos, humor y condición del pensamiento.`,
+        thesis: `Uno no se hace amigo de alguien por compartir ideas o fidelidad abstracta, sino por un prelenguaje común y la sensibilidad ante los signos que el otro emite.`,
+        points: [
+          `Parnet menciona su larga amistad con Jean-Pierre Bamberger, Félix Guattari, Jérôme Lindon, Elie, Jean-Paul Manganaro, Pierre Chevalier, François Châtelet y Michel Foucault.`,
+          `Tener algo en común con alguien significa entenderse sin explicaciones: basta una frase insignificante llena de delicadeza para sentir «ése es mío», así como una frase vulgar produce rechazo inmediato.`,
+          `La amistad se funda en descifrar signos: por eso dos amigos pueden pasar horas en silencio o diciendo trivialidades («la amistad es lo cómico»).`,
+          `Los griegos inventaron la rivalidad de los hombres libres y la figura del pretendiente (el filósofo como pretendiente, no prometido, de la sabiduría).`,
+          `Retoma a Blanchot y Mascolo (la amistad como categoría o condición del pensamiento), añadiendo una nota irónica: para él la amistad incluye también saber desconfiar del amigo.`,
+          `Recuerda a Michel Foucault con enorme respeto y pesar: era de esos seres raros que al entrar en una habitación cambiaban la atmósfera, como una corriente de aire distinta.`
+        ],
+        deepTitle: `Notas de fuente: una amistad misteriosa con Foucault`,
+        deepBody: `Aunque colaboraron estrechamente en el Grupo de Información sobre las Prisiones, Deleuze confiesa que tal vez conoció a Foucault demasiado tarde y que su trato estuvo marcado por un respeto que le impidió indagar demasiado, percibiéndolo menos como una persona cerrada y más como una atmósfera o aire nuevo que transformaba cualquier sala.`,
+        quote: `«Todas las amistades se asientan en esas mismas bases: ser sensibles a los signos que alguien emite.»`,
+        related: [`S`, `R`, `P`]
+      },
+      {
+        letter: `G`,
+        num: `07`,
+        title: `Izquierda`,
+        french: `Gauche`,
+        axis: `politica`,
+        axisLabel: `Política, historia y mundo`,
+        summary: `Devenir revolucionario, crítica de los derechos humanos abstractos, jurisprudencia y devenir minoritario.`,
+        thesis: `Ser de izquierdas consiste en una percepción global del mundo y en ubicarse del lado de los devenires minoritarios; luchar por la libertad es crear jurisprudencia, no recitar derechos abstractos.`,
+        points: [
+          `Distingue entre el porvenir histórico (que los historiadores siempre declaran fracasado) y el devenir revolucionario actual de la gente bajo opresión (sudafricanos, palestinos, o mayo del 68 como «intrusión del devenir»).`,
+          `Dura crítica a los «derechos humanos»: los califica de «pura abstracción, el vacío», propios del pensamiento blando. Ante tragedias concretas como el enclave armenio, la masacre y el terremoto, invocar derechos abstractos no resuelve nada.`,
+          `Propone la jurisprudencia como verdadera invención del Derecho, caso por caso y ligada a la vida (ejemplificada en el pleito sobre prohibir fumar en los taxis al asimilarlos a un servicio público y no a un alquiler privado).`,
+          `Primera definición de ser de izquierdas: una cuestión de percepción por la cual los problemas del Tercer Mundo están más cerca de nosotros que los de nuestro propio barrio.`,
+          `Segunda definición: la mayoría supone un patrón occidental («humano, adulto, varón, habitante de las ciudades»). El varón adulto no tiene devenir; por eso «la mayoría no es nadie, la minoría es todo el mundo».`
+        ],
+        deepTitle: `Notas de fuente: si no hubiera hecho filosofía, habría hecho derecho`,
+        deepBody: `Deleuze declara que si no se hubiera dedicado a la filosofía habría estudiado derecho —no «derechos humanos», sino jurisprudencia—, porque solo la vida procede caso por caso. Por eso se hizo con los considerandos de la sentencia sobre el tabaco en los taxis. También subraya que nunca tuvo que repudiar a Marx al no haber militado en el comunismo oficial.`,
+        quote: `«¡La Justicia no existe, los derechos humanos no existen! Lo que cuenta es la jurisprudencia: esa es la invención del Derecho.»`,
+        related: [`D`, `R`, `U`]
+      },
+      {
+        letter: `H`,
+        num: `08`,
+        title: `Historia de la filosofía`,
+        french: `Histoire de la philosophie`,
+        axis: `filosofia`,
+        axisLabel: `Filosofía y conceptos`,
+        summary: `El filósofo crea conceptos en función de problemas ocultos; la filosofía trata del sentido, no de la verdad.`,
+        thesis: `Un filósofo no contempla ni reflexiona: crea conceptos que siempre responden a un problema parcialmente oculto, y la historia de la filosofía consiste en restaurar esos problemas.`,
+        points: [
+          `La filosofía no es para especialistas ni es más abstracta que la pintura o la música; hacer su historia es el aprendizaje previo necesario (como Van Gogh o Gauguin ante el color).`,
+          `Todo concepto (la Idea en Platón para seleccionar a los pretendientes, la mónada o el pliegue en Leibniz) tiene algo «un poco loco» y carece de sentido si se olvida el problema que lo originó.`,
+          `Preguntar «¿existe Dios?» sin explicitar el problema subyacente ni el concepto fabricado es quedarse en la mera opinión y la tontería.`,
+          `La filosofía no tiene nada que ver con buscar lo verdadero o lo falso: es una cuestión de sentido (constituir problemas que tengan sentido).`,
+          `Con los años pasó del aprendizaje histórico a mezclar problemas del siglo XX con los de un autor clásico (como en su libro sobre Leibniz), reivindicando la línea oculta de la inmanencia (Spinoza, Nietzsche) contra los universales y la trascendencia.`
+        ],
+        deepTitle: `Notas de fuente: el «número mágico» de los filósofos`,
+        deepBody: `Deleuze bromea con que soñaría con cuantificar la filosofía asignando a cada gran pensador (Descartes, Hegel, Leibniz) un «número mágico» según los conceptos auténticos que logró crear frente a problemas reales, reivindicando como su propio honor saber a qué problema respondía cada concepto suyo y los de Guattari (como el inconsciente inmanente).`,
+        quote: `«Un filósofo no es alguien que contempla, ni siquiera alguien que reflexiona. Un filósofo es alguien que crea conceptos.»`,
+        related: [`I`, `K`, `R`]
+      },
+      {
+        letter: `I`,
+        num: `09`,
+        title: `Idea`,
+        french: `Idée`,
+        axis: `filosofia`,
+        axisLabel: `Filosofía y conceptos`,
+        summary: `Tener una idea es una fiesta rara; filosofía, arte y música se distinguen por conceptos, perceptos y afectos.`,
+        thesis: `Crear en cualquier dominio es tener una idea, pero cada actividad inventa entidades distintas —conceptos en filosofía, perceptos y afectos en el arte— que resuenan entre sí.`,
+        points: [
+          `Tener una idea (en el cine de Minnelli, la pintura o la filosofía) es difícil y poco frecuente, como una fiesta; las ideas proceden de distintos horizontes y muestran «agujeros» cuando falta la expresión.`,
+          `Los conceptos son la invención propia de la filosofía.`,
+          `Los perceptos son el dominio del arte (Thomas Wolfe, Cézanne): conjuntos de percepciones y sensaciones arrancados de quien los experimenta para darles duración propia.`,
+          `Los afectos son devenires que desbordan las fuerzas de quien pasa por ellos, siendo la música quizá su gran creadora (capaz incluso de hacer ver colores).`,
+          `Sueña con una circulación mutua entre conceptos filosóficos, perceptos pictóricos y afectos musicales, adelantando el programa de su libro futuro (¿Qué es la filosofía?).`
+        ],
+        deepTitle: `Notas de fuente: los agujeros ante el escritorio`,
+        deepBody: `Cuando Claire Parnet le pregunta si puede sentarse ante el escritorio sin tener todavía una idea, Deleuze responde que no: si la idea se escapa o falta un extremo del bloque, resulta inutilizable. No distingue entre tener una idea y lograr expresarla: si no consigue expresarla es porque aún le falta un pedazo a la idea misma.`,
+        quote: `«Yo llego a soñar con una especie de circulación de los unos en los otros: conceptos filosóficos, perceptos pictóricos, afectos musicales.»`,
+        related: [`H`, `L`, `O`]
+      },
+      {
+        letter: `J`,
+        num: `10`,
+        title: `Alegría`,
+        french: `Joie`,
+        axis: `vida`,
+        axisLabel: `Vida y afectos`,
+        summary: `Efectuar una potencia produce alegría (Spinoza); todo poder que impide actuar produce tristeza.`,
+        thesis: `La alegría es colmar o efectuar una potencia; la tristeza es siempre el efecto de un poder que nos separa de lo que somos capaces de hacer.`,
+        points: [
+          `No existe ninguna potencia mala (ni siquiera el tifón, que no se regocija de destruir casas, sino de ser lo que es); lo malo es el poder, el grado más bajo de la potencia.`,
+          `Sacerdotes, tiranos y jueces producen tristeza porque separan a las personas de aquello que pueden y las someten bajo la «deuda infinita» (así explica Deleuze la lectura errónea de los textos de Nietzsche sobre el pueblo judío).`,
+          `La alegría no es estar satisfecho consigo mismo, sino el placer de la conquista creadora (un pintor que conquista un pedazo de color, aun arriesgando la vida como Van Gogh).`,
+          `Defiende paradójicamente el lamento y la elegía como una de las fuentes de la poesía (el profeta frente al sacerdote, el canto de los libertos excluidos, su broma de haber querido ser «plañidera»).`,
+          `El lamento dice «¡no me compadezcáis!» y encubre la alegría inquieta ante una potencia demasiado grande: «lo que me ocurre es demasiado grande para mí».`
+        ],
+        deepTitle: `Notas de fuente: el secreto pérfido del lamento`,
+        deepBody: `Parnet le pregunta con humor cómo alguien que escapó de la deuda infinita se queja día y noche. Deleuze explica que la alegría pura suele molestar a quienes nos rodean, por lo que conviene ocultarla bajo un lamento cortés («no me toquen»), que a la vez expresa el vértigo real de si uno se dejará la piel al efectuar una potencia.`,
+        quote: `«No hay potencia mala: hay poderes malos. Toda tristeza es el efecto de un poder sobre mí.»`,
+        related: [`M`, `R`, `B`]
+      },
+      {
+        letter: `K`,
+        num: `11`,
+        title: `Kant`,
+        french: `Kant`,
+        axis: `filosofia`,
+        axisLabel: `Filosofía y conceptos`,
+        summary: `El filósofo de los tribunales, el acorde discordante de lo sublime y la inversión entre tiempo y movimiento.`,
+        thesis: `Pese a su distancia frente a Spinoza y Nietzsche, Kant fascina a Deleuze por erigir tribunales de la razón, liberar lo sublime y subordinar el movimiento al tiempo.`,
+        points: [
+          `La afinidad selectiva hacia cierto tipo de problemas es uno de los mayores misterios del pensamiento científico y filosófico.`,
+          `Primera razón de fascinación: Kant lleva al extremo la instauración de tribunales filosóficos.`,
+          `En la Crítica de la facultad de juzgar formula su teoría de lo sublime, donde las facultades libran una batalla sin medida, entrando en «acordes discordantes» que ya no juzga ningún tribunal.`,
+          `Revolución decisiva de la filosofía moderna: invierte la relación clásica de manera que ya no depende el tiempo del movimiento, sino el movimiento del tiempo (el laberinto que deviene línea recta).`,
+          `Comparte con Kant y Spinoza la figura del pensador como «criatura de hábito» (retratada por Thomas de Quincey) para sostener lo inesperado de su trabajo.`
+        ],
+        deepTitle: `Notas de fuente: hábitos filosóficos`,
+        deepBody: `Claire Parnet introduce el célebre retrato de Thomas de Quincey sobre los últimos días de Kant y su vida estrictamente regulada por paseos y horarios, vinculándolo a las rutinas del propio Deleuze. Este responde que los hábitos ordenados son propios de muchos filósofos —como Spinoza puliendo lentes— porque permiten acoger lo inesperado del pensamiento.`,
+        quote: `«Toda la filosofía moderna se desprende de ahí: ya no era el tiempo el que dependía del movimiento, sino el movimiento el que dependía del tiempo.»`,
+        related: [`H`, `M`, `I`]
+      },
+      {
+        letter: `L`,
+        num: `12`,
+        title: `Literatura`,
+        french: `Littérature`,
+        axis: `arte`,
+        axisLabel: `Arte, estilo y escritura`,
+        summary: `Los grandes personajes novelescos son pensadores; los filósofos también crean personajes conceptuales.`,
+        thesis: `Entre crear un concepto filosófico y crear un gran personaje novelesco (perceptos en el límite de lo soportable) hay una comunicación constante que casi constituye una misma empresa.`,
+        points: [
+          `La obra filosófica de Deleuze dialoga continuamente con la literatura: Proust, Lewis Carroll, Zola, Sacher-Masoch, Kafka, Fitzgerald y Faulkner.`,
+          `Todo gran filósofo es un gran escritor; aunque no escriba novelas (Sartre lo intentó sin serlo del todo), filósofos como Platón o Nietzsche (con Zaratustra) crearon personajes memorables donde concepto y personaje se cruzan.`,
+          `Confiesa una manía juvenil algo vergonzosa: preferir autores que escribieron poco (Paul-Louis Courier, Joubert) para presumir de haber leído su «obra completa», antes de comprender la inmensidad de Victor Hugo o el genio de Leskov y Villiers de l’Isle-Adam.`,
+          `Anuncia su deseo de escribir un libro dedicado a qué significa escribir en literatura (materializado en Crítica y clínica, 1993).`,
+          `Reconoce no seguir las novedades de las librerías porque considera la literatura actual corrompida por el sistema comercial, prefiriendo el eco mutuo con jóvenes creadores.`
+        ],
+        deepTitle: `Notas de fuente: el programa futuro de 1988–1989`,
+        deepBody: `Cuando Claire Parnet señala que, salvo Proust y los signos, Deleuze no ha consagrado un gran libro teórico solo a la literatura, él confiesa que le ha faltado tiempo pero que es su próximo programa («ya veremos si me da tiempo»). Ese proyecto vería la luz en 1993 bajo el título Crítica y clínica.`,
+        quote: `«Se trata de perceptos en el límite de lo soportable, o conceptos en el límite de lo pensable.»`,
+        related: [`A`, `I`, `S`]
+      },
+      {
+        letter: `M`,
+        num: `13`,
+        title: `Enfermedad`,
+        french: `Maladie`,
+        axis: `vida`,
+        axisLabel: `Vida y afectos`,
+        summary: `La tuberculosis desde 1968 agudiza el sentimiento de la vida y libera de compromisos inútiles; elogio de la vejez.`,
+        thesis: `La enfermedad y la vejez —si no van acompañadas de miseria— agudizan la visión de la vida, liberan del cansancio social y permiten alcanzar una sobriedad tardía.`,
+        points: [
+          `Hospitalizado por una grave tuberculosis en 1968 tras concluir Diferencia y repetición; enfermedad sin dolor físico intenso pero ligada a una gran fatigabilidad y debilidad respiratoria.`,
+          `Critica el trato despersonalizado y clasista de la medicina tecnificada y celebra con humor cuando su respiración es demasiado débil para que las máquinas registren sus pruebas.`,
+          `Beneficio secundario de la enfermedad: permite decir no a viajes y trasnoches para reservar la poca energía al trabajo y a efectuar una potencia (despreciando la figura del «vividor»).`,
+          `Formula una divertida trinidad anatómico-filosófica: los sesos son el concepto, el tuétano es el afecto y la lengua es el percepto.`,
+          `Defiende la vejez como algo «formidable» cuando hay salud y recursos mínimos: tras haber atravesado guerras y virus, se alcanza el puro «ser» y una sobriedad refinada comparable a la línea mínima de un dibujante japonés.`
+        ],
+        deepTitle: `Notas de fuente: el cansancio y los que rodean al enfermo`,
+        deepBody: `Claire Parnet recuerda el texto de Blanchot sobre el cansancio en la amistad y pregunta cómo afecta a su esposa e hijos convivir con su fragilidad y vejez. Deleuze distingue con lucidez el mero envejecimiento de la miseria y el sufrimiento, insistiendo en que solo al final de la vida puede concebirse una pureza y sobriedad de trazo imposibles en la juventud.`,
+        quote: `«Para mí, la enfermedad no es algo que dé el sentimiento de la muerte: es algo que agudiza el sentimiento de la vida, verse atravesado por ella.»`,
+        related: [`J`, `V`, `B`]
+      },
+      {
+        letter: `N`,
+        num: `14`,
+        title: `Neurología`,
+        french: `Neurologie`,
+        axis: `filosofia`,
+        axisLabel: `Filosofía y conceptos`,
+        summary: `El cerebro probabilista, la transformación del panadero, la doble lectura y la punta de la ignorancia.`,
+        thesis: `Pensar es a la vez un producto del espíritu y un mecanismo cerebral incierto; las ideas conectan puntos lejanos en la punta extrema de nuestra ignorancia.`,
+        points: [
+          `En el cerebro coexisten contactos eléctricos continuos en las sinapsis y saltos discontinuos sometidos a leyes de probabilidad.`,
+          `Compara la génesis de una idea con la «transformación del panadero» de la física: estirar y doblar una masa hasta que puntos antes contiguos se alejan y puntos distantes quedan juntos.`,
+          `Cree más en el porvenir de la biología molecular del cerebro que en el de la informática o las teorías de la comunicación.`,
+          `Defiende la «doble lectura» de la filosofía y el arte: es necesaria una lectura no especializada y emotiva (un campesino leyendo a Spinoza o Nietzsche; conmoverse ante Gauguin o ante Lulu, Wozzeck y el Concierto a la memoria de un ángel de Alban Berg sin saber solfeo).`,
+          `Hay que instalarse en la «punta extrema de la ignorancia»: como Robert Bresson en Pickpocket o Un condenado a muerte se ha escapado, cuyos espacios manuales empalmados pedazo a pedazo encuentran el espacio riemanniano sin aplicar las matemáticas; destaca asimismo su encuentro con el pintor Hantaï.`
+        ],
+        deepTitle: `Notas de fuente: saber lo justo para evaluar encuentros`,
+        deepBody: `Deleuze explica que no necesita pasar cinco años estudiando la geometría de Riemann para escribir sobre cine o filosofía: «si supiera más, me dedicaría a la ciencia». Basta un tacto preciso para percibir cuándo un percepto estético (como la mano que pasa el objeto robado en Bresson) entra en resonancia con una noción científica y un concepto filosófico.`,
+        quote: `«Uno siempre está en la punta extrema de su ignorancia, y hay que instalarse precisamente allí para tener algo que decir.»`,
+        related: [`H`, `I`, `O`]
+      },
+      {
+        letter: `O`,
+        num: `15`,
+        title: `Ópera`,
+        french: `Opéra`,
+        axis: `arte`,
+        axisLabel: `Arte, estilo y escritura`,
+        summary: `Lo nuevo en Piaf y Trénet, el ritornello de Mahler y Bartók, hacer audibles fuerzas inaudibles y los gritos.`,
+        thesis: `La canción popular, la ópera y la filosofía comparten el concepto de ritornello, la tarea de hacer audibles fuerzas inaudibles y la tensión entre el canto y el grito.`,
+        points: [
+          `Aunque apenas asiste a conciertos por la obligación de reservar con antelación (al revés que Châtelet, que trabajaba escuchando ópera), asegura que la música le produce emociones profundas y que el estilo literario es puramente auditivo.`,
+          `Lo esencial en todo dominio es lo nuevo (que nunca está de moda al surgir y parece loco): la voz de Édith Piaf frente a Fréhel y Damia, o el canto inédito de Charles Trénet.`,
+          `Reivindica el ritornello como uno de los grandes conceptos filosóficos creados con Guattari: une la tonadilla de taberna o pastor con la gran composición cósmica en Mahler (El canto de la Tierra) o Bartók (ritornelos de minorías nacionales).`,
+          `Siguiendo a Klee («el pintor no expresa lo visible, hace visible»), la música hace audibles fuerzas inaudibles: eleva los cencerros de vaca a ruido celeste o infernal.`,
+          `Destaca los dos gritos en Alban Berg —el grito horizontal de Marie en Wozzeck y el vertical de la condesa en Lulu— y los equipara a los «gritos de la filosofía» (Aristóteles o el «¿Qué puede un cuerpo?» de Spinoza) frente al canto de los conceptos.`
+        ],
+        deepTitle: `Notas de fuente: hablar de música es la cumbre`,
+        deepBody: `Cuando Claire Parnet sugiere que Deleuze es sobre todo un pensador de lo visual porque visita galerías cada semana y rara vez va a conciertos, él replica que en literatura solo le interesa la sonoridad del estilo, y admite que hablar de música es aún más difícil y elevado que hablar de pintura.`,
+        quote: `«Los conceptos son verdaderos cantos en la filosofía, y luego están los gritos de filosofía.»`,
+        related: [`I`, `S`, `P`]
+      },
+      {
+        letter: `P`,
+        num: `16`,
+        title: `Profesor`,
+        french: `Professeur`,
+        axis: `vida`,
+        axisLabel: `Vida y afectos`,
+        summary: `El curso como música con efectos retardados, el público heterogéneo de Vincennes y el rechazo a crear escuela.`,
+        thesis: `Un curso magistral es un cubo espacio-temporal de concepción musical basado en la repetición previa y la inspiración; un gran profesor difunde nociones de movimiento, nunca una escuela.`,
+        points: [
+          `Preparar un curso exige «repeticiones» (como en el teatro o la música) hasta lograr apasionarse por la materia y alcanzar momentos de inspiración en directo.`,
+          `Prefiere el curso semanal a las conferencias breves porque tiene un desarrollo interno; recuerda su defensa de tesis de Diferencia y repetición vigilada por las posibles bandas del 68.`,
+          `En la facultad de Vincennes habló ante un público inédito y abigarrado (jóvenes pintores, pacientes psiquiátricos, músicos, toxicómanos, arquitectos, japoneses, sudamericanos y australianos): «pop-filosofía» dirigida por igual a filósofos y no filósofos.`,
+          `Concepción musical de la clase de dos horas y media: no se interrumpe la música; cada asistente se despierta en el instante que le conviene, produciéndose «efectos retardados» (preguntas escritas una semana después).`,
+          `Sobre la mitificación de su sombrero, uñas y voz (como un Sprechgesang que vocaliza los conceptos), aclara que es un suplemento secundario frente a la preparación e inspiración.`,
+          `Rechaza tener discípulos o fundar escuela (a diferencia de wittgensteinianos o heideggerianos): una escuela vuelve al filósofo un gestor de exclusividades; prefiere lanzar nociones corrientes para solitarios.`
+        ],
+        deepTitle: `Notas de fuente: el tejido de un público variado`,
+        deepBody: `Deleuze explica que nadie puede escuchar con atención continua durante dos horas y media: hay quien dormita a mitad de sesión y despierta justo en el pasaje que necesita. Esa circulación de intereses distintos entre oyentes tan dispares creaba en Vincennes «una especie de tejido espléndido, una textura».`,
+        quote: `«Yo no quisiera difundir nociones que creen escuela: quisiera difundir nociones que ingresen a la corriente, nociones de movimiento.»`,
+        related: [`D`, `R`, `W`]
+      },
+      {
+        letter: `Q`,
+        num: `17`,
+        title: `Pregunta`,
+        french: `Question`,
+        axis: `politica`,
+        axisLabel: `Política, historia y mundo`,
+        summary: `Los medios de comunicación sustituyen las preguntas y los problemas por meras interrogaciones vacías.`,
+        thesis: `En la televisión, la prensa y las conversaciones dominadas por el consenso no existen verdaderas preguntas ni problemas, solo interrogaciones insignificantes de opinión.`,
+        points: [
+          `Distingue con rigor entre una interrogación («¿Cómo estás?», «¿Qué opina usted?», «¿Cree en Dios?») y una pregunta o problema filosófico real.`,
+          `Aunque lee prensa (Le Monde, Libération) y no se pierde el telediario diario, percibe que los medios impiden plantear los verdaderos problemas.`,
+          `Cita el caso reciente de Paul Touvier: en lugar de preguntar qué sabían los altos dignatarios de la Iglesia durante la guerra y por qué estuvo protegido, el consenso mediático desvía el foco hacia interrogaciones menores sobre qué convento lo ocultó.`,
+          `Define el «consenso» precisamente como la convención que sustituye los problemas por simples interrogaciones.`,
+          `La televisión y las discusiones conversacionales no son necesariamente mentirosas, sino insignificantes; bromea recordando que responde a estas «pequeñas interrogaciones» a título póstumo.`
+        ],
+        deepTitle: `Notas de fuente: por qué los entrevistados no contestan problemas`,
+        deepBody: `Cuando se intenta formular un verdadero problema político o histórico ante los responsables públicos o renovadores mediáticos, estos se niegan a responder porque quedarían al descubierto; por eso solo aceptan responder a interrogaciones de opinión.`,
+        quote: `«Un consenso es la convención con arreglo a la cual se sustituirán las preguntas y los problemas por simples interrogaciones.»`,
+        related: [`C`, `H`, `G`]
+      },
+      {
+        letter: `R`,
+        num: `18`,
+        title: `Resistencia`,
+        french: `Résistance`,
+        axis: `politica`,
+        axisLabel: `Política, historia y mundo`,
+        summary: `Crear es resistir: liberar la vida desde la vergüenza de ser un hombre y combatir la majadería.`,
+        thesis: `La filosofía (conceptos), la ciencia (funciones) y el arte (perceptos y afectos) resisten porque liberan una vida potente ante la vergüenza de ser un hombre y frenan la majadería.`,
+        points: [
+          `Retomando su conferencia en la FEMIS, asigna a la ciencia la creación de funciones (Einstein, Galois) y a toda creación el carácter de acto de resistencia.`,
+          `Cita a Primo Levi tras salir de los campos de exterminio: la «vergüenza de ser un hombre» (que no iguala a verdugos con víctimas, sino que atestigua los compromisos de supervivencia —y se da en escala minúscula ante la vulgaridad cotidiana—) es un móvil profundo del arte.`,
+          `El arte libera la vida potente que el ser humano encarcela (grandes personajes novelescos, escribir en lugar de los animales); no hay arte de la muerte.`,
+          `Según Nietzsche, una filosofía que no hace daño a la majadería no sirve: su sola existencia impide que la estupidez y la vulgaridad crezcan sin freno.`,
+          `Descarta la «muerte de la filosofía, del cine o de la literatura» como una idea boba: «no hay muertes, solo asesinatos». Ni la informática ni los «conceptos» publicitarios de tallarines sustituyen a la filosofía.`,
+          `Frente a las escuelas, propone «redes de resistencia» (como el romanticismo alemán, el dadaísmo o su complicidad con Guattari y Foucault) y el deseo de ser imperceptible.`
+        ],
+        deepTitle: `Notas de fuente: la necesidad de cada libro`,
+        deepBody: `Al final de la letra, Claire Parnet pregunta por qué volvió a la historia de la filosofía con Leibniz tras escribir sobre el cine o Mil Mesetas. Deleuze responde que solo escribe cuando siente una necesidad precisa: Spinoza encarnaba la noción de expresión; Leibniz encarnaba la noción de pliegue. En ambos casos sigue su propio camino.`,
+        quote: `«No hay muertes, sólo asesinatos. Mientras haya necesidad de crear conceptos, habrá filosofía.»`,
+        related: [`G`, `P`, `A`]
+      },
+      {
+        letter: `S`,
+        num: `19`,
+        title: `Estilo`,
+        french: `Style`,
+        axis: `arte`,
+        axisLabel: `Arte, estilo y escritura`,
+        summary: `Excavar una lengua extranjera dentro de la propia lengua y llevar el lenguaje al límite musical.`,
+        thesis: `Tener estilo es someter la sintaxis a un desequilibrio creador —una lengua extranjera en la lengua— y empujar todo el lenguaje hacia la música, incluida la composición misma del libro.`,
+        points: [
+          `Frente a la lingüística (que trata la lengua como un sistema en equilibrio separándola del habla), para el escritor la lengua es un sistema lejos del equilibrio en perpetua variación.`,
+          `Primer rasgo del estilo (citando a Proust: «las obras maestras siempre están escritas en una especie de lengua extranjera»): Céline hace tartamudear a la lengua; Péguy hace proliferar la frase por el medio mediante inserciones repetitivas (como Steve Reich en música).`,
+          `Segundo rasgo: empujar todo el lenguaje hasta el borde que lo separa de la música (evolución de Céline de Muerte a crédito a Guignol’s Band).`,
+          `Todo estilo varía y tiende hacia una mayor sobriedad, como la pura línea japonesa de Jack Kerouac, huyendo antes de quedar encerrado en una casilla.`,
+          `La composición de un libro (las series en Lógica del sentido, las mesetas en Mil Mesetas) es ya un elemento fundamental del estilo.`,
+          `En la vida mundana (Fanny, Jean-Pierre Bamberger, Proust), tanto la elegancia como la vulgaridad emiten signos a velocidades distintas, igual que los mundos animales.`
+        ],
+        deepTitle: `Notas de fuente: reescribir diez veces una página`,
+        deepBody: `Deleuze confiesa que está dispuesto a reescribir diez veces la misma página para alcanzar la composición y sonoridad justas, y percibe en 1988–1989 que en su escritura tardía se acerca por fin a esa sobriedad que buscaba veinte años atrás.`,
+        quote: `«Excavar en la lengua una lengua extranjera y llevar a todo el lenguaje a una especie de límite musical. Eso es tener un estilo.»`,
+        related: [`A`, `L`, `O`]
+      },
+      {
+        letter: `T`,
+        num: `20`,
+        title: `Tenis`,
+        french: `Tennis`,
+        axis: `arte`,
+        axisLabel: `Arte, estilo y escritura`,
+        summary: `En el deporte, como en las artes, hay creadores que inventan golpes y seguidores que los vuelven rutina.`,
+        thesis: `El tenis posee un devenir histórico análogo al de las artes: unos pocos creadores inventan estilos y golpes inéditos que los seguidores convierten luego en norma clásica.`,
+        points: [
+          `Björn Borg, figura «crística» que creó el tenis de masas y el estilo popular («proleta»): jugar desde el fondo de la pista con bola rápida y alta justo por encima de la red. Cuando imitadores como Vilas volvieron soporífero ese juego, Borg ya había evolucionado.`,
+          `John McEnroe, «puro aristócrata» («servicio egipcio, alma rusa»): inventaba golpes que sabía que nadie podría imitar, colocando la pelota casi sin golpearla y creando un servicio-volea inédito.`,
+          `Jimmy Connors: principio aristocrático de la bola lisa sin efecto rozando la red y una genialidad única en el golpe en posición completamente desequilibrada.`,
+          `Recuerda su asombro juvenil ante el jugador australiano de posguerra John Bromwich, inventor de un tipo de devolución que la generación de Borotra desconocía y luego adoptaron todos.`
+        ],
+        deepTitle: `Notas de fuente: el espectador apasionado`,
+        deepBody: `Fuera de cámara Deleuze comentó a Parnet que había asistido a numerosos partidos de tenis, y aquí explica cómo los estilos deportivos reflejan principios populares o aristocráticos y cambian en cuanto los creadores ven que su invención ha sido domesticada por los destajistas.`,
+        quote: `«Funciona exactamente como en las artes: están los creadores; están los seguidores; están los cambios; hay un devenir del deporte.»`,
+        related: [`O`, `S`, `I`]
+      },
+      {
+        letter: `U`,
+        num: `21`,
+        title: `El Uno`,
+        french: `L’Un`,
+        axis: `filosofia`,
+        axisLabel: `Filosofía y conceptos`,
+        summary: `Ni la filosofía ni la ciencia tratan de lo universal, sino de singularidades.`,
+        thesis: `La idea de que la filosofía o la ciencia se ocupan de «lo universal» es una opinión recibida: ambas trabajan concretamente con singularidades.`,
+        points: [
+          `Desmonta la falsa paradoja entre lo universal y la singularidad: la opinión común confunde la reproducibilidad con lo universal.`,
+          `Incluso en una ley física formulada como «todos los cuerpos caen», lo decisivo no es el enunciado universal, sino la caída misma y las singularidades de la caída.`,
+          `Tanto en matemáticas (singularidades de una función) como en física o química (punto de congelación), la ciencia investiga puntos singulares.`
+        ],
+        deepTitle: `Notas de fuente: transición rápida hacia el cierre del alfabeto`,
+        deepBody: `Claire Parnet introduce el tramo final U–V–W–X–Y–Z avisando que irán más deprisa. En la letra U, Deleuze sintetiza su rechazo de los universales —ya apuntado en H al hablar de los pensadores de la inmanencia— situando a la ciencia y a la filosofía en contacto directo con las singularidades.`,
+        quote: `«Incluso si observas una fórmula como “todos los cuerpos caen”, lo importante no es que los cuerpos caigan: lo importante es la caída y las singularidades de la caída.»`,
+        related: [`H`, `Z`, `G`]
+      },
+      {
+        letter: `V`,
+        num: `22`,
+        title: `Viajes`,
+        french: `Voyages`,
+        axis: `vida`,
+        axisLabel: `Vida y afectos`,
+        summary: `Paradoja del teórico del nomadismo: detesta los viajes académicos y prefiere las intensidades inmóviles.`,
+        thesis: `El movimiento real no reside en el desplazamiento físico: todas las intensidades y tierras extranjeras de Deleuze acontecen en sistemas inmóviles como la música, los libros y la geofilosofía.`,
+        points: [
+          `No odia el viaje en sí, sino las condiciones del viaje intelectual: desplazarse al otro extremo del mundo para dar una conferencia y pasar antes y después «hablando, hablando, hablando».`,
+          `Todas sus intensidades son «intensidades inmóviles»: al leer un libro hermoso o escuchar una gran música atraviesa estados mucho más profundos que cualquier viaje turístico.`,
+          `Habla de una «geomúsica» y una «geofilosofía» como sus verdaderos países profundos y sus propias tierras extranjeras.`,
+          `Reconoce haber sido arrastrado a dar conferencias en Líbano, Canadá y Estados Unidos; recuerda con cariño haber recorrido Beirut a pie de sol a sol, práctica que su fragilidad física terminó impidiendo.`
+        ],
+        deepTitle: `Notas de fuente: la paradoja del nomadismo`,
+        deepBody: `Claire Parnet presenta esta letra como la prueba de que todo concepto filosófico encierra una paradoja: el pensador que formuló el nomadismo junto a Guattari odia viajar. Deleuze aclara que nunca tuvo necesidad de moverse físicamente para experimentar el movimiento intensivo del pensamiento.`,
+        quote: `«Hay una geomúsica, hay una geofilosofía, son países profundos. Y además son mis países, mis propias tierras extranjeras.»`,
+        related: [`M`, `A`, `S`]
+      },
+      {
+        letter: `W`,
+        num: `23`,
+        title: `Wittgenstein`,
+        french: `Wittgenstein`,
+        axis: `filosofia`,
+        axisLabel: `Filosofía y conceptos`,
+        summary: `El «no» rotundo a Wittgenstein y al modelo cerrado de escuela filosófica.`,
+        thesis: `En la arquitectura del Abecedario, la letra W aparece explícitamente como «el no a Wittgenstein» y el rechazo a las escuelas doctrinarias cerradas.`,
+        points: [
+          `En la presentación del tramo final, Claire Parnet define la entrada con exactitud: «“W” es el no a “Wittgenstein”».`,
+          `En la letra P (Profesor), Deleuze ya había señalado a los «wittgensteinianos» —junto a los heideggerianos— como ejemplo de escuela filosófica rígida y excluyente («no son una pandilla muy salada»).`,
+          `Este rechazo contrasta con su apuesta por conceptos abiertos y redes de resistencia en movimiento, sin guardianes de ortodoxia ni ajustes de cuentas.`
+        ],
+        deepTitle: `Notas de fuente: alcance exacto en el documento`,
+        deepBody: `En los extractos proporcionados de El abecedario de Gilles Deleuze, la letra W figura en el índice y es resumida por Claire Parnet en la apertura de la letra U como «el no a Wittgenstein», reforzando la crítica a las escuelas filosóficas expuesta en la entrada P (Profesor).`,
+        quote: `«“W” es el no a “Wittgenstein”» (Claire Parnet).`,
+        related: [`P`, `H`, `R`]
+      },
+      {
+        letter: `XY`,
+        num: `24`,
+        title: `La incógnita y lo indecible`,
+        french: `Inconnu / Indicible`,
+        axis: `filosofia`,
+        axisLabel: `Filosofía y conceptos`,
+        summary: `Dos letras omitidas deliberadamente como umbral hacia el cierre en Z.`,
+        thesis: `X representa lo desconocido y Y lo indecible —cedido con humor a los neoplatónicos— para dar paso inmediato a la última letra, la Z.`,
+        points: [
+          `Claire Parnet resuelve ambas entradas en una breve transición: «“X” es una desconocida; “Y” es indecible, se la dejamos a los neoplatónicos».`,
+          `Deleuze aprueba ese salto («mira, no viene mal») para concentrar todo el remate del abecedario en la letra Z.`
+        ],
+        deepTitle: `Notas de fuente: la brevedad del umbral`,
+        deepBody: `A diferencia del resto del abecedario, X e Y no despliegan un tema propio ni en la emisión ni en el índice del texto, funcionando como bisagra irónica entre el rechazo en W y la síntesis final en Z.`,
+        quote: `«Bueno, “X” es una desconocida; “Y” es indecible, así que pasamos directamente a la última letra del alfabeto.»`,
+        related: [`Z`, `U`, `W`]
+      },
+      {
+        letter: `Z`,
+        num: `25`,
+        title: `Zigzag`,
+        french: `Zigzag`,
+        axis: `filosofia`,
+        axisLabel: `Filosofía y conceptos`,
+        summary: `La bifurcación, el relámpago y el vuelo de la mosca que conecta singularidades inconexas.`,
+        thesis: `La Z no es la del Zorro justiciero, sino el trayecto elemental del relámpago y la mosca —anterior incluso al Big Bang— que pone en relación singularidades inconexas en el caos.`,
+        points: [
+          `Presente en el nombre de grandes figuras del pensamiento (Zen, Zaratustra, Leibniz, Spinoza, Nietzsche, «BergZon» y Deleuze), la Z representa la bifurcación y el rayo.`,
+          `Cierra el círculo devolviendo la conversación a la letra «A» (Animal): la mosca, su zig-zag y el Zen como inversión de nez (nariz).`,
+          `Interesado por la cosmología contemporánea (el Big Bang, la creación del universo y la curvatura infinita), Deleuze propone sustituir el Big Bang originario por la Z del movimiento elemental de la mosca.`,
+          `Formula la pregunta última que enlaza física y filosofía: cómo poner en relación singularidades inconexas o potenciales distintos dentro de un caos lleno de potenciales.`
+        ],
+        deepTitle: `Notas de fuente: el cierre de la última palabra`,
+        deepBody: `«Es la última palabra, no hay palabras después del zig-zag… está bien terminar ahí», celebra Deleuze. Con esa imagen física y animal de una descarga entre potenciales distintos —eco también de la «diferencia de potencial» citada en D (Deseo)— se clausura todo el alfabeto.`,
+        quote: `«Hay que decir que, en el origen de las cosas, no está el big bang, está la “Z”, es el trayecto de la mosca.»`,
+        related: [`A`, `D`, `U`]
+      }
+    ];
+
+    const COMPARISONS_DATA = [
+      {
+        id: `triada`,
+        label: `Concepto · Percepto · Afecto · Función`,
+        intro: `En las letras H, I y R, Deleuze distingue las actividades creadoras según lo que cada una inventa:`,
+        columns: [
+          {
+            cls: ``,
+            kicker: `Filosofía (H · I · R)`,
+            title: `Concepto`,
+            body: `Invención propia del filósofo para responder a problemas ocultos que tienen sentido. No es contemplación ni reflexión.`,
+            example: `Ejemplo: la Idea (Platón), la mónada y el pliegue (Leibniz), el ritornello o la desterritorialización.`
+          },
+          {
+            cls: `alt`,
+            kicker: `Arte / Pintura / Novela (I · L)`,
+            title: `Percepto`,
+            body: `Complejo de sensaciones y percepciones arrancado al sujeto que lo vive para adquirir duración o eternidad propia.`,
+            example: `Ejemplo: los complejos de sensaciones en Thomas Wolfe, Cézanne o los espacios de Bresson.`
+          },
+          {
+            cls: `third`,
+            kicker: `Arte / Música (I · O)`,
+            title: `Afecto`,
+            body: `Devenires que desbordan a quien pasa por ellos y exceden sus fuerzas personales, haciendo audibles fuerzas inaudibles.`,
+            example: `Ejemplo: los cencerros en Mahler, Bartók o los gritos de Marie y la condesa en Alban Berg.`
+          },
+          {
+            cls: `fourth`,
+            kicker: `Ciencia (R · N)`,
+            title: `Función`,
+            body: `Creación propia de matemáticos, físicos y biólogos para operar con singularidades y relaciones de probabilidad.`,
+            example: `Ejemplo: Einstein, Galois o los espacios riemannianos y la transformación del panadero.`
+          }
+        ]
+      },
+      {
+        id: `potencia`,
+        label: `Potencia vs. Poder`,
+        intro: `En la letra J (Alegría) y M (Enfermedad), siguiendo a Spinoza y Nietzsche, Deleuze separa radicalmente dos nociones que suelen confundirse:`,
+        columns: [
+          {
+            cls: `third`,
+            kicker: `Alegría · Spinoza y Nietzsche (J)`,
+            title: `Potencia`,
+            body: `Capacidad de actuar, efectuar lo que se puede y conquistar una materia o forma de ser. Nunca es mala en sí misma.`,
+            example: `Ejemplo: un pintor que conquista un pedazo de color (Van Gogh) o un tifón que se regocija de ser.`
+          },
+          {
+            cls: `fourth`,
+            kicker: `Tristeza · Sacerdotes y tiranos (J)`,
+            title: `Poder`,
+            body: `El grado más bajo de la potencia: instancia que impide a los sujetos efectuar su potencia mediante la culpa o la deuda infinita.`,
+            example: `Ejemplo: tiranos, jueces o sacerdotes que imponen una «alegría triste» de dominio y separación.`
+          }
+        ]
+      },
+      {
+        id: `jurisprudencia`,
+        label: `Jurisprudencia vs. Derechos Humanos`,
+        intro: `En la letra G (Izquierda), Deleuze contrapone la invención concreta del derecho al discurso abstracto:`,
+        columns: [
+          {
+            cls: ``,
+            kicker: `Invención concreta (G)`,
+            title: `Jurisprudencia`,
+            body: `Creación viva del Derecho caso por caso, adaptada a situaciones evolutivas y territoriales concretas.`,
+            example: `Ejemplo: resolver el caso del enclave armenio tras el terremoto, o la sentencia que prohibió fumar en taxis como servicio público.`
+          },
+          {
+            cls: `alt`,
+            kicker: `Abstracción vacía (G)`,
+            title: `Derechos Humanos`,
+            body: `Declaraciones universales y vacías propias de un pensamiento blando que no resuelve las situaciones reales de quienes sufren.`,
+            example: `Ejemplo: recitar que nadie tiene derecho a masacrar sin construir un agenciamiento territorial vivible.`
+          }
+        ]
+      },
+      {
+        id: `problema`,
+        label: `Pregunta/Problema vs. Interrogación`,
+        intro: `En H (Historia de la filosofía) y Q (Pregunta), Deleuze separa el pensamiento creador de la cháchara mediática:`,
+        columns: [
+          {
+            cls: ``,
+            kicker: `Filosofía · Sentido (H · Q)`,
+            title: `Pregunta / Problema`,
+            body: `Constitución de un problema con sentido (a menudo oculto) que obliga a crear conceptos para transformarlo.`,
+            example: `Ejemplo: desentrañar el problema de la selección de pretendientes detrás de la Idea platónica o la protección oculta en el caso Touvier.`
+          },
+          {
+            cls: `alt`,
+            kicker: `Medios y consenso (Q)`,
+            title: `Interrogación`,
+            body: `Fórmula de opinión o cortesía («¿Cómo estás?», «¿Qué opina?») diseñada para el consenso televisivo sin incomodar ni crear.`,
+            example: `Ejemplo: las tertulias, encuestas y preguntas superficiales del telediario que ocultan el problema real.`
+          }
+        ]
+      },
+      {
+        id: `devenir`,
+        label: `Devenir Minoritario vs. Historia / Mayoría`,
+        intro: `En G (Izquierda) y D (Deseo), el análisis político se desplaza de los grandes relatos históricos a las minorías en movimiento:`,
+        columns: [
+          {
+            cls: `third`,
+            kicker: `Creación política (G · D)`,
+            title: `Devenir y Minoría`,
+            body: `Proceso actual por el que la gente deviene revolucionaria bajo opresión. La minoría no es una cifra, sino «todo el mundo» fuera del patrón.`,
+            example: `Ejemplo: los devenires de mayo del 68, los sudafricanos, los palestinos o el devenir mujer/niño/animal.`
+          },
+          {
+            cls: `fourth`,
+            kicker: `Patrón dominante (G)`,
+            title: `Historia y Mayoría`,
+            body: `La mayoría supone un patrón occidental fijo (humano, adulto, varón, habitante de las ciudades) que carece de devenir; la historia solo juzga el porvenir.`,
+            example: `Ejemplo: los historiadores que descartan el 68 porque «terminó mal», ignorando los devenires reales que despertó.`
+          }
+        ]
+      }
+    ];
+
+    const CONSTELLATIONS = {
+      az: {
+        tag: `Bucle central · A ↔ Z`,
+        title: `Del acecho animal al relámpago en zigzag`,
+        desc: `El abecedario comienza en el mundo limitado y vigilante del animal (A) y culmina en el vuelo en zigzag de la mosca (Z). Ambos extremos comparten la emisión de señales y la puesta en contacto de potenciales inconexos antes de todo sistema cerrado.`,
+        letters: [`A`, `Z`, `D`, `S`]
+      },
+      vida: {
+        tag: `Eje 01 · Vida y afectos`,
+        title: `Cuerpo, potencia, amistad y límite`,
+        desc: `Reúne las confesiones más personales transformadas en pensamiento impersonal: el penúltimo vaso (B), la infancia impersonal (E), los signos de la amistad (F), la alegría spinozista (J), el uso liberador de la enfermedad y la vejez (M), el aula musical (P) y el rechazo a viajar (V).`,
+        letters: [`A`, `B`, `E`, `F`, `J`, `M`, `P`, `T`, `V`]
+      },
+      filosofia: {
+        tag: `Eje 02 · Filosofía y conceptos`,
+        title: `Problemas, inmanencia y creación`,
+        desc: `Define qué hace un filósofo: construir agenciamientos de deseo (D), restaurar problemas ocultos (H), distinguir conceptos de perceptos y afectos (I), admirar las discordancias de Kant (K), pensar el cerebro probabilista (N), privilegiar singularidades (U) y rechazar escuelas cerradas (W).`,
+        letters: [`D`, `H`, `I`, `K`, `N`, `U`, `W`, `XY`, `Z`]
+      },
+      arte: {
+        tag: `Eje 03 · Arte, estilo y escritura`,
+        title: `Encuentros, lengua extranjera y ritornello`,
+        desc: `Explora cómo el arte arranca perceptos y afectos a la vida: preferir encuentros con obras frente a la erudición cultural (C), ver a los personajes literarios como pensadores (L), hacer audible lo inaudible en ópera y canción (O), tartamudear en la lengua (S) e inventar estilos en el tenis (T).`,
+        letters: [`C`, `I`, `L`, `O`, `R`, `S`, `T`]
+      },
+      politica: {
+        tag: `Eje 04 · Política, historia y mundo`,
+        title: `Resistencia, jurisprudencia y medios`,
+        desc: `Aborda el diagnóstico histórico y político: la crisis editorial del mercado (C), los devenires de mayo del 68 (D), la crítica a los derechos humanos abstractos en favor de la jurisprudencia y los devenires minoritarios (G), la crítica al consenso mediático (Q) y la creación como resistencia (R).`,
+        letters: [`C`, `D`, `G`, `Q`, `R`]
+      }
+    };
+
+    const TIMELINE_DATA = [
+      { year: `1925`, cat: `formacion`, event: `Nacimiento de Gilles Deleuze en París`, note: `Fecha aclarada por Claire Parnet en la letra D al corregir la errata del Petit Larousse.` },
+      { year: `1939–1944`, cat: `formacion`, event: `Deauville y el liceo de filosofía`, note: `Descubre a Baudelaire con Pierre Halbwachs durante la guerra y luego la filosofía con el profesor Vial en la misma clase que Guy Môquet.` },
+      { year: `1953`, cat: `formacion`, event: `Empirismo y subjetividad (y nacimiento de Claire Parnet)`, note: `A los 28 años publica su primer libro sobre David Hume: cómo se forma un «yo» que promete y espera.` },
+      { year: `1964`, cat: `formacion`, event: `Proust y los signos`, note: `Estudio clave sobre la emisión y desciframiento de signos en el arte, la mundanidad y el amor.` },
+      { year: `1968`, cat: `guattari`, event: `Diferencia y repetición · Spinoza y el problema de la expresión · Tuberculosis`, note: `Estudia la individuación y la potencia de los cuerpos. Tras concluir su tesis es hospitalizado por una tuberculosis grave.` },
+      { year: `1969`, cat: `guattari`, event: `Lógica del sentido`, note: `Treinta y cuatro series que hacen dialogar a Lewis Carroll con los estoicos sobre lenguaje y acontecimiento.` },
+      { year: `1972`, cat: `guattari`, event: `El Anti-Edipo (con Félix Guattari) y acción en el GIP`, note: `Primer volumen de Capitalismo y esquizofrenia sobre el deseo como agenciamiento; participa con Foucault en el Grupo de Información sobre las Prisiones.` },
+      { year: `1977`, cat: `guattari`, event: `Diálogos (con Claire Parnet)`, note: `Experiencia de escritura compartida sobre literatura angloamericana, psicoanálisis y política.` },
+      { year: `1980`, cat: `guattari`, event: `Mil mesetas (con Félix Guattari)`, note: `Segundo volumen de Capitalismo y esquizofrenia, compuesto mediante mesetas y conceptos como el ritornello y la desterritorialización.` },
+      { year: `1981–1985`, cat: `abecedario`, event: `Estudio sobre Francis Bacon (1981) y díptico sobre el cine (1983, 1985)`, note: `Cómo la pintura hace visibles las fuerzas y cómo La imagen-movimiento y La imagen-tiempo registran la ruptura entre percibir y actuar.` },
+      { year: `1988`, cat: `abecedario`, event: `El pliegue (Leibniz) e inicio del rodaje de El abecedario`, note: `El 16 de diciembre de 1988 Claire Parnet y el equipo de Boutang y Pamart graban la primera jornada del alfabeto.` },
+      { year: `1989`, cat: `abecedario`, event: `Segunda y tercera jornadas de rodaje (19 ene y 25 may)`, note: `Sodapéraga completa las tres sesiones de grabación bajo cláusula póstuma.` },
+      { year: `1991–1993`, cat: `abecedario`, event: `¿Qué es la filosofía? (1991) y Crítica y clínica (1993)`, note: `Ya jubilado, desarrolla las distinciones anticipadas en el Abecedario (conceptos/perceptos/afectos y ensayos sobre Melville, Whitman y Beckett).` },
+      { year: `1995`, cat: `abecedario`, event: `Emisión en ARTE (15 ene) y fallecimiento en París (4 nov)`, note: `El programa Métropolis emite por entregas El abecedario desde enero de 1995; Deleuze muere en París el 4 de noviembre.` }
+    ];
+
+    const FAQ_DATA = [
+      {
+        num: `01`,
+        q: `¿Por qué Deleuze aceptó grabar El abecedario bajo una «cláusula» póstuma y cuándo se emitió finalmente?`,
+        a: `En la letra A (Animal), Deleuze explica que jamás respondería a preguntas sin haberlas pensado un poco antes, y que lo único que lo «salva» ante la cámara es la cláusula de que el archivo no se utilizaría hasta después de su muerte, sintiéndose así ya como un «puro archivo» o «puro espíritu». No obstante, tras las tres grabaciones (diciembre de 1988, enero y mayo de 1989), la cadena francoalemana ARTE comenzó a emitir la serie por entregas en el programa Métropolis a partir del domingo 15 de enero de 1995, diez meses antes de su muerte (4 de noviembre de 1995).`
+      },
+      {
+        num: `02`,
+        q: `¿Por qué algunas letras como la E (Infancia), la G (Izquierda) o la M (Enfermedad) no coinciden con la inicial en español?`,
+        a: `El diálogo se concibió y tituló originalmente en francés (L’Abécédaire de Gilles Deleuze), por lo que el orden alfabético sigue las palabras francesas originales: E corresponde a Enfance (Infancia), G a Gauche (Izquierda), J a Joie (Alegría), M a Maladie (Enfermedad), Q a Question (Pregunta) y S a Style (Estilo).`
+      },
+      {
+        num: `03`,
+        q: `¿Qué significa exactamente que «desear es construir un agenciamiento» y en qué se opone al psicoanálisis?`,
+        a: `En la letra D (Deseo), Deleuze aclara que nunca deseamos a una persona o un objeto aislados, sino siempre dentro de un conjunto (como desear un paisaje envuelto en una mujer, o un contexto de café, amigos o trabajo al beber). Frente al psicoanálisis —al que acusa de actuar como sacerdotes con la culpa de la castración y de reducir todo delirio a papá y mamá—, sostiene que el delirio es geográfico-político y cósmico, que el inconsciente es una fábrica de multiplicidades y que todo agenciamiento combina estados de cosas, enunciados, territorios y movimientos de desterritorialización.`
+      },
+      {
+        num: `04`,
+        q: `¿Cuál es la diferencia entre «potencia» y «poder» según su lectura de Spinoza y Nietzsche?`,
+        a: `En la letra J (Alegría), Deleuze define la alegría como efectuar o colmar una potencia (hacer lo que se puede, conquistar un color o una idea), afirmando que no existe ninguna potencia mala. En cambio, el poder —encarnado por sacerdotes, tiranos y jueces— es el grado más bajo de la potencia, porque separa a las personas de lo que pueden hacer y genera tristeza o culpa (la «deuda infinita»).`
+      },
+      {
+        num: `05`,
+        q: `¿Por qué rechaza los «derechos humanos» y defiende en cambio la «jurisprudencia»?`,
+        a: `En la letra G (Izquierda), califica las declaraciones abstractas de derechos humanos como «pura abstracción, el vacío», que no ayudan a resolver situaciones reales como la tragedia del enclave armenio tras las masacres y el terremoto. Para Deleuze, la verdadera creación del Derecho es la jurisprudencia: operar caso por caso atendiendo a los territorios y condiciones de vida concretas (como ocurrió al asimilar los taxis a un servicio público para prohibir fumar en ellos).`
+      },
+      {
+        num: `06`,
+        q: `¿Por qué el teórico del nomadismo afirma odiar los viajes?`,
+        a: `En la letra V (Viajes), aclara que no odia viajar por principio, sino las condiciones del viaje intelectual: desplazarse al otro lado del planeta para dar conferencias y verse obligado a hablar antes, durante y después. Sus verdaderas travesías son «intensidades inmóviles» dentro de libros, músicas y geografías del pensamiento (geomúsica y geofilosofía).`
+      },
+      {
+        num: `07`,
+        q: `¿Cómo concebía sus clases de Vincennes y por qué nunca quiso fundar una «escuela»?`,
+        a: `En la letra P (Profesor), compara sus clases semanales de dos horas y media con una pieza musical: una materia en movimiento basada en repetición previa e inspiración en directo, dirigida por igual a filósofos y no filósofos, donde cada oyente capta lo que necesita con «efectos retardados». Rechaza crear una escuela (como los wittgensteinianos o heideggerianos) porque convertiría al pensador en un gestor de exclusividades; prefiere difundir nociones abiertas y redes de complicidad.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        letter: `A`,
+        q: `Según la letra A (Animal), ¿qué tres determinaciones marcan un territorio animal y constituyen «el arte en estado puro»?`,
+        options: [
+          `El instinto de caza, la familia doméstica y la obediencia.`,
+          `El color, el canto y la postura.`,
+          `La memoria biográfica, la propiedad privada y el habla.`
+        ],
+        correct: 1,
+        explanation: `En A (Animal), Deleuze señala el color (como las nalgas de los driles en la frontera del territorio), el canto y la postura como las tres determinaciones del arte en estado puro.`
+      },
+      {
+        letter: `B`,
+        q: `En la letra B (Bebida), ¿qué vaso evalúa y busca en realidad el alcohólico cada día?`,
+        options: [
+          `El primer vaso, para repetir el comienzo absoluto.`,
+          `El penúltimo vaso (avant-dernière), máximo límite antes de desplomarse.`,
+          `Cualquier vaso que le impida trabajar de inmediato.`
+        ],
+        correct: 1,
+        explanation: `El bebedor busca el penúltimo vaso: aquel que puede soportar sin colapsar para poder empezar de nuevo al día siguiente; superar ese umbral hacia el último real lo lleva al desplome.`
+      },
+      {
+        letter: `D`,
+        q: `¿Cuál de las siguientes NO es una de las cuatro dimensiones de todo agenciamiento mencionadas en D (Deseo)?`,
+        options: [
+          `Estados de cosas y estilos de enunciación.`,
+          `Territorios y movimientos de desterritorialización.`,
+          `El complejo familiar edípico de papá y mamá.`
+        ],
+        correct: 2,
+        explanation: `Todo agenciamiento consta de estados de cosas, enunciados, territorios y movimientos de desterritorialización. Reducir el deseo al drama familiar es precisamente lo que Deleuze critica al psicoanálisis.`
+      },
+      {
+        letter: `G`,
+        q: `En la letra G (Izquierda), ¿con qué ejemplo cotidiano explica Deleuze qué es la «jurisprudencia»?`,
+        options: [
+          `Con la sentencia que asimiló el taxi a un servicio público para prohibir fumar.`,
+          `Con una declaración universal de derechos firmada en un congreso.`,
+          `Con el resultado electoral de una mayoría parlamentaria.`
+        ],
+        correct: 0,
+        explanation: `Frente a la abstracción vacía de los derechos humanos, Deleuze explica la jurisprudencia (creación del Derecho caso por caso) mediante el pleito sobre fumar en los taxis.`
+      },
+      {
+        letter: `I`,
+        q: `De acuerdo con las letras H e I, ¿qué crea específicamente el artista frente al filósofo y al científico?`,
+        options: [
+          `El filósofo crea funciones; el artista, consensos; el científico, perceptos.`,
+          `El filósofo crea conceptos; el artista, perceptos y afectos; el científico, funciones.`,
+          `Todos crean exactamente los mismos conceptos abstractos.`
+        ],
+        correct: 1,
+        explanation: `La filosofía inventa conceptos ante problemas con sentido; el arte arranca perceptos y crea afectos; y la ciencia (como precisa en R) crea funciones.`
+      },
+      {
+        letter: `N`,
+        q: `¿Para ilustrar qué proceso utiliza Deleuze la «transformación del panadero» de la física en N (Neurología)?`,
+        options: [
+          `Para explicar cómo dos puntos lejanos en la mente pueden acercarse hasta formar una idea.`,
+          `Para describir las rutinas horarias y domésticas de Emmanuel Kant.`,
+          `Para criticar la distribución rápida de best-sellers en las librerías.`
+        ],
+        correct: 0,
+        explanation: `Al estirar y doblar una masa, puntos antes contiguos se separan y puntos distantes llegan a tocarse, ilustrando las comunicaciones probabilistas del cerebro cuando buscamos una idea.`
+      },
+      {
+        letter: `S`,
+        q: `En S (Estilo), ¿qué hacen grandes estilistas como Céline o Charles Péguy con su propia lengua?`,
+        options: [
+          `Conservan intacto el equilibrio gramatical estudiado por la lingüística.`,
+          `Excavan en ella una lengua extranjera y la empujan hacia un límite musical.`,
+          `Convierten la lengua en un diario íntimo de recuerdos familiares.`
+        ],
+        correct: 1,
+        explanation: `Citando a Proust, Deleuze define el estilo por dos operaciones: deformar la sintaxis hasta crear una lengua extranjera dentro de la lengua (tartamudeo en Céline, inserción medial en Péguy) y llevarla hacia el límite musical.`
+      },
+      {
+        letter: `Z`,
+        q: `¿Qué representa la letra Z (Zigzag) al cerrar el abecedario y regresar a la letra A?`,
+        options: [
+          `La firma del Zorro justiciero imponiendo un juicio moral final.`,
+          `El fin definitivo de la filosofía y la muerte del pensamiento.`,
+          `El trayecto elemental de la mosca y el relámpago que conecta singularidades inconexas.`
+        ],
+        correct: 2,
+        explanation: `Deleuze descarta al Zorro justiciero (no le gustan los juicios) y asocia la Z a la bifurcación, al relámpago y al zig-zag de la mosca que enlaza potenciales distintos en el caos.`
+      }
+    ];
+
+    const MATCH_ITEMS = [
+      { id: `m1`, prompt: `Concepto de «ritornello» y los gritos de Berg`, answer: `O` },
+      { id: `m2`, prompt: `La «vergüenza de ser un hombre» (Primo Levi)`, answer: `R` },
+      { id: `m3`, prompt: `El «último» vaso que es en realidad el penúltimo`, answer: `B` },
+      { id: `m4`, prompt: `La «mayoría no es nadie, la minoría es todo el mundo»`, answer: `G` },
+      { id: `m5`, prompt: `Intensidades inmóviles: geofilosofía y geomúsica`, answer: `V` }
+    ];
+
+    // App State
+    let appState = {
+      selectedLetter: `A`,
+      searchQuery: ``,
+      axisFilter: `all`,
+      exploredLetters: [],
+      deepExpanded: false,
+      activeComparison: `triada`,
+      activeConstellation: `az`,
+      timelineFilter: `all`,
+      openFaqIndex: 0,
+      quizIndex: 0,
+      quizAnswers: {},
+      matchAnswers: {}
+    };
+
+    function getFilteredLetters() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return LETTERS_DATA.filter(function(item) {
+        const matchesAxis = appState.axisFilter === `all` || item.axis === appState.axisFilter;
+        if (!matchesAxis) return false;
+        if (!q) return true;
+        const haystack = [
+          item.letter,
+          item.title,
+          item.french,
+          item.summary,
+          item.thesis,
+          item.points.join(` `),
+          item.deepBody,
+          item.quote
+        ].join(` `).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedLetter: appState.selectedLetter,
+            exploredLetters: appState.exploredLetters,
+            activeComparison: appState.activeComparison,
+            activeConstellation: appState.activeConstellation,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers,
+            matchAnswers: appState.matchAnswers
+          });
+        } catch (err) {
+          // Safe fallback if host rejects state write
+        }
+      }
+    }
+
+    function updateProgressBar() {
+      const count = appState.exploredLetters.length;
+      const total = LETTERS_DATA.length;
+      const pct = Math.round((count / total) * 100);
+      const textEl = document.getElementById(`progress-text`);
+      const fillEl = document.getElementById(`progress-fill`);
+      if (textEl) textEl.textContent = `${count} / ${total} exploradas`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function renderAlphaBar(filtered) {
+      const bar = document.getElementById(`alpha-bar`);
+      if (!bar) return;
+      const visibleSet = {};
+      filtered.forEach(function(item) { visibleSet[item.letter] = true; });
+
+      bar.innerHTML = LETTERS_DATA.map(function(item) {
+        const isActive = item.letter === appState.selectedLetter;
+        const isExplored = appState.exploredLetters.indexOf(item.letter) !== -1;
+        const isDimmed = !visibleSet[item.letter];
+        const cls = [
+          `alpha-btn`,
+          isActive ? `active` : ``,
+          isExplored ? `explored` : ``,
+          isDimmed ? `dimmed` : ``
+        ].filter(Boolean).join(` `);
+        return `<button type="button" class="${cls}" onclick="selectLetter('${item.letter}')" title="${item.letter}: ${item.title}" aria-label="Letra ${item.letter}: ${item.title}">${item.letter}</button>`;
+      }).join(``);
+    }
+
+    function renderEntriesList(filtered) {
+      const list = document.getElementById(`entries-list`);
+      const countLabel = document.getElementById(`filter-count-label`);
+      const listCounter = document.getElementById(`list-counter`);
+      if (countLabel) countLabel.textContent = `Mostrando ${filtered.length} de ${LETTERS_DATA.length} entradas`;
+      if (listCounter) listCounter.textContent = `${filtered.length}`;
+      if (!list) return;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state"><strong>Sin coincidencias.</strong><br>No hay entradas que coincidan con «${escapeHtml(appState.searchQuery)}».<br><button type="button" class="btn btn-secondary" style="margin-top: var(--space-sm);" onclick="clearLexiconFilters()">Restablecer búsqueda</button></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(function(item) {
+        const isActive = item.letter === appState.selectedLetter;
+        const isDone = appState.exploredLetters.indexOf(item.letter) !== -1;
+        const frNote = item.french !== item.title ? ` (${item.french})` : ``;
+        return `<button type="button" role="option" aria-selected="${isActive}" class="entry-row ${isActive ? `active` : ``}" onclick="selectLetter('${item.letter}')">
+          <span class="entry-letter-badge">${item.letter}</span>
+          <span>
+            <span class="entry-row-title">${item.title}${frNote}</span>
+            <span class="entry-row-sub">${item.summary}</span>
+          </span>
+          <span class="status-dot ${isDone ? `done` : ``}" title="${isDone ? `Explorada` : `Pendiente`}"></span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderDetailPanel() {
+      const panel = document.getElementById(`detail-panel`);
+      if (!panel) return;
+      const idx = LETTERS_DATA.findIndex(function(item) { return item.letter === appState.selectedLetter; });
+      const item = idx !== -1 ? LETTERS_DATA[idx] : LETTERS_DATA[0];
+      const isDone = appState.exploredLetters.indexOf(item.letter) !== -1;
+      const prevItem = idx > 0 ? LETTERS_DATA[idx - 1] : null;
+      const nextItem = idx < LETTERS_DATA.length - 1 ? LETTERS_DATA[idx + 1] : null;
+      const frTag = item.french !== item.title ? `<span class="tag-chip tag-chip-slate">Original FR: ${item.french}</span>` : ``;
+
+      panel.innerHTML = `
+        <div class="detail-header">
+          <div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+              <span class="index-num">ENTRADA ${item.num} / 25</span>
+              <span class="tag-chip">${item.axisLabel}</span>
+              ${frTag}
+              ${isDone ? `<span class="tag-chip tag-chip-done">Estudiada</span>` : ``}
+            </div>
+            <div class="detail-title-wrap">
+              <span class="detail-letter-hero">${item.letter}.</span>
+              <h3 class="section-title">${item.title}</h3>
+            </div>
+          </div>
+          <button type="button" class="btn ${isDone ? `btn-secondary` : `btn-primary`}" onclick="toggleExplored('${item.letter}')">
+            ${isDone ? `Desmarcar estudiada` : `Marcar como estudiada`}
+          </button>
+        </div>
+
+        <div class="thesis-box">
+          <div class="thesis-label">Idea central de la entrada</div>
+          <p class="thesis-text">${item.thesis}</p>
+        </div>
+
+        <ul class="points-list">
+          ${item.points.map(function(p) { return `<li>${p}</li>`; }).join(``)}
+        </ul>
+
+        <div class="expand-box">
+          <button type="button" class="expand-trigger" aria-expanded="${appState.deepExpanded}" onclick="toggleDeepBox()">
+            <span>Profundizar: ${item.deepTitle}</span>
+            <svg class="expand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="expand-body ${appState.deepExpanded ? `open` : ``}">
+            <p style="margin: 0;">${item.deepBody}</p>
+            <blockquote class="source-quote">${item.quote}</blockquote>
+          </div>
+        </div>
+
+        <div class="cross-refs">
+          <span class="field-label">Ver también:</span>
+          ${item.related.map(function(code) {
+            const target = LETTERS_DATA.find(function(x) { return x.letter === code; });
+            if (!target) return ``;
+            return `<button type="button" class="btn btn-secondary" style="min-height: 36px; padding: var(--space-xs) var(--space-sm);" onclick="selectLetter('${target.letter}')">${target.letter} · ${target.title}</button>`;
+          }).join(``)}
+        </div>
+
+        <div class="detail-nav-footer">
+          <button type="button" class="btn btn-secondary" ${prevItem ? `onclick="selectLetter('${prevItem.letter}')"` : `disabled`}>
+            ${prevItem ? `← ${prevItem.letter}. ${prevItem.title}` : `Inicio del abecedario`}
+          </button>
+          <button type="button" class="btn btn-secondary" ${nextItem ? `onclick="selectLetter('${nextItem.letter}')"` : `disabled`}>
+            ${nextItem ? `${nextItem.letter}. ${nextItem.title} →` : `Fin del abecedario`}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderLexicon() {
+      const filtered = getFilteredLetters();
+      renderAlphaBar(filtered);
+      renderEntriesList(filtered);
+      renderDetailPanel();
+      updateProgressBar();
+    }
+
+    function selectLetter(code) {
+      appState.selectedLetter = code;
+      appState.deepExpanded = false;
+      renderLexicon();
+      persistState();
+    }
+
+    function toggleExplored(code) {
+      const idx = appState.exploredLetters.indexOf(code);
+      if (idx === -1) {
+        appState.exploredLetters.push(code);
+      } else {
+        appState.exploredLetters.splice(idx, 1);
+      }
+      renderLexicon();
+      persistState();
+    }
+
+    function toggleDeepBox() {
+      appState.deepExpanded = !appState.deepExpanded;
+      renderDetailPanel();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      const filtered = getFilteredLetters();
+      if (filtered.length > 0 && !filtered.some(function(i) { return i.letter === appState.selectedLetter; })) {
+        appState.selectedLetter = filtered[0].letter;
+      }
+      renderLexicon();
+    }
+
+    function handleAxisChange(val) {
+      appState.axisFilter = val;
+      const filtered = getFilteredLetters();
+      if (filtered.length > 0 && !filtered.some(function(i) { return i.letter === appState.selectedLetter; })) {
+        appState.selectedLetter = filtered[0].letter;
+      }
+      renderLexicon();
+    }
+
+    function clearLexiconFilters() {
+      appState.searchQuery = ``;
+      appState.axisFilter = `all`;
+      const searchEl = document.getElementById(`search-input`);
+      const axisEl = document.getElementById(`axis-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (axisEl) axisEl.value = `all`;
+      renderLexicon();
+    }
+
+    function openRandomLetter() {
+      const idx = Math.floor(Math.random() * LETTERS_DATA.length);
+      appState.selectedLetter = LETTERS_DATA[idx].letter;
+      appState.deepExpanded = false;
+      renderLexicon();
+      persistState();
+      const target = document.getElementById(`abecedario`);
+      if (target) target.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function renderComparisons() {
+      const tabsEl = document.getElementById(`comparator-tabs`);
+      const viewEl = document.getElementById(`comparator-view`);
+      if (!tabsEl || !viewEl) return;
+
+      tabsEl.innerHTML = COMPARISONS_DATA.map(function(c) {
+        const isActive = c.id === appState.activeComparison;
+        return `<button type="button" role="tab" aria-selected="${isActive}" class="comp-tab ${isActive ? `active` : ``}" onclick="selectComparison('${c.id}')">${c.label}</button>`;
+      }).join(``);
+
+      const current = COMPARISONS_DATA.find(function(c) { return c.id === appState.activeComparison; }) || COMPARISONS_DATA[0];
+      viewEl.innerHTML = `
+        <p style="margin: 0 0 var(--space-md); color: var(--on-surface-variant);">${current.intro}</p>
+        <div class="comparison-grid">
+          ${current.columns.map(function(col) {
+            return `<div class="compare-col ${col.cls}">
+              <div class="kpi-label">${col.kicker}</div>
+              <h3 class="section-title" style="font-size: 1.2rem; margin-bottom: var(--space-xs);">${col.title}</h3>
+              <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">${col.body}</p>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--secondary); font-weight: 500;">${col.example}</p>
+            </div>`;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    function selectComparison(id) {
+      appState.activeComparison = id;
+      renderComparisons();
+      persistState();
+    }
+
+    function renderConstellation() {
+      const keys = [`az`, `vida`, `filosofia`, `arte`, `politica`];
+      keys.forEach(function(k) {
+        const el = document.getElementById(`node-${k}`);
+        if (el) {
+          if (k === appState.activeConstellation) {
+            el.classList.add(`selected`);
+          } else {
+            el.classList.remove(`selected`);
+          }
+        }
+      });
+
+      const detailEl = document.getElementById(`constellation-detail`);
+      if (!detailEl) return;
+      const data = CONSTELLATIONS[appState.activeConstellation] || CONSTELLATIONS.az;
+
+      detailEl.innerHTML = `
+        <span class="tag-chip">${data.tag}</span>
+        <h3 class="section-title" style="font-size: 1.25rem; margin-top: var(--space-sm);">${data.title}</h3>
+        <p style="margin: var(--space-sm) 0 var(--space-md);">${data.desc}</p>
+        <div class="field-label" style="margin-bottom: var(--space-xs);">Ir directamente a las letras de este eje:</div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+          ${data.letters.map(function(code) {
+            const item = LETTERS_DATA.find(function(x) { return x.letter === code; });
+            if (!item) return ``;
+            return `<button type="button" class="btn btn-secondary" style="min-height: 36px; padding: var(--space-xs) var(--space-sm);" onclick="jumpToLetter('${item.letter}')">${item.letter} · ${item.title}</button>`;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    function selectConstellation(key) {
+      appState.activeConstellation = key;
+      renderConstellation();
+      persistState();
+    }
+
+    function jumpToLetter(code) {
+      clearLexiconFilters();
+      selectLetter(code);
+      const sec = document.getElementById(`abecedario`);
+      if (sec) sec.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function renderTimeline() {
+      const tbody = document.getElementById(`timeline-tbody`);
+      if (!tbody) return;
+      const rows = TIMELINE_DATA.filter(function(item) {
+        return appState.timelineFilter === `all` || item.cat === appState.timelineFilter;
+      });
+      tbody.innerHTML = rows.map(function(r) {
+        return `<tr>
+          <td class="year-cell">${r.year}</td>
+          <td><strong>${r.event}</strong></td>
+          <td>${r.note}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function filterTimeline(cat, btn) {
+      appState.timelineFilter = cat;
+      const container = document.getElementById(`timeline-filters`);
+      if (container) {
+        container.querySelectorAll(`.comp-tab`).forEach(function(b) { b.classList.remove(`active`); });
+      }
+      if (btn) btn.classList.add(`active`);
+      renderTimeline();
+    }
+
+    function renderFaq() {
+      const list = document.getElementById(`faq-list`);
+      if (!list) return;
+      list.innerHTML = FAQ_DATA.map(function(item, i) {
+        const isOpen = appState.openFaqIndex === i;
+        return `<div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="${isOpen}" onclick="toggleFaq(${i})">
+            <span class="faq-q-wrap">
+              <span class="index-num">${item.num}</span>
+              <span>${item.q}</span>
+            </span>
+            <svg class="expand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-ans ${isOpen ? `open` : ``}">${item.a}</div>
+        </div>`;
+      }).join(``);
+    }
+
+    function toggleFaq(index) {
+      appState.openFaqIndex = appState.openFaqIndex === index ? -1 : index;
+      renderFaq();
+    }
+
+    function renderQuiz() {
+      const q = QUIZ_DATA[appState.quizIndex];
+      const qCounter = document.getElementById(`quiz-counter`);
+      const qHint = document.getElementById(`quiz-letter-hint`);
+      const qTitle = document.getElementById(`quiz-question`);
+      const qOpts = document.getElementById(`quiz-options`);
+      const qFeedback = document.getElementById(`quiz-feedback`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (!q || !qOpts) return;
+
+      let score = 0;
+      QUIZ_DATA.forEach(function(item, idx) {
+        if (appState.quizAnswers[idx] === item.correct) score += 1;
+      });
+      if (scoreBadge) scoreBadge.textContent = `Puntuación: ${score} / ${QUIZ_DATA.length}`;
+      if (qCounter) qCounter.textContent = `PREGUNTA 0${appState.quizIndex + 1} DE 0${QUIZ_DATA.length}`;
+      if (qHint) qHint.textContent = `Referencia: Letra ${q.letter}`;
+      if (qTitle) qTitle.textContent = q.q;
+      if (prevBtn) prevBtn.disabled = appState.quizIndex === 0;
+      if (nextBtn) nextBtn.textContent = appState.quizIndex === QUIZ_DATA.length - 1 ? `Volver al inicio` : `Siguiente pregunta`;
+
+      const chosen = appState.quizAnswers[appState.quizIndex];
+      const answered = typeof chosen === `number`;
+
+      qOpts.innerHTML = q.options.map(function(opt, idx) {
+        let cls = `quiz-option`;
+        if (answered) {
+          if (idx === q.correct) cls += ` correct`;
+          else if (idx === chosen) cls += ` incorrect`;
+        }
+        const marker = String.fromCharCode(65 + idx);
+        return `<button type="button" class="${cls}" ${answered ? `disabled` : ``} onclick="answerQuiz(${idx})">
+          <span class="index-num">${marker}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join(``);
+
+      if (qFeedback) {
+        if (answered) {
+          const isOk = chosen === q.correct;
+          qFeedback.className = `quiz-feedback show ${isOk ? `ok` : `bad`}`;
+          qFeedback.innerHTML = `<strong>${isOk ? `Correcto.` : `Revisa la referencia.`}</strong> ${q.explanation} <button type="button" class="btn btn-secondary" style="min-height: 32px; padding: var(--space-xs) var(--space-sm); margin-left: var(--space-xs);" onclick="jumpToLetter('${q.letter}')">Ir a ${q.letter}</button>`;
+        } else {
+          qFeedback.className = `quiz-feedback`;
+          qFeedback.innerHTML = ``;
+        }
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      if (delta > 0 && appState.quizIndex === QUIZ_DATA.length - 1) {
+        appState.quizIndex = 0;
+      } else {
+        appState.quizIndex = Math.max(0, Math.min(QUIZ_DATA.length - 1, appState.quizIndex + delta));
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar test`;
+      }
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderMatchChallenge() {
+      const container = document.getElementById(`match-list`);
+      const summary = document.getElementById(`match-summary`);
+      if (!container) return;
+
+      let rightCount = 0;
+      let answeredCount = 0;
+
+      container.innerHTML = MATCH_ITEMS.map(function(m, i) {
+        const val = appState.matchAnswers[m.id] || ``;
+        let feedbackText = ``;
+        if (val) {
+          answeredCount += 1;
+          if (val === m.answer) {
+            rightCount += 1;
+            feedbackText = `Correcto: Letra ${m.answer}`;
+          } else {
+            feedbackText = `No corresponde a ${val}; revisa el índice.`;
+          }
+        }
+        return `<div class="match-item">
+          <label class="field-label" for="match-select-${m.id}" style="text-transform: none; letter-spacing: 0; font-family: var(--font-body);">${i + 1}. ${m.prompt}</label>
+          <div class="match-row">
+            <select id="match-select-${m.id}" class="select-input" onchange="handleMatchSelect('${m.id}', this.value)">
+              <option value="">Elige una letra…</option>
+              <option value="B" ${val === `B` ? `selected` : ``}>B · Bebida</option>
+              <option value="G" ${val === `G` ? `selected` : ``}>G · Izquierda</option>
+              <option value="O" ${val === `O` ? `selected` : ``}>O · Ópera</option>
+              <option value="R" ${val === `R` ? `selected` : ``}>R · Resistencia</option>
+              <option value="V" ${val === `V` ? `selected` : ``}>V · Viajes</option>
+            </select>
+          </div>
+          ${feedbackText ? `<span style="font-size: 0.8125rem; color: ${val === m.answer ? `var(--positive)` : `var(--error)`}; font-weight: 600;">${feedbackText}</span>` : ``}
+        </div>`;
+      }).join(``);
+
+      if (summary) {
+        summary.textContent = answeredCount === 0
+          ? `Selecciona una letra para comprobar cada asociación.`
+          : `Aciertos en asociación rápida: ${rightCount} / ${MATCH_ITEMS.length}`;
+      }
+    }
+
+    function handleMatchSelect(id, val) {
+      appState.matchAnswers[id] = val;
+      renderMatchChallenge();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para reiniciar`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar progreso`;
+      }
+      appState.exploredLetters = [];
+      appState.quizAnswers = {};
+      appState.matchAnswers = {};
+      appState.quizIndex = 0;
+      renderLexicon();
+      renderQuiz();
+      renderMatchChallenge();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.selectedLetter) appState.selectedLetter = saved.selectedLetter;
+            if (Array.isArray(saved.exploredLetters)) appState.exploredLetters = saved.exploredLetters;
+            if (saved.activeComparison) appState.activeComparison = saved.activeComparison;
+            if (saved.activeConstellation) appState.activeConstellation = saved.activeConstellation;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.matchAnswers && typeof saved.matchAnswers === `object`) appState.matchAnswers = saved.matchAnswers;
+          }
+        } catch (err) {
+          // Ignore malformed saved state
+        }
+      }
+
+      // Keyboard accessibility for SVG constellation nodes
+      [`az`, `vida`, `filosofia`, `arte`, `politica`].forEach(function(k) {
+        const node = document.getElementById(`node-${k}`);
+        if (node) {
+          node.addEventListener(`keydown`, function(e) {
+            if (e.key === `Enter` || e.key === ` `) {
+              e.preventDefault();
+              selectConstellation(k);
+            }
+          });
+        }
+      });
+
+      renderLexicon();
+      renderComparisons();
+      renderConstellation();
+      renderTimeline();
+      renderFaq();
+      renderQuiz();
+      renderMatchChallenge();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

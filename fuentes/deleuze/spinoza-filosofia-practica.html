@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Spinoza: filosofía práctica — Base de conocimientos interactiva (Gilles Deleuze)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--border-muted);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic and tint tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+      --tag-amber-bg: #f5e6c4;
+      --tag-petrol-bg: #e4eff3;
+      --tag-pine-bg: #e2f0ea;
+      --tag-red-bg: #fae6e3;
+      --focus-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
+      --card-hover-shadow: 0 2px 8px color-mix(in srgb, var(--outline) 8%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Accessibility & Focus */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav-wrap {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--card-border);
+    }
+    .top-nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-link.active {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Dossier Section Bar */
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Typography */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md);
+      max-width: 64ch;
+    }
+    .prose {
+      max-width: 66ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .prose:last-child {
+      margin-bottom: 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: var(--control-border);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-chip:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-chip[aria-pressed="true"],
+    .btn-chip.is-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Cards & Layouts */
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-card .label-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box blockquote {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Hero Progress Strip */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .progress-card {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .checklist-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .checklist-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-amber { background-color: var(--tag-amber-bg); color: var(--tertiary); }
+    .tag-petrol { background-color: var(--tag-petrol-bg); color: var(--secondary); }
+    .tag-pine { background-color: var(--tag-pine-bg); color: var(--positive); }
+    .tag-red { background-color: var(--tag-red-bg); color: var(--error); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background-color: var(--surface-container-low);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody th {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      font-weight: 600;
+      color: var(--secondary);
+      vertical-align: top;
+    }
+
+    /* Form Controls */
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input,
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:focus,
+    .select-input:focus {
+      box-shadow: var(--focus-shadow);
+    }
+
+    .range-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .num-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Illusion Tabs & Knowledge Genus Selector */
+    .selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .selector-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .selector-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .selector-btn[aria-selected="true"] {
+      background-color: var(--surface-container);
+      box-shadow: inset 4px 0 0 var(--secondary);
+    }
+    .selector-btn .title-line {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.09375rem;
+      color: var(--on-surface);
+    }
+    .selector-btn .meta-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    /* SVG Diagram Containers */
+    .diagram-frame {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Dictionary Grid & Container Query */
+    .dict-card-wrap {
+      container-type: inline-size;
+    }
+    .dict-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      height: 100%;
+    }
+    .dict-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .dict-term {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .dict-summary {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .dict-detail {
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+    .dict-detail.is-open {
+      display: block;
+    }
+    .dict-toggle {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: transparent;
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .dict-toggle:hover {
+      background-color: var(--surface-container);
+    }
+
+    @container (min-width: 440px) {
+      .dict-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    /* Timeline */
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-node {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-node:hover {
+      background-color: var(--surface-container);
+    }
+    .timeline-node[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .timeline-node .year {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+    .timeline-node .work {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--tag-pine-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--tag-red-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.09375rem;
+      color: var(--on-surface);
+    }
+    .faq-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .faq-indicator {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .faq-panel {
+      padding: 0 var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .faq-panel.is-open {
+      display: block;
+    }
+
+    /* Collapsible secondary details */
+    details.inline-note {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-note summary {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+    details.inline-note .note-body {
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      margin-top: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-block {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Status message */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* Mobile Layout Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .top-nav {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .split-asymmetric,
+      .split-workbench,
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .range-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <nav class="top-nav-wrap" aria-label="Navegación principal">
+    <div class="top-nav">
+      <div class="nav-brand">
+        <span class="dossier-pill">Spinoza</span>
+        <span>Filosofía práctica</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#inicio">Inicio</a>
+        <a class="nav-link" href="#etologia">01 · Etología</a>
+        <a class="nav-link" href="#cuerpo">02 · Cuerpo</a>
+        <a class="nav-link" href="#conciencia">03 · Conciencia</a>
+        <a class="nav-link" href="#afectos">04 · Afectos</a>
+        <a class="nav-link" href="#conocimiento">05 · Nociones comunes</a>
+        <a class="nav-link" href="#laboratorio">Laboratorio</a>
+        <a class="nav-link" href="#diccionario">Diccionario</a>
+        <a class="nav-link" href="#cronologia">Cronología</a>
+        <a class="nav-link" href="#evaluacion">Quiz y FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenido-principal" class="page-grid">
+
+    <!-- HERO / PÁGINA DE INICIO -->
+    <header id="inicio" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Base de conocimientos</span>
+        <span class="dossier-meta">Gilles Deleuze (1981) · Trad. Antonio Escohotado · Baruch de Spinoza (1632–1677)</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="display-title">Spinoza: filosofía práctica</h1>
+          <p class="standfirst">De la moral de la obediencia a una etología de los cuerpos, los afectos alegres y el plan de inmanencia.</p>
+          <p class="prose">
+            Gilles Deleuze presenta a Baruch de Spinoza (Ámsterdam, 1632–1677) con una paradoja central: <em>«él, el más filósofo de los filósofos, enseña al filósofo a prescindir de la filosofía»</em>. Frente a los cultos a la muerte, el odio y el remordimiento, Spinoza construye en forma de «pequeño diccionario holandés» un universo ontológico donde vivir y pensar coinciden en la afirmación de la vida.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#etologia">Recorrer las 5 tesis clave</a>
+            <a class="btn btn-secondary" href="#laboratorio">Abrir laboratorio de afectos</a>
+            <a class="btn btn-secondary" href="#diccionario">Consultar diccionario</a>
+          </div>
+        </div>
+
+        <aside class="progress-card" aria-label="Itinerario de lectura">
+          <div class="dossier-bar" style="margin-bottom: var(--space-xs);">
+            <span class="index-num">PROGRESO DE ESTUDIO</span>
+            <span id="progress-label" class="dossier-meta">0 de 6 bloques completados</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-el">
+            <div class="progress-fill" id="progress-fill-el"></div>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">
+            Marca cada bloque al dominarlo para registrar tu avance en la guía:
+          </p>
+          <div>
+            <label class="checklist-row"><input type="checkbox" data-module="etologia" onchange="toggleModuleProgress(this)"> <span>01 · La ética como etología e inmanencia</span></label>
+            <label class="checklist-row"><input type="checkbox" data-module="cuerpo" onchange="toggleModuleProgress(this)"> <span>02 · El cuerpo como modelo y paralelismo</span></label>
+            <label class="checklist-row"><input type="checkbox" data-module="conciencia" onchange="toggleModuleProgress(this)"> <span>03 · Desvalorización de la conciencia</span></label>
+            <label class="checklist-row"><input type="checkbox" data-module="afectos" onchange="toggleModuleProgress(this)"> <span>04 · Alegría vs. pasiones tristes</span></label>
+            <label class="checklist-row"><input type="checkbox" data-module="conocimiento" onchange="toggleModuleProgress(this)"> <span>05 · Nociones comunes y 3 géneros</span></label>
+            <label class="checklist-row"><input type="checkbox" data-module="quiz" onchange="toggleModuleProgress(this)"> <span>06 · Autoevaluación completada</span></label>
+          </div>
+        </aside>
+      </div>
+
+      <div class="card-grid-4" style="margin-top: var(--space-xl);">
+        <div class="figure-card">
+          <div class="label-meta">Nacimiento y exilio</div>
+          <div class="value">1632–1677</div>
+          <p class="caption">Nació en Ámsterdam en una familia de origen portugués; eligió el aislamiento, puliendo lentillas, frente a la ortodoxia.</p>
+        </div>
+        <div class="figure-card">
+          <div class="label-meta">Doble escritura</div>
+          <div class="value">2 líneas</div>
+          <p class="caption">La <em>Ética</em> combina proposiciones geométricas («sol blanco») con escolios volcánicos de denuncia («palabras de fuego»).</p>
+        </div>
+        <div class="figure-card">
+          <div class="label-meta">Epistemología</div>
+          <div class="value">3 géneros</div>
+          <p class="caption">De los signos equívocos (imaginación) a las nociones comunes (razón) y al entendimiento intuitivo (esencias).</p>
+        </div>
+        <div class="figure-card">
+          <div class="label-meta">Principio ontológico</div>
+          <div class="value">1 sustancia</div>
+          <p class="caption"><em>Deus sive Natura</em>: una sola sustancia absolutamente infinita con infinitos atributos y un plano común.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 01: LA ÉTICA COMO ETOLOGÍA -->
+    <section id="etologia" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 · Etología</span>
+        <span class="dossier-meta">Plan de inmanencia · Longitud y latitud · Método geométrico</span>
+      </div>
+
+      <h2 class="section-title">La Ética sustituye el deber moral por una etología de las potencias</h2>
+      <p class="standfirst">Definir a los seres vivos no por su forma o su especie abstracta, sino por los afectos de que son capaces y sus velocidades.</p>
+
+      <div class="split-asymmetric">
+        <div>
+          <p class="prose">
+            Para Deleuze, la <em>Ética</em> de Spinoza no es una moral. La moral juzga los actos desde valores trascendentes (el Bien y el Mal) y clasifica a los seres por géneros y especies abstractas. La ética spinozista es una <strong>etología</strong>: estudia las relaciones de velocidad y lentitud entre partículas (<strong>longitud</strong>) y el poder de afectar y ser afectado (<strong>latitud</strong>) en un único <strong>plan de inmanencia</strong> (mapa geométrico o plano de consistencia, no un proyecto previo en la mente de un dios).
+          </p>
+          <p class="prose">
+            El ejemplo etológico es contundente: existe mayor diferencia entre un caballo de labor o de tiro y un caballo de carreras que entre un buey y un caballo de labor. El caballo de tiro y el buey comparten afectos y un poder de afección afín (tirar de cargas pesadas, soportar el arnés), mientras que el caballo de carreras pertenece a otra composición de velocidades y afectos. Asimismo, Jakob von Uexküll prolonga esta mirada al describir la naturaleza como una composición musical de punto y contrapunto (la planta y la lluvia, la araña y la mosca).
+          </p>
+          <p class="prose">
+            Incluso el método geométrico (<em>more geometrico</em>) deja de ser una exposición escolar para convertirse en un método de invención y rectificación óptica y vital. Spinoza —pulidor de anteojos— llama a las demostraciones los <strong>«ojos del espíritu»</strong>, un tercer ojo destinado a limpiar la visión más allá de las pasiones tristes y las falsas apariencias.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <span class="index-num">DOS EJEMPLOS DE ENCUENTRO INMEDIATO</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">El filósofo y el no-filósofo ante Spinoza</h3>
+          <blockquote>«Cuando se abordan ideas como éstas, es como si se cabalgara sobre la escoba de una bruja. Ya no era el mismo hombre…»</blockquote>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            — El «hombre de Kiev» (epígrafe de Malamud), quien compró la <em>Ética</em> por un kopek sin comprenderla del todo, pero arrastrado por su ráfaga de viento.
+          </p>
+          <p style="font-size: 0.9rem; color: var(--on-surface); margin: 0;">
+            Deleuze destaca la coincidencia entre la lectura sistemática (el rigor conceptual del libro V) y el destello afectivo instantáneo (el <em>flash</em> que sintió Nietzsche en 1881). En el libro V de la <em>Ética</em>, el filósofo y el no-filósofo se reúnen en una velocidad absoluta del pensamiento.
+          </p>
+        </aside>
+      </div>
+
+      <div style="margin-top: var(--space-lg);">
+        <div class="btn-row" style="margin-bottom: var(--space-sm);">
+          <span class="field-label">Comparador conceptual:</span>
+          <button type="button" class="btn-chip is-active" aria-pressed="true" onclick="filterComparison('all', this)">Ver tabla completa</button>
+          <button type="button" class="btn-chip" aria-pressed="false" onclick="filterComparison('ontologia', this)">Principios y ser</button>
+          <button type="button" class="btn-chip" aria-pressed="false" onclick="filterComparison('practica', this)">Criterios de vida</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Eje de análisis</th>
+                <th scope="col">Moral (Trascendencia)</th>
+                <th scope="col">Ética / Etología (Spinoza)</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody">
+              <tr data-cat="ontologia">
+                <th scope="row">Definición del individuo</th>
+                <td>Por una Forma fija, órganos, funciones o especie abstracta (ej. «animal racional»).</td>
+                <td>Por <strong>longitud</strong> (velocidades y lentitudes entre partículas) y <strong>latitud</strong> (afectos de que es capaz).</td>
+              </tr>
+              <tr data-cat="ontologia">
+                <th scope="row">Tipo de plano</th>
+                <td>Plan de trascendencia y organización: proyecto en el espíritu divino, jerarquía de eminencia.</td>
+                <td><strong>Plan de inmanencia</strong> o consistencia: un solo Individuo infinito donde convienen todos los modos.</td>
+              </tr>
+              <tr data-cat="practica">
+                <th scope="row">Criterio de valoración</th>
+                <td>Categorías absolutas del <strong>Bien y el Mal</strong>, culpa, mérito, pecado y redención.</td>
+                <td>Lo <strong>bueno</strong> (útil, aumenta la potencia de acción) y lo <strong>malo</strong> (nocivo, descompone la relación como un veneno).</td>
+              </tr>
+              <tr data-cat="practica">
+                <th scope="row">Relación con la ley</th>
+                <td><strong>Obedecer</strong> mandatos imperativos de un legislador; confundir obediencia con conocimiento.</td>
+                <td><strong>Conocer</strong> las leyes internas de composición de las relaciones mediante nociones comunes.</td>
+              </tr>
+              <tr data-cat="practica">
+                <th scope="row">Función del método</th>
+                <td>Exposición profesoral o sátira que se burla de la impotencia humana.</td>
+                <td>Rectificación óptica y vital: las demostraciones son los «ojos del espíritu» para experimentar la alegría.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: EL CUERPO COMO MODELO Y PARALELISMO -->
+    <section id="cuerpo" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 · Cuerpo y Paralelismo</span>
+        <span class="dossier-meta">Ética III, 2 esc. · Isomorfía, isonomía e isología · Cartas a Blyenbergh</span>
+      </div>
+
+      <h2 class="section-title">«No sabemos lo que puede un cuerpo»: el paralelismo frente a Descartes</h2>
+      <p class="standfirst">Rechazar el dominio del alma sobre el cuerpo descubre a la vez lo desconocido del cuerpo y un inconsciente del pensamiento.</p>
+
+      <div class="split-asymmetric">
+        <div>
+          <p class="prose">
+            La moral tradicional, formulada por Descartes en su <em>Tratado de las pasiones</em>, descansaba en la regla de la relación inversa: cuando el cuerpo actúa, el alma padece, y cuando el alma actúa, el cuerpo padece. Spinoza invierte este principio con su tesis del <strong>paralelismo</strong>: no existe causalidad real entre espíritu (<em>mens</em>) y cuerpo, ni superioridad de uno sobre el otro.
+          </p>
+          <p class="prose">
+            Proponer el cuerpo como modelo no implica materialismo reductor sino una doble exploración paralela: el cuerpo supera el conocimiento que tenemos de él, y el pensamiento supera en igual medida la conciencia que tenemos de él. Al investigar los poderes del cuerpo, descubrimos paralelamente los poderes del pensamiento que escapan a la conciencia.
+          </p>
+
+          <div class="card-grid-3" style="margin-top: var(--space-md);">
+            <div class="figure-card">
+              <span class="tag tag-petrol">1. Isomorfía</span>
+              <h3 class="sub-title" style="margin-top: var(--space-xs);">Identidad de orden</h3>
+              <p class="caption">Dios produce en el pensamiento y en la extensión según un único e igual orden de causas.</p>
+            </div>
+            <div class="figure-card">
+              <span class="tag tag-amber">2. Isonomía</span>
+              <h3 class="sub-title" style="margin-top: var(--space-xs);">Igual dignidad</h3>
+              <p class="caption">Ningún atributo es superior a otro; extensión y pensamiento comparten los mismos principios de conexión.</p>
+            </div>
+            <div class="figure-card">
+              <span class="tag tag-pine">3. Isología</span>
+              <h3 class="sub-title" style="margin-top: var(--space-xs);">Identidad de ser</h3>
+              <p class="caption">Una sola y misma modificación se expresa a la vez como cuerpo en la extensión y como espíritu (idea) en el pensamiento.</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="diagram-frame" style="margin: 0;">
+          <div class="label-meta" style="font-family: var(--font-label); font-size: var(--label-size); color: var(--secondary); text-transform: uppercase;">Esquema comparativo · Paralelismo spinozista</div>
+          <svg class="diagram-svg" viewBox="0 0 460 270" role="img" aria-labelledby="svg-paralelismo-title">
+            <title id="svg-paralelismo-title">Comparación entre la regla cartesiana de relación inversa y el paralelismo de Spinoza</title>
+            <!-- Top block: Descartes -->
+            <rect x="12" y="10" width="436" height="92" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="26" y="32" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--error)">TRADICIÓN / DESCARTES (RELACIÓN INVERSA)</text>
+            <rect x="26" y="44" width="160" height="42" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5"/>
+            <text x="106" y="63" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Alma actúa</text>
+            <text x="106" y="79" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Dominio moral</text>
+            <path d="M 192 65 L 268 65" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="230" y="58" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--error)">invierte</text>
+            <rect x="274" y="44" width="160" height="42" rx="4" fill="var(--surface-container-low)" stroke="var(--data-context)" stroke-width="1.5"/>
+            <text x="354" y="63" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Cuerpo padece</text>
+            <text x="354" y="79" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Sometimiento</text>
+
+            <!-- Bottom block: Spinoza -->
+            <rect x="12" y="118" width="436" height="140" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="26" y="140" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">SPINOZA · PARALELISMO (Ética II, 7 y III, 2 esc.)</text>
+
+            <rect x="26" y="154" width="176" height="42" rx="4" fill="var(--tag-petrol-bg)" stroke="var(--data-1)" stroke-width="1.5"/>
+            <text x="114" y="173" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Acción en el Espíritu</text>
+            <text x="114" y="189" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">Ideas adecuadas</text>
+
+            <line x1="208" y1="175" x2="252" y2="175" stroke="var(--data-3)" stroke-width="2"/>
+            <text x="230" y="168" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--positive)">=</text>
+
+            <rect x="258" y="154" width="176" height="42" rx="4" fill="var(--tag-pine-bg)" stroke="var(--data-3)" stroke-width="1.5"/>
+            <text x="346" y="173" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Acción en el Cuerpo</text>
+            <text x="346" y="189" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--positive)">Composición</text>
+
+            <rect x="26" y="206" width="176" height="38" rx="4" fill="var(--tag-amber-bg)" stroke="var(--data-2)" stroke-width="1.5"/>
+            <text x="114" y="229" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Pasión en el Espíritu</text>
+
+            <line x1="208" y1="225" x2="252" y2="225" stroke="var(--data-2)" stroke-width="2"/>
+            <text x="230" y="219" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--tertiary)">=</text>
+
+            <rect x="258" y="206" width="176" height="38" rx="4" fill="var(--tag-amber-bg)" stroke="var(--data-2)" stroke-width="1.5"/>
+            <text x="346" y="229" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Pasión en el Cuerpo</text>
+          </svg>
+          <figcaption class="diagram-caption">
+            <strong>Consecuencia práctica:</strong> Todo lo que es acción o pasión en el cuerpo lo es simultáneamente en el espíritu, sin causalidad mutua pero bajo una misma sustancia.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="card-grid-2" style="margin-top: var(--space-lg);">
+        <article class="figure-card">
+          <span class="tag tag-red">Caso 1 · Cartas a Blyenbergh (XIX–XXIII)</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">Adán y el fruto prohibido: el modelo del veneno</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            A la pregunta de cómo Dios pudo prohibir a Adán comer del fruto, Spinoza responde que Dios no promulgó una ley moral arbitraria, sino que reveló a Adán las consecuencias mortales del encuentro: <strong>el fruto actúa como el arsénico</strong>, cuya composición química descompone la relación característica de movimiento y reposo del cuerpo de Adán. «El Mal» en sí no existe; existe «lo malo» para mí, concebido como intoxicación, indigestión o alergia.
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="tag tag-petrol">Caso 2 · Ética IV, 59 esc.</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">Orestes, Nerón y el acto de golpear</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            Levantar el brazo y golpear expresa en sí mismo una potencia del cuerpo. Es bueno si se asocia a una cosa cuya relación se compone con el gesto (como batir el hierro), y malo si descompone directamente una relación (matar a alguien). Por ello Orestes y Nerón realizaron exteriormente el mismo acto (matar a su madre), pero Orestes asoció su acto a la imagen de su padre Agamenón, mientras Nerón se mostró «ingrato, despiadado y rebelde» al descomponer directamente la relación materna.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: LA ILUSIÓN DE LA CONCIENCIA -->
+    <section id="conciencia" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 · La Conciencia</span>
+        <span class="dossier-meta">Triple ilusión · Soñar despierto · Definición real del deseo</span>
+      </div>
+
+      <h2 class="section-title">La conciencia es el lugar natural de una triple ilusión</h2>
+      <p class="standfirst">Porque solo recoge efectos e ignora sus causas, la conciencia invierte el orden real de la naturaleza y sueña despierta.</p>
+
+      <div class="split-workbench">
+        <div class="selector-list" role="tablist" aria-label="Las tres ilusiones de la conciencia">
+          <button type="button" class="selector-btn" role="tab" aria-selected="true" onclick="selectIllusion(0, this)">
+            <span class="meta-line">Ilusión 01 · Finalidad</span>
+            <span class="title-line">Ilusión de las causas finales</span>
+          </button>
+          <button type="button" class="selector-btn" role="tab" aria-selected="false" onclick="selectIllusion(1, this)">
+            <span class="meta-line">Ilusión 02 · Libertad psicológica</span>
+            <span class="title-line">Ilusión de los decretos libres</span>
+          </button>
+          <button type="button" class="selector-btn" role="tab" aria-selected="false" onclick="selectIllusion(2, this)">
+            <span class="meta-line">Ilusión 03 · Teología</span>
+            <span class="title-line">Ilusión teológica de un Dios legislador</span>
+          </button>
+        </div>
+
+        <div id="illusion-panel" class="figure-card" role="tabpanel" aria-live="polite">
+          <!-- Populated dynamically on load & interaction -->
+        </div>
+      </div>
+
+      <details class="inline-note" style="margin-top: var(--space-md);">
+        <summary>Definición nominal vs. definición real del deseo (Conatus + Afecciones)</summary>
+        <div class="note-body">
+          <p class="prose">
+            Spinoza distingue entre una definición nominal del deseo —«el apetito con conciencia de sí mismo»— y una <strong>definición real o genética</strong>. El apetito (<em>conatus</em>) es el esfuerzo por el que cada cuerpo y cada espíritu perseveran en su ser. Pero lo que determina en cada instante ese esfuerzo y causa su conciencia son las <strong>afecciones</strong> procedentes de los objetos exteriores. La conciencia no añade poder alguno al apetito: es simplemente el sentimiento continuo y transitivo del paso de una perfección menor a una mayor (alegría) o viceversa (tristeza).
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECCIÓN 04: AFECTOS DE ALEGRÍA VS. PASIONES TRISTES -->
+    <section id="afectos" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 · Afectos</span>
+        <span class="dossier-meta">Affectio vs. Affectus · Trinidad moralista · Alegría activa y Beatitud</span>
+      </div>
+
+      <h2 class="section-title">Contra la trinidad moralista: solo la alegría nos aproxima a la acción</h2>
+      <p class="standfirst">«El odio y el remordimiento, los dos enemigos capitales del género humano» sostienen la alianza entre el tirano, el sacerdote y el esclavo.</p>
+
+      <div class="card-grid-2">
+        <div class="figure-card">
+          <span class="tag tag-petrol">Distinción fundamental</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">Afección (<em>affectio</em>) vs. Afecto (<em>affectus</em>)</h3>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+            La diferencia no equivale a «cuerpo frente a espíritu». Ambos involucran tanto al cuerpo como al espíritu, pero en registros distintos:
+          </p>
+          <ul style="margin: 0; padding-left: var(--space-lg); font-size: 0.9375rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Afección (<em>affectio</em>):</strong> Estado instantáneo del cuerpo afectado; huella o imagen que implica la presencia del cuerpo afectante exterior.</li>
+            <li><strong>Afecto (<em>affectus</em>):</strong> Transición vivida en la duración; variación continua de la fuerza de existir (<em>vis existendi</em>) o potencia de acción entre dos estados. No es una comparación intelectual de ideas, sino un paso real.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag tag-red">Crítica política y vital</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">La trinidad moralista: Esclavo, Tirano y Sacerdote</h3>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+            Spinoza denuncia tres figuras unidas por el resentimiento y el odio a la vida: el hombre de pasiones tristes (<strong>esclavo</strong>), quien necesita esa tristeza para mandar (<strong>tirano</strong>) y quien se entristece o burla de la condición humana (<strong>sacerdote</strong>).
+          </p>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">
+            <em>«El gran secreto del régimen monárquico consiste en engañar a los hombres disfrazando con el nombre de religión el temor… de modo que luchen por su servidumbre como si se tratase de su salvación»</em> (Tratado teológico-político, prefacio). Incluso la esperanza y la seguridad guardan tristeza como sentimientos de esclavos.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid-3" style="margin-top: var(--space-md);">
+        <div class="figure-card" style="border-top: 3px solid var(--data-4);">
+          <div class="label-meta">Grado ínfimo de potencia</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">1. Pasiones tristes</h3>
+          <p style="font-size: 0.9rem; margin: 0;">
+            Un cuerpo exterior descompone nuestra relación y resta potencia. El <em>conatus</em> queda inmovilizado cubriendo la huella dolorosa: odio, temor, desesperación, remordimiento (<em>morsus conscientiae</em>), envidia, vergüenza, crueldad.
+          </p>
+        </div>
+        <div class="figure-card" style="border-top: 3px solid var(--data-2);">
+          <div class="label-meta">Punto de conversión</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">2. Pasiones alegres</h3>
+          <p style="font-size: 0.9rem; margin: 0;">
+            Un cuerpo exterior conviene con el nuestro y suma su potencia. Aunque seguimos dependiendo de causas externas (aún es pasión), nuestra potencia de acción aumenta y nos prepara para formar ideas adecuadas.
+          </p>
+        </div>
+        <div class="figure-card" style="border-top: 3px solid var(--data-3);">
+          <div class="label-meta">Posesión formal · Eternidad</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">3. Alegrías activas y Beatitud</h3>
+          <p style="font-size: 0.9rem; margin: 0;">
+            Nacen de ideas adecuadas (autoafecciones internas). Ya no aumentan ni disminuyen en la duración, sino que expresan la plena posesión de nuestra potencia y constituyen la parte eterna del espíritu (<em>Ética</em> V, 38–40).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: NOCIONES COMUNES, 3 GÉNEROS DE CONOCIMIENTO E INMANENCIA -->
+    <section id="conocimiento" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 · Nociones comunes e Inmanencia</span>
+        <span class="dossier-meta">Tres géneros de conocimiento · Univocidad · Ética II y V</span>
+      </div>
+
+      <h2 class="section-title">Cómo nacen las ideas adecuadas: de los signos equívocos a las nociones comunes</h2>
+      <p class="standfirst">Las nociones comunes no son abstracciones muertas, sino una geometría biológica que capta en qué convienen los cuerpos reales.</p>
+
+      <div class="btn-row" role="tablist" aria-label="Géneros de conocimiento" style="margin-bottom: var(--space-md);">
+        <button type="button" class="btn-chip is-active" role="tab" aria-selected="true" onclick="selectKnowledge(0, this)">1.er Género · Imaginación y signos</button>
+        <button type="button" class="btn-chip" role="tab" aria-selected="false" onclick="selectKnowledge(1, this)">2.º Género · Razón y nociones comunes</button>
+        <button type="button" class="btn-chip" role="tab" aria-selected="false" onclick="selectKnowledge(2, this)">3.er Género · Entendimiento intuitivo</button>
+      </div>
+
+      <div id="knowledge-panel" class="figure-card" role="tabpanel" aria-live="polite">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-md);">
+        <span class="index-num">PIEDRA ANGULAR ONTOLÓGICA</span>
+        <h3 class="sub-title" style="margin-top: var(--space-xs);">Univocidad, Inmanencia y eliminación de la Negación</h3>
+        <p class="prose" style="font-size: 0.95rem;">
+          Los atributos (pensamiento, extensión y una infinidad más) constituyen la esencia de la sustancia única de manera <strong>unívoca</strong>: existen en Dios con la misma forma que en los modos, rechazando las nociones teológicas de eminencia, equivocidad y analogía. La sustancia no crea desde la nada ni emana por grados inferiores; es causa inmanente que permanece en sí misma al producir. Asimismo, <strong>la negación no existe</strong> («toda determinación es negación»): la realidad es pura positividad y afirmación de existencia, sin carencias ni posibles no realizados.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: LABORATORIO INTERACTIVO DE ETOLOGÍA -->
+    <section id="laboratorio" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">06 · Laboratorio interactivo</span>
+        <span class="dossier-meta">Simulador de composición de relaciones · Conatus y parte eterna</span>
+      </div>
+
+      <h2 class="section-title">Simulador de encuentros: composición de relaciones y potencia de acción</h2>
+      <p class="standfirst">Experimenta cómo la compatibilidad entre cuerpos y el género de conocimiento transforman el afecto, el conatus y la parte eterna del alma.</p>
+
+      <div style="margin-bottom: var(--space-md);">
+        <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Cargar escenario de las fuentes:</span>
+        <div class="btn-row">
+          <button type="button" class="btn-chip" onclick="loadSimPreset(85, 1)">Alimento / Aliado (Pasión alegre)</button>
+          <button type="button" class="btn-chip" onclick="loadSimPreset(12, 1)">Fruto de Adán / Arsénico (Veneno)</button>
+          <button type="button" class="btn-chip" onclick="loadSimPreset(22, 1)">Trinidad moralista (Tirano y Esclavo)</button>
+          <button type="button" class="btn-chip" onclick="loadSimPreset(82, 2)">Noción común (Razón práctica)</button>
+          <button type="button" class="btn-chip" onclick="loadSimPreset(96, 3)">Tercer género (Beatitud eterna)</button>
+        </div>
+      </div>
+
+      <div class="split-workbench">
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="sim-compat-slider">Conveniencia entre relaciones (movimiento y reposo, %)</label>
+            <div class="range-pair">
+              <input type="range" id="sim-compat-slider" min="0" max="100" value="75" oninput="syncCompatFromSlider(this.value)">
+              <input type="number" id="sim-compat-num" class="num-input" min="0" max="100" value="75" aria-label="Valor numérico de conveniencia" oninput="syncCompatFromNumber(this.value)">
+            </div>
+            <span style="font-size: 0.85rem; color: var(--on-surface-variant);">0% = Descomposición total (muerte/veneno) · 100% = Composición armónica superior.</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-genus-select">Género de conocimiento dominante</label>
+            <select id="sim-genus-select" class="select-input" onchange="updateSimulation()">
+              <option value="1">1.er Género — Imaginación y signos (ideas inadecuadas)</option>
+              <option value="2" selected>2.º Género — Razón y nociones comunes (ideas adecuadas)</option>
+              <option value="3">3.er Género — Entendimiento intuitivo (esencias singulares)</option>
+            </select>
+          </div>
+
+          <div id="sim-diagnosis" class="aside-box" style="margin-top: var(--space-xs);">
+            <!-- Updated dynamically -->
+          </div>
+        </div>
+
+        <div class="diagram-frame" style="min-height: 360px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="index-num">CARTOGRAFÍA DEL ENCUENTRO (LONGITUD Y LATITUD)</span>
+            <span id="sim-badge" class="tag tag-pine">Alegría activa</span>
+          </div>
+
+          <svg id="sim-svg" class="diagram-svg" viewBox="0 0 480 220" role="img" aria-labelledby="sim-svg-title">
+            <title id="sim-svg-title">Diagrama dinámico de composición o descomposición entre dos cuerpos</title>
+            <rect x="8" y="8" width="464" height="204" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <g id="sim-svg-content"></g>
+          </svg>
+
+          <div class="card-grid-3" style="margin-top: var(--space-xs);">
+            <div style="padding: var(--space-sm); background: var(--background); border: var(--card-border); border-radius: var(--rounded);">
+              <div class="label-meta" style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">Estado del afecto</div>
+              <div id="sim-affect-val" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.05rem; margin-top: 2px;">—</div>
+            </div>
+            <div style="padding: var(--space-sm); background: var(--background); border: var(--card-border); border-radius: var(--rounded);">
+              <div class="label-meta" style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">Potencia de acción</div>
+              <div id="sim-power-val" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; margin-top: 2px;">—</div>
+            </div>
+            <div style="padding: var(--space-sm); background: var(--background); border: var(--card-border); border-radius: var(--rounded);">
+              <div class="label-meta" style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">Parte eterna indemne</div>
+              <div id="sim-eternal-val" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; margin-top: 2px;">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 07: PEQUEÑO DICCIONARIO HOLANDÉS -->
+    <section id="diccionario" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">07 · Diccionario práctico</span>
+        <span class="dossier-meta">Índice de los principales conceptos de la Ética · 18 entradas</span>
+      </div>
+
+      <h2 class="section-title">Índice conceptual de la <em>Ética</em></h2>
+      <p class="standfirst">Busca y filtra los términos del «pequeño diccionario holandés» construido por Deleuze.</p>
+
+      <div class="control-row" style="margin-bottom: var(--space-md);">
+        <div class="field-group">
+          <label class="field-label" for="dict-search">Buscar concepto, cita o término</label>
+          <input type="search" id="dict-search" class="text-input" placeholder="Ej.: conatus, paralelo, arsénico, univocidad…" oninput="renderDictionary()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="dict-cat">Filtrar por eje temático</label>
+          <select id="dict-cat" class="select-input" onchange="renderDictionary()">
+            <option value="all">Todas las categorías (18)</option>
+            <option value="ontologia">Ontología e inmanencia</option>
+            <option value="cuerpo">Cuerpo, etología y modo</option>
+            <option value="conocimiento">Conocimiento y método</option>
+            <option value="afectos">Afectos, libertad y ética</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <button type="button" class="btn btn-secondary" onclick="clearDictionaryFilter()">Restablecer filtros</button>
+        </div>
+      </div>
+
+      <p id="dict-count" class="dossier-meta" style="margin-bottom: var(--space-md);">Mostrando 18 conceptos</p>
+
+      <div id="dict-grid" class="card-grid-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN 08: CRONOLOGÍA Y EVOLUCIÓN DE SPINOZA -->
+    <section id="cronologia" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">08 · Cronología y evolución</span>
+        <span class="dossier-meta">De 1632 a 1981 · La interrupción del Tratado de la reforma</span>
+      </div>
+
+      <h2 class="section-title">Itinerario filosófico: del naturalismo inicial al panteísmo geométrico</h2>
+      <p class="standfirst">Recorre los hitos clave de Spinoza y descubre por qué el hallazgo de las nociones comunes detuvo el Tratado sobre la reforma del entendimiento.</p>
+
+      <div class="timeline-rail" role="tablist" aria-label="Hitos cronológicos de Spinoza">
+        <button type="button" class="timeline-node" role="tab" aria-selected="true" onclick="selectTimeline(0, this)">
+          <span class="year">1632</span>
+          <span class="work">Ámsterdam</span>
+        </button>
+        <button type="button" class="timeline-node" role="tab" aria-selected="false" onclick="selectTimeline(1, this)">
+          <span class="year">~1661</span>
+          <span class="work">Breve tratado y Reforma</span>
+        </button>
+        <button type="button" class="timeline-node" role="tab" aria-selected="false" onclick="selectTimeline(2, this)">
+          <span class="year">1663</span>
+          <span class="work">Principios e inicio Ética</span>
+        </button>
+        <button type="button" class="timeline-node" role="tab" aria-selected="false" onclick="selectTimeline(3, this)">
+          <span class="year">1670</span>
+          <span class="work">Tratado teológico-político</span>
+        </button>
+        <button type="button" class="timeline-node" role="tab" aria-selected="false" onclick="selectTimeline(4, this)">
+          <span class="year">1677</span>
+          <span class="work">Ética (póstuma)</span>
+        </button>
+        <button type="button" class="timeline-node" role="tab" aria-selected="false" onclick="selectTimeline(5, this)">
+          <span class="year">1981</span>
+          <span class="work">Lectura de Deleuze</span>
+        </button>
+      </div>
+
+      <div id="timeline-panel" class="figure-card" role="tabpanel" aria-live="polite">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN 09: AUTOEVALUACIÓN Y PREGUNTAS FRECUENTES -->
+    <section id="evaluacion" class="reveal-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">09 · Evaluación y FAQ</span>
+        <span class="dossier-meta">Cuestionario interactivo · Preguntas frecuentes · Fuentes</span>
+      </div>
+
+      <h2 class="section-title">Comprueba tu comprensión y resuelve dudas clave</h2>
+      <p class="standfirst">Seis preguntas de verificación inmediata y respuestas concisas basadas exclusivamente en el texto de Deleuze.</p>
+
+      <div class="split-asymmetric">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 class="sub-title" style="margin: 0;">Cuestionario práctico</h3>
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <span id="quiz-score-badge" class="tag tag-petrol">0 / 6 aciertos</span>
+              <button type="button" id="quiz-reset-btn" class="btn btn-secondary" onclick="resetQuizInline(this)">Reiniciar cuestionario</button>
+            </div>
+          </div>
+
+          <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div>
+          <h3 class="sub-title" style="margin-bottom: var(--space-md);">Preguntas frecuentes (FAQ)</h3>
+          <div id="faq-container" class="faq-list">
+            <!-- Populated dynamically -->
+          </div>
+
+          <aside class="aside-box" style="margin-top: var(--space-lg);">
+            <span class="index-num">FUENTES UTILIZADAS</span>
+            <p style="font-size: 0.9rem; margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">
+              Todo el contenido, citas, cronología y definiciones conceptuales proceden exclusivamente de <em>Spinoza: filosofía práctica</em> de Gilles Deleuze (1981; traducción al español de Antonio Escohotado) y de las referencias incluidas en dicha obra a los escritos de Baruch de Spinoza (<em>Ética</em>, <em>Tratado teológico-político</em>, <em>Tratado sobre la reforma del entendimiento</em>, <em>Breve tratado</em>, <em>Tratado político</em>, <em>Principios de la filosofía de Descartes</em> y epistolario con Blyenbergh, Oldenburg, Meyer, Jelles, Hudde y Tschirnhaus).
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const ILLUSIONS_DATA = [
+      {
+        title: `1. Ilusión de las causas finales (Finalidad)`,
+        tag: `Invertir efecto y causa`,
+        desc: `La conciencia solo percibe el efecto de un cuerpo exterior sobre el nuestro, pero ignora las causas reales que producen ese encuentro. Para calmar su angustia, convierte el efecto en causa final.`,
+        quote: `«No nos inclinamos por algo porque lo consideramos bueno, sino que, por el contrario, consideramos que es bueno porque nos inclinamos por ello» (Ética, III, 9 esc.).`,
+        dissolution: `Cómo se supera: Comprendiendo el orden real de composición y descomposición de relaciones mediante nociones comunes.`
+      },
+      {
+        title: `2. Ilusión de los decretos libres (Libertad psicológica)`,
+        tag: `Conciencia sin causas`,
+        desc: `Al desconocer las causas que determinan el apetito, la conciencia se imagina a sí misma como causa primera dotada de libre albedrío y de poder soberano sobre el cuerpo.`,
+        quote: `«Así es como un niño cree desear libremente la leche; un joven furioso, la venganza; y un cobarde, la huida. Un borracho también cree decir, por un libre decreto del espíritu, lo que sereno nunca querría haber dicho» (Ética, III, 2 esc.).`,
+        dissolution: `Cómo se supera: Reconociendo que la libertad no es propiedad de la voluntad, sino obrar por la necesidad de la propia esencia mediante ideas adecuadas.`
+      },
+      {
+        title: `3. Ilusión teológica (Dios a imagen humana)`,
+        tag: `Principios de obediencia`,
+        desc: `Allí donde la conciencia ya no puede imaginarse causa primera, proyecta un Dios dotado de entendimiento legislador y voluntad de príncipe o tirano, que dispone un mundo de premios y castigos.`,
+        quote: `«El más grave error de la teología es el haber desatendido y ocultado la diferencia entre obedecer y conocer, el de hacernos tomar los principios de obediencia por modelos de conocimiento».`,
+        dissolution: `Cómo se supera: Distinguiendo el sentido práctico de la obediencia del conocimiento filosófico de Dios como sustancia única inmanente (Deus sive Natura).`
+      }
+    ];
+
+    const KNOWLEDGE_DATA = [
+      {
+        badge: `1.er Género · Imaginación`,
+        tagClass: `tag-red`,
+        title: `Signos equívocos, ideas inadecuadas y pasiones`,
+        summary: `Expresa las condiciones naturales de nuestra existencia cuando solo recogemos efectos aislados de sus causas.`,
+        points: [
+          `Signos indicativos: huellas corporales que indican la presencia y el efecto de un cuerpo exterior sobre el nuestro, pero no explican su esencia (ej. creer que el sol está a doscientos metros).`,
+          `Signos imperativos: leyes morales o religiosas que prescriben obediencia a falta de comprensión de las causas reales.`,
+          `Afectos correspondientes: todas las pasiones (especialmente las pasiones tristes) derivan de este encadenamiento de ideas confusas y mutiladas.`
+        ]
+      },
+      {
+        badge: `2.º Género · Razón`,
+        tagClass: `tag-petrol`,
+        title: `Nociones comunes: composición de relaciones reales`,
+        summary: `Aportación decisiva y tardía de la Ética. Son ideas adecuadas generales (nunca abstractas) de lo que es común a dos o más cuerpos que convienen entre sí.`,
+        points: [
+          `Más biológicas que matemáticas: representan la unidad de composición entre cuerpos existentes (como el quilo y la linfa componiendo la sangre, Carta XXXII; o las propiedades comunes a todos los cuerpos: extensión, movimiento y reposo).`,
+          `Génesis práctica (Ética V): partimos de una alegría-pasión para formar la primera noción común menos general, de la que brotan alegrías activas que permiten luego formar nociones más universales incluso frente a cuerpos que nos contrarían.`,
+          `Traspaso al tercer género: al ser la idea de Dios lo común a todos los modos producidos por Él, nos conduce al punto de basculación hacia la intuición.`
+        ]
+      },
+      {
+        badge: `3.er Género · Intuición`,
+        tagClass: `tag-pine`,
+        title: `Entendimiento intuitivo y esencias singulares`,
+        summary: `Capta las verdades eternas de esencia con velocidad absoluta, superando la mera generalidad de los modos existentes.`,
+        points: [
+          `Triángulo de ideas adecuadas: reúne simultáneamente el conocimiento adecuado de la esencia de Dios, de nuestra esencia singular (grado de potencia intensivo) y de las demás esencias.`,
+          `Sin ruptura con el segundo género: el segundo género sirve de causa ocasional (causa fiendi) al conducirnos a la idea de Dios.`,
+          `Afectos correspondientes: alegrías activas y beatitud eterna, donde ya no hay transición temporal sino posesión formal de la potencia.`
+        ]
+      }
+    ];
+
+    const DICTIONARY_DATA = [
+      { term: `Absoluto`, cat: `ontologia`, catLabel: `Ontología`, summary: `Califica a la sustancia constituida por todos los atributos (a diferencia de cada atributo, infinito solo en su género) y a las dos potencias iguales de Dios.`, detail: `Potencia absoluta de existencia/acción y potencia absoluta de pensamiento/comprensión (Ética I, def. 6 y II, 7 cor.). Supera la noción de lo «infinitamente perfecto» como propiedad.` },
+      { term: `Abstracciones`, cat: `conocimiento`, catLabel: `Conocimiento`, summary: `Ideas confusas formadas cuando la imaginación retiene un signo sensible extrínseco en lugar de comprender las composiciones reales.`, detail: `Ejemplo: definir al hombre como «bípedo implume» o «animal que ríe». Se oponen radicalmente a las nociones comunes, que expresan estructuras internas reales (Ética II, 40 esc. 1).` },
+      { term: `Afecciones y Afectos`, cat: `afectos`, catLabel: `Afectos`, summary: `Affectio designa el estado o huella de un cuerpo afectante; affectus designa la transición vivida que aumenta o disminuye la potencia de acción.`, detail: `El afecto no es una comparación intelectual, sino la variación real de la fuerza de existir (vis existendi) en la duración: alegría al aumentar, tristeza al disminuir (Ética III, def. 3).` },
+      { term: `Atributo`, cat: `ontologia`, catLabel: `Ontología`, summary: `Lo que el entendimiento percibe de la sustancia como constituyendo su esencia. Conocemos dos (pensamiento y extensión), aunque hay infinidad.`, detail: `Todos los atributos son estrictamente iguales y unívocos: no hay superioridad de uno sobre otro ni relación de eminencia o analogía (Ética I, def. 4; II, 1–2).` },
+      { term: `Bueno y Malo`, cat: `afectos`, catLabel: `Afectos`, summary: `No existen el Bien ni el Mal en sí; lo bueno es lo útil que compone nuestra relación y lo malo es lo nocivo que la descompone como un veneno.`, detail: `Spinoza reduce todo lo malo al modelo de la intoxicación o indigestión (Carta XIX sobre el fruto de Adán). El Bien y el Mal absolutos son seres de imaginación ligados al sistema de recompensas y castigos (Ética IV, 68).` },
+      { term: `Causa de sí`, cat: `ontologia`, catLabel: `Ontología`, summary: `Aquello cuya esencia engloba la existencia o cuya naturaleza solo puede concebirse como existente.`, detail: `Spinoza convierte la causa sui en el arquetipo originario de toda causalidad, en lugar de usarla por mera analogía con la causa eficiente (Ética I, def. 1).` },
+      { term: `Conatus`, cat: `cuerpo`, catLabel: `Cuerpo y Etología`, summary: `Esfuerzo de cada modo existente por perseverar en su ser (mantener y renovar sus partes según su relación característica).`, detail: `No es tendencia a pasar a la existencia, sino afirmación de la existencia en la duración. Determinado por las afecciones, busca aumentar la potencia de acción y experimentar alegría (Ética III, 7 y 28).` },
+      { term: `Conciencia`, cat: `conocimiento`, catLabel: `Conocimiento`, summary: `Propiedad física de la idea de duplicarse (idea de la idea), sumergida en el inconsciente y sede de la triple ilusión.`, detail: `No es facultad de un sujeto ni tiene poder autónomo: solo vale lo que vale la idea de la que es reflejo. Se vuelve lúcida cuando refleja ideas adecuadas (Ética II, 21).` },
+      { term: `Conocimiento (3 tipos)`, cat: `conocimiento`, catLabel: `Conocimiento`, summary: `Modos de existencia: 1.º signos equívocos (imaginación); 2.º nociones comunes (razón); 3.º intuición de esencias singulares.`, detail: `La ruptura entre lo inadecuado y lo adecuado se da entre el 1.º y el 2.º género; del 2.º al 3.º se pasa mediante la idea de Dios (Ética II, 40 esc. 2; V, 28).` },
+      { term: `Definición nominal vs. real`, cat: `conocimiento`, catLabel: `Conocimiento`, summary: `La nominal abstrae rasgos externos o propiedades; la real es genética y enuncia la causa productora de la cosa.`, detail: `Ejemplo: definir el círculo como movimiento de una línea con un extremo fijo, o el deseo incluyendo las afecciones como causa de su conciencia (Tratado de la reforma, 95–97).` },
+      { term: `Entendimiento infinito`, cat: `ontologia`, catLabel: `Ontología`, summary: `Modo del atributo pensamiento que no constituye la esencia de Dios ni concibe posibles arbitrarios.`, detail: `La «idea de Dios» es su ser objetivo y el «entendimiento infinito» su ser formal; nuestro entendimiento es parte integrante de él (Ética I, 31; II, 11 cor.).` },
+      { term: `Esencia singular`, cat: `ontologia`, catLabel: `Ontología`, summary: `Grado físico de intensidad o parte de la potencia divina contenida eternamente en el atributo.`, detail: `Las esencias de modos no son posibilidades lógicas: son simples, eternas y todas convienen entre sí intrínsecamente, aunque en la existencia temporal los modos choquen (Ética IV, 4).` },
+      { term: `Espíritu y Cuerpo`, cat: `cuerpo`, catLabel: `Cuerpo y Etología`, summary: `El espíritu (mens) es la idea del cuerpo correspondiente. Actúan en paralelo sin causalidad mutua bajo isomorfía, isonomía e isología.`, detail: `Spinoza evita la palabra «alma» por sus prejuicios teológicos. Acción y pasión van siempre a la par en el cuerpo y en el espíritu (Ética II, 13; III, 2 esc.).` },
+      { term: `Explicar, Implicar, Comprender`, cat: `conocimiento`, catLabel: `Conocimiento`, summary: `La sustancia comprende todos los atributos; las cosas implican y explican a Dios a la vez formal y objetivamente.`, detail: `Solo en la idea inadecuada se disocian implicar y explicar: implica nuestra potencia pero no se explica por ella al ignorar la causa (Ética II, 18 esc.).` },
+      { term: `Individuo`, cat: `cuerpo`, catLabel: `Cuerpo y Etología`, summary: `Organización compleja de un modo existente que subsome una infinidad de partes extensivas bajo una relación eterna de movimiento y reposo.`, detail: `Posee doble individuación: intensidad eterna de la esencia y conjunto divisible de partes en la existencia temporal (Ética II, 15 y 21 esc.).` },
+      { term: `Libertad`, cat: `afectos`, catLabel: `Afectos`, summary: `No es libre albedrío ni indiferencia de la voluntad; es obrar por la sola necesidad de la propia naturaleza y por ideas adecuadas.`, detail: `El hombre no nace libre, sino que llega a serlo en la medida en que forma nociones comunes y afectos activos (Ética I, def. 7; IV, 68).` },
+      { term: `Modo`, cat: `ontologia`, catLabel: `Ontología`, summary: `Afección de la sustancia: aquello que es en otra cosa y por ella se concibe.`, detail: `Se distinguen modos infinitos inmediatos (entendimiento infinito; reposo y movimiento), mediatos (facies totius universi) y modos finitos existentes (Ética I, def. 5 y 16).` },
+      { term: `Negación`, cat: `ontologia`, catLabel: `Ontología`, summary: `La negación es una ficción comparativa o ser de razón («toda determinación es negación», Carta L); el ser es pura afirmación.`, detail: `A una piedra no le falta la visión porque no pertenece a su naturaleza. Al devolver cada cosa a su infinito, desaparece lo negativo (Cartas XIX y XXI a Blyenbergh).` }
+    ];
+
+    const TIMELINE_DATA = [
+      {
+        year: `1632`,
+        title: `Nacimiento en Ámsterdam y ruptura con la ortodoxia`,
+        badge: `Biografía`,
+        text: `Baruch de Spinoza nace en Ámsterdam en una familia de comerciantes acomodados de origen portugués. Gracias al latín accede a los pensadores del Renacimiento y pronto considera imposible respetar los límites de la ortodoxia judía. Sufre la excomunión y elige una vida frugal, sin pertenencias ni cátedras, puliendo anteojos.`
+      },
+      {
+        year: `~1661`,
+        title: `Rijnsburg: Breve tratado y Tratado sobre la reforma del entendimiento`,
+        badge: `Naturalismo inicial`,
+        text: `Expone en latín el Breve tratado (basado en la coincidencia Dios = Naturaleza) y redacta el Tratado sobre la reforma del entendimiento, centrado en la denuncia de la riqueza y el método. Sin embargo, deja el Tratado inacabado: según Deleuze, porque al descubrir después las «nociones comunes» comprende que el marco geométrico inicial resultaba insuficiente y requería rehacer todo el proyecto.`
+      },
+      {
+        year: `1663`,
+        title: `Principios de la filosofía de Descartes y comienzo de la Ética`,
+        badge: `Cierre de la etapa «profesoral»`,
+        text: `Publica los Principios de la filosofía de Descartes con los Pensamientos metafísicos (prefacio de Louis Meyer, fondos de Jelles). Usa el cartesianismo como «retórica» o tamiz para purificar la escolástica, pero ya ese mismo año inicia la Ética, trasladándose a una dimensión que desborda la exposición escolar.`
+      },
+      {
+        year: `1670`,
+        title: `Publicación anónima del Tratado teológico-político`,
+        badge: `Crítica política y religiosa`,
+        text: `Publica anónimamente el Tratado teológico-político, denunciando el secreto del régimen monárquico y teológico: usar el temor disfrazado de religión para que los hombres luchen por su servidumbre como si fuera su salvación, confundiendo obedecer con conocer.`
+      },
+      {
+        year: `1677`,
+        title: `Muerte de Spinoza y publicación póstuma de la Ética`,
+        badge: `Panteísmo geométrico`,
+        text: `La Ética solo se publica tras su muerte en 1677. Consolida la identidad Dios = sustancia (Deus sive Natura), la teoría de las nociones comunes (libro II y V), la crítica radical de las pasiones tristes y la velocidad absoluta del tercer género de conocimiento.`
+      },
+      {
+        year: `1981`,
+        title: `Gilles Deleuze publica Spinoza: filosofía práctica`,
+        badge: `Lectura contemporánea`,
+        text: `Deleuze propone leer la Ética «por en-medio» y en forma de pequeño diccionario holandés: una etología práctica de longitudes y latitudes en un plan común de inmanencia que reúne al filósofo sistemático y al lector ocasional.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: `Según Deleuze, ¿por qué la Ética de Spinoza es una «etología» y no una moral?`,
+        options: [
+          `Porque define a cada ser por su especie abstracta y sus deberes universales.`,
+          `Porque define a los cuerpos y espíritus por sus relaciones de velocidad/lentitud y los afectos de que son capaces.`,
+          `Porque afirma la superioridad del alma sobre las pasiones corporales.`
+        ],
+        correct: 1,
+        explanation: `Correcto: la etología sustituye la jerarquía de géneros y deberes morales por el estudio de longitudes (velocidades/lentitudes) y latitudes (poderes de afectar y ser afectado) en un plan de inmanencia.`
+      },
+      {
+        q: `¿Qué implica la tesis spinozista del «paralelismo» frente a Descartes?`,
+        options: [
+          `Que lo que es acción en el espíritu es también acción en el cuerpo, y lo que es pasión en uno lo es en el otro.`,
+          `Que cuando el cuerpo actúa, el alma padece necesariamente.`,
+          `Que el cuerpo es ontológicamente superior al pensamiento.`
+        ],
+        correct: 0,
+        explanation: `Correcto: por isomorfía, isonomía e isología, no hay causalidad real ni jerarquía entre espíritu y cuerpo; acciones y pasiones corren a la par (Ética III, 2 esc.).`
+      },
+      {
+        q: `En las cartas a Blyenbergh, ¿a qué compara Spinoza el fruto prohibido que comió Adán?`,
+        options: [
+          `A una prueba moral de libre albedrío enviada por un Dios legislador.`,
+          `A una falta metafísica inscrita en la esencia eterna del hombre.`,
+          `A un veneno o arsénico cuya composición descompone la relación del cuerpo de Adán.`
+        ],
+        correct: 2,
+        explanation: `Correcto: Dios no prohíbe moralmente sino que revela un peligro físico; lo malo responde al modelo del veneno, la intoxicación o la intolerancia.`
+      },
+      {
+        q: `¿Cuál es la causa precisa por la que Spinoza dejó inacabado el Tratado sobre la reforma del entendimiento?`,
+        options: [
+          `La invención de las «nociones comunes» en la Ética, que exigía reformular todo el método.`,
+          `La falta absoluta de tiempo debido a su cátedra universitaria.`,
+          `Su conversión tardía al teísmo cartesiano.`
+        ],
+        correct: 0,
+        explanation: `Correcto: en el Tratado no había lugar para las nociones comunes, que liberan al método geométrico de las ficciones abstractas y reorganizan el paso del segundo al tercer género.`
+      },
+      {
+        q: `¿Cuál es la diferencia fundamental entre «afección» (affectio) y «afecto» (affectus)?`,
+        options: [
+          `La afección pertenece solo al cuerpo y el afecto solo a la conciencia reflexiva.`,
+          `La afección es un estado o huella de un cuerpo afectante; el afecto es la variación continua de la potencia de acción en la duración.`,
+          `No existe diferencia: ambos son sinónimos de pasiones tristes.`
+        ],
+        correct: 1,
+        explanation: `Correcto: affectio remite a un estado actual (imagen/huella), mientras que affectus remite al paso vivido hacia una perfección mayor (alegría) o menor (tristeza).`
+      },
+      {
+        q: `Según la proporción inversa de Ética V (38–40), ¿qué ocurre cuantas más ideas adecuadas y alegrías activas poseemos?`,
+        options: [
+          `Mayor es la parte eterna que permanece indemne y menor la parte que muere.`,
+          `Más dependemos de la esperanza y de los signos imperativos de obediencia.`,
+          `Desaparecen por completo todas las relaciones de movimiento y reposo.`
+        ],
+        correct: 0,
+        explanation: `Correcto: las alegrías activas y las ideas adecuadas constituyen autoafecciones internas que forman la parte eterna del espíritu, reduciendo al mínimo lo perecedero.`
+      }
+    ];
+
+    const FAQ_DATA = [
+      {
+        q: `¿Por qué dice Deleuze que Spinoza «enseña al filósofo a prescindir de la filosofía»?`,
+        a: `Porque aunque Spinoza construye un aparato conceptual sumamente riguroso y sistemático, su objetivo es práctico y vital: permitir un encuentro inmediato (como un viento o un flash) donde ya no haya separación entre concepto y vida, reuniendo al filósofo y al no-filósofo en la velocidad del libro V de la Ética.`
+      },
+      {
+        q: `¿Spinoza niega que exista el mal o simplemente redefine lo malo?`,
+        a: `Sostiene ambas cosas con precisión: «el Mal» en sí (como entidad absoluta o privación moral) no existe porque la negación no es nada; pero sí existe «lo malo» para un modo existente, entendido como todo encuentro que descompone nuestra relación característica y disminuye nuestra potencia de acción (como un veneno o una indigestión).`
+      },
+      {
+        q: `¿Qué distingue a las «nociones comunes» de las ideas abstractas?`,
+        a: `Las ideas abstractas agrupan rasgos sensibles superficiales (como definir al hombre como animal erguido o que ríe). Las nociones comunes, en cambio, son ideas adecuadas de lo que es realmente común a dos o más cuerpos cuyas relaciones se componen (por ejemplo, la composición entre un alimento y el cuerpo, o entre quilo y linfa en la sangre).`
+      },
+      {
+        q: `¿Por qué la esperanza y la seguridad guardan algo de tristeza para Spinoza?`,
+        a: `Porque ambas siguen vinculadas a la impotencia, al miedo y a la espera pasiva de recompensas o protección exterior. Como afirma el Tratado político, «a los esclavos y no a los hombres libres es a quienes se recompensa por su buen comportamiento»; la ciudad libre se funda en el amor a la libertad y en la alegría activa.`
+      },
+      {
+        q: `¿Qué significa que en la Ética hay dos ejecuciones simultáneas?`,
+        a: `Significa que el libro discurre por dos vías paralelas: la cadena continua de definiciones, proposiciones, demostraciones y corolarios («el sol blanco de la substancia») y la línea volcánica discontinua de los escolios, prefacios y apéndices («las palabras de fuego»), donde Spinoza formula sus tesis prácticas de denuncia y liberación.`
+      }
+    ];
+
+    const appState = {
+      completedModules: [],
+      quizAnswers: {},
+      selectedIllusion: 0,
+      selectedKnowledge: 0,
+      selectedTimeline: 0,
+      simCompat: 75,
+      simGenus: 2
+    };
+
+    function saveAppProgress() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    function updateProgressBarUI() {
+      const checkboxes = document.querySelectorAll(`input[data-module]`);
+      checkboxes.forEach(function (cb) {
+        const mod = cb.getAttribute(`data-module`);
+        cb.checked = appState.completedModules.indexOf(mod) !== -1;
+      });
+      const count = appState.completedModules.length;
+      const pct = Math.round((count / 6) * 100);
+      const label = document.getElementById(`progress-label`);
+      const fill = document.getElementById(`progress-fill-el`);
+      const bar = document.getElementById(`progress-bar-el`);
+      if (label) label.textContent = `${count} de 6 bloques completados`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    function toggleModuleProgress(cb) {
+      if (!cb) return;
+      const mod = cb.getAttribute(`data-module`);
+      if (!mod) return;
+      const idx = appState.completedModules.indexOf(mod);
+      if (cb.checked && idx === -1) {
+        appState.completedModules.push(mod);
+      } else if (!cb.checked && idx !== -1) {
+        appState.completedModules.splice(idx, 1);
+      }
+      updateProgressBarUI();
+      saveAppProgress();
+    }
+
+    function filterComparison(cat, btn) {
+      const rows = document.querySelectorAll(`#comparison-tbody tr`);
+      rows.forEach(function (tr) {
+        const rowCat = tr.getAttribute(`data-cat`);
+        tr.style.display = (cat === `all` || rowCat === cat) ? `` : `none`;
+      });
+      if (btn && btn.parentElement) {
+        const siblings = btn.parentElement.querySelectorAll(`.btn-chip`);
+        siblings.forEach(function (el) {
+          el.classList.remove(`is-active`);
+          el.setAttribute(`aria-pressed`, `false`);
+        });
+        btn.classList.add(`is-active`);
+        btn.setAttribute(`aria-pressed`, `true`);
+      }
+    }
+
+    function selectIllusion(idx, btn) {
+      appState.selectedIllusion = idx;
+      const item = ILLUSIONS_DATA[idx];
+      const panel = document.getElementById(`illusion-panel`);
+      if (!item || !panel) return;
+      if (btn && btn.parentElement) {
+        const tabs = btn.parentElement.querySelectorAll(`.selector-btn`);
+        tabs.forEach(function (t) {
+          t.setAttribute(`aria-selected`, `false`);
+        });
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+      panel.innerHTML = `
+        <span class="tag tag-amber">${item.tag}</span>
+        <h3 class="sub-title" style="margin-top: var(--space-sm);">${item.title}</h3>
+        <p class="prose" style="font-size: 0.95rem;">${item.desc}</p>
+        <div class="aside-box" style="margin-bottom: var(--space-md);">
+          <blockquote style="margin-bottom: 0;">${item.quote}</blockquote>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--secondary); font-weight: 600; margin: 0;">${item.dissolution}</p>
+      `;
+    }
+
+    function selectKnowledge(idx, btn) {
+      appState.selectedKnowledge = idx;
+      const item = KNOWLEDGE_DATA[idx];
+      const panel = document.getElementById(`knowledge-panel`);
+      if (!item || !panel) return;
+      if (btn && btn.parentElement) {
+        const tabs = btn.parentElement.querySelectorAll(`.btn-chip`);
+        tabs.forEach(function (t) {
+          t.classList.remove(`is-active`);
+          t.setAttribute(`aria-selected`, `false`);
+        });
+        btn.classList.add(`is-active`);
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+      const lis = item.points.map(function (pt) {
+        return `<li style="margin-bottom: var(--space-xs);">${pt}</li>`;
+      }).join(``);
+      panel.innerHTML = `
+        <span class="tag ${item.tagClass}">${item.badge}</span>
+        <h3 class="sub-title" style="margin-top: var(--space-sm);">${item.title}</h3>
+        <p class="prose" style="font-size: 0.95rem;">${item.summary}</p>
+        <ul style="margin: 0; padding-left: var(--space-lg); font-size: 0.9375rem; color: var(--on-surface-variant);">${lis}</ul>
+      `;
+    }
+
+    function loadSimPreset(compat, genus) {
+      appState.simCompat = compat;
+      appState.simGenus = genus;
+      const slider = document.getElementById(`sim-compat-slider`);
+      const num = document.getElementById(`sim-compat-num`);
+      const sel = document.getElementById(`sim-genus-select`);
+      if (slider) slider.value = String(compat);
+      if (num) num.value = String(compat);
+      if (sel) sel.value = String(genus);
+      updateSimulation();
+      saveAppProgress();
+    }
+
+    function syncCompatFromSlider(val) {
+      const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+      const num = document.getElementById(`sim-compat-num`);
+      if (num) num.value = String(clamped);
+      appState.simCompat = clamped;
+      updateSimulation();
+      saveAppProgress();
+    }
+
+    function syncCompatFromNumber(val) {
+      const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+      const slider = document.getElementById(`sim-compat-slider`);
+      if (slider) slider.value = String(clamped);
+      appState.simCompat = clamped;
+      updateSimulation();
+      saveAppProgress();
+    }
+
+    function updateSimulation() {
+      const slider = document.getElementById(`sim-compat-slider`);
+      const sel = document.getElementById(`sim-genus-select`);
+      const compat = slider ? Number(slider.value) : 75;
+      const genus = sel ? Number(sel.value) : 2;
+      appState.simCompat = compat;
+      appState.simGenus = genus;
+
+      let affectLabel = ``;
+      let badgeText = ``;
+      let badgeClass = `tag-amber`;
+      let power = 0;
+      let eternal = 0;
+      let diagnosis = ``;
+      let ringColor = `var(--data-2)`;
+      let gap = 0;
+
+      if (compat < 45 && genus === 1) {
+        affectLabel = `Pasión triste / Descomposición`;
+        badgeText = `Impotencia · Veneno`;
+        badgeClass = `tag-red`;
+        power = Math.max(8, Math.round(compat * 0.65));
+        eternal = 12;
+        ringColor = `var(--data-4)`;
+        gap = 86;
+        diagnosis = `<strong>Diagnóstico spinozista:</strong> El cuerpo exterior no conviene con el nuestro; su potencia se sustrae de nuestra potencia de acción como un veneno (Carta XIX). Dominados por ideas inadecuadas y afectos tristes (odio, temor o remordimiento), somos presa fácil de la trinidad moralista.`;
+      } else if (compat < 45 && genus >= 2) {
+        affectLabel = `Comprensión del límite`;
+        badgeText = `Noción común universal`;
+        badgeClass = `tag-petrol`;
+        power = Math.round(45 + compat * 0.45);
+        eternal = genus === 3 ? 76 : 58;
+        ringColor = `var(--data-1)`;
+        gap = 42;
+        diagnosis = `<strong>Diagnóstico spinozista:</strong> Aunque los dos cuerpos no convienen inmediatamente, las nociones comunes más generales (Ética V, 10) permiten comprender internamente dónde empieza la inconveniencia sin caer en el odio ni la tristeza.`;
+      } else if (compat >= 45 && genus === 1) {
+        affectLabel = `Pasión alegre (exterior)`;
+        badgeText = `Punto de conversión`;
+        badgeClass = `tag-amber`;
+        power = Math.round(48 + compat * 0.34);
+        eternal = 30;
+        ringColor = `var(--data-2)`;
+        gap = 20;
+        diagnosis = `<strong>Diagnóstico spinozista:</strong> Encuentro conveniente (un alimento o un aliado). Aunque nuestra potencia de acción aumenta materialmente, sigue siendo una pasión porque ignoramos la causa adecuada. Este es el umbral óptimo para formar la primera noción común.`;
+      } else if (compat >= 45 && genus === 2) {
+        affectLabel = `Alegría activa (Razón)`;
+        badgeText = `Composición · Noción común`;
+        badgeClass = `tag-petrol`;
+        power = Math.round(68 + compat * 0.24);
+        eternal = Math.round(62 + compat * 0.18);
+        ringColor = `var(--data-1)`;
+        gap = 0;
+        diagnosis = `<strong>Diagnóstico spinozista:</strong> Los dos cuerpos componen sus relaciones en un todo superior y el espíritu forma la noción común de su conveniencia. De esta idea adecuada brotan afectos activos de alegría y amor.`;
+      } else {
+        affectLabel = `Beatitud (Autoafección eterna)`;
+        badgeText = `3.er Género · Velocidad absoluta`;
+        badgeClass = `tag-pine`;
+        power = Math.min(100, Math.round(84 + compat * 0.16));
+        eternal = Math.min(98, Math.round(82 + compat * 0.16));
+        ringColor = `var(--data-3)`;
+        gap = -16;
+        diagnosis = `<strong>Diagnóstico spinozista:</strong> Posesión formal de la potencia de acción. En el tercer género de conocimiento (Ética V, 31–40), el espíritu capta su esencia singular en su conveniencia eterna con Dios y las demás esencias; la parte perecedera se reduce al mínimo.`;
+      }
+
+      const affectEl = document.getElementById(`sim-affect-val`);
+      const powerEl = document.getElementById(`sim-power-val`);
+      const eternalEl = document.getElementById(`sim-eternal-val`);
+      const badgeEl = document.getElementById(`sim-badge`);
+      const diagEl = document.getElementById(`sim-diagnosis`);
+      const svgContent = document.getElementById(`sim-svg-content`);
+
+      if (affectEl) affectEl.textContent = affectLabel;
+      if (powerEl) powerEl.textContent = `${power}%`;
+      if (eternalEl) eternalEl.textContent = `${eternal}%`;
+      if (badgeEl) {
+        badgeEl.className = `tag ${badgeClass}`;
+        badgeEl.textContent = badgeText;
+      }
+      if (diagEl) diagEl.innerHTML = diagnosis;
+
+      if (svgContent) {
+        const cx1 = 175 - Math.round(gap * 0.45);
+        const cx2 = 305 + Math.round(gap * 0.45);
+        const r1 = 52;
+        const r2 = 46;
+        const compositeRadius = compat >= 45 && genus >= 2 ? 96 : 0;
+        const brokenDash = compat < 45 ? `stroke-dasharray="6 5"` : ``;
+
+        let svgMarkup = ``;
+        if (compositeRadius > 0) {
+          svgMarkup += `<ellipse cx="240" cy="110" rx="134" ry="74" fill="var(--surface-container)" fill-opacity="0.55" stroke="${ringColor}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+          svgMarkup += `<text x="240" y="28" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${ringColor}">TOTALIDAD SUPERIOR COMPUESTA (NOCIÓN COMÚN)</text>`;
+        } else if (compat < 45) {
+          svgMarkup += `<text x="240" y="28" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${ringColor}">INCONVENIENCIA · DESCOMPOSICIÓN DE PARTES</text>`;
+        } else {
+          svgMarkup += `<text x="240" y="28" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${ringColor}">ENCUENTRO CONVENIENTE EN LA DURACIÓN</text>`;
+        }
+
+        svgMarkup += `
+          <circle cx="${cx1}" cy="112" r="${r1}" fill="var(--tag-petrol-bg)" fill-opacity="0.7" stroke="var(--data-1)" stroke-width="2" ${brokenDash}/>
+          <circle cx="${cx2}" cy="112" r="${r2}" fill="var(--tag-amber-bg)" fill-opacity="0.7" stroke="${ringColor}" stroke-width="2" ${brokenDash}/>
+          <text x="${cx1}" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Cuerpo / Modo A</text>
+          <text x="${cx1}" y="124" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Conatus: ${power}%</text>
+          <text x="${cx2}" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Objeto / Modo B</text>
+          <text x="${cx2}" y="124" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Afinidad: ${compat}%</text>
+          <text x="240" y="198" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">GÉNERO ${genus} · VARIACIÓN DE LA FUERZA DE EXISTIR (VIS EXISTENDI)</text>
+        `;
+        svgContent.innerHTML = svgMarkup;
+      }
+    }
+
+    function renderDictionary() {
+      const searchEl = document.getElementById(`dict-search`);
+      const catEl = document.getElementById(`dict-cat`);
+      const gridEl = document.getElementById(`dict-grid`);
+      const countEl = document.getElementById(`dict-count`);
+      if (!gridEl) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+
+      const filtered = DICTIONARY_DATA.filter(function (entry) {
+        const matchCat = cat === `all` || entry.cat === cat;
+        const matchQuery = !query ||
+          entry.term.toLowerCase().indexOf(query) !== -1 ||
+          entry.summary.toLowerCase().indexOf(query) !== -1 ||
+          entry.detail.toLowerCase().indexOf(query) !== -1;
+        return matchCat && matchQuery;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ${filtered.length} de ${DICTIONARY_DATA.length} conceptos`;
+      }
+
+      if (filtered.length === 0) {
+        const safeQuery = query.replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/"/g, `&quot;`);
+        gridEl.innerHTML = `
+          <div class="figure-card" style="grid-column: 1 / -1;">
+            <h3 class="sub-title">Sin resultados para «${safeQuery}»</h3>
+            <p class="prose" style="font-size: 0.9375rem;">Ningún término del índice coincide con los filtros actuales.</p>
+            <button type="button" class="btn btn-secondary" onclick="clearDictionaryFilter()">Mostrar los 18 conceptos</button>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(function (entry, idx) {
+        const tagClass = entry.cat === `ontologia` ? `tag-petrol`
+          : entry.cat === `cuerpo` ? `tag-pine`
+          : entry.cat === `conocimiento` ? `tag-amber`
+          : `tag-red`;
+        const detailId = `dict-detail-${idx}`;
+        return `
+          <div class="dict-card-wrap">
+            <article class="dict-card">
+              <div class="dict-header">
+                <h3 class="dict-term">${entry.term}</h3>
+                <span class="tag ${tagClass}">${entry.catLabel}</span>
+              </div>
+              <p class="dict-summary">${entry.summary}</p>
+              <div id="${detailId}" class="dict-detail">${entry.detail}</div>
+              <button type="button" class="dict-toggle" aria-expanded="false" aria-controls="${detailId}" onclick="toggleDictDetail('${detailId}', this)">Ampliar referencia</button>
+            </article>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleDictDetail(id, btn) {
+      const el = document.getElementById(id);
+      if (!el || !btn) return;
+      const isOpen = el.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.textContent = isOpen ? `Ocultar referencia` : `Ampliar referencia`;
+    }
+
+    function clearDictionaryFilter() {
+      const searchEl = document.getElementById(`dict-search`);
+      const catEl = document.getElementById(`dict-cat`);
+      if (searchEl) searchEl.value = ``;
+      if (catEl) catEl.value = `all`;
+      renderDictionary();
+    }
+
+    function selectTimeline(idx, btn) {
+      appState.selectedTimeline = idx;
+      const item = TIMELINE_DATA[idx];
+      const panel = document.getElementById(`timeline-panel`);
+      if (!item || !panel) return;
+
+      if (btn && btn.parentElement) {
+        const nodes = btn.parentElement.querySelectorAll(`.timeline-node`);
+        nodes.forEach(function (n) {
+          n.setAttribute(`aria-selected`, `false`);
+        });
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+
+      panel.innerHTML = `
+        <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xs);">
+          <span class="dossier-pill">${item.year}</span>
+          <span class="tag tag-petrol">${item.badge}</span>
+        </div>
+        <h3 class="sub-title">${item.title}</h3>
+        <p class="prose" style="margin: 0; font-size: 0.95rem;">${item.text}</p>
+      `;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_DATA.map(function (qObj, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = typeof chosen === `number`;
+        const optionsHtml = qObj.options.map(function (optText, optIdx) {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (optIdx === qObj.correct) {
+              cls += ` is-correct`;
+            } else if (optIdx === chosen && chosen !== qObj.correct) {
+              cls += ` is-wrong`;
+            }
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${qIdx}, ${optIdx})">${optText}</button>`;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="quiz-feedback">${chosen === qObj.correct ? `<strong>Acierto.</strong> ` : `<strong>Revisa este punto.</strong> `}${qObj.explanation}</div>`
+          : ``;
+
+        return `
+          <div class="quiz-card">
+            <div class="index-num">PREGUNTA 0${qIdx + 1}</div>
+            <p style="font-weight: 600; margin: 0;">${qObj.q}</p>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      updateQuizScoreUI();
+    }
+
+    function updateQuizScoreUI() {
+      let score = 0;
+      let answered = 0;
+      QUIZ_DATA.forEach(function (qObj, idx) {
+        if (typeof appState.quizAnswers[idx] === `number`) {
+          answered += 1;
+          if (appState.quizAnswers[idx] === qObj.correct) {
+            score += 1;
+          }
+        }
+      });
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) {
+        badge.textContent = `${score} / ${QUIZ_DATA.length} aciertos`;
+        badge.className = answered === QUIZ_DATA.length && score >= 4 ? `tag tag-pine` : `tag tag-petrol`;
+      }
+      if (answered === QUIZ_DATA.length && appState.completedModules.indexOf(`quiz`) === -1) {
+        appState.completedModules.push(`quiz`);
+        updateProgressBarUI();
+      }
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      const resetBtn = document.getElementById(`quiz-reset-btn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Reiniciar cuestionario`;
+      }
+      renderQuiz();
+      saveAppProgress();
+    }
+
+    function resetQuizInline(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      appState.quizAnswers = {};
+      const qIdx = appState.completedModules.indexOf(`quiz`);
+      if (qIdx !== -1) appState.completedModules.splice(qIdx, 1);
+      updateProgressBarUI();
+      renderQuiz();
+      saveAppProgress();
+    }
+
+    function renderFaq() {
+      const container = document.getElementById(`faq-container`);
+      if (!container) return;
+
+      container.innerHTML = FAQ_DATA.map(function (item, idx) {
+        const panelId = `faq-panel-${idx}`;
+        return `
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="${panelId}" onclick="toggleFaq('${panelId}', this)">
+              <span>${item.q}</span>
+              <span class="faq-indicator">+ Abrir</span>
+            </button>
+            <div id="${panelId}" class="faq-panel">${item.a}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleFaq(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      const ind = btn.querySelector(`.faq-indicator`);
+      if (ind) ind.textContent = isOpen ? `− Cerrar` : `+ Abrir`;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.simCompat === `number`) appState.simCompat = saved.simCompat;
+            if (typeof saved.simGenus === `number`) appState.simGenus = saved.simGenus;
+          }
+        } catch (err) {
+          // Graceful fallback to default state
+        }
+      }
+
+      updateProgressBarUI();
+
+      const slider = document.getElementById(`sim-compat-slider`);
+      const num = document.getElementById(`sim-compat-num`);
+      const sel = document.getElementById(`sim-genus-select`);
+      if (slider) slider.value = String(appState.simCompat);
+      if (num) num.value = String(appState.simCompat);
+      if (sel) sel.value = String(appState.simGenus);
+
+      const firstIllusionTab = document.querySelector(`[role="tablist"] .selector-btn`);
+      selectIllusion(0, firstIllusionTab);
+
+      const firstKnowledgeTab = document.querySelector(`#conocimiento [role="tab"]`);
+      selectKnowledge(0, firstKnowledgeTab);
+
+      const firstTimelineNode = document.querySelector(`#cronologia .timeline-node`);
+      selectTimeline(0, firstTimelineNode);
+
+      updateSimulation();
+      renderDictionary();
+      renderQuiz();
+      renderFaq();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

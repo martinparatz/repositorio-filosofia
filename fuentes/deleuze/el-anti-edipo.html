@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>El Anti-Edipo: Capitalismo y esquizofrenia — Base de conocimientos interactiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --tag-bg: #f5e6c4;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  --font-headline: 'Source Serif 4', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 2. Shared foundation tokens */
+  --positive: #2b6e52;
+  --warning: #785008;
+  --focus: #1f4e5f;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.25rem);
+  --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  gap: var(--space-2xl);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Reading progress line */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background-color: var(--primary-container);
+  z-index: 50;
+  transition: width var(--dur-micro) linear;
+}
+
+/* Dossier bars & typography */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.dossier-pill {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  display: inline-block;
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.06;
+  color: var(--on-surface);
+  margin: 0;
+}
+h2.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.12;
+  color: var(--on-surface);
+  margin: 0;
+}
+h3.card-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--on-surface);
+  margin: 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.45;
+  color: var(--secondary);
+  margin: var(--space-md) 0 0 0;
+  max-width: 65ch;
+}
+.prose {
+  max-width: 65ch;
+  margin: var(--space-md) 0 0 0;
+  color: var(--on-surface);
+}
+.prose-muted {
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+  margin: var(--space-sm) 0 0 0;
+}
+
+/* Index badge */
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background-color: var(--surface-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  display: inline-block;
+}
+.tag-chip {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-color: var(--tag-bg);
+  color: var(--tertiary);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  display: inline-block;
+}
+
+/* Header & Hero */
+.hero-header {
+  padding-top: var(--space-lg);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border-radius: var(--rounded);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+}
+.btn-secondary {
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-secondary:hover {
+  background-color: var(--surface-container-high);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Key metrics strip */
+.hero-dossier-stats {
+  background-color: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.stat-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.stat-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  letter-spacing: 0.05em;
+}
+.stat-value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.35rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+}
+
+/* Navigation bar */
+.toc-nav {
+  background-color: var(--surface-container);
+  border-top: var(--section-rule);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.toc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--on-surface);
+  text-decoration: none;
+  border-radius: var(--rounded);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.toc-link:hover {
+  background-color: var(--surface-container-high);
+  color: var(--secondary);
+}
+.toc-num {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--secondary);
+}
+
+/* Cards & Grids */
+.figure-card {
+  background-color: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.aside-box {
+  background-color: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-lg);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Container queries for adaptive cards */
+.card-wrapper { container-type: inline-size; }
+.card-inner {
+  display: grid;
+  gap: var(--space-md);
+}
+@container (min-width: 440px) {
+  .card-inner-2col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@container (max-width: 439px) {
+  .card-inner-2col { grid-template-columns: 1fr; }
+}
+
+/* Interactive segmented buttons / tabs inside sections */
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.seg-btn:hover {
+  background-color: var(--surface-container-high);
+}
+.seg-btn[aria-pressed="true"],
+.seg-btn.is-active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.seg-btn[aria-pressed="true"] .seg-code,
+.seg-btn.is-active .seg-code {
+  color: var(--primary-container);
+}
+.seg-code {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--secondary);
+}
+
+/* Interactive Schematic SVG styles */
+.schematic-box {
+  background-color: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.schematic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.svg-bg { fill: var(--background); }
+.svg-surface { fill: var(--surface-container); stroke: var(--outline-variant); stroke-width: 1.5; }
+.svg-node { fill: var(--surface-container-low); stroke: var(--outline); stroke-width: 1.75; }
+.svg-node-accent { fill: var(--primary-container); stroke: var(--outline); stroke-width: 1.75; }
+.svg-node-slate { fill: var(--secondary); stroke: var(--outline); stroke-width: 1.5; }
+.svg-line { stroke: var(--outline); stroke-width: 2; fill: none; }
+.svg-line-muted { stroke: var(--data-context); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+.svg-flow-1 { stroke: var(--data-1); stroke-width: 3; fill: none; }
+.svg-flow-2 { stroke: var(--data-2); stroke-width: 3; fill: none; }
+.svg-flow-3 { stroke: var(--data-3); stroke-width: 3; fill: none; }
+.svg-flow-4 { stroke: var(--data-4); stroke-width: 3; fill: none; }
+.svg-label { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.svg-label-light { font-family: var(--font-label); font-size: 11px; fill: var(--on-primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.svg-title { font-family: var(--font-headline); font-size: 15px; fill: var(--on-surface); font-weight: 600; }
+.svg-sub { font-family: var(--font-body); font-size: 12px; fill: var(--on-surface-variant); }
+
+/* Detail panels & definition grids */
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.kv-item {
+  background-color: var(--surface-container);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border-left: 3px solid var(--secondary);
+}
+.kv-item.kv-warn {
+  border-left-color: var(--data-4);
+}
+.kv-label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  letter-spacing: 0.05em;
+  display: block;
+}
+.kv-val {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-top: var(--space-xs);
+  display: block;
+}
+
+/* Quote block */
+.editorial-quote {
+  border-left: 3px solid var(--primary-container);
+  margin: var(--space-lg) 0 0 0;
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--surface-container);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+}
+.editorial-quote p {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-size: 1.0625rem;
+  margin: 0;
+  color: var(--on-surface);
+}
+.editorial-quote footer {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-sm);
+}
+
+/* Comparison cards */
+.compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.compare-col {
+  background-color: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.compare-col.col-oedipus {
+  border-top: 4px solid var(--data-4);
+}
+.compare-col.col-schizo {
+  border-top: 4px solid var(--data-3);
+}
+.compare-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 0 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+.compare-list li {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: 0.95rem;
+}
+.compare-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: var(--space-lg);
+  background-color: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+table.dossier-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+table.dossier-table thead th {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface);
+  background-color: var(--surface-container);
+  border-bottom: var(--section-rule);
+  padding: var(--space-md);
+}
+table.dossier-table tbody td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+table.dossier-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+table.dossier-table tbody tr.is-highlighted {
+  background-color: var(--surface-container);
+}
+
+/* Accordions (FAQ & Paralogisms) */
+.accordion-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+.accordion-item {
+  background-color: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+.accordion-trigger {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.accordion-trigger:hover {
+  background-color: var(--surface-container);
+}
+.accordion-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transition: transform var(--dur-short) var(--ease-in-out);
+}
+.accordion-trigger[aria-expanded="true"] .accordion-icon {
+  transform: rotate(180deg);
+}
+.accordion-panel {
+  padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+  border-top: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  font-size: 0.96rem;
+}
+.accordion-panel[hidden] {
+  display: none;
+}
+
+/* Glossary Filter & Input */
+.glossary-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: end;
+  margin-top: var(--space-lg);
+}
+.field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+}
+.text-input {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--on-surface);
+  background-color: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  width: 100%;
+  transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.text-input:focus {
+  background-color: var(--surface-container-low);
+  box-shadow: 0 0 0 2px var(--secondary);
+  outline: none;
+}
+.glossary-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.glossary-card {
+  background-color: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.glossary-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.empty-state {
+  background-color: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  text-align: left;
+  margin-top: var(--space-md);
+}
+
+/* Footer */
+.site-footer {
+  border-top: var(--section-rule);
+  padding: var(--space-xl) 0 var(--space-2xl) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Reveal utility */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .hero-grid,
+  .split-grid,
+  .compare-grid,
+  .glossary-controls,
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-xl);
+  }
+  .figure-card,
+  .schematic-box,
+  .compare-col,
+  .aside-box {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+<div class="page-grid">
+  <!-- HEADER / HERO -->
+  <header class="hero-header" id="inicio">
+    <div class="dossier-bar">
+      <span class="dossier-pill">Dossier Filosófico</span>
+      <span class="dossier-meta">Gilles Deleuze y Félix Guattari · Edición original 1972</span>
+      <span class="dossier-meta">Capitalismo y esquizofrenia · Tomo I</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 class="title">El Anti-Edipo</h1>
+        <p class="standfirst">Del teatro familiar del psicoanálisis a la fábrica real de la producción deseante y las máquinas sociales.</p>
+        <p class="prose">
+          Esta base de conocimientos interactiva sintetiza la arquitectura conceptual de <em>El Anti-Edipo: Capitalismo y esquizofrenia</em>. Frente a la concepción idealista que reduce el deseo a una carencia encerrada en el triángulo papá-mamá-yo, Deleuze y Guattari formulan una psiquiatría materialista: el inconsciente no representa ni expresa, <strong>produce</strong>. Deseo e historia social pertenecen a una sola y misma economía política de los flujos.
+        </p>
+        <div class="hero-actions">
+          <a href="#sintesis" class="btn btn-primary">Explorar las síntesis del deseo</a>
+          <a href="#glosario" class="btn btn-secondary">Consultar glosario conceptual</a>
+        </div>
+      </div>
+
+      <aside class="hero-dossier-stats" aria-label="Mapa estructural de la obra">
+        <div class="stat-row">
+          <span class="stat-label">Síntesis pasivas</span>
+          <span class="stat-value">03</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Máquinas del CsO</span>
+          <span class="stat-value">03</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Regímenes sociales</span>
+          <span class="stat-value">03</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Tareas del esquizoanálisis</span>
+          <span class="stat-value">1 + 2</span>
+        </div>
+        <p class="prose-muted">
+          Tesis central: no existe una realidad psíquica separada de lo social; lo real es el producto directo de las máquinas deseantes acopladas al campo histórico.
+        </p>
+      </aside>
+    </div>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <nav class="toc-nav" aria-label="Navegación por secciones de El Anti-Edipo" style="margin-top: var(--space-xl);">
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#sintesis"><span class="toc-num">01</span> Máquinas deseantes y síntesis</a></li>
+        <li><a class="toc-link" href="#cso"><span class="toc-num">02</span> Cuerpo sin Órganos</a></li>
+        <li><a class="toc-link" href="#edipo"><span class="toc-num">03</span> Crítica a Edipo y comparativas</a></li>
+        <li><a class="toc-link" href="#maquinas-sociales"><span class="toc-num">04</span> Máquinas sociales</a></li>
+        <li><a class="toc-link" href="#esquizoanalisis"><span class="toc-num">05</span> Esquizoanálisis</a></li>
+        <li><a class="toc-link" href="#faq"><span class="toc-num">06</span> Preguntas frecuentes</a></li>
+        <li><a class="toc-link" href="#glosario"><span class="toc-num">07</span> Glosario interactivo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- SECCIÓN 01: MÁQUINAS DESEANTES Y TRES SÍNTESIS PASIVAS -->
+  <section id="sintesis" class="reveal-item" aria-labelledby="h-sintesis">
+    <div class="dossier-bar">
+      <span class="index-num">01</span>
+      <span class="dossier-meta">Ontología de la producción deseante</span>
+    </div>
+    <h2 class="section-title" id="h-sintesis">El inconsciente como fábrica: máquinas deseantes y tres síntesis pasivas</h2>
+    <p class="prose">
+      En todas partes hay máquinas productoras o deseantes: una máquina-órgano conectada a una máquina-flujo, como la boca acoplada al flujo de leche no personal o el personaje <em>Lenz</em> de Büchner deslizándose en los procesos de la naturaleza más allá de la distinción hombre-naturaleza. El deseo no carece de objeto: es producción real, una unidad de máquina y corte-flujo que opera mediante tres síntesis pasivas y tres energías específicas (<em>Libido</em>, <em>Numen</em> y <em>Voluptas</em>).
+    </p>
+
+    <div class="control-group" role="group" aria-label="Seleccionar síntesis pasiva">
+      <button type="button" class="seg-btn is-active" id="btn-syn-conectiva" aria-pressed="true" onclick="selectSynthesis('conectiva')">
+        <span class="seg-code">I</span> Conectiva (Producción)
+      </button>
+      <button type="button" class="seg-btn" id="btn-syn-disyuntiva" aria-pressed="false" onclick="selectSynthesis('disyuntiva')">
+        <span class="seg-code">II</span> Disyuntiva (Registro)
+      </button>
+      <button type="button" class="seg-btn" id="btn-syn-conjuntiva" aria-pressed="false" onclick="selectSynthesis('conjuntiva')">
+        <span class="seg-code">III</span> Conjuntiva (Consumo)
+      </button>
+    </div>
+
+    <div class="split-grid" style="margin-top: var(--space-lg);">
+      <article class="figure-card" id="synthesis-detail" aria-live="polite">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="tag-chip" id="syn-tag">Síntesis I · Producción de producción</span>
+          <span class="dossier-meta" id="syn-energy">Energía: Libido</span>
+        </div>
+        <h3 class="card-title" id="syn-title">Síntesis conectiva: «y… y luego…»</h3>
+        <p class="prose" id="syn-desc">
+          Conecta objetos parciales y flujos continuos mediante un primer modo de corte: la extracción. Cada máquina corta el flujo que otra máquina emite, sin referencia a una totalidad cerrada ni a personajes parentales.
+        </p>
+        <div class="kv-grid">
+          <div class="kv-item">
+            <span class="kv-label">Operación maquínica</span>
+            <span class="kv-val" id="syn-op">Extraer de un flujo asociativo</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Uso inmanente (legítimo)</span>
+            <span class="kv-val" id="syn-legit">Parcial, local y no específico</span>
+          </div>
+          <div class="kv-item kv-warn">
+            <span class="kv-label">Uso trascendente (edípico)</span>
+            <span class="kv-val" id="syn-illegit">Global y específico bajo un objeto completo</span>
+          </div>
+        </div>
+        <blockquote class="editorial-quote">
+          <p id="syn-quote">«Una máquina deseante, un objeto parcial no representa nada: no es representativo. Es soporte de relaciones y distribuidor de agentes.»</p>
+          <footer id="syn-example">Ejemplo en la obra: El retorno de la leche en el eructo del niño como extracción de flujo; la avispa y la flor de orquídea.</footer>
+        </blockquote>
+      </article>
+
+      <div class="schematic-box">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-meta">Esquema dinámico · Circuito de corte-flujo</span>
+        </div>
+        <svg id="svg-synthesis" class="schematic-svg" viewBox="0 0 460 300" role="img" aria-label="Diagrama esquemático de las tres síntesis pasivas del inconsciente">
+          <rect x="0" y="0" width="460" height="300" rx="4" class="svg-bg"></rect>
+          <!-- Cuerpo sin órganos base -->
+          <ellipse cx="230" cy="180" rx="185" ry="72" class="svg-surface"></ellipse>
+          <text x="230" y="240" text-anchor="middle" class="svg-label">Cuerpo sin Órganos (Superficie de inscripción · Intensidad = 0)</text>
+
+          <!-- Nodos y flujos dinámicos -->
+          <g id="svg-layer-conectiva">
+            <rect x="28" y="50" width="118" height="52" rx="4" class="svg-node-accent"></rect>
+            <text x="87" y="73" text-anchor="middle" class="svg-title">Máquina A</text>
+            <text x="87" y="90" text-anchor="middle" class="svg-sub">Emite flujo</text>
+
+            <path d="M 146 76 C 190 76, 200 76, 240 76" class="svg-flow-1"></path>
+            <line x1="193" y1="62" x2="193" y2="90" class="svg-line"></line>
+            <text x="193" y="54" text-anchor="middle" class="svg-label">Corte-extracción</text>
+
+            <rect x="242" y="50" width="118" height="52" rx="4" class="svg-node"></rect>
+            <text x="301" y="73" text-anchor="middle" class="svg-title">Máquina B</text>
+            <text x="301" y="90" text-anchor="middle" class="svg-sub">Corta y emite</text>
+          </g>
+
+          <g id="svg-layer-disyuntiva" opacity="0.25">
+            <path d="M 120 155 L 230 132 L 340 155" class="svg-flow-2"></path>
+            <circle cx="120" cy="160" r="14" class="svg-node"></circle>
+            <text x="120" y="164" text-anchor="middle" class="svg-label">YA</text>
+            <circle cx="230" cy="132" r="16" class="svg-node-accent"></circle>
+            <text x="230" y="136" text-anchor="middle" class="svg-label">CsO</text>
+            <circle cx="340" cy="160" r="14" class="svg-node"></circle>
+            <text x="340" y="164" text-anchor="middle" class="svg-label">YA</text>
+            <text x="230" y="180" text-anchor="middle" class="svg-sub">Red disyuntiva inclusiva (Numen)</text>
+          </g>
+
+          <g id="svg-layer-conjuntiva" opacity="0.25">
+            <ellipse cx="230" cy="180" rx="145" ry="44" class="svg-flow-3" stroke-dasharray="6 4"></ellipse>
+            <rect x="330" y="196" width="112" height="44" rx="4" class="svg-node-slate"></rect>
+            <text x="386" y="216" text-anchor="middle" class="svg-label-light">Sujeto nómada</text>
+            <text x="386" y="231" text-anchor="middle" class="svg-label-light">«¡Luego era eso!»</text>
+          </g>
+        </svg>
+        <p class="prose-muted" id="syn-caption">
+          Activo: Síntesis conectiva — las máquinas operan por cortes-flujos binarios y lineales antes de replegarse sobre la superficie del Cuerpo sin Órganos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 02: EL CUERPO SIN ÓRGANOS (CsO) -->
+  <section id="cso" class="reveal-item" aria-labelledby="h-cso">
+    <div class="dossier-bar">
+      <span class="index-num">02</span>
+      <span class="dossier-meta">Antiproducción, superficie de registro e intensidades</span>
+    </div>
+    <h2 class="section-title" id="h-cso">El Cuerpo sin Órganos: de la repulsión paranoica a la máquina célibe</h2>
+    <p class="prose">
+      En el tercer tiempo de la serie binaria-lineal surge lo improductivo, estéril e inconsumible: el <strong>Cuerpo sin Órganos (CsO)</strong>. No es una proyección ni una imagen del cuerpo propio, sino una materia intensiva de grado cero (<em>intensidad = 0</em>) atravesada por ejes, umbrales y gradientes, como un huevo cósmico. Su enemigo común con los objetos parciales es el <em>organismo</em> que los unifica y jerarquiza.
+    </p>
+
+    <div class="control-group" role="group" aria-label="Seleccionar máquina del Cuerpo sin Órganos">
+      <button type="button" class="seg-btn is-active" id="btn-cso-paranoica" aria-pressed="true" onclick="selectCsO('paranoica')">
+        <span class="seg-code">A</span> Máquina Paranoica
+      </button>
+      <button type="button" class="seg-btn" id="btn-cso-milagrosa" aria-pressed="false" onclick="selectCsO('milagrosa')">
+        <span class="seg-code">B</span> Máquina Milagrosa
+      </button>
+      <button type="button" class="seg-btn" id="btn-cso-celibe" aria-pressed="false" onclick="selectCsO('celibe')">
+        <span class="seg-code">C</span> Máquina Célibe
+      </button>
+    </div>
+
+    <div class="split-grid" style="margin-top: var(--space-lg);">
+      <div class="schematic-box">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-meta" id="cso-svg-header">Régimen activo · Repulsión y represión originaria</span>
+        </div>
+        <svg id="svg-cso" class="schematic-svg" viewBox="0 0 460 280" role="img" aria-label="Esquema de las fuerzas de repulsión, atracción e intensidad sobre el Cuerpo sin Órganos">
+          <rect x="0" y="0" width="460" height="280" rx="4" class="svg-bg"></rect>
+          <!-- Huevo CsO -->
+          <ellipse cx="230" cy="140" rx="125" ry="86" class="svg-surface"></ellipse>
+          <ellipse cx="230" cy="140" rx="85" ry="56" class="svg-line-muted" id="cso-ring-inner"></ellipse>
+          <text x="230" y="136" text-anchor="middle" class="svg-title">Cuerpo sin Órganos</text>
+          <text x="230" y="156" text-anchor="middle" class="svg-label">Intensidad = 0 · Motor inmóvil</text>
+
+          <!-- Repulsión (Paranoica) -->
+          <g id="cso-vec-repulsion">
+            <path d="M 105 140 L 42 140" class="svg-flow-4"></path>
+            <polygon points="42,140 52,134 52,146" fill="var(--data-4)"></polygon>
+            <path d="M 355 140 L 418 140" class="svg-flow-4"></path>
+            <polygon points="418,140 408,134 408,146" fill="var(--data-4)"></polygon>
+            <path d="M 230 54 L 230 18" class="svg-flow-4"></path>
+            <polygon points="230,18 224,28 236,28" fill="var(--data-4)"></polygon>
+            <text x="230" y="258" text-anchor="middle" class="svg-label">Fuerza de repulsión: el CsO rechaza las máquinas-órganos</text>
+          </g>
+
+          <!-- Atracción (Milagrosa) -->
+          <g id="cso-vec-atraccion" opacity="0.15">
+            <path d="M 42 90 L 122 115" class="svg-flow-2"></path>
+            <polygon points="122,115 111,117 115,107" fill="var(--data-2)"></polygon>
+            <path d="M 418 90 L 338 115" class="svg-flow-2"></path>
+            <polygon points="338,115 345,107 349,117" fill="var(--data-2)"></polygon>
+            <circle cx="132" cy="118" r="7" class="svg-node-accent"></circle>
+            <circle cx="328" cy="118" r="7" class="svg-node-accent"></circle>
+            <circle cx="230" cy="64" r="7" class="svg-node-accent"></circle>
+          </g>
+
+          <!-- Célibe (Intensidades) -->
+          <g id="cso-vec-celibe" opacity="0.15">
+            <ellipse cx="230" cy="140" rx="152" ry="104" class="svg-flow-3" stroke-dasharray="5 5"></ellipse>
+            <circle cx="368" cy="186" r="10" class="svg-node-slate"></circle>
+            <text x="368" y="212" text-anchor="middle" class="svg-label">Sujeto residual</text>
+          </g>
+        </svg>
+      </div>
+
+      <article class="figure-card" id="cso-detail" aria-live="polite">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="tag-chip" id="cso-tag">Repulsión · Represión originaria</span>
+          <span class="dossier-meta" id="cso-rel">Relación con órganos</span>
+        </div>
+        <h3 class="card-title" id="cso-title">Máquina paranoica: efracción y aparato de persecución</h3>
+        <p class="prose" id="cso-desc">
+          Cada conexión y ruido de las máquinas deseantes se vuelve insoportable para el Cuerpo sin Órganos. A las máquinas-órganos opone su superficie resbaladiza y blanda, su fluido amorfo indiferenciado y sus gritos inarticulados. Ése es el sentido estricto de la represión originaria: no una contracatexis, sino la repulsión directa de los órganos por el CsO.
+        </p>
+        <blockquote class="editorial-quote">
+          <p id="cso-quote">«El cuerpo es el cuerpo / está solo / y no necesita órganos / el cuerpo nunca es un organismo / los organismos son los enemigos del cuerpo.»</p>
+          <footer id="cso-author">Referencia textual: Antonin Artaud; crítica a la interpretación proyectiva de Tausk.</footer>
+        </blockquote>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 03: CRÍTICA A EDIPO Y COMPARATIVAS DINÁMICAS -->
+  <section id="edipo" class="reveal-item" aria-labelledby="h-edipo">
+    <div class="dossier-bar">
+      <span class="index-num">03</span>
+      <span class="dossier-meta">Crítica del psicoanálisis y ejes diferenciales</span>
+    </div>
+    <h2 class="section-title" id="h-edipo">Crítica a Edipo: la colonia interior y las tres comparativas clave</h2>
+    <p class="prose">
+      El psicoanálisis descubrió la producción deseante, pero la encubrió inmediatamente bajo el idealismo de Edipo: sustituyó el inconsciente productivo por un teatro antiguo y encerró la sexualidad en el «sucio secretito» familiar. Lejos de ser una estructura universal del inconsciente, Edipo es una trampa representativa que introduce la carencia en el deseo mediante un significante despótico (el Falo trascendente).
+    </p>
+
+    <div class="control-group" role="group" aria-label="Seleccionar eje comparativo">
+      <button type="button" class="seg-btn is-active" id="btn-cmp-teatro" aria-pressed="true" onclick="selectComparison('teatro')">
+        Teatro vs. Fábrica
+      </button>
+      <button type="button" class="seg-btn" id="btn-cmp-molar" aria-pressed="false" onclick="selectComparison('molar')">
+        Molar vs. Molecular
+      </button>
+      <button type="button" class="seg-btn" id="btn-cmp-proceso" aria-pressed="false" onclick="selectComparison('proceso')">
+        Proceso Esquizofrénico vs. Entidad Clínica
+      </button>
+    </div>
+
+    <div class="compare-grid" id="comparison-view" aria-live="polite">
+      <div class="compare-col col-oedipus">
+        <span class="tag-chip" id="cmp-left-tag">Modelo Psicoanalítico · Edipización</span>
+        <h3 class="card-title" style="margin-top: var(--space-sm);" id="cmp-left-title">El inconsciente como teatro antiguo</h3>
+        <ul class="compare-list" id="cmp-left-list">
+          <li><strong>Estatuto del deseo:</strong> Se funda en la carencia, la ausencia y el fantasma (concepción idealista).</li>
+          <li><strong>Operación central:</strong> Expresar, representar y significar un mito trágico (Edipo, Hamlet) dentro del microcosmos familiar.</li>
+          <li><strong>Agentes:</strong> Personas globales y diferenciadas (papá-mamá-yo) y un objeto completo ausente (el Falo).</li>
+          <li><strong>Resultado clínico:</strong> La cura interminable y la resignación ante la castración como «acceso al deseo».</li>
+        </ul>
+      </div>
+
+      <div class="compare-col col-schizo">
+        <span class="tag-chip" id="cmp-right-tag">Modelo Esquizoanalítico · Materialismo</span>
+        <h3 class="card-title" style="margin-top: var(--space-sm);" id="cmp-right-title">El inconsciente como fábrica productiva</h3>
+        <ul class="compare-list" id="cmp-right-list">
+          <li><strong>Estatuto del deseo:</strong> Es producción real; el ser objetivo del deseo es lo Real en sí mismo, sin carencia.</li>
+          <li><strong>Operación central:</strong> Maquinar, conectar, cortar flujos y montar unidades de producción sin metáfora.</li>
+          <li><strong>Agentes:</strong> Objetos parciales dispersos, flujos no personales y el cuerpo lleno sin órganos.</li>
+          <li><strong>Resultado clínico:</strong> Liberar el proceso productivo y reconectar la libido con el campo social histórico.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Paralogismos del psicoanálisis (Tabla estructurada) -->
+    <div style="margin-top: var(--space-xl);">
+      <h3 class="card-title">Los paralogismos del psicoanálisis en el uso de las síntesis</h3>
+      <p class="prose-muted">
+        Al igual que Kant denunció el uso trascendente e ilegítimo de las síntesis de la conciencia, Deleuze y Guattari denuncian los errores lógicos mediante los cuales el psicoanálisis edipiza el inconsciente.
+      </p>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th scope="col">Paralogismo</th>
+              <th scope="col">Síntesis afectada</th>
+              <th scope="col">Mecanismo ilegítimo</th>
+              <th scope="col">Criterio inmanente (Esquizoanálisis)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Extrapolación</strong></td>
+              <td>Síntesis conectiva</td>
+              <td>Extrae de la cadena un objeto completo trascendente (el Falo) que distribuye la carencia y suelda el deseo a la ley.</td>
+              <td>Conexiones parciales, locales y transversales entre objetos parciales sin objeto totalizante.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Double bind (Doble presa)</strong></td>
+              <td>Síntesis disyuntiva</td>
+              <td>Impone un uso exclusivo y limitativo («¡eres chica o chico!»), encerrando al inconsciente para que siempre responda Edipo.</td>
+              <td>Uso inclusivo y afirmativo («ya… ya…») que recorre todas las distancias sobre el CsO.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Aplicación</strong></td>
+              <td>Síntesis conjuntiva</td>
+              <td>Establece relaciones bi-unívocas: proyecta un conjunto social segregativo de partida sobre el conjunto familiar finito de llegada (papá-mamá).</td>
+              <td>Uso nómada y polívoco: la libido carga directamente lo social, lo histórico y las razas sin mediación familiar.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Desplazamiento</strong></td>
+              <td>Represión general</td>
+              <td>Desfigura el representante reprimido haciéndole creer al deseo que lo prohibido era el incesto (imagen-señuelo).</td>
+              <td>El deseo es revolucionario en sí mismo; la prohibición edípica es solo un límite desplazado al interior del socius.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 04: HISTORIA UNIVERSAL DE LAS MÁQUINAS SOCIALES -->
+  <section id="maquinas-sociales" class="reveal-item" aria-labelledby="h-social">
+    <div class="dossier-bar">
+      <span class="index-num">04</span>
+      <span class="dossier-meta">Salvajes, bárbaros, civilizados</span>
+    </div>
+    <h2 class="section-title" id="h-social">Historia universal de las máquinas sociales: codificar, sobrecodificar, descodificar</h2>
+    <p class="prose">
+      Siguiendo a Marx, la historia universal es historia de contingencias, cortes y límites, no de necesidad. La tarea de todo <em>socius</em> no es intercambiar, sino <strong>inscribir y codificar los flujos del deseo</strong> para que ningún flujo escape sin estar canalizado. El capitalismo es el único socius construido sobre flujos descodificados, operando como el límite negativo que permite comprender retrospectivamente todas las formaciones anteriores.
+    </p>
+
+    <div class="control-group" role="group" aria-label="Seleccionar máquina social">
+      <button type="button" class="seg-btn is-active" id="btn-soc-territorial" aria-pressed="true" onclick="selectSocius('territorial')">
+        <span class="seg-code">01</span> Territorial Primitiva (Salvajes)
+      </button>
+      <button type="button" class="seg-btn" id="btn-soc-despotica" aria-pressed="false" onclick="selectSocius('despotica')">
+        <span class="seg-code">02</span> Despótica Bárbara (Urstaat)
+      </button>
+      <button type="button" class="seg-btn" id="btn-soc-capitalista" aria-pressed="false" onclick="selectSocius('capitalista')">
+        <span class="seg-code">03</span> Capitalista Civilizada (Axiomática)
+      </button>
+    </div>
+
+    <article class="figure-card" id="socius-detail" style="margin-top: var(--space-lg);" aria-live="polite">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="tag-chip" id="soc-tag">Sistema de la crueldad · Codificación</span>
+        <span class="dossier-meta" id="soc-body">Cuerpo lleno: La Tierra</span>
+      </div>
+      <h3 class="card-title" id="soc-title">La máquina territorial primitiva</h3>
+      <p class="prose" id="soc-desc">
+        Su motor inmóvil es la Tierra, sobre la cual se enganchan colectivamente los órganos humanos, las herramientas y los rebaños. Lejos de basarse en el intercambio, opera por inscripción directa sobre la carne (tatuajes, iniciaciones, mutilaciones): compone una voz parlante, un cuerpo marcado y un ojo evaluador que goza del espectáculo cruel para dotar al hombre de una memoria de las alianzas y filiaciones extensas.
+      </p>
+      <div class="kv-grid">
+        <div class="kv-item">
+          <span class="kv-label">Régimen de la deuda</span>
+          <span class="kv-val" id="soc-debt">Bloques de deuda abiertos, móviles y finitos</span>
+        </div>
+        <div class="kv-item">
+          <span class="kv-label">Operación sobre flujos</span>
+          <span class="kv-val" id="soc-flows">Codificación estricta; conjura el comercio desterritorializador</span>
+        </div>
+        <div class="kv-item">
+          <span class="kv-label">Estatuto de Edipo</span>
+          <span class="kv-val" id="soc-oedipus">Límite vacío desocupado (temor a la descodificación)</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="table-wrap">
+      <table class="dossier-table" id="socius-table">
+        <thead>
+          <tr>
+            <th scope="col">Dimensión</th>
+            <th scope="col">01 · Territorial Primitiva</th>
+            <th scope="col">02 · Despótica Bárbara</th>
+            <th scope="col">03 · Capitalista Civilizada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cuerpo lleno (Socius)</strong></td>
+            <td>La diosa Tierra</td>
+            <td>El cuerpo del Déspota / Dios (<em>Urstaat</em>)</td>
+            <td>El Capital-dinero</td>
+          </tr>
+          <tr>
+            <td><strong>Operación sobre flujos</strong></td>
+            <td>Codificación por catexis colectiva de órganos</td>
+            <td>Sobrecodificación imperial (deja antiguas tierras como «ladrillos»)</td>
+            <td>Descodificación generalizada y axiomática abstracta</td>
+          </tr>
+          <tr>
+            <td><strong>Deuda y plusvalía</strong></td>
+            <td>Bloques finitos y móviles; plusvalía de código</td>
+            <td>Deuda infinita bajo forma de tributo estatal</td>
+            <td>Deuda infinita interiorizada; plusvalía de flujo (humana y maquínica)</td>
+          </tr>
+          <tr>
+            <td><strong>Afecto dominante</strong></td>
+            <td>Crueldad (voz, grafismo, ojo)</td>
+            <td>Terror y resentimiento latente</td>
+            <td>Cinismo (inmanencia) y piedad (<em>Urstaat</em> espiritualizado)</td>
+          </tr>
+          <tr>
+            <td><strong>Lugar de Edipo</strong></td>
+            <td>Límite desplazado / vacío</td>
+            <td>Límite ocupado simbólicamente (incesto real del déspota)</td>
+            <td>Edipo imaginario y privatizado en la familia nuclear</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 05: EL ESQUIZOANÁLISIS -->
+  <section id="esquizoanalisis" class="reveal-item" aria-labelledby="h-esquizo">
+    <div class="dossier-bar">
+      <span class="index-num">05</span>
+      <span class="dossier-meta">Práctica militante y micromecánica</span>
+    </div>
+    <h2 class="section-title" id="h-esquizo">El esquizoanálisis: tarea negativa y tareas positivas</h2>
+    <p class="prose">
+      El esquizoanalista no es un intérprete ni un director de escena: es un <strong>mecánico, un micromecánico</strong>. Su trabajo no consiste en excavar recuerdos infantiles ni traducir sueños en símbolos familiares, sino en desmontar los bloqueos edípicos para descubrir cómo funcionan concretamente las máquinas deseantes de un sujeto y qué campo social cargan.
+    </p>
+
+    <div class="card-grid" style="margin-top: var(--space-lg);">
+      <article class="figure-card card-wrapper">
+        <span class="tag-chip">Tarea Negativa · Destructiva</span>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">Raspado y desedipización</h3>
+        <p class="prose-muted">
+          Procede con rapidez y prudencia deshaciendo las capas de reterritorialización representativa (familia, artificio perverso, asilo):
+        </p>
+        <ul class="compare-list">
+          <li><strong>Desedipizar y desfamiliarizar:</strong> disolver la tela de araña papá-mamá y el «yo» llamado normal.</li>
+          <li><strong>Descastrar y desfalizar:</strong> rechazar el significante despótico y la falta-de-ser como «verdad insostenible».</li>
+          <li><strong>Deshacer teatro, sueño y fantasma:</strong> sustituir la neutralidad benevolente por una actividad abiertamente crítica frente al discurso edípico.</li>
+          <li><strong>Romper las asociaciones:</strong> buscar elementos dispersos e inasociables ligados «por la ausencia de lazo».</li>
+        </ul>
+      </article>
+
+      <article class="figure-card card-wrapper">
+        <span class="tag-chip">1.ª Tarea Positiva · Mecánica</span>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">Descubrir las máquinas deseantes</h3>
+        <p class="prose-muted">
+          Sin interpretación alguna, examinar el funcionamiento real de la maquinaria molecular del deseo:
+        </p>
+        <ul class="compare-list">
+          <li><strong>Inventariar piezas:</strong> ¿qué haces entrar en tus máquinas y qué haces salir? ¿Cuáles son tus objetos parciales?</li>
+          <li><strong>Rastrear síntesis pasivas:</strong> cómo se conectan los flujos, cómo se recubren en disyunciones inclusas y cómo permutan sobre el CsO.</li>
+          <li><strong>Convertir la represión originaria:</strong> transformar la repulsión del CsO en condición de funcionamiento atractivo e intensivo.</li>
+          <li><strong><em>N…</em> sexos:</strong> liberar la transexualidad microscópica más allá de la oposición molar hombre/mujer.</li>
+        </ul>
+      </article>
+
+      <article class="figure-card card-wrapper">
+        <span class="tag-chip">2.ª Tarea Positiva · Política y Social</span>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">Evaluar las catexis del campo social</h3>
+        <p class="prose-muted">
+          El esquizoanálisis es un análisis político y social militante porque el deseo es infraestructura, no ideología:
+        </p>
+        <ul class="compare-list">
+          <li><strong>Distinguir dos órdenes de catexis:</strong> separar las <em>catexis preconscientes de interés</em> (fines conscientes, clase, programa) de las <em>catexis libidinales inconscientes</em> de deseo.</li>
+          <li><strong>Detectar el polo paranoico reaccionario:</strong> cuando el deseo carga formas de soberanía, jerarquías, razas puras o el <em>Urstaat</em>, incluso bajo discursos revolucionarios.</li>
+          <li><strong>Potenciar el polo esquizoide revolucionario:</strong> cuando el deseo invierte la subordinación, somete el conjunto molar a las multiplicidades moleculares y abre líneas de fuga positivas.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Simulador de Polaridades de Catexis -->
+    <aside class="aside-box" style="margin-top: var(--space-xl);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-pill">Laboratorio Conceptual</span>
+        <span class="dossier-meta">Interés Preconsciente vs. Deseo Inconsciente</span>
+      </div>
+      <h3 class="card-title">¿Cómo coexisten los intereses políticos y las catexis del deseo?</h3>
+      <p class="prose-muted">
+        Según Deleuze y Guattari, lo revolucionario en el nivel preconsciente de los intereses de clase no coincide automáticamente con lo revolucionario en la libido inconsciente. Selecciona una configuración para examinar su diagnóstico esquizoanalítico:
+      </p>
+      <div class="control-group" role="group" aria-label="Seleccionar configuración de catexis">
+        <button type="button" class="seg-btn is-active" id="btn-cat-1" aria-pressed="true" onclick="selectCathexis('1')">
+          Interés revolucionario + Libido paranoica
+        </button>
+        <button type="button" class="seg-btn" id="btn-cat-2" aria-pressed="false" onclick="selectCathexis('2')">
+          Interés desfavorecido + Libido opresiva
+        </button>
+        <button type="button" class="seg-btn" id="btn-cat-3" aria-pressed="false" onclick="selectCathexis('3')">
+          Ruptura causal + Polo esquizoide
+        </button>
+      </div>
+      <div class="figure-card" id="cathexis-output" style="margin-top: var(--space-md);" aria-live="polite">
+        <strong id="cat-title">Contradicción entre nuevo socius y antigua forma de poder</strong>
+        <p class="prose" id="cat-desc" style="margin-top: var(--space-xs);">
+          Una catexis preconsciente revolucionaria apunta a nuevos fines sociales y un nuevo poder, pero la libido inconsciente continúa cargando el antiguo cuerpo lleno despótico o un capitalismo monopolista de Estado: el nuevo socius sigue subordinando la producción deseante en nombre de los «intereses superiores».
+        </p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- SECCIÓN 06: PREGUNTAS FRECUENTES (FAQ) -->
+  <section id="faq" class="reveal-item" aria-labelledby="h-faq">
+    <div class="dossier-bar">
+      <span class="index-num">06</span>
+      <span class="dossier-meta">Preguntas frecuentes</span>
+    </div>
+    <h2 class="section-title" id="h-faq">Claves para resolver dudas habituales sobre el texto</h2>
+    <p class="prose-muted">
+      Respuestas concisas fundamentadas exclusivamente en los planteamientos de <em>El Anti-Edipo</em>.
+    </p>
+
+    <div class="accordion-list" id="faq-list">
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" id="faq-btn-1" aria-expanded="true" aria-controls="faq-panel-1" onclick="toggleAccordion(1)">
+          <span>1. ¿Por qué Deleuze y Guattari rechazan que el deseo nazca de una carencia?</span>
+          <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="accordion-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+          <p>Porque concebir el deseo como carencia (el fantasma de un objeto perdido o ausente) es una operación idealista que separa lo psíquico de lo real. Para los autores, el deseo es producción real: no es el deseo el que se apoya en las necesidades, sino las necesidades las que se derivan como contraproductos de la organización molar que priva al deseo de su ser objetivo. El pobre o desposeído sabe que desear es producir en la realidad.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2" onclick="toggleAccordion(2)">
+          <span>2. ¿En qué se diferencia la esquizofrenia como «proceso» de la esquizofrenia clínica?</span>
+          <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="accordion-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+          <p>La esquizofrenia como proceso es universal: consiste en franquear el muro de los códigos y de Edipo para liberar los flujos desterritorializados de la producción deseante (una «abertura», no un «hundimiento»). En cambio, el esquizofrénico como entidad clínica (el enfermo autista y catatónico de hospital) surge cuando ese proceso es brutalmente interrumpido, bloqueado por la neurotización familiar o asilar y replegado en el vacío sobre un Cuerpo sin Órganos desertificado.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3" onclick="toggleAccordion(3)">
+          <span>3. ¿El capitalismo destruye los códigos o los restaura?</span>
+          <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="accordion-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+          <p>Hace ambas cosas mediante un doble movimiento simultáneo. Por un lado, nace del encuentro entre flujos descodificados de capital-dinero y flujos descodificados de trabajo «libre», disolviendo los códigos territoriales y despóticos mediante una axiomática de cantidades abstractas. Por otro lado, conjura su propio límite exterior (la esquizofrenia) mediante reterritorializaciones artificiales: resucita al <em>Urstaat</em>, privatiza la propiedad y vuelca el deseo en el teatro restringido de la familia edípica.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4" onclick="toggleAccordion(4)">
+          <span>4. ¿Qué papel cumple la familia si no es la causa del deseo?</span>
+          <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="accordion-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+          <p>La familia es un simple estímulo o agente subalterno de transmisión, nunca el organizador primario del inconsciente. Desde la más tierna infancia, el niño conecta sus máquinas deseantes directamente con el campo social e histórico (los trenes, el dinero, la guerra, las clases sociales). Los vértices del triángulo edípico siempre están abiertos y reventados hacia el campo social («4 + n»): la familia solo cierra artificialmente esos flujos para producir sujetos dóciles y culpables.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5" onclick="toggleAccordion(5)">
+          <span>5. ¿Cuál es la diferencia entre represión originaria y represión propiamente dicha?</span>
+          <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="accordion-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+          <p>La represión originaria (o primaria) es inmanente a la producción molecular: es la repulsión que ejerce el Cuerpo sin Órganos frente a las máquinas-órganos (máquina paranoica). La represión propiamente dicha, en cambio, proviene de las fuerzas molares del <em>socius</em> y se apoya en esa repulsión originaria como en una «presa» para aplastar las máquinas deseantes y delegar en Edipo (la familia y el psicoanálisis) la sujeción del deseo.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" id="faq-btn-6" aria-expanded="false" aria-controls="faq-panel-6" onclick="toggleAccordion(6)">
+          <span>6. ¿Propone el esquizoanálisis un programa político o un partido?</span>
+          <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="accordion-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6" hidden>
+          <p>No. Deleuze y Guattari afirman explícitamente que el esquizoanálisis no tiene ningún programa político propio ni pretende hablar en nombre de las masas o de un partido (lo cual sería «grotesco e inquietante»). Su relación con la política radica en mostrar que toda máquina social y técnica es ya índice de máquinas deseantes y en rastrear las líneas de fuga moleculares capaces de hacer estallar los bloqueos de la represión social.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 07: GLOSARIO CONCEPTUAL INTERACTIVO -->
+  <section id="glosario" class="reveal-item" aria-labelledby="h-glosario">
+    <div class="dossier-bar">
+      <span class="index-num">07</span>
+      <span class="dossier-meta">Glosario conceptual interactivo</span>
+    </div>
+    <h2 class="section-title" id="h-glosario">Vocabulario fundamental de El Anti-Edipo</h2>
+    <p class="prose-muted">
+      Filtra por área temática o busca cualquier término clave para consultar su definición precisa dentro del texto.
+    </p>
+
+    <div class="glossary-controls">
+      <div class="field-wrap">
+        <label for="glossary-search" class="field-label">Buscar término o concepto</label>
+        <input type="search" id="glossary-search" class="text-input" oninput="filterGlossary()" placeholder="Ej. cuerpo sin órganos, urstaat, flujo, libido">
+      </div>
+      <div class="control-group" style="margin-top: 0;" role="group" aria-label="Filtrar glosario por categoría">
+        <button type="button" class="seg-btn is-active" id="gcat-todos" aria-pressed="true" onclick="setGlossaryCategory('todos')">Todos</button>
+        <button type="button" class="seg-btn" id="gcat-deseo" aria-pressed="false" onclick="setGlossaryCategory('deseo')">Deseo y Síntesis</button>
+        <button type="button" class="seg-btn" id="gcat-edipo" aria-pressed="false" onclick="setGlossaryCategory('edipo')">Crítica a Edipo</button>
+        <button type="button" class="seg-btn" id="gcat-social" aria-pressed="false" onclick="setGlossaryCategory('social')">Máquinas Sociales</button>
+        <button type="button" class="seg-btn" id="gcat-esquizo" aria-pressed="false" onclick="setGlossaryCategory('esquizo')">Esquizoanálisis</button>
+      </div>
+    </div>
+
+    <div class="glossary-meta-bar">
+      <span id="glossary-count">Mostrando 14 de 14 conceptos</span>
+      <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8rem;" onclick="resetGlossaryFilters()">Restablecer filtros</button>
+    </div>
+
+    <div class="card-grid" id="glossary-grid" style="margin-top: var(--space-md);"></div>
+
+    <div class="empty-state" id="glossary-empty" hidden>
+      <h3 class="card-title">Sin coincidencias en el glosario</h3>
+      <p class="prose-muted">Ningún término coincide con tu búsqueda actual. Prueba con otra palabra clave o restablece el filtro de categoría.</p>
+      <button type="button" class="btn btn-primary" style="margin-top: var(--space-md);" onclick="resetGlossaryFilters()">Ver todos los conceptos</button>
+    </div>
+  </section>
+
+  <!-- FOOTER Y LLAMADAS A LA ACCIÓN -->
+  <footer class="site-footer">
+    <div>
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-pill">Síntesis y Fuentes</span>
+        <span class="dossier-meta">Cierre del recorrido</span>
+      </div>
+      <h3 class="card-title">De la representación al proceso productivo</h3>
+      <p class="prose-muted">
+        Fuente base: Gilles Deleuze y Félix Guattari, <em>El Anti-Edipo: Capitalismo y esquizofrenia</em> (título original: <em>L'Anti-Oedipe</em>, Les Éditions de Minuit, París, 1972; traducción al castellano de Francisco Monge, Ediciones Paidós Ibérica, 1985). Todo el contenido de este sitio web ha sido extraído exclusivamente de los fragmentos de dicha edición.
+      </p>
+    </div>
+
+    <div class="aside-box">
+      <span class="field-label">Acciones recomendadas</span>
+      <p class="prose-muted" style="margin-bottom: var(--space-md);">
+        Recorre nuevamente los esquemas interactivos o vuelve al índice superior para repasar la transición de Edipo al esquizoanálisis.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+        <a href="#inicio" class="btn btn-primary">Volver al inicio</a>
+        <a href="#cso" class="btn btn-secondary">Simulador del CsO</a>
+        <a href="#edipo" class="btn btn-secondary">Comparativa Edipo / Fábrica</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// Datos para Síntesis Pasivas
+const SYNTHESIS_DATA = {
+  conectiva: {
+    tag: `Síntesis I · Producción de producción`,
+    energy: `Energía: Libido`,
+    title: `Síntesis conectiva: «y… y luego…»`,
+    desc: `Conecta objetos parciales y flujos continuos mediante un primer modo de corte: la extracción. Cada máquina corta el flujo que otra máquina emite, sin referencia a una totalidad cerrada ni a personajes parentales.`,
+    op: `Extraer de un flujo asociativo`,
+    legit: `Parcial, local y no específico`,
+    illegit: `Global y específico bajo un objeto completo`,
+    quote: `«Una máquina deseante, un objeto parcial no representa nada: no es representativo. Es soporte de relaciones y distribuidor de agentes.»`,
+    example: `Ejemplo en la obra: El retorno de la leche en el eructo del niño como extracción de flujo; la avispa y la flor de orquídea.`,
+    caption: `Activo: Síntesis conectiva — las máquinas operan por cortes-flujos binarios y lineales antes de replegarse sobre la superficie del Cuerpo sin Órganos.`
+  },
+  disyuntiva: {
+    tag: `Síntesis II · Producción de registro`,
+    energy: `Energía: Numen`,
+    title: `Síntesis disyuntiva: «ya… ya…»`,
+    desc: `Se ejerce sobre el Cuerpo sin Órganos como superficie encantada de inscripción. Mediante la separación de segmentos de cadena, afirma todos los términos disjuntos a través de su distancia sin excluir ninguno.`,
+    op: `Separar segmentos en la cadena significante`,
+    legit: `Inclusivo, ilimitativo y afirmativo («ya… ya…»)`,
+    illegit: `Exclusivo, limitativo y negativo («o bien»: ¡chica o chico!)`,
+    quote: `«El esquizofrénico no es hombre y mujer. Es hombre o mujer, pero precisamente es de los dos lados…»`,
+    example: `Ejemplo en la obra: Los personajes de Samuel Beckett; el diario de Nijinsky («he sido mi padre y he sido mi hijo»).`,
+    caption: `Activo: Síntesis disyuntiva — sobre el Cuerpo sin Órganos se traza una red disyuntiva inclusiva donde las distancias son positivas.`
+  },
+  conjuntiva: {
+    tag: `Síntesis III · Producción de consumo`,
+    energy: `Energía: Voluptas`,
+    title: `Síntesis conjuntiva: «¡Luego era eso!»`,
+    desc: `Produce el consumo y hace nacer al sujeto como un resto o pieza adyacente al lado de las máquinas deseantes. Es un sujeto nómada sin identidad fija que atraviesa zonas de intensidad y devenires («yo me convierto en…»).`,
+    op: `Dar restos y consumir estados intensivos`,
+    legit: `Nómada y polívoco (razas, culturas, devenires)`,
+    illegit: `Segregativo y bi-unívoco (aplicación papá-mamá)`,
+    quote: `«De un extraño sujeto, sin identidad fija, que vaga sobre el cuerpo sin órganos… que nace de los estados que consume.»`,
+    example: `Ejemplo en la obra: La reconciliación de Schreber con su devenir-mujer; la experiencia de las intensidades en Proust.`,
+    caption: `Activo: Síntesis conjuntiva — el sujeto aparece como pieza residual móvil que recorre las bandas de intensidad alrededor del CsO.`
+  }
+};
+
+// Datos para Cuerpo sin Órganos
+const CSO_DATA = {
+  paranoica: {
+    header: `Régimen activo · Repulsión y represión originaria`,
+    tag: `Repulsión · Represión originaria`,
+    rel: `Oposición órganos vs. CsO`,
+    title: `Máquina paranoica: efracción y aparato de persecución`,
+    desc: `Cada conexión y ruido de las máquinas deseantes se vuelve insoportable para el Cuerpo sin Órganos. A las máquinas-órganos opone su superficie resbaladiza y blanda, su fluido amorfo indiferenciado y sus gritos inarticulados. Ése es el sentido estricto de la represión originaria: no una contracatexis, sino la repulsión directa de los órganos por el CsO.`,
+    quote: `«El cuerpo es el cuerpo / está solo / y no necesita órganos / el cuerpo nunca es un organismo / los organismos son los enemigos del cuerpo.»`,
+    author: `Referencia textual: Antonin Artaud; crítica a la interpretación proyectiva de Tausk.`
+  },
+  milagrosa: {
+    header: `Régimen activo · Atracción y superficie de inscripción`,
+    tag: `Atracción · Cuasi-causa`,
+    rel: `Apropiación de fuerzas`,
+    title: `Máquina milagrosa: la superficie encantada de registro`,
+    desc: `El Cuerpo sin Órganos se vuelca sobre la producción deseante, la atrae y se la apropia. Las máquinas-órganos se le enganchan como medallas sobre el jersey de un luchador. Sirve de superficie de inscripción para todos los procesos del deseo, actuando como cuasi-causa (el fetiche) de la cual parecen emanar todas las fuerzas productivas.`,
+    quote: `«Los órganos son regenerados, enmilagrados, sobre el cuerpo del presidente Schreber que atrae sobre sí los rayos de Dios.»`,
+    author: `Referencia textual: Memorias del presidente Schreber; coexistencia con el humor negro.`
+  },
+  celibe: {
+    header: `Régimen activo · Reconciliación residual e intensidades`,
+    tag: `Nueva alianza · Intensidades`,
+    rel: `Nacimiento del sujeto residual`,
+    title: `Máquina célibe: «¡Luego era eso!» y el huevo cósmico`,
+    desc: `Sucede a las máquinas paranoica y milagrosa formando una nueva alianza entre máquinas deseantes y CsO. De la oposición entre repulsión y atracción nacen series abiertas de intensidades positivas a partir de intensidad = 0. El sujeto surge como resto en la síntesis conjuntiva de consumo, pasando por devenires sin representación.`,
+    quote: `«El cuerpo sin órganos es un huevo: está atravesado por ejes y umbrales, latitudes, longitudes, geodésicas, gradientes que señalan los devenires.»`,
+    author: `Referencia textual: Michel Carrouges, Robert Gie, el devenir-mujer de Schreber y Klossowski.`
+  }
+};
+
+// Datos para Comparativas Dinámicas
+const COMPARISON_DATA = {
+  teatro: {
+    leftTag: `Modelo Psicoanalítico · Edipización`,
+    leftTitle: `El inconsciente como teatro antiguo`,
+    leftItems: [
+      `<strong>Estatuto del deseo:</strong> Se funda en la carencia, la ausencia y el fantasma (concepción idealista).`,
+      `<strong>Operación central:</strong> Expresar, representar y significar un mito trágico (Edipo, Hamlet) dentro del microcosmos familiar.`,
+      `<strong>Agentes:</strong> Personas globales y diferenciadas (papá-mamá-yo) y un objeto completo ausente (el Falo).`,
+      `<strong>Resultado clínico:</strong> La cura interminable y la resignación ante la castración como «acceso al deseo».`
+    ],
+    rightTag: `Modelo Esquizoanalítico · Materialismo`,
+    rightTitle: `El inconsciente como fábrica productiva`,
+    rightItems: [
+      `<strong>Estatuto del deseo:</strong> Es producción real; el ser objetivo del deseo es lo Real en sí mismo, sin carencia.`,
+      `<strong>Operación central:</strong> Maquinar, conectar, cortar flujos y montar unidades de producción sin metáfora.`,
+      `<strong>Agentes:</strong> Objetos parciales dispersos, flujos no personales y el cuerpo lleno sin órganos.`,
+      `<strong>Resultado clínico:</strong> Liberar el proceso productivo y reconectar la libido con el campo social histórico.`
+    ]
+  },
+  molar: {
+    leftTag: `Orden Molar · Estadístico y Gregario`,
+    leftTitle: `Grandes conjuntos y formas unificadas`,
+    leftItems: [
+      `<strong>Constitución:</strong> Acumulación estadística bajo la ley de los grandes números y presiones selectivas.`,
+      `<strong>Separación:</strong> Separa la producción de su producto distinto, atribuyendo fines, intenciones y carencias al todo.`,
+      `<strong>Sexualidad:</strong> Representación antropomórfica binaria (hombre o mujer) sometida a la castración molar.`,
+      `<strong>Ejemplos:</strong> Especies biológicas, clases sociales, personas definidas, la familia nuclear.`
+    ],
+    rightTag: `Orden Molecular · Submicroscópico`,
+    rightTitle: `Micromultiplicidades de las máquinas deseantes`,
+    rightItems: [
+      `<strong>Constitución:</strong> Elementos dispersos y singularidades donde funcionamiento, formación y uso se confunden.`,
+      `<strong>Inmanencia:</strong> Ignora la carencia y las finalidades; procede por cortes-flujos múltiples y no localizables.`,
+      `<strong>Sexualidad:</strong> Transexualidad microscópica y sexo no humano: ni uno ni dos, sino <em>n… sexos</em> («a cada uno sus sexos»).`,
+      `<strong>Ejemplos:</strong> Objetos parciales, flujos de leche o mierda, el orden elemental en Marcel Proust y la biología molecular.`
+    ]
+  },
+  proceso: {
+    leftTag: `Interrupción · Entidad Clínica`,
+    leftTitle: `El esquizofrénico como producto patológico`,
+    leftItems: [
+      `<strong>Origen:</strong> Surge cuando el proceso deseante es interrumpido brutalmente o neurotizado por fuerzas familiares y asilares.`,
+      `<strong>Relación con el CsO:</strong> Repliegue catatónico y desertificado sobre el Cuerpo sin Órganos para huir de Edipo («grandes autistas»).`,
+      `<strong>Variantes de bloqueo:</strong> Neurosis (gira en el triángulo edípico), Perversión (tierras artificiales), Psicosis (se persigue en el vacío).`,
+      `<strong>Sufrimiento:</strong> No sufre por el proceso en sí, sino por sus detenciones forzadas y por la exasperación en el vacío.`
+    ],
+    rightTag: `Abertura · Proceso Universal`,
+    rightTitle: `La esquizofrenia como franqueamiento del muro`,
+    rightItems: [
+      `<strong>Naturaleza:</strong> Es el límite exterior absoluto de toda sociedad y el movimiento positivo de desterritorialización.`,
+      `<strong>Relación con el arte y la vida:</strong> Pintura y escritura que rompen la tela y el significante para hacer pasar flujos (Turner, Artaud, Burroughs).`,
+      `<strong>Experiencia de la muerte:</strong> Convierte el modelo de la muerte (intensidad 0) en experiencia vivida de todo devenir.`,
+      `<strong>Objetivo del esquizoanálisis:</strong> «Esquizofrenizar» la cura en lugar de neurotizarla; abrir el muro con paciencia.`
+    ]
+  }
+};
+
+// Datos para Máquinas Sociales
+const SOCIUS_DATA = {
+  territorial: {
+    tag: `Sistema de la crueldad · Codificación`,
+    body: `Cuerpo lleno: La Tierra`,
+    title: `La máquina territorial primitiva («Salvajes»)`,
+    desc: `Su motor inmóvil es la Tierra, sobre la cual se enganchan colectivamente los órganos humanos, las herramientas y los rebaños. Lejos de basarse en el intercambio, opera por inscripción directa sobre la carne (tatuajes, iniciaciones, mutilaciones): compone una voz parlante, un cuerpo marcado y un ojo evaluador que goza del espectáculo cruel para dotar al hombre de una memoria de las alianzas y filiaciones extensas.`,
+    debt: `Bloques de deuda abiertos, móviles y finitos`,
+    flows: `Codificación estricta; conjura el comercio y la metalurgia desterritorializadores`,
+    oedipus: `Límite vacío desocupado (temor a la descodificación)`
+  },
+  despotica: {
+    tag: `Sistema del terror · Sobrecodificación`,
+    body: `Cuerpo lleno: El Déspota (Urstaat)`,
+    title: `La máquina despótica bárbara («Bárbaros»)`,
+    desc: `Instaura una unidad superior trascendente sobre las comunidades primitivas: nueva alianza y filiación directa del déspota con el dios. Las antiguas territorialidades subsisten como simples «ladrillos» sometidos a la megamáquina estatal (producción asiática). Aparecen la escritura burocrática, la contabilidad monumental y el significante despótico que suelda el deseo a la ley.`,
+    debt: `Relación de deuda infinita bajo forma de tributo`,
+    flows: `Sobrecodificación imperial; apropiación estatal de la plusvalía de código`,
+    oedipus: `Límite ocupado simbólicamente (incesto real del déspota con hermana y madre)`
+  },
+  capitalista: {
+    tag: `Sistema del cinismo · Axiomática`,
+    body: `Cuerpo lleno: El Capital-dinero`,
+    title: `La máquina capitalista civilizada («Civilizados»)`,
+    desc: `Surge del encuentro contingente entre flujos descodificados de capital-dinero y flujos descodificados de trabajo «libre». Reemplaza los códigos intrínsecos por una axiomática inmanente de cantidades abstractas. Aunque libera flujos desterritorializados, los vuelve a encadenar mediante reterritorializaciones facticias (la propiedad privada, el Estado moderno resucitado y Edipo en la familia privada).`,
+    debt: `Deuda infinita interiorizada; conversión a plusvalía de flujo`,
+    flows: `Descodificación generalizada regulada por una axiomática sin código`,
+    oedipus: `Edipo imaginario efectuado en la familia privatizada como aplicación capitalista`
+  }
+};
+
+// Datos para Laboratorio de Catexis
+const CATHEXIS_DATA = {
+  '1': {
+    title: `Contradicción entre nuevo socius y antigua forma de poder`,
+    desc: `Una catexis preconsciente revolucionaria apunta a nuevos fines sociales y un nuevo poder, pero la libido inconsciente continúa cargando el antiguo cuerpo lleno despótico o un capitalismo monopolista de Estado: el nuevo socius sigue subordinando la producción deseante en nombre de los «intereses superiores» de la revolución.`
+  },
+  '2': {
+    title: `Sumisión libidinal contra el propio interés económico`,
+    desc: `La catexis libidinal inconsciente del campo social puede perturbar la catexis de interés y coaccionar a los más desfavorecidos y explotados a buscar sus fines en una máquina opresiva, cargando el polo paranoico de soberanía por encima de sus intereses de clase preconscientes.`
+  },
+  '3': {
+    title: `Ruptura de causalidad y catexis esquizoide revolucionaria`,
+    desc: `El corte revolucionario inconsciente ocurre cuando el interés preconsciente cuestiona los propios fines e intereses y pasa a la otra cara del cuerpo lleno social: allí donde las formaciones moleculares de deseo invierten el poder y dominan el conjunto molar sobre el Cuerpo sin Órganos.`
+  }
+};
+
+// Datos para Glosario Interactivo
+const GLOSSARY_ITEMS = [
+  {
+    term: `Máquina deseante`,
+    category: `deseo`,
+    catLabel: `Deseo y Síntesis`,
+    def: `Unidad real (no metafórica) de producción del inconsciente formada por piezas trabajadoras (objetos parciales), un motor inmóvil (CsO) y una pieza adyacente (sujeto). No funciona más que estropeándose y procediendo por cortes-flujos.`
+  },
+  {
+    term: `Cuerpo sin Órganos (CsO)`,
+    category: `deseo`,
+    catLabel: `Deseo y Síntesis`,
+    def: `Superficie improductiva, estéril e inconsumible de intensidad = 0 que se produce en la síntesis conectiva. No se opone a los órganos parciales sino al organismo jerarquizado; actúa como superficie de registro e inscripción del deseo.`
+  },
+  {
+    term: `Corte-flujo (Esquizia)`,
+    category: `deseo`,
+    catLabel: `Deseo y Síntesis`,
+    def: `Operación elemental del deseo: toda máquina deseante corta un flujo emitido por otra máquina y emite a su vez un flujo cortado por una tercera. Sustituye la idea psicoanalítica de una gran herida o castración única.`
+  },
+  {
+    term: `Libido / Numen / Voluptas`,
+    category: `deseo`,
+    catLabel: `Deseo y Síntesis`,
+    def: `Las tres transformaciones energéticas de las máquinas deseantes: Libido es la energía de extracción (síntesis conectiva), Numen la energía de separación sobre el CsO (síntesis disyuntiva) y Voluptas la energía residual de consumo (síntesis conjuntiva).`
+  },
+  {
+    term: `Máquina célibe`,
+    category: `deseo`,
+    catLabel: `Deseo y Síntesis`,
+    def: `Tercera máquina del CsO que reconcilia la repulsión paranoica y la atracción milagrosa, produciendo intensidades puras y haciendo nacer al sujeto nómada bajo la exclamación «¡Luego era eso!».`
+  },
+  {
+    term: `Edipo (Triangulación)`,
+    category: `edipo`,
+    catLabel: `Crítica a Edipo`,
+    def: `Representación mítica y familiarista («papá-mamá-yo») impuesta sobre el inconsciente para encerrar la producción deseante en un teatro íntimo culpable, introduciendo la carencia y la ley de la castración.`
+  },
+  {
+    term: `Double bind (Doble presa)`,
+    category: `edipo`,
+    catLabel: `Crítica a Edipo`,
+    def: `Procedimiento de Edipo que aplica un uso exclusivo y limitativo a la síntesis disyuntiva, atando al inconsciente por ambos extremos para que no tenga más salida que recitar Edipo en la enfermedad o en la cura.`
+  },
+  {
+    term: `Molar vs. Molecular`,
+    category: `edipo`,
+    catLabel: `Crítica a Edipo`,
+    def: `Dos regímenes de las mismas máquinas: lo molar designa los grandes conjuntos estadísticos y gregarios (especies, personas, sexos binarios); lo molecular designa las micromultiplicidades y singularidades del inconsciente productivo.`
+  },
+  {
+    term: `Socius`,
+    category: `social`,
+    catLabel: `Máquinas Sociales`,
+    def: `Cuerpo lleno social (la Tierra, el Déspota o el Capital-dinero) cuya tarea fundamental consiste en inscribir, marcar y codificar los flujos del deseo para evitar que corran descodificados.`
+  },
+  {
+    term: `Sistema de la crueldad`,
+    category: `social`,
+    catLabel: `Máquinas Sociales`,
+    def: `Procedimiento de la máquina territorial primitiva que dota al hombre de una memoria colectiva mediante la inscripción dolorosa sobre la carne, articulando voz parlante, grafismo y ojo evaluador en bloques de deuda finitos.`
+  },
+  {
+    term: `Urstaat (Estado originario)`,
+    category: `social`,
+    catLabel: `Máquinas Sociales`,
+    def: `Unidad trascendente e inmutable de la máquina despótica bárbara que sobrecodifica las comunidades rurales como «ladrillos». El capitalismo la resucita de manera artificial como uno de los polos de su axiomática.`
+  },
+  {
+    term: `Axiomática capitalista`,
+    category: `social`,
+    catLabel: `Máquinas Sociales`,
+    def: `Conjunto de regulaciones inmanentes sobre cantidades abstractas (capital-dinero y trabajo libre) que sustituye los códigos territoriales y despóticos, combinando el cinismo económico con la piedad humanista.`
+  },
+  {
+    term: `Desterritorialización`,
+    category: `esquizo`,
+    catLabel: `Esquizoanálisis`,
+    def: `Movimiento por el cual los flujos de deseo o de producción escapan a los códigos y territorios establecidos. En el capitalismo es inseparable de reterritorializaciones artificiales (Estado, patria, familia edípica).`
+  },
+  {
+    term: `Esquizoanálisis`,
+    category: `esquizo`,
+    catLabel: `Esquizoanálisis`,
+    def: `Práctica micromecánica y militante que opone a la interpretación edípica una tarea destructiva (desedipizar, descastrar) y dos tareas positivas: descubrir las máquinas deseantes moleculares y analizar las catexis libidinales del campo social.`
+  }
+];
+
+let currentGlossaryCategory = `todos`;
+
+function updateButtonsActive(groupSelector, activeId) {
+  const buttons = document.querySelectorAll(groupSelector);
+  for (let i = 0; i < buttons.length; i++) {
+    const isTarget = buttons[i].id === activeId;
+    buttons[i].classList.toggle(`is-active`, isTarget);
+    buttons[i].setAttribute(`aria-pressed`, isTarget ? `true` : `false`);
+  }
+}
+
+function selectSynthesis(key) {
+  const data = SYNTHESIS_DATA[key];
+  if (!data) return;
+  updateButtonsActive(`#sintesis .seg-btn`, `btn-syn-` + key);
+
+  const tag = document.getElementById(`syn-tag`);
+  const energy = document.getElementById(`syn-energy`);
+  const title = document.getElementById(`syn-title`);
+  const desc = document.getElementById(`syn-desc`);
+  const op = document.getElementById(`syn-op`);
+  const legit = document.getElementById(`syn-legit`);
+  const illegit = document.getElementById(`syn-illegit`);
+  const quote = document.getElementById(`syn-quote`);
+  const example = document.getElementById(`syn-example`);
+  const caption = document.getElementById(`syn-caption`);
+
+  if (tag) tag.textContent = data.tag;
+  if (energy) energy.textContent = data.energy;
+  if (title) title.textContent = data.title;
+  if (desc) desc.textContent = data.desc;
+  if (op) op.textContent = data.op;
+  if (legit) legit.textContent = data.legit;
+  if (illegit) illegit.textContent = data.illegit;
+  if (quote) quote.textContent = data.quote;
+  if (example) example.textContent = data.example;
+  if (caption) caption.textContent = data.caption;
+
+  const lCon = document.getElementById(`svg-layer-conectiva`);
+  const lDis = document.getElementById(`svg-layer-disyuntiva`);
+  const lCnj = document.getElementById(`svg-layer-conjuntiva`);
+  if (lCon) lCon.setAttribute(`opacity`, key === `conectiva` ? `1` : `0.22`);
+  if (lDis) lDis.setAttribute(`opacity`, key === `disyuntiva` ? `1` : `0.22`);
+  if (lCnj) lCnj.setAttribute(`opacity`, key === `conjuntiva` ? `1` : `0.22`);
+}
+
+function selectCsO(key) {
+  const data = CSO_DATA[key];
+  if (!data) return;
+  updateButtonsActive(`#cso .seg-btn`, `btn-cso-` + key);
+
+  const svgHeader = document.getElementById(`cso-svg-header`);
+  const tag = document.getElementById(`cso-tag`);
+  const rel = document.getElementById(`cso-rel`);
+  const title = document.getElementById(`cso-title`);
+  const desc = document.getElementById(`cso-desc`);
+  const quote = document.getElementById(`cso-quote`);
+  const author = document.getElementById(`cso-author`);
+
+  if (svgHeader) svgHeader.textContent = data.header;
+  if (tag) tag.textContent = data.tag;
+  if (rel) rel.textContent = data.rel;
+  if (title) title.textContent = data.title;
+  if (desc) desc.textContent = data.desc;
+  if (quote) quote.textContent = data.quote;
+  if (author) author.textContent = data.author;
+
+  const vRep = document.getElementById(`cso-vec-repulsion`);
+  const vAtr = document.getElementById(`cso-vec-atraccion`);
+  const vCel = document.getElementById(`cso-vec-celibe`);
+  if (vRep) vRep.setAttribute(`opacity`, key === `paranoica` ? `1` : `0.14`);
+  if (vAtr) vAtr.setAttribute(`opacity`, key === `milagrosa` ? `1` : `0.14`);
+  if (vCel) vCel.setAttribute(`opacity`, key === `celibe` ? `1` : `0.14`);
+}
+
+function selectComparison(key) {
+  const data = COMPARISON_DATA[key];
+  if (!data) return;
+  updateButtonsActive(`#edipo .seg-btn`, `btn-cmp-` + key);
+
+  const lTag = document.getElementById(`cmp-left-tag`);
+  const lTitle = document.getElementById(`cmp-left-title`);
+  const lList = document.getElementById(`cmp-left-list`);
+  const rTag = document.getElementById(`cmp-right-tag`);
+  const rTitle = document.getElementById(`cmp-right-title`);
+  const rList = document.getElementById(`cmp-right-list`);
+
+  if (lTag) lTag.textContent = data.leftTag;
+  if (lTitle) lTitle.textContent = data.leftTitle;
+  if (lList) lList.innerHTML = data.leftItems.map(function (item) { return `<li>` + item + `</li>`; }).join(``);
+  if (rTag) rTag.textContent = data.rightTag;
+  if (rTitle) rTitle.textContent = data.rightTitle;
+  if (rList) rList.innerHTML = data.rightItems.map(function (item) { return `<li>` + item + `</li>`; }).join(``);
+}
+
+function selectSocius(key) {
+  const data = SOCIUS_DATA[key];
+  if (!data) return;
+  updateButtonsActive(`#maquinas-sociales .seg-btn`, `btn-soc-` + key);
+
+  const tag = document.getElementById(`soc-tag`);
+  const body = document.getElementById(`soc-body`);
+  const title = document.getElementById(`soc-title`);
+  const desc = document.getElementById(`soc-desc`);
+  const debt = document.getElementById(`soc-debt`);
+  const flows = document.getElementById(`soc-flows`);
+  const oedipus = document.getElementById(`soc-oedipus`);
+
+  if (tag) tag.textContent = data.tag;
+  if (body) body.textContent = data.body;
+  if (title) title.textContent = data.title;
+  if (desc) desc.textContent = data.desc;
+  if (debt) debt.textContent = data.debt;
+  if (flows) flows.textContent = data.flows;
+  if (oedipus) oedipus.textContent = data.oedipus;
+}
+
+function selectCathexis(key) {
+  const data = CATHEXIS_DATA[key];
+  if (!data) return;
+  updateButtonsActive(`#esquizoanalisis .seg-btn`, `btn-cat-` + key);
+
+  const title = document.getElementById(`cat-title`);
+  const desc = document.getElementById(`cat-desc`);
+  if (title) title.textContent = data.title;
+  if (desc) desc.textContent = data.desc;
+}
+
+function toggleAccordion(index) {
+  const btn = document.getElementById(`faq-btn-` + index);
+  const panel = document.getElementById(`faq-panel-` + index);
+  if (!btn || !panel) return;
+  const isExpanded = btn.getAttribute(`aria-expanded`) === `true`;
+  btn.setAttribute(`aria-expanded`, isExpanded ? `false` : `true`);
+  panel.hidden = isExpanded;
+}
+
+function setGlossaryCategory(cat) {
+  currentGlossaryCategory = cat;
+  updateButtonsActive(`#glosario .seg-btn`, `gcat-` + cat);
+  filterGlossary();
+}
+
+function resetGlossaryFilters() {
+  const searchInput = document.getElementById(`glossary-search`);
+  if (searchInput) searchInput.value = ``;
+  setGlossaryCategory(`todos`);
+}
+
+function filterGlossary() {
+  const searchInput = document.getElementById(`glossary-search`);
+  const grid = document.getElementById(`glossary-grid`);
+  const empty = document.getElementById(`glossary-empty`);
+  const countEl = document.getElementById(`glossary-count`);
+  if (!grid || !empty || !countEl) return;
+
+  const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+
+  const filtered = GLOSSARY_ITEMS.filter(function (item) {
+    const matchesCat = currentGlossaryCategory === `todos` || item.category === currentGlossaryCategory;
+    const matchesText = !query || item.term.toLowerCase().indexOf(query) !== -1 || item.def.toLowerCase().indexOf(query) !== -1;
+    return matchesCat && matchesText;
+  });
+
+  countEl.textContent = `Mostrando ` + filtered.length + ` de ` + GLOSSARY_ITEMS.length + ` conceptos`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = ``;
+    empty.hidden = false;
+    return;
+  }
+
+  empty.hidden = true;
+  grid.innerHTML = filtered.map(function (item) {
+    return (
+      `<article class="glossary-card">` +
+        `<div class="glossary-card-head">` +
+          `<h3 class="card-title">` + item.term + `</h3>` +
+          `<span class="tag-chip">` + item.catLabel + `</span>` +
+        `</div>` +
+        `<p class="prose-muted" style="margin: 0; color: var(--on-surface);">` + item.def + `</p>` +
+      `</article>`
+    );
+  }).join(``);
+}
+
+// Progreso de lectura y revelación progresiva
+function initPageBehaviors() {
+  filterGlossary();
+
+  const progressBar = document.getElementById(`reading-progress`);
+  if (progressBar) {
+    window.addEventListener(`scroll`, function () {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + `%`;
+    }, { passive: true });
+  }
+
+  const revealNodes = document.querySelectorAll(`.reveal-item`);
+  if (`IntersectionObserver` in window && revealNodes.length > 0) {
+    const observer = new IntersectionObserver(function (entries) {
+      for (let i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add(`is-visible`);
+          observer.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.08 });
+
+    for (let j = 0; j < revealNodes.length; j++) {
+      observer.observe(revealNodes[j]);
+    }
+  } else {
+    for (let k = 0; k < revealNodes.length; k++) {
+      revealNodes[k].classList.add(`is-visible`);
+    }
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initPageBehaviors);
+</script>
+</body>
+</html>

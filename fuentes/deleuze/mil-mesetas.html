@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Mil Mesetas: Base de Conocimiento y Laboratorio Conceptual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-warm-tag: #f5e6c4;
+      --surface-petrol-tint: #eef4f6;
+      --surface-positive-tint: #edf6f1;
+      --surface-error-tint: #fdf2f1;
+      --surface-warning-tint: #fbf5e6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #8a5607;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.3;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 64ch;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+      line-height: 1.25;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-button);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-chip[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-accent {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--surface-warm-tag);
+    }
+
+    /* Header & In-Page Navigation */
+    .site-hero {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--card-border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.4;
+    }
+
+    .nav-strip {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+    }
+    .nav-link .index-num {
+      font-size: 0.72rem;
+    }
+
+    /* Section Containers */
+    .section-block {
+      padding-top: var(--space-md);
+    }
+    .section-header-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Quick Entry Cards (Panorama) */
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .entry-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .entry-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .tag-warm {
+      display: inline-block;
+      width: fit-content;
+      background: var(--surface-warm-tag);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .tag-petrol {
+      display: inline-block;
+      width: fit-content;
+      background: var(--surface-petrol-tint);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Concept Module Filters & Search */
+    .toolbar-panel {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+      max-width: 380px;
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-button);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--secondary);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Concept Modules Grid & Accordions */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .concept-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .concept-card.is-highlighted {
+      box-shadow: 0 0 0 2.5px var(--primary-container);
+    }
+    .concept-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .concept-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .concept-summary {
+      color: var(--on-surface);
+      font-size: 0.975rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .concept-quote {
+      border-left: 3px solid var(--primary-container);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 0.975rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .concept-toggle-btn {
+      width: 100%;
+      justify-content: space-between;
+      text-align: left;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .concept-toggle-btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .concept-drawer {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .concept-drawer.is-open {
+      display: flex;
+    }
+    .drawer-block h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .drawer-block p, .drawer-block ul {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .drawer-block ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .trap-box {
+      background: var(--surface-warning-tint);
+      border-left: 3px solid var(--warning);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9rem;
+    }
+    .cross-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .cross-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--surface-petrol-tint);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .cross-btn:hover {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Interactive Laboratories */
+    .lab-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .lab-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .lab-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+      margin-top: var(--space-md);
+    }
+    .canvas-stage {
+      position: relative;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      min-height: 360px;
+      height: 380px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-metric {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .mini-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Assemblage Builder */
+    .assemblage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .axis-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .axis-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .range-input {
+      flex: 1;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-petrol-tint);
+      margin-top: var(--space-sm);
+    }
+    .status-banner.is-positive {
+      border-left-color: var(--positive);
+      background: var(--surface-positive-tint);
+    }
+    .status-banner.is-warning {
+      border-left-color: var(--warning);
+      background: var(--surface-warning-tint);
+    }
+    .status-banner.is-danger {
+      border-left-color: var(--error);
+      background: var(--surface-error-tint);
+      color: var(--error);
+    }
+
+    /* Smooth vs Striated Models */
+    .model-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .model-compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .space-pole {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .space-pole.is-smooth {
+      border-top: 3px solid var(--secondary);
+    }
+    .space-pole.is-striated {
+      border-top: 3px solid var(--primary);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .comp-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .comp-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .comp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .comp-table tbody tr:hover td {
+      background-color: var(--background);
+    }
+
+    /* FAQ Section */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover {
+      background: var(--surface-container);
+    }
+    .faq-item[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .faq-body {
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    /* Interactive Quiz */
+    .quiz-container {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: var(--space-md);
+      font-weight: 500;
+      background: var(--background);
+      border: 1px solid var(--outline-button);
+      color: var(--on-surface);
+      white-space: normal;
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--surface-positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--surface-error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .section-header-intro,
+      .lab-layout,
+      .assemblage-grid,
+      .model-compare-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-kpis {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .concept-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .canvas-stage {
+        min-height: 300px;
+        height: 310px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER / PORTADA -->
+    <header class="site-hero" id="inicio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOSSIER FILOSÓFICO</span>
+          <span class="dossier-meta">CAPITALISMO Y ESQUIZOFRENIA II · DELEUZE &amp; GUATTARI</span>
+        </div>
+        <span class="dossier-meta">BASE DE CONOCIMIENTO INTERACTIVA</span>
+      </div>
+
+      <nav class="nav-strip" aria-label="Navegación principal por secciones">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#panorama"><span class="index-num">01</span> Panorama</a></li>
+          <li><a class="nav-link" href="#modulos"><span class="index-num">02</span> Conceptos</a></li>
+          <li><a class="nav-link" href="#laboratorio"><span class="index-num">03</span> Laboratorios</a></li>
+          <li><a class="nav-link" href="#comparaciones"><span class="index-num">04</span> Comparaciones</a></li>
+          <li><a class="nav-link" href="#faq"><span class="index-num">05</span> Preguntas frecuentes</a></li>
+          <li><a class="nav-link" href="#evaluacion"><span class="index-num">06</span> Autoevaluación</a></li>
+        </ul>
+        <a class="btn btn-primary" href="#laboratorio">Explorar simuladores</a>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <h1>Mil Mesetas: Cartografía de Conceptos, Máquinas y Líneas de Fuga</h1>
+          <p class="standfirst">
+            Una guía interactiva y estructurada para recorrer el libro-rizoma de Gilles Deleuze y Félix Guattari: del principio de multiplicidad <em>n&nbsp;−&nbsp;1</em> al Cuerpo sin Órganos, la Máquina de Guerra nómada y la tensión entre lo liso y lo estriado.
+          </p>
+          <p style="margin-top: var(--space-md); color: var(--on-surface-variant);">
+            Lejos de construirse como un tratado lineal de capítulos subordinados a una tesis única, <em>Mil Mesetas</em> opera como un conjunto de regiones de intensidad conectables por cualquier punto. Esta base de conocimientos organiza su aparato conceptual en módulos desplegables, laboratorios interactivos y matrices comparativas fieles al texto original.
+          </p>
+        </div>
+
+        <div class="hero-kpis" aria-label="Cifras y ejes estructurales de la obra">
+          <div class="kpi-tile">
+            <div class="kpi-label">Fórmula rizomática</div>
+            <div class="value">n − 1</div>
+            <div class="kpi-caption">Multiplicidad a la que siempre se sustrae lo Uno</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Ejes del agenciamiento</div>
+            <div class="value">2 × 2</div>
+            <div class="kpi-caption">Contenido/Expresión y Territorialidad/Desterritorialización</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Líneas de análisis</div>
+            <div class="value">3 líneas</div>
+            <div class="kpi-caption">Segmentaridad dura (molar), flexible (molecular) y fuga</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Fecha clave del CsO</div>
+            <div class="value">28 Nov 1947</div>
+            <div class="kpi-caption">Artaud declara la guerra a los órganos y al «juicio de Dios»</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 01: PANORAMA ESTRUCTURAL -->
+    <section class="section-block" id="panorama" aria-labelledby="h-panorama">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · PANORAMA</span>
+          <span class="dossier-meta">CÓMO LEER Y USAR ESTE MAPA</span>
+        </div>
+        <span class="dossier-meta">NO UN CALCO, SINO UN MAPA</span>
+      </div>
+
+      <div class="section-header-intro">
+        <div>
+          <h2 id="h-panorama">Entrar por el medio: la arquitectura de mesetas</h2>
+        </div>
+        <div>
+          <p style="color: var(--on-surface-variant); margin: 0;">
+            Deleuze y Guattari rechazan la tripartición tradicional entre el mundo (realidad), el libro (representación) y el autor (subjetividad). Un libro es un agenciamiento maquínico con el afuera: cuatro puertas de entrada te permiten orientarte según tu interés inmediato.
+          </p>
+        </div>
+      </div>
+
+      <div class="entry-grid">
+        <article class="entry-card">
+          <div class="entry-card-top">
+            <span class="tag-warm">Puerta 01 · Ontología</span>
+            <h3>El pensamiento acentrado</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Abandona el modelo genealógico del árbol y la raíz para pensar por tallos subterráneos, conexiones transversales y devenires heterogéneos.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="#concepto-rizoma">Ir a Rizoma y Devenir</a>
+        </article>
+
+        <article class="entry-card">
+          <div class="entry-card-top">
+            <span class="tag-petrol">Puerta 02 · Pragmática</span>
+            <h3>Cuerpos, signos y estratos</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Descubre cómo los agenciamientos articulan mezclas materiales de cuerpos y regímenes de enunciación, y cómo experimentar el Cuerpo sin Órganos con prudencia.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="#concepto-agenciamiento">Ir a Agenciamiento y CsO</a>
+        </article>
+
+        <article class="entry-card">
+          <div class="entry-card-top">
+            <span class="tag-warm">Puerta 03 · Nomadología</span>
+            <h3>Espacio, Estado y guerra</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Examina la exterioridad de la máquina de guerra frente al aparato de Estado, la ciencia ambulante del herrero y la dialéctica entre lo liso y lo estriado.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="#concepto-maquina-guerra">Ir a Máquina de Guerra</a>
+        </article>
+
+        <article class="entry-card">
+          <div class="entry-card-top">
+            <span class="tag-petrol">Puerta 04 · Praxis</span>
+            <h3>Laboratorios e hipótesis</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Manipula redes rizomáticas en tiempo real, calibra coeficientes de desterritorialización y pon a prueba tu dominio conceptual en el cuestionario final.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="#laboratorio">Abrir laboratorios</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: MÓDULOS CONCEPTUALES -->
+    <section class="section-block" id="modulos" aria-labelledby="h-modulos">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · MÓDULOS CONCEPTUALES</span>
+          <span class="dossier-meta">10 NÚCLEOS TEÓRICOS CON EXPLICACIONES DESPLEGABLES</span>
+        </div>
+        <span class="dossier-meta" id="concept-count-meta">MOSTRANDO 10 DE 10 MÓDULOS</span>
+      </div>
+
+      <div class="section-header-intro">
+        <div>
+          <h2 id="h-modulos">Conceptos fundamentales de <em>Mil Mesetas</em></h2>
+        </div>
+        <div>
+          <p style="color: var(--on-surface-variant); margin: 0;">
+            Cada módulo presenta la tesis central, una cita o formulación del texto y un panel desplegable con ejemplos históricos o biológicos, vínculos transversales y errores habituales de lectura.
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar-panel" role="region" aria-label="Filtros de módulos conceptuales">
+        <div class="input-group">
+          <label class="input-label" for="concept-search">Buscar concepto, término o ejemplo</label>
+          <input id="concept-search" class="text-input" type="search" placeholder="Ej.: avispa, Artaud, herrero, Riemann…" oninput="filterConcepts()">
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filtrar por eje temático">
+          <button type="button" class="btn btn-secondary btn-chip" data-axis="todos" aria-pressed="true" onclick="setAxisFilter('todos')">Todos (10)</button>
+          <button type="button" class="btn btn-secondary btn-chip" data-axis="rizoma" aria-pressed="false" onclick="setAxisFilter('rizoma')">Rizoma y Devenir</button>
+          <button type="button" class="btn btn-secondary btn-chip" data-axis="estratos" aria-pressed="false" onclick="setAxisFilter('estratos')">Estratos, Signos y CsO</button>
+          <button type="button" class="btn btn-secondary btn-chip" data-axis="espacio" aria-pressed="false" onclick="setAxisFilter('espacio')">Espacio, Estado y Guerra</button>
+        </div>
+
+        <div class="filter-row">
+          <button type="button" class="btn btn-secondary" onclick="toggleAllDrawers(true)">Desplegar todos</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleAllDrawers(false)">Contraer todos</button>
+        </div>
+      </div>
+
+      <div class="concept-grid" id="concept-grid">
+        <!-- Populated dynamically from grounded source data -->
+      </div>
+      <div class="aside-box" id="concept-empty-state" style="display: none;">
+        <p style="margin-bottom: var(--space-sm);"><strong>Ningún módulo coincide con tu búsqueda actual.</strong></p>
+        <p style="margin-bottom: var(--space-md); color: var(--on-surface-variant);">Prueba con términos de la obra como «orquídea», «ritornelo», «molar» o restablece todos los filtros para ver la cartografía completa.</p>
+        <button type="button" class="btn btn-primary" onclick="resetConceptFilters()">Mostrar los 10 módulos</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: LABORATORIOS INTERACTIVOS DE APRENDIZAJE -->
+    <section class="section-block" id="laboratorio" aria-labelledby="h-laboratorio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · LABORATORIOS INTERACTIVOS</span>
+          <span class="dossier-meta">EXPERIMENTACIÓN PRAGMÁTICA CON LOS CONCEPTOS</span>
+        </div>
+        <span class="dossier-meta">3 MODELOS OPERATIVOS</span>
+      </div>
+
+      <div class="section-header-intro">
+        <div>
+          <h2 id="h-laboratorio">Poner las máquinas abstractas a funcionar</h2>
+        </div>
+        <div>
+          <p style="color: var(--on-surface-variant); margin: 0;">
+            «Sustituid la interpretación por la experimentación.» Estos tres simuladores traducen la lógica topológica de Deleuze y Guattari en interacciones directas: redes <em>n</em>&nbsp;−&nbsp;1, balance de desterritorialización y transición entre lo estriado y lo liso.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-stack">
+        <!-- LAB A: RIZOMA VS ÁRBOL -->
+        <article class="lab-card" id="lab-rizoma">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="index-num">LAB 01</span>
+              <h3>Simulador topológico: Sistema Árbol vs. Red Rizoma (n − 1)</h3>
+            </div>
+            <span class="tag-warm">Introducción · Rizoma</span>
+          </div>
+          <p style="color: var(--on-surface-variant);">
+            Alterna entre una estructura arborescente (filiación jerárquica por puntos binarios) y un rizoma acentrado (conexión transversal entre heterogéneos). Haz clic en el lienzo para añadir brotes nuevos o inyecta una línea de fuga que transforme un árbol en rizoma.
+          </p>
+
+          <div class="lab-layout">
+            <div class="canvas-stage">
+              <canvas id="rhizome-canvas" aria-label="Simulación interactiva de red rizomática frente a estructura de árbol"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div class="control-group">
+                <span class="input-label">Régimen de conexión</span>
+                <div class="filter-row">
+                  <button type="button" class="btn btn-secondary" id="btn-mode-tree" aria-pressed="false" onclick="setTopologyMode('tree')">Modelo Árbol (Calco)</button>
+                  <button type="button" class="btn btn-secondary" id="btn-mode-rizoma" aria-pressed="true" onclick="setTopologyMode('rizoma')">Modelo Rizoma (Mapa)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="input-label">Acciones sobre el plano</span>
+                <div class="filter-row">
+                  <button type="button" class="btn btn-accent" onclick="injectFlightLine()">Inyectar línea de fuga</button>
+                  <button type="button" class="btn btn-secondary" onclick="resetTopology()">Restablecer red</button>
+                </div>
+                <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">
+                  Haz clic dentro del recuadro para injertar un nuevo nodo heterogéneo en el medio.
+                </p>
+              </div>
+
+              <div class="metrics-strip" aria-live="polite">
+                <div class="mini-metric">
+                  <div class="kpi-label">Nodos activos</div>
+                  <div class="mini-metric-val" id="metric-nodes">8</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="kpi-label">Enlaces transversales</div>
+                  <div class="mini-metric-val" id="metric-cross">7</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="kpi-label">Centro organizador</div>
+                  <div class="mini-metric-val" id="metric-center">Ausente</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="kpi-label">Lógica dominante</div>
+                  <div class="mini-metric-val" id="metric-logic">Mapa (n − 1)</div>
+                </div>
+              </div>
+
+              <div class="aside-box" id="topology-explanation" style="margin: 0;">
+                En modo <strong>Rizoma</strong>, cualquier punto se conecta con otro de distinta naturaleza (por ejemplo, <em>Avispa</em> con <em>Orquídea</em> o <em>Virus C</em> con <em>Gato</em>) sin pasar por un tronco central ni obedecer a una relación de filiación.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB B: ANALIZADOR DE AGENCIAMIENTOS Y PRUDENCIA DEL CSO -->
+        <article class="lab-card" id="lab-agenciamiento">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="index-num">LAB 02</span>
+              <h3>Anatomía del Agenciamiento y Umbral de Desterritorialización</h3>
+            </div>
+            <span class="tag-petrol">Mesetas 4, 5, 6 y 15</span>
+          </div>
+          <p style="color: var(--on-surface-variant);">
+            Selecciona un caso concreto analizado en <em>Mil Mesetas</em> para inspeccionar su doble articulación horizontal (cuerpos y enunciados) y regula el coeficiente vertical de desterritorialización para comprobar el principio de prudencia entre lo <em>tonal</em> y lo <em>nagual</em>.
+          </p>
+
+          <div class="filter-row" role="group" aria-label="Seleccionar caso de agenciamiento">
+            <button type="button" class="btn btn-secondary case-btn" data-case="alemania" aria-pressed="true" onclick="selectAssemblageCase('alemania')">Alemania 1923 (Moneda)</button>
+            <button type="button" class="btn btn-secondary case-btn" data-case="estribo" aria-pressed="false" onclick="selectAssemblageCase('estribo')">Estribo y Simbiosis</button>
+            <button type="button" class="btn btn-secondary case-btn" data-case="lobos" aria-pressed="false" onclick="selectAssemblageCase('lobos')">Hombre de los Lobos</button>
+            <button type="button" class="btn btn-secondary case-btn" data-case="herrero" aria-pressed="false" onclick="selectAssemblageCase('herrero')">El Herrero Itinerante</button>
+          </div>
+
+          <div class="assemblage-grid" id="assemblage-panels">
+            <div class="axis-panel">
+              <div class="axis-panel-header">
+                <span class="tag-warm">Eje Horizontal · Contenido</span>
+                <span class="index-num">AGENCIAMIENTO MAQUÍNICO</span>
+              </div>
+              <h3 id="case-content-title">Mezcla de cuerpos y fuerzas</h3>
+              <p id="case-content-body" style="margin-top: var(--space-xs); font-size: 0.9375rem;"></p>
+            </div>
+            <div class="axis-panel">
+              <div class="axis-panel-header">
+                <span class="tag-petrol">Eje Horizontal · Expresión</span>
+                <span class="index-num">ENUNCIACIÓN COLECTIVA</span>
+              </div>
+              <h3 id="case-expr-title">Régimen de signos y transformaciones</h3>
+              <p id="case-expr-body" style="margin-top: var(--space-xs); font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <label class="input-label" for="deterritorialization-slider">
+              Eje Vertical · Coeficiente de Desterritorialización (de Estrato rígido a Plan de consistencia): <span id="deterr-pct-label">55%</span>
+            </label>
+            <div class="slider-row">
+              <span class="dossier-meta">Reterritorialización (Tonal)</span>
+              <input id="deterritorialization-slider" class="range-input" type="range" min="0" max="100" value="55" oninput="updateDeterritorialization(this.value)">
+              <span class="dossier-meta">Desestratificación (Nagual)</span>
+            </div>
+            <div class="status-banner is-positive" id="deterr-status" aria-live="polite">
+              <strong>Zona de experimentación prudente:</strong> conservas suficiente organismo, significancia y subjetividad («mimad los estratos») para abrir líneas de fuga creadoras sin autodestrucción.
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB C: LO LISO Y LO ESTRIADO + MODELOS -->
+        <article class="lab-card" id="lab-liso-estriado">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="index-num">LAB 03</span>
+              <h3>Transición Liso ↔ Estriado y los Cuatro Modelos</h3>
+            </div>
+            <span class="tag-warm">Meseta 14 · 1440</span>
+          </div>
+          <p style="color: var(--on-surface-variant);">
+            De hecho, el espacio liso y el estriado siempre existen mezclados en pasos asimétricos. Desliza el régimen espacial para observar cómo cambian puntos, trayectos y vectores, y explora los modelos tecnológico, musical, marítimo y matemático del libro.
+          </p>
+
+          <div class="lab-layout">
+            <div class="canvas-stage">
+              <canvas id="space-canvas" aria-label="Visualización dinámica entre espacio estriado y espacio liso"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="input-label" for="space-slider">
+                  Grado de apertura hacia el Espacio Liso: <span id="space-pct-label">50%</span>
+                </label>
+                <input id="space-slider" class="range-input" type="range" min="0" max="100" value="50" oninput="updateSpaceMix(this.value)">
+                <div class="status-banner" id="space-readout" aria-live="polite">
+                  <strong>Mezcla asimétrica activa:</strong> surgen brechas de variación continua dentro de la retícula métrica.
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="input-label">Modelos de Meseta 14</span>
+                <div class="model-tabs" role="group" aria-label="Seleccionar modelo de espacio liso y estriado">
+                  <button type="button" class="btn btn-secondary model-btn" data-model="tecnologico" aria-pressed="true" onclick="selectSpaceModel('tecnologico')">Tecnológico (Quilt)</button>
+                  <button type="button" class="btn btn-secondary model-btn" data-model="musical" aria-pressed="false" onclick="selectSpaceModel('musical')">Musical (Boulez)</button>
+                  <button type="button" class="btn btn-secondary model-btn" data-model="maritimo" aria-pressed="false" onclick="selectSpaceModel('maritimo')">Marítimo (Háptico)</button>
+                  <button type="button" class="btn btn-secondary model-btn" data-model="matematico" aria-pressed="false" onclick="selectSpaceModel('matematico')">Matemático (Riemann)</button>
+                </div>
+              </div>
+
+              <div class="model-compare-grid">
+                <div class="space-pole is-striated">
+                  <div class="kpi-label">Polo Estriado · Logos</div>
+                  <p id="model-striated-desc" style="font-size: 0.9rem; margin: 0;"></p>
+                </div>
+                <div class="space-pole is-smooth">
+                  <div class="kpi-label">Polo Liso · Nomos</div>
+                  <p id="model-smooth-desc" style="font-size: 0.9rem; margin: 0;"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: COMPARACIONES ESTRUCTURALES -->
+    <section class="section-block" id="comparaciones" aria-labelledby="h-comparaciones">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · COMPARACIONES</span>
+          <span class="dossier-meta">POLARIDADES CONCEPTUALES Y SUS MEZCLAS DE HECHO</span>
+        </div>
+        <span class="dossier-meta">DISTINCIÓN DE DERECHO, COMBINACIÓN DE HECHO</span>
+      </div>
+
+      <div class="section-header-intro">
+        <div>
+          <h2 id="h-comparaciones">Matriz comparativa de los dualismos tácticos</h2>
+        </div>
+        <div>
+          <p style="color: var(--on-surface-variant); margin: 0;">
+            Deleuze y Guattari advierten que nunca proponen un dualismo maniqueo: las oposiciones sirven para distinguir dinámicas de derecho, sabiendo que en la realidad concreta los árboles contienen brotes de rizoma y los rizomas reconstituyen estratos.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th scope="col">Dimensión</th>
+              <th scope="col">Polo Arborescente / Estatal / Molar</th>
+              <th scope="col">Polo Rizomático / Nómada / Molecular</th>
+              <th scope="col">Punto de contacto o mezcla</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pensamiento y Memoria</strong></td>
+              <td><strong>Árbol y Calco:</strong> raíz pivotante, filiación, reproducción de lo idéntico, memoria larga y significante central.</td>
+              <td><strong>Rizoma y Mapa:</strong> sistema acentrado <em>n</em>&nbsp;−&nbsp;1, antigenealogía, memoria corta, múltiples entradas y modificación constante.</td>
+              <td>Volver a colocar el calco sobre el mapa; un elemento microscópico del árbol (raicilla) puede iniciar un rizoma.</td>
+            </tr>
+            <tr>
+              <td><strong>Cuerpo y Subjetividad</strong></td>
+              <td><strong>Organismo:</strong> estrato («juicio de Dios») que fija funciones jerárquicas y extrae trabajo útil del cuerpo.</td>
+              <td><strong>Cuerpo sin Órganos (CsO):</strong> huevo intenso anterior al organismo, definido por umbrales, gradientes y artículos indefinidos.</td>
+              <td>El CsO oscila entre superficies de estratificación y plan de consistencia; exige conservar parte del organismo para no autodestruirse.</td>
+            </tr>
+            <tr>
+              <td><strong>Espacio y Orientación</strong></td>
+              <td><strong>Espacio Estriado:</strong> <em>Extensio</em>, métrica fija, trayecto subordinado a puntos, percepción óptica y <em>logos</em>.</td>
+              <td><strong>Espacio Liso:</strong> <em>Spatium</em> intenso, multiplicidad anexacta de Riemann, puntos subordinados al trayecto, percepción háptica y <em>nomos</em>.</td>
+              <td>El <strong>espacio agujereado</strong> del herrero itinerante comunica de hecho tanto con el espacio liso nómada como con el estriado sedentario.</td>
+            </tr>
+            <tr>
+              <td><strong>Política y Colectivos</strong></td>
+              <td><strong>Segmentaridad Molar y Aparato de Estado:</strong> clases cristalizadas, soberanía bipolar (mágica y jurídica), captura y sujeción.</td>
+              <td><strong>Segmentaridad Molecular y Máquina de Guerra:</strong> masas y manadas en flujo, multiplicidad exterior al Estado, velocidad y secreto.</td>
+              <td>Los centros de poder actúan como convertidores que traducen flujos moleculares en segmentos duros; el Estado se apropia de la máquina de guerra como ejército.</td>
+            </tr>
+            <tr>
+              <td><strong>Relación con lo Otro</strong></td>
+              <td><strong>Totemismo, Imitación o Edipo:</strong> homologías estructurales entre especies o reducción de toda manada a la novela familiar.</td>
+              <td><strong>Devenir y Contagio:</strong> evolución aparalela (avispa-orquídea), alianza alógica, bloque de devenir y plusvalía de código.</td>
+              <td>Un recuerdo molar siempre reterritorializa, pero un rasgo liberado puede disparar un bloque de devenir molecular.</td>
+            </tr>
+            <tr>
+              <td><strong>Ciencia y Técnica</strong></td>
+              <td><strong>Ciencia Real / Estatal:</strong> formaliza constantes, reproduce mediante el <em>compars</em> euclidiano y subordina la técnica al trabajo.</td>
+              <td><strong>Ciencia Ambulante / Itinerante:</strong> sigue el flujo en un campo de singularidades (ej. metalurgia primitiva, talla de piedra).</td>
+              <td>La ciencia real integra y somete a la ambulante reduciéndola a «ciencia aplicada», pero siempre subsisten corrientes que escapan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: PREGUNTAS FRECUENTES -->
+    <section class="section-block" id="faq" aria-labelledby="h-faq">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · PREGUNTAS FRECUENTES</span>
+          <span class="dossier-meta">ACLARACIONES ANTE CONFUSIONES HABITUALES</span>
+        </div>
+        <span class="dossier-meta">7 RESPUESTAS CLAVE</span>
+      </div>
+
+      <div class="section-header-intro">
+        <div>
+          <h2 id="h-faq">Dudas esenciales al abordar <em>Mil Mesetas</em></h2>
+        </div>
+        <div>
+          <p style="color: var(--on-surface-variant); margin: 0;">
+            Despliega cada pregunta para despejar malentendidos frecuentes sobre el método del libro, la violencia de los conceptos o su posición frente al psicoanálisis y la historia.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>¿Por qué la obra se titula «Mil Mesetas» y no se organiza en capítulos progresivos?</summary>
+          <div class="faq-body">
+            Deleuze y Guattari toman la noción de «meseta» de Gregory Bateson: una región continua de intensidades que vibra sobre sí misma sin orientarse hacia un clímax o punto de culminación externa. En lugar de capítulos donde cada uno prepara deductivamente al siguiente, cada meseta lleva una fecha ficticia o histórica y puede leerse en cualquier orden (salvo la conclusión, concebida para cerrar los conceptos), formando un libro-rizoma que funciona por conexiones transversales.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Hacerse un Cuerpo sin Órganos significa mutilarse o prescindir de los órganos biológicos?</summary>
+          <div class="faq-body">
+            No. Los autores subrayan explícitamente que el enemigo del CsO no son los órganos en sí, sino el <strong>organismo</strong>, entendido como la organización jerárquica y utilitaria («el juicio de Dios») que fija a cada órgano una función única y subordinada. De hecho, advierten que destruir violentamente los estratos produce cuerpos vaciados, catatónicos o suicidas: es necesario «mimar los estratos» y conservar lo <em>tonal</em> (organismo, lenguaje, subjetividad mínimos) para poder experimentar sobre el plan de consistencia sin caer en un agujero negro.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Tiene la Máquina de Guerra como objetivo principal hacer la guerra?</summary>
+          <div class="faq-body">
+            No originalmente. Según el <em>Tratado de nomadología</em>, la máquina de guerra es una invención nómada cuyo objeto positivo primero (<em>nomos</em>) es constituir un espacio liso y trazar una línea de fuga creadora —de ahí que un movimiento artístico, científico o filosófico pueda ser una máquina de guerra—. La guerra sólo aparece como objeto segundo, suplementario o sintético cuando la máquina nómada choca contra los Estados y las ciudades estriadas; en cambio, cuando el aparato de Estado se apropia de ella bajo forma de institución militar, la guerra se convierte en su objeto directo y analítico.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿El espacio liso es intrínsecamente liberador y el espacio estriado siempre opresivo?</summary>
+          <div class="faq-body">
+            Deleuze y Guattari advierten expresamente contra esa simplificación moral: «No creáis que un espacio liso basta para salvarnos». Por un lado, las combinaciones de hecho muestran que lo liso y lo estriado se traducen mutuamente; por otro, la máquina de guerra mundial contemporánea puede reconstruir un espacio liso de capital y vigilancia para cercar la Tierra entera, mientras que determinadas estriaciones pueden funcionar como refugio o condición para nuevas líneas de fuga.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Cuál es la crítica central al psicoanálisis en episodios como el del Hombre de los Lobos?</summary>
+          <div class="faq-body">
+            El psicoanálisis no soporta la multiplicidad de la manada ni las conexiones políticas del deseo. Ante el segundo sueño del Hombre de los Lobos —donde una manada de lobos se agolpa tras la puerta en plena agitación social y confiscación bolchevique—, Freud reduce los múltiples lobos a una unidad edípica («papá») y sustituye el mapa mundial de intensidades por fotos de familia e interpretaciones retrospectivas. Frente a la anamnesis y la interpretación, el esquizoanálisis propone el olvido activo y la experimentación.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿En qué se diferencia el «devenir-animal» de imitar o parecerse a un animal?</summary>
+          <div class="faq-body">
+            El devenir no es ni una imitación imaginaria ni una homología simbólica como en el totemismo estructuralista. «Hacer el perro» o «hacer el lobo» sería mera pantomima si no se produjera una <strong>zona de indiscernibilidad</strong> por contagio y alianza con una manada o un término anómalo (como el capitán Achab con la ballena, o la avispa con la orquídea). En la evolución aparalela no hay modelo ni copia, sino captura de código y circulación de intensidades entre series heterogéneas.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Qué papel cumple el «aparato de captura» frente al intercambio económico clásico?</summary>
+          <div class="faq-body">
+            El aparato de captura (renta de la tierra, ganancia/trabajo, impuesto/moneda) no es un intercambio entre equivalentes, sino una operación semiológica y diferencial previa. En el análisis del salario, el conjunto nominal distribuido (<em>B</em>) y el conjunto convertido en bienes reales (<em>B'</em>) presentan un desfase estructural: esa diferencia o exceso extorsionado de antemano constituye la captura que funda el beneficio y el sobretrabajo.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: AUTOEVALUACIÓN INTERACTIVA -->
+    <section class="section-block" id="evaluacion" aria-labelledby="h-evaluacion">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · AUTOEVALUACIÓN</span>
+          <span class="dossier-meta">COMPROBACIÓN PRAGMÁTICA DE COMPRENSIÓN</span>
+        </div>
+        <span class="dossier-meta">6 ESCENARIOS DE LECTURA</span>
+      </div>
+
+      <div class="section-header-intro">
+        <div>
+          <h2 id="h-evaluacion">Diagnóstico conceptual interactivo</h2>
+        </div>
+        <div>
+          <p style="color: var(--on-surface-variant); margin: 0;">
+            Pon a prueba tu comprensión de las distinciones más sutiles de <em>Mil Mesetas</em>. Cada respuesta devuelve una explicación razonada vinculada al argumento exacto de la obra.
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-container" id="quiz-root">
+        <div class="quiz-progress-row">
+          <div>
+            <span class="index-num" id="quiz-step-label">PREGUNTA 01 / 06</span>
+            <h3 id="quiz-question-title" style="margin-top: var(--space-xs);">Cargando escenario…</h3>
+          </div>
+          <div class="mini-metric">
+            <div class="kpi-label">Aciertos</div>
+            <div class="mini-metric-val" id="quiz-score-val">0 / 6</div>
+          </div>
+        </div>
+
+        <p id="quiz-prompt" style="font-size: 1.03rem; font-weight: 500;"></p>
+        <div class="quiz-options" id="quiz-options" role="group" aria-label="Opciones de respuesta"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+
+        <div class="quiz-nav-row">
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="handleQuizReset(this)">Reiniciar cuestionario</button>
+          <div class="filter-row">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="moveQuiz(-1)" disabled>Anterior</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="moveQuiz(1)">Siguiente pregunta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+      <div>
+        <strong>Base de conocimiento sobre <em>Mil Mesetas: Capitalismo y esquizofrenia</em></strong> · Elaborada a partir de la edición en español de Gilles Deleuze y Félix Guattari (Pre-Textos / pasajes fuente de las mesetas 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 y 15).
+      </div>
+      <div>
+        <a class="nav-link" href="#inicio" style="display: inline-flex; padding: 0 var(--space-sm);">Volver arriba</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================
+       UTILIDAD DE TOKENS DE COLOR (Sin hex/rgb hardcoded en JS)
+       ========================================================= */
+    function getThemeColor(varName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    }
+
+    /* =========================================================
+       DATOS DE LOS 10 MÓDULOS CONCEPTUALES (Backticks seguros)
+       ========================================================= */
+    const CONCEPTS = [
+      {
+        id: `concepto-rizoma`,
+        plateau: `MESETA 01 · INTRODUCCIÓN`,
+        axis: `rizoma`,
+        axisLabel: `Rizoma y Devenir`,
+        title: `Rizoma`,
+        summary: `Modelo de multiplicidad acentrada, no jerárquica y no significante que conecta cualquier punto con otro punto cualquiera de distinta naturaleza, operando por líneas de variación y fuga según la fórmula n − 1.`,
+        quote: `«El rizoma no se deja reducir ni a lo Uno ni a lo Múltiple. No está hecho de unidades, sino de dimensiones, o más bien de direcciones cambiantes. No tiene ni principio ni fin, siempre tiene un medio por el que crece y desborda.»`,
+        definition: `Frente al modelo del árbol y de la raíz pivotante —propio de la biología clásica, la genealogía y la lingüística generativa de Chomsky—, el rizoma constituye una antigenealogía y una memoria corta. Está ligado al <strong>mapa</strong> (desmontable, alterable, con múltiples entradas y salidas) y no al <strong>calco</strong> (reproducción de estructuras previas).`,
+        examples: [
+          `<strong>Avispa y orquídea:</strong> evolución aparalela de dos series heterogéneas sin imitación ni semejanza, donde se produce captura de código y plusvalía de código.`,
+          `<strong>Virus tipo C entre zambo y gato doméstico:</strong> transferencias transversales de información genética que borran los árboles genealógicos.`,
+          `<strong>Ámsterdam, ciudad-rizoma:</strong> ciudad desenraizada con sus canales-tallos conectada a una máquina de guerra comercial; o la brizna de hierba que crece por el medio del tallo.`
+        ],
+        trap: `Error habitual: confundir el rizoma con una red «sin orden» o creer que se opone de forma absoluta al árbol. Existen estructuras de árbol en los rizomas y brotes de rizoma en la axila de una rama o dentro de la burocracia kafkiana.`,
+        links: [
+          { target: `concepto-desterritorializacion`, label: `Desterritorialización` },
+          { target: `concepto-micropolitica`, label: `Micropolítica y Devenir` },
+          { target: `concepto-liso-estriado`, label: `Espacio Liso y Estriado` }
+        ]
+      },
+      {
+        id: `concepto-agenciamiento`,
+        plateau: `MESETAS 03, 04 Y 15`,
+        axis: `estratos`,
+        axisLabel: `Estratos, Signos y CsO`,
+        title: `Agenciamiento`,
+        summary: `Unidad real mínima del análisis pragmático que articula dos ejes: horizontalmente, una cara maquínica de cuerpos y una cara colectiva de enunciación; verticalmente, territorios que estabilizan y puntas de desterritorialización.`,
+        quote: `«Una sociedad se define por sus alianzas y no por sus herramientas... Hay primacía de un agenciamiento maquínico de los cuerpos sobre las herramientas y de un agenciamiento colectivo de enunciación sobre las palabras.»`,
+        definition: `El agenciamiento funciona como interestrato (regula las relaciones entre estratos y ajusta contenido y expresión en presuposición recíproca) y como metaestrato (efectúa la máquina abstracta orientada al plan de consistencia). Entre los cuerpos y los enunciados no hay causalidad lineal ni representación, sino <strong>transformaciones incorporales</strong> atribuidas a los cuerpos.`,
+        examples: [
+          `<strong>El estribo y el caballo:</strong> la herramienta tecnológica sólo existe en la simbiosis maquínica hombre-caballo-arma.`,
+          `<strong>Alemania, noviembre de 1923:</strong> la inflación desterritorializante del cuerpo monetario y la transformación semiótica del <em>reichsmark</em> en <em>rentenmark</em>.`,
+          `<strong>Rusia, julio de 1917:</strong> proporción física de los cuerpos Sóviets-Gobierno provisional conjugada con la semiótica incorporal bolchevique.`
+        ],
+        trap: `Error habitual: reducir el agenciamiento a una suma de objetos o a una mera «combinación lingüística». Ningún enunciado es puramente individual ni existe herramienta aislada de su máquina social.`,
+        links: [
+          { target: `concepto-desterritorializacion`, label: `Desterritorialización` },
+          { target: `concepto-rostridad`, label: `Rostridad y Signos` },
+          { target: `concepto-cso`, label: `Cuerpo sin Órganos` }
+        ]
+      },
+      {
+        id: `concepto-cso`,
+        plateau: `MESETA 06 · 28 NOVIEMBRE 1947`,
+        axis: `estratos`,
+        axisLabel: `Estratos, Signos y CsO`,
+        title: `Cuerpo sin Órganos (CsO)`,
+        summary: `Campo de inmanencia del deseo y huevo intenso anterior al organismo, definido por gradientes, umbrales y flujos de intensidad que se sustraen a la organización jerárquica de los órganos.`,
+        quote: `«El organismo no es en modo alguno el cuerpo, el CsO, sino un estrato en el CsO, un fenómeno de acumulación, de coagulación, de sedimentación que le impone formas, funciones y transcendencias para extraer de él un trabajo útil.»`,
+        definition: `Inspirado en la emisión radiofónica de Antonin Artaud (<em>Para acabar con el juicio de Dios</em>, 28 de noviembre de 1947) y en el huevo dogón o tántrico, el CsO es un límite inevitable de experimentación. Los órganos no desaparecen, sino que pierden su emplazamiento fijo y funcionan como razones intensivas bajo el conductor del artículo indefinido («un» vientre, «un» ojo).`,
+        examples: [
+          `<strong>El huevo intenso:</strong> antes de los estratos, sólo hay ejes, vectores, tendencias dinámicas y migraciones energéticas.`,
+          `<strong>Prudencia tonal y nagual:</strong> citando a Castaneda, lo <em>tonal</em> (organismo, significancia y yo mínimos) debe ser rebajado con tacto, nunca destruido de golpe por lo <em>nagual</em>, para evitar caer en cuerpos vaciados o autodestructivos.`
+        ],
+        trap: `Error habitual: confundir el CsO con un cuerpo vacío, mutilado o regresivo (fantasma psicoanalítico). La desestratificación salvaje mata el cuerpo y bloquea las intensidades en lugar de trazar el plan de consistencia.`,
+        links: [
+          { target: `concepto-agenciamiento`, label: `Agenciamiento` },
+          { target: `concepto-desterritorializacion`, label: `Desterritorialización` },
+          { target: `concepto-micropolitica`, label: `Micropolítica y Devenir` }
+        ]
+      },
+      {
+        id: `concepto-desterritorializacion`,
+        plateau: `MESETAS 05, 06, 11 Y 15`,
+        axis: `rizoma`,
+        axisLabel: `Rizoma y Devenir`,
+        title: `Desterritorialización y Reterritorialización`,
+        summary: `Movimiento por el cual las componentes de un territorio o estrato abandonan su código o emplazamiento habitual, ya sea para recomponerse en otro territorio (relativa) o para abrir el plan de consistencia (absoluta).`,
+        quote: `«El territorio es tan inseparable de la desterritorialización como el código lo era de la descodificación. Hay grados de desterritorialización que cuantifican las formas respectivas, conjugándose, alternándose o estabilizándose.»`,
+        definition: `Deleuze y Guattari distinguen tres regímenes: la desterritorialización <strong>relativa</strong> (propia de los estratos, compensada por reterritorializaciones); la <strong>absoluta negativa</strong> (propia de los procesos de subjetivación que recaen en un agujero negro); y la <strong>absoluta positiva</strong> en el plan de consistencia o en el CsO.`,
+        examples: [
+          `<strong>Rostro y paisaje:</strong> la desterritorialización del cuerpo en las sociedades modernas implica su reterritorialización en el rostro y la constitución de paisaje.`,
+          `<strong>Migración y Cosmos:</strong> cuando el animal abandona el territorio natal, el sol terrestre deja paso a las fuerzas cósmicas de un territorio desterritorializado.`
+        ],
+        trap: `Error habitual: creer que desterritorializar equivale simplemente a «destruir un territorio» o a viajar físicamente. Puede haber desterritorialización <em>in situ</em> (sin moverse del lugar) y todo proceso suele acompañarse de reterritorializaciones.`,
+        links: [
+          { target: `concepto-ritornelo`, label: `Ritornelo` },
+          { target: `concepto-cso`, label: `Cuerpo sin Órganos` },
+          { target: `concepto-rostridad`, label: `Rostridad y Signos` }
+        ]
+      },
+      {
+        id: `concepto-maquina-guerra`,
+        plateau: `MESETA 12 · TRATADO DE NOMADOLOGÍA`,
+        axis: `espacio`,
+        axisLabel: `Espacio, Estado y Guerra`,
+        title: `Máquina de Guerra`,
+        summary: `Invención nómada irreductible al aparato de Estado, cuya esencia positiva consiste en trazar un espacio liso y líneas de fuga creadoras; sólo asume la guerra como objeto suplementario al enfrentarse con los Estados.`,
+        quote: `«La máquina de guerra es una pura forma de exterioridad, mientras que el aparato de Estado constituye la forma de interioridad según la cual pensamos habitualmente.»`,
+        definition: `Frente a la soberanía estatal bipolar (la violencia mágica de Varuna y el contrato jurídico de Mitra), el dios guerrero Indra encarna la manada, la celeridad, el secreto, el furor y la potencia de metamorfosis. Si el Estado se apropia de la máquina de guerra como institución militar, ésta pierde su objeto positivo (el <em>nomos</em>) y toma la guerra como fin analítico y línea de destrucción.`,
+        examples: [
+          `<strong>Moisés y Josué:</strong> Moisés forma una máquina nómada de los justos que aún no tiene la guerra por objeto y retrocede cuando descubre que la guerra es su suplemento necesario al atravesar ciudades.`,
+          `<strong>El herrero y el espacio agujereado:</strong> el metalúrgico itinerante comunica por un lado con los nómadas (rizoma) y por otro es capturado por los imperios sedentarios.`,
+          `<strong>Ciencia ambulante:</strong> seguir un flujo hidráulico o metalúrgico de singularidades frente a la ciencia real reproductiva.`
+        ],
+        trap: `Error habitual: identificar máquina de guerra con ejército estatal o belicismo. Un movimiento artístico, científico o revolucionario que abre un espacio liso de desplazamientos es una máquina de guerra sin buscar la guerra.`,
+        links: [
+          { target: `concepto-liso-estriado`, label: `Espacio Liso y Estriado` },
+          { target: `concepto-captura`, label: `Aparato de Captura` },
+          { target: `concepto-rizoma`, label: `Rizoma` }
+        ]
+      },
+      {
+        id: `concepto-liso-estriado`,
+        plateau: `MESETA 14 · 1440`,
+        axis: `espacio`,
+        axisLabel: `Espacio, Estado y Guerra`,
+        title: `Espacio Liso y Espacio Estriado`,
+        summary: `Oposición topológica entre el espacio nómada, direccional, háptico e intensivo (liso) y el espacio sedentario, métrico, óptico y homogéneo (estriado), en permanente traducción y mezcla asimétrica.`,
+        quote: `«En el espacio estriado, las líneas o los trayectos tienden a estar subordinados a los puntos: se va de un punto a otro. En el liso, ocurre justo lo contrario: los puntos están subordinados al trayecto.»`,
+        definition: `El espacio liso está ocupado por acontecimientos (<em>haecceidades</em>), afectos, vientos y cualidades táctiles o sonoras (<em>Spatium</em> intenso), donde la línea es un vector direccional y la multiplicidad es anexacta pero rigurosa. El espacio estriado organiza la materia mediante formas, medidas, módulos fijos y paralelos euclidianos (<em>Extensio</em>).`,
+        examples: [
+          `<strong>Tecnológico:</strong> el fieltro (enredado sin trama ni urdimbre) y el <em>quilt</em> frente al tejido entrelazado vertical-horizontal.`,
+          `<strong>Musical:</strong> variación continua y escalas no octaviantes (Boulez) frente al módulo de la octava.`,
+          `<strong>Matemático (Riemann):</strong> multiplicidades no métricas de «distancia» (que cambian de naturaleza al dividirse, como la temperatura o el paso/trote/galope) frente a las de «tamaño».`
+        ],
+        trap: `Error habitual: moralizar la pareja («liso = bueno, estriado = malo»). Las mezclas son constantes y la propia axiomática mundial del capital reconstruye un espacio liso de circulación para cercar el planeta.`,
+        links: [
+          { target: `concepto-maquina-guerra`, label: `Máquina de Guerra` },
+          { target: `concepto-ritornelo`, label: `Ritornelo` },
+          { target: `concepto-captura`, label: `Aparato de Captura` }
+        ]
+      },
+      {
+        id: `concepto-ritornelo`,
+        plateau: `MESETA 11 · DEL RITORNELO`,
+        axis: `rizoma`,
+        axisLabel: `Rizoma y Devenir`,
+        title: `El Ritornelo y el Territorio`,
+        summary: `Acto rítmico y expresivo que extrae cualidades de los medios para trazar un territorio («una firma») y, al desterritorializarse, abre el agenciamiento hacia el canto popular o las fuerzas del Cosmos.`,
+        quote: `«Hay territorio desde el momento en que las componentes de los medios dejan de ser direccionales para devenir dimensionales, cuando dejan de ser funcionales para devenir expresivas.»`,
+        definition: `El territorio no es un simple medio ambiente previo, sino el producto de una territorialización de medios y ritmos. La emergencia de materias de expresión —un color que adquiere constancia temporal, un canto, una postura— crea el domicilio y sus fronteras. Desde la edad clásica (materia-forma) y la romántica (fuerzas de la tierra), la edad moderna moleculariza la materia para captar puras fuerzas cósmicas.`,
+        examples: [
+          `<strong>El color en peces y pájaros:</strong> pasa de reacción hormonal funcional transitoria a firma territorial permanente.`,
+          `<strong>De Proust a la música moderna:</strong> la frasecilla de Vinteuil, el trozo de pared amarillo de Vermeer o el mar y el viento en Debussy como ritornelos moleculares del Cosmos.`
+        ],
+        trap: `Error habitual: reducir el ritornelo a una canción infantil o a un estribillo meramente musical. Existen ritornelos cromáticos, posturales, gestuales y pictóricos.`,
+        links: [
+          { target: `concepto-desterritorializacion`, label: `Desterritorialización` },
+          { target: `concepto-liso-estriado`, label: `Espacio Liso y Estriado` }
+        ]
+      },
+      {
+        id: `concepto-micropolitica`,
+        plateau: `MESETAS 02, 08, 09 Y 10`,
+        axis: `rizoma`,
+        axisLabel: `Rizoma y Devenir`,
+        title: `Micropolítica, Segmentaridad y Devenir`,
+        summary: `Toda sociedad y todo individuo están atravesados simultáneamente por una segmentaridad dura (molar) y una segmentaridad flexible (molecular), además de líneas de fuga en las que se operan devenires por contagio y manada.`,
+        quote: `«Todo es política, pero toda política es a la vez macropolítica y micropolítica.»`,
+        definition: `Lo molar organiza grandes conjuntos binarios (clases sociales, sexos, instituciones), mientras que lo molecular opera mediante masas fluidas, micropercepciones, afectos inconscientes y «mil pequeños sexos». En esa escala molecular tiene lugar el <strong>devenir</strong> (devenir-animal, devenir-niño, devenir-imperceptible), que nunca imita un modelo ni regresa a un recuerdo infantil, sino que produce una simbiosis entre heterogéneos.`,
+        examples: [
+          `<strong>Masa vs. Clase:</strong> las clases sociales están talladas en las masas y las cristalizan, pero las masas no cesan de fluir y escapar de las clases.`,
+          `<strong>Virginia Woolf y el bloque de infancia:</strong> «Será la infancia, pero no debe ser <em>mi</em> infancia» —bloque de devenir frente al recuerdo molar.`,
+          `<strong>El Hombre de los Lobos:</strong> los lobos como manada bolchevique y máquina social revolucionaria que el psicoanálisis reduce a Edipo.`
+        ],
+        trap: `Error habitual: pensar que lo molecular es «pequeño e inofensivo». Lo molecular también puede incubar micro-Edipos y microfascismos tan peligrosos como las estructuras molares del Estado.`,
+        links: [
+          { target: `concepto-rizoma`, label: `Rizoma` },
+          { target: `concepto-cso`, label: `Cuerpo sin Órganos` },
+          { target: `concepto-rostridad`, label: `Rostridad y Signos` }
+        ]
+      },
+      {
+        id: `concepto-rostridad`,
+        plateau: `MESETAS 04, 05 Y 07`,
+        axis: `estratos`,
+        axisLabel: `Estratos, Signos y CsO`,
+        title: `Rostridad y Regímenes de Signos`,
+        summary: `Producción política e histórica del rostro mediante una máquina abstracta pared blanca (significancia) – agujero negro (subjetividad) que sobrecodifica el cuerpo e impulsa una variación lingüística continua.`,
+        quote: `«Agenciamiento concreto de poder despótico y autoritario → desencadenamiento de la máquina abstracta de rostridad, pared blanca-agujero negro → establecimiento de la nueva semiótica... El rostro es una política.»`,
+        definition: `Las lenguas no son sistemas cerrados de constantes: toda lengua admite un tratamiento que extrae constantes (reglas obligatorias) y otro que la pone en <strong>variación continua</strong> (tono, acento, entonación, pragmática). Entre los regímenes de signos (presignificante, significante, contrasignificante y postsignificante), el último instaura el desdoblamiento entre sujeto de enunciación y sujeto de enunciado («cuanto más obedeces, más dominas»). Deshacer el rostro libera rasgos de rostridad hacia devenires y paisajes desconocidos.`,
+        examples: [
+          `<strong>Uniformes vs. máscaras primitivas:</strong> nuestros trajes rostrifican el cuerpo (pared blanca de la tela y agujero negro de los botones), mientras la máscara primitiva conectaba la cabeza al devenir-animal del cuerpo.`,
+          `<strong>Primer plano cinematográfico:</strong> oscila entre hacer del rostro una superficie blanca reflectante o hundirlo en el agujero negro de las sombras.`
+        ],
+        trap: `Error habitual: creer que el rostro es una base biológica universal sobre la cual se apoya el lenguaje. El rostro nace de una máquina abstracta social y específica.`,
+        links: [
+          { target: `concepto-agenciamiento`, label: `Agenciamiento` },
+          { target: `concepto-desterritorializacion`, label: `Desterritorialización` }
+        ]
+      },
+      {
+        id: `concepto-captura`,
+        plateau: `MESETA 13 · APARATO DE CAPTURA`,
+        axis: `espacio`,
+        axisLabel: `Espacio, Estado y Guerra`,
+        title: `Aparato de Captura y Axiomática`,
+        summary: `Mecanismo semiológico y económico por el cual el Estado y el capital se apropian de un excedente diferencial previo —entre salario nominal y real, tierra distribuida y útil— reactivando el Urstaat en la axiomática mundial.`,
+        quote: `«Los salarios nominales lo engloban todo, pero los asalariados sólo conservan los ingresos que logran convertir en bienes, y pierden los ingresos captados por las empresas.»`,
+        definition: `La captura invierte la onda del flujo divisible mediante un desfase interno entre el conjunto repartido y el conjunto puesto en correspondencia con bienes reales. En el plano geopolítico, el capitalismo moderno despierta al Estado arcaico (<em>Urstaat</em>) bajo forma de una gran megamáquina inmanente cuyos modelos de realización articulan isomorfía (Estados del centro), heteromorfía (Estados burocráticos socialistas) y polimorfía (periferia).`,
+        examples: [
+          `<strong>Desfase salarial (B vs. B'):</strong> el poder adquisitivo real siempre es inferior al conjunto nominal repartido; esa brecha constituye el beneficio o sobreproducto.`,
+          `<strong>Modelos de la axiomática mundial:</strong> cómo los flujos de capital operan simultáneamente mediante sujeción social y esclavitud maquínica.`
+        ],
+        trap: `Error habitual: explicar el Estado como resultado de un contrato o como simple instrumento secundario de una clase, olvidando que el mecanismo de captura ya forma parte de la constitución misma del conjunto económico.`,
+        links: [
+          { target: `concepto-maquina-guerra`, label: `Máquina de Guerra` },
+          { target: `concepto-liso-estriado`, label: `Espacio Liso y Estriado` }
+        ]
+      }
+    ];
+
+    /* =========================================================
+       RENDERIZADO Y FILTRADO DE MÓDULOS CONCEPTUALES
+       ========================================================= */
+    let currentAxisFilter = `todos`;
+
+    function renderConcepts() {
+      const grid = document.getElementById(`concept-grid`);
+      const emptyBox = document.getElementById(`concept-empty-state`);
+      const countMeta = document.getElementById(`concept-count-meta`);
+      const searchInput = document.getElementById(`concept-search`);
+      if (!grid || !emptyBox || !countMeta) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+
+      const filtered = CONCEPTS.filter(function(c) {
+        const matchesAxis = currentAxisFilter === `todos` || c.axis === currentAxisFilter;
+        if (!matchesAxis) return false;
+        if (!query) return true;
+        const haystack = [
+          c.title,
+          c.plateau,
+          c.summary,
+          c.quote,
+          c.definition,
+          c.examples.join(` `),
+          c.trap
+        ].join(` `).toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      countMeta.textContent = `MOSTRANDO ${filtered.length} DE ${CONCEPTS.length} MÓDULOS`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = ``;
+        emptyBox.style.display = `block`;
+        return;
+      }
+
+      emptyBox.style.display = `none`;
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const c = filtered[i];
+        const tagClass = c.axis === `estratos` ? `tag-petrol` : `tag-warm`;
+        let examplesHtml = ``;
+        for (let j = 0; j < c.examples.length; j++) {
+          examplesHtml += `<li>${c.examples[j]}</li>`;
+        }
+        let linksHtml = ``;
+        for (let k = 0; k < c.links.length; k++) {
+          const lk = c.links[k];
+          linksHtml += `<button type="button" class="cross-btn" onclick="jumpToConcept('${lk.target}')">→ ${lk.label}</button>`;
+        }
+
+        html += `
+          <article class="concept-card" id="${c.id}">
+            <div class="concept-head">
+              <div>
+                <div class="concept-meta-row">
+                  <span class="index-num">${c.plateau}</span>
+                  <span class="${tagClass}">${c.axisLabel}</span>
+                </div>
+                <h3>${c.title}</h3>
+              </div>
+            </div>
+            <p class="concept-summary">${c.summary}</p>
+            <blockquote class="concept-quote">${c.quote}</blockquote>
+            <button type="button"
+                    class="btn concept-toggle-btn"
+                    aria-expanded="false"
+                    aria-controls="drawer-${c.id}"
+                    onclick="toggleConceptDrawer('${c.id}', this)">
+              <span>Desplegar análisis, ejemplos y conexiones</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="concept-drawer" id="drawer-${c.id}">
+              <div class="drawer-block">
+                <h4>Desarrollo teórico</h4>
+                <p>${c.definition}</p>
+              </div>
+              <div class="drawer-block">
+                <h4>Casos y ejemplos en el texto</h4>
+                <ul>${examplesHtml}</ul>
+              </div>
+              <div class="trap-box">
+                <strong>Precaución de lectura:</strong> ${c.trap}
+              </div>
+              <div class="drawer-block">
+                <h4>Mesetas conectadas</h4>
+                <div class="cross-links">${linksHtml}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      grid.innerHTML = html;
+      refreshIcons();
+    }
+
+    function filterConcepts() {
+      renderConcepts();
+    }
+
+    function setAxisFilter(axis) {
+      currentAxisFilter = axis;
+      const buttons = document.querySelectorAll(`.btn-chip`);
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        btn.setAttribute(`aria-pressed`, btn.dataset.axis === axis ? `true` : `false`);
+      }
+      renderConcepts();
+    }
+
+    function resetConceptFilters() {
+      const searchInput = document.getElementById(`concept-search`);
+      if (searchInput) searchInput.value = ``;
+      setAxisFilter(`todos`);
+    }
+
+    function toggleConceptDrawer(conceptId, btn) {
+      const drawer = document.getElementById(`drawer-${conceptId}`);
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.contains(`is-open`);
+      if (isOpen) {
+        drawer.classList.remove(`is-open`);
+        btn.setAttribute(`aria-expanded`, `false`);
+      } else {
+        drawer.classList.add(`is-open`);
+        btn.setAttribute(`aria-expanded`, `true`);
+      }
+    }
+
+    function toggleAllDrawers(expand) {
+      const drawers = document.querySelectorAll(`.concept-drawer`);
+      const buttons = document.querySelectorAll(`.concept-toggle-btn`);
+      for (let i = 0; i < drawers.length; i++) {
+        if (expand) {
+          drawers[i].classList.add(`is-open`);
+        } else {
+          drawers[i].classList.remove(`is-open`);
+        }
+      }
+      for (let j = 0; j < buttons.length; j++) {
+        buttons[j].setAttribute(`aria-expanded`, expand ? `true` : `false`);
+      }
+    }
+
+    function jumpToConcept(targetId) {
+      const el = document.getElementById(targetId);
+      if (!el) {
+        resetConceptFilters();
+      }
+      setTimeout(function() {
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+        target.classList.add(`is-highlighted`);
+        const drawer = document.getElementById(`drawer-${targetId}`);
+        const btn = target.querySelector(`.concept-toggle-btn`);
+        if (drawer && !drawer.classList.contains(`is-open`)) {
+          drawer.classList.add(`is-open`);
+          if (btn) btn.setAttribute(`aria-expanded`, `true`);
+        }
+        setTimeout(function() {
+          target.classList.remove(`is-highlighted`);
+        }, 1600);
+      }, 40);
+    }
+
+    /* =========================================================
+       LAB 01: SIMULADOR TOPOLÓGICO ÁRBOL VS RIZOMA
+       ========================================================= */
+    let topologyMode = `rizoma`;
+    let rhizomeNodes = [];
+    let rhizomeEdges = [];
+    let flightBurst = 0;
+    const EXTRA_LABELS = [
+      `Canal-Ámsterdam`, `Brizna`, `Herrero`, `Ritornelo`, `Línea de fuga`,
+      `Manada`, `Huevo dogón`, `Estribo`, `Kafka`, `Achab`
+    ];
+    let extraLabelIdx = 0;
+
+    function initTopologyData() {
+      if (topologyMode === `tree`) {
+        rhizomeNodes = [
+          { x: 0.5, y: 0.14, label: `Raíz / Uno`, kind: `root` },
+          { x: 0.27, y: 0.42, label: `Rama A`, kind: `branch` },
+          { x: 0.73, y: 0.42, label: `Rama B`, kind: `branch` },
+          { x: 0.15, y: 0.74, label: `Posición A1`, kind: `leaf` },
+          { x: 0.37, y: 0.74, label: `Posición A2`, kind: `leaf` },
+          { x: 0.63, y: 0.74, label: `Posición B1`, kind: `leaf` },
+          { x: 0.85, y: 0.74, label: `Posición B2`, kind: `leaf` }
+        ];
+        rhizomeEdges = [
+          { a: 0, b: 1, type: `tree` },
+          { a: 0, b: 2, type: `tree` },
+          { a: 1, b: 3, type: `tree` },
+          { a: 1, b: 4, type: `tree` },
+          { a: 2, b: 5, type: `tree` },
+          { a: 2, b: 6, type: `tree` }
+        ];
+      } else {
+        rhizomeNodes = [
+          { x: 0.18, y: 0.25, label: `Avispa`, kind: `hetero` },
+          { x: 0.42, y: 0.22, label: `Orquídea`, kind: `hetero` },
+          { x: 0.75, y: 0.26, label: `Ámsterdam`, kind: `hetero` },
+          { x: 0.25, y: 0.56, label: `Virus C`, kind: `hetero` },
+          { x: 0.55, y: 0.50, label: `Brizna (Medio)`, kind: `hetero` },
+          { x: 0.80, y: 0.64, label: `Gato / Zambo`, kind: `hetero` },
+          { x: 0.36, y: 0.80, label: `Lobo (Manada)`, kind: `hetero` },
+          { x: 0.64, y: 0.82, label: `Máquina Guerra`, kind: `hetero` }
+        ];
+        rhizomeEdges = [
+          { a: 0, b: 1, type: `cross` },
+          { a: 1, b: 4, type: `cross` },
+          { a: 4, b: 2, type: `cross` },
+          { a: 3, b: 5, type: `cross` },
+          { a: 3, b: 4, type: `cross` },
+          { a: 4, b: 7, type: `cross` },
+          { a: 6, b: 3, type: `cross` },
+          { a: 6, b: 7, type: `cross` },
+          { a: 0, b: 6, type: `cross` }
+        ];
+      }
+      extraLabelIdx = 0;
+      flightBurst = 0;
+      updateTopologyMetrics();
+      drawTopologyCanvas();
+    }
+
+    function setTopologyMode(mode) {
+      topologyMode = mode;
+      const btnTree = document.getElementById(`btn-mode-tree`);
+      const btnRiz = document.getElementById(`btn-mode-rizoma`);
+      const expl = document.getElementById(`topology-explanation`);
+      if (btnTree) btnTree.setAttribute(`aria-pressed`, mode === `tree` ? `true` : `false`);
+      if (btnRiz) btnRiz.setAttribute(`aria-pressed`, mode === `rizoma` ? `true` : `false`);
+      if (expl) {
+        expl.innerHTML = mode === `tree`
+          ? `En modo <strong>Árbol</strong>, cada elemento ocupa una posición fija subordinada a un centro único (<em>Uno que deviene dos</em>). Prueba ahora a hacer clic o pulsar «Inyectar línea de fuga» para ver brotar un rizoma en la axila de la rama.`
+          : `En modo <strong>Rizoma</strong>, cualquier punto se conecta con otro de distinta naturaleza (por ejemplo, <em>Avispa</em> con <em>Orquídea</em> o <em>Virus C</em> con <em>Gato</em>) sin pasar por un tronco central ni obedecer a una relación de filiación.`;
+      }
+      initTopologyData();
+    }
+
+    function injectFlightLine() {
+      if (rhizomeNodes.length < 2) return;
+      const srcIdx = Math.floor(Math.random() * rhizomeNodes.length);
+      let dstIdx = Math.floor(Math.random() * rhizomeNodes.length);
+      if (dstIdx === srcIdx) dstIdx = (srcIdx + 2) % rhizomeNodes.length;
+
+      const label = EXTRA_LABELS[extraLabelIdx % EXTRA_LABELS.length];
+      extraLabelIdx++;
+      const nx = Math.min(0.88, Math.max(0.12, (rhizomeNodes[srcIdx].x + rhizomeNodes[dstIdx].x) * 0.5 + (Math.random() - 0.5) * 0.25));
+      const ny = Math.min(0.86, Math.max(0.14, (rhizomeNodes[srcIdx].y + rhizomeNodes[dstIdx].y) * 0.5 + (Math.random() - 0.5) * 0.25));
+
+      const newIdx = rhizomeNodes.length;
+      rhizomeNodes.push({ x: nx, y: ny, label: label, kind: `flight` });
+      rhizomeEdges.push({ a: srcIdx, b: newIdx, type: `flight` });
+      rhizomeEdges.push({ a: newIdx, b: dstIdx, type: `flight` });
+      flightBurst++;
+      updateTopologyMetrics();
+      drawTopologyCanvas();
+    }
+
+    function resetTopology() {
+      initTopologyData();
+    }
+
+    function updateTopologyMetrics() {
+      const mNodes = document.getElementById(`metric-nodes`);
+      const mCross = document.getElementById(`metric-cross`);
+      const mCenter = document.getElementById(`metric-center`);
+      const mLogic = document.getElementById(`metric-logic`);
+
+      let crossCount = 0;
+      for (let i = 0; i < rhizomeEdges.length; i++) {
+        if (rhizomeEdges[i].type !== `tree`) crossCount++;
+      }
+
+      if (mNodes) mNodes.textContent = String(rhizomeNodes.length);
+      if (mCross) mCross.textContent = String(crossCount);
+      if (mCenter) {
+        mCenter.textContent = (topologyMode === `tree` && flightBurst === 0) ? `Presente (Uno)` : `Ausente / Fracturado`;
+      }
+      if (mLogic) {
+        if (topologyMode === `tree` && flightBurst === 0) {
+          mLogic.textContent = `Calco (n + 1)`;
+        } else if (topologyMode === `tree` && flightBurst > 0) {
+          mLogic.textContent = `Brote rizomático`;
+        } else {
+          mLogic.textContent = `Mapa (n − 1)`;
+        }
+      }
+    }
+
+    function drawTopologyCanvas() {
+      const canvas = document.getElementById(`rhizome-canvas`);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const cBg = getThemeColor(`--background`);
+      const cInk = getThemeColor(`--on-surface`);
+      const cPetrol = getThemeColor(`--secondary`);
+      const cGold = getThemeColor(`--primary-container`);
+      const cBrick = getThemeColor(`--data-4`);
+      const cGrid = getThemeColor(`--outline-variant`);
+      const cWhite = getThemeColor(`--surface-container-low`);
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle coordinate grid
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 0.7;
+      for (let gx = 40; gx < w; gx += 40) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = 40; gy < h; gy += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      // Draw edges
+      for (let i = 0; i < rhizomeEdges.length; i++) {
+        const edge = rhizomeEdges[i];
+        const na = rhizomeNodes[edge.a];
+        const nb = rhizomeNodes[edge.b];
+        if (!na || !nb) continue;
+
+        const ax = na.x * w;
+        const ay = na.y * h;
+        const bx = nb.x * w;
+        const by = nb.y * h;
+
+        ctx.beginPath();
+        if (edge.type === `tree`) {
+          ctx.strokeStyle = cInk;
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([]);
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+        } else if (edge.type === `flight`) {
+          ctx.strokeStyle = cBrick;
+          ctx.lineWidth = 2.2;
+          ctx.setLineDash([6, 4]);
+          const cx = (ax + bx) * 0.5;
+          const cy = (ay + by) * 0.5 - 24;
+          ctx.moveTo(ax, ay);
+          ctx.quadraticCurveTo(cx, cy, bx, by);
+        } else {
+          ctx.strokeStyle = cPetrol;
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([]);
+          const cx = (ax + bx) * 0.5 + ((i % 2 === 0) ? 14 : -14);
+          const cy = (ay + by) * 0.5 + ((i % 3 === 0) ? 12 : -12);
+          ctx.moveTo(ax, ay);
+          ctx.quadraticCurveTo(cx, cy, bx, by);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Draw nodes
+      ctx.font = `600 12px "Geist Mono", monospace`;
+      ctx.textBaseline = `middle`;
+
+      for (let j = 0; j < rhizomeNodes.length; j++) {
+        const n = rhizomeNodes[j];
+        const nx = n.x * w;
+        const ny = n.y * h;
+
+        ctx.beginPath();
+        ctx.arc(nx, ny, n.kind === `root` ? 9 : 7, 0, Math.PI * 2);
+        if (n.kind === `root`) {
+          ctx.fillStyle = cInk;
+        } else if (n.kind === `flight`) {
+          ctx.fillStyle = cGold;
+        } else if (n.kind === `hetero`) {
+          ctx.fillStyle = cPetrol;
+        } else {
+          ctx.fillStyle = cWhite;
+        }
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = n.kind === `flight` ? cBrick : cInk;
+        ctx.stroke();
+
+        // Label pill
+        const labelW = ctx.measureText(n.label).width + 12;
+        const lx = Math.min(w - labelW - 6, Math.max(6, nx - labelW / 2));
+        const ly = ny < 28 ? ny + 18 : ny - 18;
+
+        ctx.fillStyle = cWhite;
+        ctx.fillRect(lx, ly - 10, labelW, 20);
+        ctx.strokeStyle = cGrid;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(lx, ly - 10, labelW, 20);
+
+        ctx.fillStyle = cInk;
+        ctx.fillText(n.label, lx + 6, ly);
+      }
+
+      ctx.restore();
+    }
+
+    function attachTopologyClick() {
+      const canvas = document.getElementById(`rhizome-canvas`);
+      if (!canvas) return;
+      canvas.addEventListener(`click`, function(ev) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const rx = Math.min(0.92, Math.max(0.08, (ev.clientX - rect.left) / rect.width));
+        const ry = Math.min(0.90, Math.max(0.10, (ev.clientY - rect.top) / rect.height));
+
+        // Find two nearest nodes to connect transversally
+        let nearestIdx = 0;
+        let secondIdx = 1;
+        let d1 = 9999;
+        let d2 = 9999;
+        for (let i = 0; i < rhizomeNodes.length; i++) {
+          const dx = rhizomeNodes[i].x - rx;
+          const dy = rhizomeNodes[i].y - ry;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < d1) {
+            d2 = d1;
+            secondIdx = nearestIdx;
+            d1 = dist;
+            nearestIdx = i;
+          } else if (dist < d2) {
+            d2 = dist;
+            secondIdx = i;
+          }
+        }
+
+        const label = EXTRA_LABELS[extraLabelIdx % EXTRA_LABELS.length];
+        extraLabelIdx++;
+        const newIdx = rhizomeNodes.length;
+        rhizomeNodes.push({ x: rx, y: ry, label: label, kind: `flight` });
+        if (rhizomeNodes.length > 1) {
+          rhizomeEdges.push({ a: newIdx, b: nearestIdx, type: `flight` });
+        }
+        if (rhizomeNodes.length > 2) {
+          rhizomeEdges.push({ a: newIdx, b: secondIdx, type: `cross` });
+        }
+        flightBurst++;
+        updateTopologyMetrics();
+        drawTopologyCanvas();
+      });
+    }
+
+    /* =========================================================
+       LAB 02: ANALIZADOR DE AGENCIAMIENTOS Y PRUDENCIA CSO
+       ========================================================= */
+    const ASSEMBLAGE_CASES = {
+      alemania: {
+        contentTitle: `Cuerpo monetario e inflación (20 nov. 1923)`,
+        contentBody: `La aceleración de la masa monetaria desterritorializa violentamente las mezclas materiales, los bienes y la circulación física de los cuerpos económicos en la República de Weimar.`,
+        exprTitle: `Transformación incorporal: Reichsmark → Rentenmark`,
+        exprBody: `Una intervención semiótica de enunciación colectiva efectúa una transformación incorporal instantánea sobre el cuerpo monetario, permitiendo una nueva reterritorialización que estabiliza el sistema.`,
+        defaultDeterr: 55
+      },
+      estribo: {
+        contentTitle: `Simbiosis maquínica hombre-caballo-arma`,
+        contentBody: `El estribo no existe aislado como mero objeto técnico: entraña una mezcla de cuerpos nueva entre jinete, caballo y lanza, haciendo posible otro régimen de guerra y alianzas sociales.`,
+        exprTitle: `Régimen de signos feudal y código caballeresco`,
+        exprBody: `El agenciamiento colectivo de enunciación atribuye honores, pactos y estatutos incorporales (vasallaje, juramento) a los cuerpos acoplados en la máquina ecuestre.`,
+        defaultDeterr: 35
+      },
+      lobos: {
+        contentTitle: `Manadas, lobos y agitación social revolucionaria`,
+        contentBody: `En el segundo sueño del Hombre de los Lobos, los lobos tras la puerta remiten a la masa bolchevique que confisca la fortuna familiar: cuerpos en estado metaestable de manada.`,
+        exprTitle: `Captura interpretativa edípica vs. enunciado de manada`,
+        exprBody: `Mientras el psicoanálisis reduce el enunciado colectivo al padre y la culpabilidad, la pragmática lee signos colectivos de una máquina social histórica en mutación.`,
+        defaultDeterr: 68
+      },
+      herrero: {
+        contentTitle: `Filum metálico, fragua móvil y espacio agujereado`,
+        contentBody: `El metalúrgico sigue la materia-movimiento de veta en veta: una cadena de talleres móviles que trabajan el lingote entre minas, bosques y estepas.`,
+        exprTitle: `Doble estatuto: capturado por imperios / libre entre nómadas`,
+        exprBody: `El herrero es híbrido y gemelar (como el herrero dogón): su itinerancia le permite comunicar tanto con los códigos estatales sedentarios como con los signos rizomáticos de la máquina de guerra.`,
+        defaultDeterr: 72
+      }
+    };
+
+    function selectAssemblageCase(caseKey) {
+      const data = ASSEMBLAGE_CASES[caseKey];
+      if (!data) return;
+
+      const btns = document.querySelectorAll(`.case-btn`);
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].setAttribute(`aria-pressed`, btns[i].dataset.case === caseKey ? `true` : `false`);
+      }
+
+      const cTitle = document.getElementById(`case-content-title`);
+      const cBody = document.getElementById(`case-content-body`);
+      const eTitle = document.getElementById(`case-expr-title`);
+      const eBody = document.getElementById(`case-expr-body`);
+      const slider = document.getElementById(`deterritorialization-slider`);
+
+      if (cTitle) cTitle.textContent = data.contentTitle;
+      if (cBody) cBody.textContent = data.contentBody;
+      if (eTitle) eTitle.textContent = data.exprTitle;
+      if (eBody) eBody.textContent = data.exprBody;
+      if (slider) {
+        slider.value = String(data.defaultDeterr);
+        updateDeterritorialization(data.defaultDeterr);
+      }
+    }
+
+    function updateDeterritorialization(val) {
+      const pct = parseInt(val, 10);
+      const label = document.getElementById(`deterr-pct-label`);
+      const status = document.getElementById(`deterr-status`);
+      if (label) label.textContent = `${pct}%`;
+      if (!status) return;
+
+      status.classList.remove(`is-positive`, `is-warning`, `is-danger`);
+
+      if (pct < 30) {
+        status.classList.add(`is-warning`);
+        status.innerHTML = `<strong>Sobre-estratificación rígida (${pct}%):</strong> predominan la reterritorialización, las formas fijadas y los segmentos duros del organismo («juicio de Dios»). El agenciamiento se bloquea en la reproducción de calcos.`;
+      } else if (pct <= 78) {
+        status.classList.add(`is-positive`);
+        status.innerHTML = `<strong>Zona de experimentación prudente (${pct}%):</strong> conservas una parte del organismo, pequeñas provisiones de significancia y dosis de subjetividad («lo tonal debe ser protegido») para trazar líneas de fuga consistentes en el plan.`;
+      } else {
+        status.classList.add(`is-danger`);
+        status.innerHTML = `<strong>Riesgo de agujero negro o desmoronamiento (${pct}%):</strong> una desestratificación salvaje rompe lo <em>tonal</em> de golpe frente a lo <em>nagual</em>. Lejos de liberar el CsO, produce un cuerpo vaciado, catatónico o una línea de abolición suicida.`;
+      }
+    }
+
+    /* =========================================================
+       LAB 03: TRANSICIÓN LISO / ESTRIADO Y 4 MODELOS
+       ========================================================= */
+    const SPACE_MODELS = {
+      tecnologico: {
+        striated: `<strong>El Tejido:</strong> entrelazamiento fijo de hilos verticales (urdimbre) y horizontales (trama), con un arriba, un abajo y límites cerrados que determinan un espacio homogéneo.`,
+        smooth: `<strong>El Fieltro y el Quilt:</strong> fibras enredadas por prensado sin trama ni urdimbre; el <em>quilt</em> o colcha americana de retazos crece indefinidamente en todas direcciones sin centro.`
+      },
+      musical: {
+        striated: `<strong>La Octava y el Módulo:</strong> frecuencias cortadas según módulos fijos (rectos o curvos), ordenando líneas melódicas horizontales y planos armónicos verticales (<em>logos</em>).`,
+        smooth: `<strong>Variación continua (Boulez):</strong> distribución estadística sin corte ni módulo, escalas no octaviantes en espiral y diagonales que funden melodía y armonía en un <em>intermezzo</em> (<em>nomos</em>).`
+      },
+      maritimo: {
+        striated: `<strong>Navegación astronómica y puntos:</strong> los trayectos se subordinan a coordenadas fijas (latitud/longitud); predomina una percepción óptica de medidas y propiedades (<em>Extensio</em>).`,
+        smooth: `<strong>Navegación nómada y háptica:</strong> los puntos se subordinan al trayecto; percepción próxima (vientos, ruidos, corrientes, colores del hielo) en un <em>Spatium</em> intenso de haecceidades.`
+      },
+      matematico: {
+        striated: `<strong>Multiplicidades métricas (Tamaño):</strong> determinaciones independientes de la situación que pueden medirse, compararse y dividirse sin cambiar de naturaleza mediante el <em>compars</em> euclidiano.`,
+        smooth: `<strong>Multiplicidades no métricas (Distancia, Riemann):</strong> anexactas pero rigurosas; las intensidades (temperaturas, velocidades: paso, trote, galope) no se dividen sin cambiar cada vez de naturaleza.`
+      }
+    };
+
+    let currentSpaceMix = 50;
+
+    function selectSpaceModel(modelKey) {
+      const m = SPACE_MODELS[modelKey];
+      if (!m) return;
+      const btns = document.querySelectorAll(`.model-btn`);
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].setAttribute(`aria-pressed`, btns[i].dataset.model === modelKey ? `true` : `false`);
+      }
+      const sEl = document.getElementById(`model-striated-desc`);
+      const lEl = document.getElementById(`model-smooth-desc`);
+      if (sEl) sEl.innerHTML = m.striated;
+      if (lEl) lEl.innerHTML = m.smooth;
+    }
+
+    function updateSpaceMix(val) {
+      currentSpaceMix = parseInt(val, 10);
+      const label = document.getElementById(`space-pct-label`);
+      const readout = document.getElementById(`space-readout`);
+      if (label) label.textContent = `${currentSpaceMix}%`;
+      if (readout) {
+        if (currentSpaceMix < 25) {
+          readout.innerHTML = `<strong>Espacio Estriado dominante (${currentSpaceMix}%):</strong> cuadrícula métrica cerrada, vectores paralelos (<em>compars</em>) y paradas que subordinan todo desplazamiento.`;
+        } else if (currentSpaceMix <= 75) {
+          readout.innerHTML = `<strong>Mezcla asimétrica activa (${currentSpaceMix}%):</strong> el espacio estriado es perforado por diagonales y flujos turbulentos, o bien un espacio liso comienza a ser cuadriculado.`;
+        } else {
+          readout.innerHTML = `<strong>Espacio Liso abierto (${currentSpaceMix}%):</strong> desaparecen los cortes modulares; la línea deviene vector direccional continuo en un campo de afectos e intensidades.`;
+        }
+      }
+      drawSpaceCanvas();
+    }
+
+    function drawSpaceCanvas() {
+      const canvas = document.getElementById(`space-canvas`);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const t = currentSpaceMix / 100; // 0 = striated, 1 = smooth
+
+      const cBg = getThemeColor(`--background`);
+      const cInk = getThemeColor(`--on-surface`);
+      const cPetrol = getThemeColor(`--secondary`);
+      const cGold = getThemeColor(`--primary-container`);
+      const cGrid = getThemeColor(`--outline-variant`);
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Draw morphing grid (striation fades and warps as t -> 1)
+      const cols = 9;
+      const rows = 7;
+      ctx.lineWidth = 1.2;
+
+      for (let c = 1; c < cols; c++) {
+        ctx.beginPath();
+        ctx.strokeStyle = t < 0.5 ? cInk : cGrid;
+        ctx.globalAlpha = Math.max(0.15, 1 - t * 0.8);
+        for (let y = 0; y <= h; y += 12) {
+          const baseX = (c / cols) * w;
+          const warp = Math.sin(y * 0.025 + c) * 28 * t;
+          if (y === 0) ctx.moveTo(baseX + warp, y);
+          else ctx.lineTo(baseX + warp, y);
+        }
+        ctx.stroke();
+      }
+
+      for (let r = 1; r < rows; r++) {
+        ctx.beginPath();
+        ctx.strokeStyle = t < 0.5 ? cInk : cGrid;
+        ctx.globalAlpha = Math.max(0.15, 1 - t * 0.8);
+        for (let x = 0; x <= w; x += 12) {
+          const baseY = (r / rows) * h;
+          const warp = Math.cos(x * 0.02 + r) * 24 * t;
+          if (x === 0) ctx.moveTo(x, baseY + warp);
+          else ctx.lineTo(x, baseY + warp);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Draw trajectory: rectilinear point-to-point (striated) -> continuous directional flow (smooth)
+      const pts = [
+        { x: 0.10 * w, y: 0.78 * h },
+        { x: 0.32 * w, y: 0.78 * h },
+        { x: 0.32 * w, y: 0.42 * h },
+        { x: 0.62 * w, y: 0.42 * h },
+        { x: 0.62 * w, y: 0.22 * h },
+        { x: 0.88 * w, y: 0.22 * h }
+      ];
+
+      ctx.beginPath();
+      ctx.strokeStyle = cPetrol;
+      ctx.lineWidth = 3;
+
+      if (t < 0.15) {
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let p = 1; p < pts.length; p++) {
+          ctx.lineTo(pts[p].x, pts[p].y);
+        }
+      } else {
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let s = 0; s <= 60; s++) {
+          const u = s / 60;
+          const sx = (0.08 + u * 0.82) * w;
+          const stepY = pts[Math.min(pts.length - 1, Math.floor(u * (pts.length - 1)))].y;
+          const smoothY = (0.76 - u * 0.54) * h + Math.sin(u * Math.PI * 3.2) * 38 * t;
+          const py = stepY * (1 - t) + smoothY * t;
+          ctx.lineTo(sx, py);
+        }
+      }
+      ctx.stroke();
+
+      // Points (prominent when striated, dissolved/subordinated when smooth)
+      for (let k = 0; k < pts.length; k++) {
+        const radius = Math.max(2.5, 6.5 * (1 - t * 0.7));
+        ctx.beginPath();
+        ctx.arc(pts[k].x, pts[k].y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = t < 0.5 ? cGold : cPetrol;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = cInk;
+        ctx.stroke();
+      }
+
+      // Caption badge inside canvas
+      ctx.font = `600 12px "Geist Mono", monospace`;
+      const caption = t < 0.35
+        ? `EXTENSIO · TRAYECTOS SUBORDINADOS A PUNTOS`
+        : (t > 0.65 ? `SPATIUM · PUNTOS SUBORDINADOS AL TRAYECTO` : `TRANSICIÓN LISO ↔ ESTRIADO`);
+      const cw = ctx.measureText(caption).width + 16;
+      ctx.fillStyle = cGold;
+      ctx.fillRect(12, 12, cw, 24);
+      ctx.fillStyle = cInk;
+      ctx.textBaseline = `middle`;
+      ctx.fillText(caption, 20, 24);
+
+      ctx.restore();
+    }
+
+    /* =========================================================
+       SECCIÓN 06: CUESTIONARIO DE AUTOEVALUACIÓN
+       ========================================================= */
+    const QUIZ_DATA = [
+      {
+        title: `Mapa vs. Calco en el Rizoma`,
+        prompt: `Según la Introducción de «Mil Mesetas», ¿cómo debe articularse el trabajo cartográfico entre un mapa y un calco?`,
+        options: [
+          `Hay que proyectar el mapa sobre el calco para garantizar que las copias sean fieles a la raíz original.`,
+          `Hay que volver a colocar siempre el calco sobre el mapa, y no a la inversa, para reabrir las líneas de fuga bloqueadas.`,
+          `El rizoma suprime por completo cualquier calco o estructura arborescente en la realidad.`
+        ],
+        correct: 1,
+        explanation: `Exacto (Meseta 1, pp. 20–26): el calco fija y reproduce puntos muertos; volver a colocar los calcos sobre el mapa permite conectar los puntos bloqueados con nuevas entradas, salidas y líneas de fuga.`
+      },
+      {
+        title: `Prudencia en el Cuerpo sin Órganos`,
+        prompt: `¿Por qué Deleuze y Guattari insisten en «mimar los estratos» y proteger lo «tonal» al construir un Cuerpo sin Órganos?`,
+        options: [
+          `Porque desestratificar salvajemente de golpe destruye los soportes mínimos de vida y hunde el cuerpo en la nada o el agujero negro.`,
+          `Porque el organismo es superior al plan de consistencia y no debe ser alterado nunca.`,
+          `Porque el psicoanálisis exige conservar el Yo edípico intacto para interpretar los sueños.`
+        ],
+        correct: 0,
+        explanation: `Correcto (Meseta 6, pp. 164–167): romper todos los estratos con un gesto demasiado violento produce un cuerpo vaciado o suicida. Hay que instalarse en un estrato, tantear sus posibilidades y conservar pequeñas provisiones de organismo y significancia.`
+      },
+      {
+        title: `Objeto de la Máquina de Guerra`,
+        prompt: `En el «Tratado de nomadología», ¿cuál es el verdadero objeto positivo primero de la máquina de guerra nómada?`,
+        options: [
+          `La batalla directa y el aniquilamiento sistemático de los ejércitos rivales.`,
+          `La defensa jurídica de las fronteras territoriales de un Estado soberano.`,
+          `La composición de un espacio liso, el desplazamiento en él y el trazado de una línea de fuga creadora (siendo la guerra sólo un suplemento).`
+        ],
+        correct: 2,
+        explanation: `Correcto (Meseta 12, pp. 417–422): la guerra sólo deviene objeto directo de la máquina cuando el Estado se apropia de ella bajo forma de institución militar; originalmente, su objeto es el nomos del espacio liso.`
+      },
+      {
+        title: `Devenir frente a Recuerdo`,
+        prompt: `Citando a Virginia Woolf («Será la infancia, pero no debe ser mi infancia»), ¿qué opone Deleuze al recuerdo infantil?`,
+        options: [
+          `Un bloque de devenir molecular («un» niño), impulsado por un vector de desterritorialización frente a la función reterritorializante del recuerdo.`,
+          `Una regresión melancólica al pasado familiar edípico.`,
+          `Una comparación estructural entre dos especies animales como en el totemismo.`
+        ],
+        correct: 0,
+        explanation: `Así es (Meseta 10, p. 294): todo recuerdo reterritorializa en un Yo molar pasado; en cambio, el bloque de infancia o el devenir-niño actúa por zonas de entorno contemporáneas y desterritorializantes.`
+      },
+      {
+        title: `Multiplicidades de Riemann`,
+        prompt: `¿Qué caracteriza a las multiplicidades no métricas de «distancia» frente a las métricas de «tamaño» en lo liso y lo estriado?`,
+        options: [
+          `Que son divisibles sin alterar jamás sus propiedades cualitativas ni su unidad de medida.`,
+          `Que son anexactas pero rigurosas y no se dejan dividir sin cambiar cada vez de naturaleza (como la temperatura o el paso/trote/galope).`,
+          `Que requieren siempre un espacio euclidiano tangente («compars») para existir.`
+        ],
+        correct: 1,
+        explanation: `Correcto (Meseta 14, p. 491): una temperatura no es la suma de dos temperaturas menores, ni el galope la suma de pasos. Estas multiplicidades intensivas pertenecen al espacio liso.`
+      },
+      {
+        title: `Ejes del Agenciamiento`,
+        prompt: `En el ejemplo de Alemania en noviembre de 1923, ¿cómo se articulan el contenido y la expresión en un agenciamiento?`,
+        options: [
+          `La palabra «rentenmark» es un simple reflejo ideológico pasivo de la inflación física previa.`,
+          `Las formas de contenido (cuerpo monetario en inflación) y de expresión (transformación incorporal reichsmark → rentenmark) comunican por presuposición recíproca y grados de desterritorialización.`,
+          `No existe relación alguna entre el régimen de signos y las mezclas materiales de cuerpos.`
+        ],
+        correct: 1,
+        explanation: `Exacto (Meseta 4, p. 92): ni primacía idealista del lenguaje ni reflejo mecánico; contenido y expresión se insertan mutuamente mediante cuantos de desterritorialización relativa.`
+      }
+    ];
+
+    let quizIdx = 0;
+    const quizAnswers = new Array(QUIZ_DATA.length).fill(null);
+
+    function renderQuiz() {
+      const q = QUIZ_DATA[quizIdx];
+      const stepLabel = document.getElementById(`quiz-step-label`);
+      const qTitle = document.getElementById(`quiz-question-title`);
+      const qPrompt = document.getElementById(`quiz-prompt`);
+      const qOpts = document.getElementById(`quiz-options`);
+      const qFeed = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const scoreEl = document.getElementById(`quiz-score-val`);
+
+      if (!q || !qOpts || !qFeed) return;
+
+      const numStr = quizIdx + 1 < 10 ? `0${quizIdx + 1}` : `${quizIdx + 1}`;
+      if (stepLabel) stepLabel.textContent = `PREGUNTA ${numStr} / 0${QUIZ_DATA.length}`;
+      if (qTitle) qTitle.textContent = q.title;
+      if (qPrompt) qPrompt.textContent = q.prompt;
+
+      let score = 0;
+      for (let s = 0; s < QUIZ_DATA.length; s++) {
+        if (quizAnswers[s] === QUIZ_DATA[s].correct) score++;
+      }
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_DATA.length}`;
+
+      const chosen = quizAnswers[quizIdx];
+      let optsHtml = ``;
+      for (let i = 0; i < q.options.length; i++) {
+        let extraClass = ``;
+        if (chosen !== null) {
+          if (i === q.correct) extraClass = `is-correct`;
+          else if (i === chosen) extraClass = `is-wrong`;
+        }
+        optsHtml += `
+          <button type="button"
+                  class="btn quiz-opt-btn ${extraClass}"
+                  ${chosen !== null ? `disabled` : ``}
+                  onclick="answerQuiz(${i})">
+            <span><strong>${String.fromCharCode(65 + i)}.</strong> ${q.options[i]}</span>
+          </button>
+        `;
+      }
+      qOpts.innerHTML = optsHtml;
+
+      if (chosen !== null) {
+        const isRight = chosen === q.correct;
+        qFeed.className = `quiz-feedback is-visible`;
+        qFeed.innerHTML = `<strong>${isRight ? `Respuesta correcta.` : `Revisión sugerida.`}</strong> ${q.explanation}`;
+      } else {
+        qFeed.className = `quiz-feedback`;
+        qFeed.innerHTML = ``;
+      }
+
+      if (prevBtn) prevBtn.disabled = quizIdx === 0;
+      if (nextBtn) {
+        if (quizIdx === QUIZ_DATA.length - 1) {
+          nextBtn.textContent = `Ver resumen final`;
+        } else {
+          nextBtn.textContent = `Siguiente pregunta`;
+        }
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      if (quizAnswers[quizIdx] !== null) return;
+      quizAnswers[quizIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function moveQuiz(delta) {
+      if (delta === 1 && quizIdx === QUIZ_DATA.length - 1) {
+        let answered = 0;
+        let score = 0;
+        for (let i = 0; i < QUIZ_DATA.length; i++) {
+          if (quizAnswers[i] !== null) answered++;
+          if (quizAnswers[i] === QUIZ_DATA[i].correct) score++;
+        }
+        const qFeed = document.getElementById(`quiz-feedback`);
+        if (qFeed) {
+          qFeed.className = `quiz-feedback is-visible`;
+          qFeed.innerHTML = `<strong>Balance del recorrido:</strong> Has respondido ${answered} de ${QUIZ_DATA.length} escenarios y obtenido <strong>${score} aciertos</strong>. Puedes navegar por las preguntas anteriores o reiniciar para volver a intentarlo.`;
+        }
+        return;
+      }
+      const next = quizIdx + delta;
+      if (next >= 0 && next < QUIZ_DATA.length) {
+        quizIdx = next;
+        renderQuiz();
+      }
+    }
+
+    function handleQuizReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar cuestionario`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      for (let i = 0; i < quizAnswers.length; i++) {
+        quizAnswers[i] = null;
+      }
+      quizIdx = 0;
+      renderQuiz();
+    }
+
+    /* =========================================================
+       INICIALIZACIÓN Y UTILIDADES
+       ========================================================= */
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    window.addEventListener(`resize`, function() {
+      drawTopologyCanvas();
+      drawSpaceCanvas();
+    });
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderConcepts();
+      initTopologyData();
+      attachTopologyClick();
+      selectAssemblageCase(`alemania`);
+      selectSpaceModel(`tecnologico`);
+      updateSpaceMix(50);
+      renderQuiz();
+      refreshIcons();
+    });
+  </script>
+</body>
+</html>

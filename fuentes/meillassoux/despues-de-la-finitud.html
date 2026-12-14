@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="nocturne">
+<title>Después de la finitud — Base de conocimientos interactiva | Quentin Meillassoux</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Nocturne style tokens */
+  --background: #0a101d;
+  --surface-container-low: #0e1626;
+  --surface-container: #111b2e;
+  --surface-container-high: #17243c;
+
+  --on-surface: #f2ece1;
+  --on-surface-variant: #9ba8bf;
+
+  --outline: #384d73;
+  --outline-variant: #21304d;
+
+  --primary: #dfaa5b;
+  --on-primary: #0a101d;
+  --primary-container: #2b261c;
+  --on-primary-container: #f5dcb0;
+  --secondary: #687a99;
+  --tertiary: #7cc4e8;
+  --error: #f27474;
+  --on-error: #1a0606;
+
+  --data-1: #dfaa5b;
+  --data-2: #7cc4e8;
+  --data-3: #52d19c;
+  --data-4: #e07a5f;
+  --data-context: #4a5d80;
+
+  --font-headline: 'EB Garamond', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'JetBrains Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 9999px;
+
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+  --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+  --heading-tracking: -0.015em;
+  --label-tracking: 0.06em;
+  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+  --sky-border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+  --brass-border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+  --positive-border: 1px solid color-mix(in srgb, var(--positive) 40%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+  --error-border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+
+  /* 3. Shared tokens */
+  --positive: #52d19c;
+  --warning: #dfaa5b;
+  --focus: #dfaa5b;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.75rem, 1.5rem + 4.5vw, 4.75rem);
+  --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.65rem);
+  --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-medium: 320ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+}
+body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Navigation & Header */
+.site-header {
+  background-color: var(--background);
+  background-image: var(--brass-glow);
+  border-bottom: var(--hairline);
+}
+
+.top-nav-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: var(--hairline);
+}
+
+.brand-mark {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.brand-title {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  letter-spacing: var(--heading-tracking);
+  text-decoration: none;
+}
+
+.brand-sub {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.primary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  border-radius: var(--rounded);
+  transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.nav-link:hover {
+  color: var(--tertiary);
+  background-color: var(--surface-container-low);
+}
+
+/* Hero Section */
+.hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg) var(--space-2xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.coord-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 500;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.06;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.deck-brass {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: var(--space-md) 0 var(--space-lg) 0;
+}
+
+.hero-lede {
+  max-width: 62ch;
+  color: var(--on-surface-variant);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
+  margin: 0 0 var(--space-xl) 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--on-primary-container);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--on-surface);
+  border: var(--hairline-strong);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-container-high);
+}
+
+.btn-subtle {
+  background-color: var(--surface-container);
+  color: var(--tertiary);
+  border: var(--hairline);
+}
+
+.btn-subtle:hover {
+  background-color: var(--surface-container-high);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Hero Telemetry / Key Figures Rail */
+.hero-figures {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.panel {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.figure-tile {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.figure-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.figure-value {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.figure-note {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.48;
+}
+
+.figure-note strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Narrative Sections */
+.chapter {
+  padding-top: var(--space-2xl);
+  border-top: var(--hairline);
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.chapter-header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: 72ch;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 500;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.12;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.chapter-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.prose-col {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 65ch;
+}
+
+.prose-col p {
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.prose-col p.muted {
+  color: var(--on-surface-variant);
+}
+
+.prose-col strong {
+  color: var(--on-primary-container);
+  font-weight: 600;
+}
+
+.subhead {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 500;
+  color: var(--on-surface);
+  margin: var(--space-sm) 0 0 0;
+  line-height: 1.25;
+}
+
+/* Badges & Tags */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border: var(--sky-border);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+.badge-brass {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border: var(--brass-border);
+}
+
+/* Recessed Observation Well */
+.observation-well {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  color: var(--on-surface);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.well-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+}
+
+.well-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0;
+}
+
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.toggle-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  border: var(--hairline);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+
+.toggle-btn:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.toggle-btn[aria-pressed="true"] {
+  background: var(--primary-container);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* Schematic SVG containers */
+.schematic-box {
+  width: 100%;
+  min-height: 240px;
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.schematic-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.well-caption {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Pull Quote */
+.thesis-callout {
+  background: var(--surface-container-low);
+  border-left: 2px solid var(--primary);
+  border-top: var(--hairline);
+  border-right: var(--hairline);
+  border-bottom: var(--hairline);
+  border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.thesis-quote {
+  font-family: var(--font-headline);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.thesis-source {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* Expandable Conceptual Modules */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.module-item {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+
+.module-trigger {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: none;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.module-trigger:hover {
+  background: var(--surface-container-high);
+}
+
+.module-trigger-text {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.module-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+
+.module-title {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  line-height: 1.25;
+}
+
+.module-icon {
+  flex-shrink: 0;
+  color: var(--primary);
+  transition: transform var(--dur-short) var(--ease-in-out);
+}
+
+.module-trigger[aria-expanded="true"] .module-icon {
+  transform: rotate(180deg);
+}
+
+.module-body {
+  padding: 0 var(--space-lg) var(--space-lg);
+  border-top: var(--hairline);
+  color: var(--on-surface-variant);
+  font-size: 0.975rem;
+  line-height: 1.6;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.module-body[hidden] {
+  display: none;
+}
+
+.module-body p {
+  margin: var(--space-md) 0 0 0;
+}
+
+.module-body p + p {
+  margin-top: var(--space-xs);
+}
+
+/* Interactive Argument Sequence (Factualidad & Derivación) */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.step-card {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.step-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  color: var(--primary);
+}
+
+.step-card h3 {
+  font-family: var(--font-headline);
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--on-surface);
+  line-height: 1.2;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.975rem;
+  color: var(--on-surface-variant);
+}
+
+/* Comparative Matrix */
+.matrix-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.matrix-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface-container);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--panel-highlight);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+  text-align: left;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: var(--space-md);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+
+.matrix-table thead th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  background: var(--surface-container-low);
+  border-bottom: var(--hairline-strong);
+}
+
+.matrix-table tbody tr {
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.matrix-table tbody tr:hover {
+  background: var(--surface-container-high);
+}
+
+.matrix-table tbody tr.is-highlighted {
+  background: var(--primary-container);
+}
+
+.matrix-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pos-name {
+  font-family: var(--font-headline);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  display: block;
+}
+
+.pos-thinker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--primary);
+  display: block;
+  margin-top: var(--space-xs);
+}
+
+.matrix-cell-text {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+.matrix-table tbody tr.is-highlighted .matrix-cell-text {
+  color: var(--on-surface);
+}
+
+/* Searchable Glossary */
+.glossary-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.text-input,
+.select-input {
+  min-height: 44px;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  color: var(--on-surface);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  font-size: 1rem;
+}
+
+.select-input {
+  padding-right: var(--space-xl);
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.glossary-card {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.glossary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-sm);
+}
+
+.glossary-term {
+  font-family: var(--font-headline);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.glossary-def {
+  font-size: 0.975rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+  line-height: 1.58;
+}
+
+.glossary-example {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  line-height: 1.45;
+}
+
+.empty-state {
+  background: var(--surface-container);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+}
+
+/* Interactive Quiz */
+.quiz-shell {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.quiz-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.quiz-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: baseline;
+}
+
+.quiz-score-readout {
+  font-family: var(--font-label);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+
+.quiz-list {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.quiz-card {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.quiz-q-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.quiz-q-title {
+  font-family: var(--font-headline);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.quiz-options {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.quiz-opt-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  color: var(--on-surface);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  text-align: left;
+  font-size: 0.975rem;
+  line-height: 1.45;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+
+.quiz-opt-btn:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.quiz-opt-key {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  flex-shrink: 0;
+}
+
+.quiz-opt-btn.is-selected {
+  box-shadow: inset 0 0 0 1px var(--primary);
+  background: var(--primary-container);
+}
+
+.quiz-opt-btn.is-correct {
+  background: var(--positive-tint);
+  border: var(--positive-border);
+}
+
+.quiz-opt-btn.is-wrong {
+  background: var(--error-tint);
+  border: var(--error-border);
+}
+
+.quiz-feedback {
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  color: var(--on-surface-variant);
+}
+
+.quiz-feedback.correct {
+  border-left: 3px solid var(--positive);
+  color: var(--on-surface);
+}
+
+.quiz-feedback.wrong {
+  border-left: 3px solid var(--error);
+  color: var(--on-surface);
+}
+
+/* FAQ Section */
+.faq-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: var(--space-2xl);
+  border-top: var(--hairline);
+  background: var(--surface-container-low);
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: flex-start;
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-inner,
+  .chapter-layout,
+  .glossary-toolbar,
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .hero-inner {
+    padding: var(--space-xl) var(--space-md);
+    gap: var(--space-lg);
+  }
+  .top-nav-wrap {
+    padding: var(--space-sm) var(--space-md);
+  }
+  .primary-nav {
+    gap: var(--space-xs);
+  }
+  .nav-link {
+    padding: var(--space-xs) var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="inicio">
+  <div class="top-nav-wrap">
+    <div class="brand-mark">
+      <a href="#inicio" class="brand-title">Después de la finitud</a>
+      <span class="brand-sub">Quentin Meillassoux · Base de conocimientos</span>
+    </div>
+    <nav class="primary-nav" aria-label="Navegación principal">
+      <a class="nav-link" href="#ancestralidad">01 Ancestralidad</a>
+      <a class="nav-link" href="#correlacionismo">02 Correlacionismo</a>
+      <a class="nav-link" href="#factualidad">03 Factualidad</a>
+      <a class="nav-link" href="#hume">04 Hume</a>
+      <a class="nav-link" href="#esquicia">05 Esquicia</a>
+      <a class="nav-link" href="#matriz">Matriz</a>
+      <a class="nav-link" href="#glosario">Glosario</a>
+      <a class="nav-link" href="#cuestionario">Cuestionario</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+    </nav>
+  </div>
+
+  <div class="hero-inner">
+    <div>
+      <p class="coord-label">Edición original 2006 · Realismo especulativo</p>
+      <h1 class="hero-title">Después de la <em>finitud</em></h1>
+      <p class="deck-brass">Ensayo sobre la necesidad de la contingencia · Quentin Meillassoux</p>
+      <p class="hero-lede">
+        ¿Cómo puede el discurso matemático de la ciencia describir un mundo anterior a toda vida y conciencia? Esta guía interactiva reconstruye el argumento de Meillassoux contra el círculo correlacional poskantiano, la deducción del principio de irrazón y la conquista no metafísica de un absoluto llamado contingencia.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#ancestralidad">
+          <span>Explorar el argumento</span>
+          <i data-lucide="arrow-down" width="16" height="16" aria-hidden="true"></i>
+        </a>
+        <a class="btn btn-secondary" href="#matriz">Matriz comparativa</a>
+        <a class="btn btn-subtle" href="#cuestionario">Autoevaluación</a>
+      </div>
+    </div>
+
+    <div class="hero-figures" aria-label="Cifras y tesis clave de la obra">
+      <div class="figure-tile">
+        <span class="figure-label">Referente ancestral · Acreción de la Tierra</span>
+        <span class="figure-value">4,56 Ga</span>
+        <span class="figure-note">Acontecimiento anterior a toda vida terrestre en <strong>4,56 miles de millones de años</strong>, fechado mediante soporte archifósil.</span>
+      </div>
+      <div class="figure-tile">
+        <span class="figure-label">Núcleo del correlacionismo fuerte</span>
+        <span class="figure-value">2 Decisiones</span>
+        <span class="figure-note"><strong>Primado del correlato</strong> contra el realismo materialista y <strong>facticidad del correlato</strong> contra el idealismo absoluto.</span>
+      </div>
+      <div class="figure-tile">
+        <span class="figure-label">Principio de factualidad</span>
+        <span class="figure-value">1 Absoluto</span>
+        <span class="figure-note">Es absolutamente necesario que <strong>todo ente y toda ley física sean contingentes</strong>; ningún ente necesario puede existir.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page-grid">
+
+  <!-- SECCIÓN 01: ANCESTRALIDAD -->
+  <section class="chapter reveal-block" id="ancestralidad" aria-labelledby="h-ancestralidad">
+    <div class="chapter-header">
+      <p class="coord-label">Capítulo I · El problema del archifósil</p>
+      <h2 class="section-title" id="h-ancestralidad">La ancestralidad exige que el <em>Gran Afuera</em> haya existido sin testigos</h2>
+      <p class="muted">Un enunciado científico sobre la formación de la Tierra solo conserva su sentido si su lectura literal realista es también su sentido último.</p>
+    </div>
+
+    <div class="chapter-layout">
+      <div class="prose-col">
+        <p>
+          La filosofía moderna posterior a Kant asumió como evidencia que nunca aprehendemos un objeto «en sí» aislado de su relación con un sujeto. Frente a esta restricción, Meillassoux introduce el problema de lo <strong>ancestral</strong>: toda realidad anterior a la aparición de la especie humana e incluso anterior a toda forma registrada de vida sobre la Tierra.
+        </p>
+        <p>
+          La ciencia experimental estima estos fenómenos a partir del <strong>archifósil</strong> (o materia fósil): no un fósil biológico que remita a vida pasada, sino el soporte material presente —como isótopos radiactivos o emisión estelar— que manifiesta un acontecimiento previo a la vida misma, tal como la acreción de la Tierra hace <strong>4,56 miles de millones de años</strong>.
+        </p>
+        <p>
+          De forma más general, el desafío abarca todo enunciado <strong>dia-crónico</strong>, es decir, todo discurso científico cuyo sentido implica un desfasaje temporal entre el mundo y la relación con el mundo: tanto acontecimientos anteriores a la emergencia humana como posibles acontecimientos ulteriores a la extinción de la especie.
+        </p>
+
+        <div class="thesis-callout">
+          <p class="thesis-quote">«Un enunciado ancestral no tiene sentido más que a condición de que su sentido literal sea también su sentido último.»</p>
+          <span class="thesis-source">Realismo irremediable del enunciado ancestral · Cap. I</span>
+        </div>
+      </div>
+
+      <div class="observation-well">
+        <div class="well-header">
+          <h3 class="well-title">Simulador de lectura · Orden cronológico vs. retroyección</h3>
+          <div class="toggle-group" role="group" aria-label="Modo de interpretación del archifósil">
+            <button type="button" class="toggle-btn" id="btn-arch-real" aria-pressed="true" onclick="setArchMode('realista')">Lectura copernicana</button>
+            <button type="button" class="toggle-btn" id="btn-arch-corr" aria-pressed="false" onclick="setArchMode('correlacionista')">Retroyección ptolemaica</button>
+          </div>
+        </div>
+
+        <div class="schematic-box" id="arch-schematic">
+          <!-- Renderizado dinámico SVG accesible -->
+        </div>
+
+        <p class="well-caption" id="arch-caption"></p>
+      </div>
+    </div>
+
+    <div class="modules-grid" aria-label="Módulos desplegables sobre ancestralidad">
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="mod-codicilo" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Módulo 1A · Análisis del discurso</span>
+            <span class="module-title">El «codicilo de la modernidad»</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="mod-codicilo" hidden>
+          <p>El filósofo correlacionista no discute las fechas ni el contenido de la ciencia física: acepta que la acreción terrestre ocurrió hace 4,56 miles de millones de años, pero añade discretamente un codicilo al final de la frase: <em>«…para el hombre (o para la comunidad científica)»</em>.</p>
+          <p>Con este gesto busca proteger un régimen de sentido originario —la donación— sin interferir con el trabajo empírico. Meillassoux demuestra que este compromiso es imposible: al desdoblar el sentido entre un nivel inmediato y otro «profundo», se niega la realidad efectiva del referente ancestral.</p>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="mod-creacionismo" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Módulo 1B · Paradoja epistémica</span>
+            <span class="module-title">La convergencia con el creacionismo</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="mod-creacionismo" hidden>
+          <p>Ante el archifósil, la frontera entre el idealismo trascendental (educado y urbano, como el de Kant) y el idealismo subjetivo (extravagante, como el de Berkeley) se borra. Todos los correlacionismos rechazan que haya habido un advenimiento de materia sin conciencia.</p>
+          <p>Meillassoux compara esta postura con la de los creacionistas que afirman que la Tierra tiene solo 6000 años y que Dios creó los componentes radiactivos para probar la fe de los físicos: de modo análogo, el archifósil pondría a prueba la fe del filósofo en la primacía insuperable del correlato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 02: CORRELACIONISMO Y FIDEÍSMO -->
+  <section class="chapter reveal-block" id="correlacionismo" aria-labelledby="h-correlacionismo">
+    <div class="chapter-header">
+      <p class="coord-label">Capítulo II · Metafísica, fideísmo, especulación</p>
+      <h2 class="section-title" id="h-correlacionismo">El correlacionismo fuerte desarma al dogmatismo, pero legitima el <em>fideísmo</em></h2>
+      <p class="muted">Al prohibirle al pensamiento cualquier acceso racional al en-sí, la razón crítica contemporánea entrega lo absoluto a la piedad y al «Todo-Otro».</p>
+    </div>
+
+    <div class="chapter-layout">
+      <div class="prose-col">
+        <p>
+          Meillassoux define como <strong>correlacionismo</strong> a toda corriente que sostenga el carácter insuperable de la correlación entre pensamiento y ser. Su argumento central es el <strong>círculo correlacional</strong>: resulta autocontradictorio pretender pensar el <em>en-sí</em>, porque en el instante en que lo pensamos se convierte en un <em>para-nosotros</em> (como advertía Hegel, no podemos «sorprender al objeto por detrás»).
+        </p>
+        <p>
+          Esta postura se despliega en dos variantes decisivas. El <strong>correlacionismo débil</strong> (Kant) prohíbe conocer la cosa en sí, pero mantiene su pensabilidad a priori: sabemos que existe y que es no-contradictoria. El <strong>correlacionismo fuerte</strong> (heredero de Heidegger y Wittgenstein) da un paso más radical: sostiene que ni siquiera podemos pensar el en-sí ni excluir que sea lógicamente inconsistente.
+        </p>
+        <p>
+          La consecuencia histórica de esta radicalización es paradójica: al declarar ilegítimo que la razón evalúe el contenido de lo absoluto, el escepticismo contemporáneo produce un <strong>en-religamiento de la razón</strong>. El fideísmo es el otro nombre del correlacionismo fuerte: cuanto mejor armado está el pensamiento contra la metafísica dogmática, más desguarnecido queda frente al fanatismo y la creencia ciega.
+        </p>
+      </div>
+
+      <div class="panel">
+        <p class="coord-label">Anatomía del modelo fuerte</p>
+        <h3 class="subhead" style="margin-top:0;">Las dos decisiones que bloquean todo absoluto</h3>
+        <div class="prose-col" style="margin-top: var(--space-md);">
+          <div class="observation-well">
+            <span class="badge">Decisión 01 · Contra el realismo materialista</span>
+            <p class="well-caption" style="color: var(--on-surface);">
+              <strong>Primado de lo inseparado (o del correlato):</strong> nada es pensable si no está dado-siempre-ya-a un ente capaz de intuirlo o discurrir sobre él. Esto descalifica al materialismo especulativo de tipo epicúreo (átomos y vacío a-subjetivos).
+            </p>
+          </div>
+          <div class="observation-well">
+            <span class="badge badge-brass">Decisión 02 · Contra el idealismo especulativo</span>
+            <p class="well-caption" style="color: var(--on-surface);">
+              <strong>Facticidad del correlato:</strong> las estructuras mínimas de la representación (causalidad, formas de percepción, leyes lógicas) no pueden fundarse como necesarias; son un mero hecho sin razón última. Esto bloquea al hegelianismo que absolutiza el Espíritu o la correlación misma.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modules-grid" aria-label="Módulos desplegables sobre correlacionismo y fideísmo">
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="mod-facticidad-distincion" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Módulo 2A · Precisión conceptual</span>
+            <span class="module-title">Contingencia intramundana vs. facticidad</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="mod-facticidad-distincion" hidden>
+          <p><strong>Contingencia intramundana:</strong> es un saber positivo sobre lo que puede ser o no ser dentro del mundo sin vulnerar sus invariantes (por ejemplo, sé que este libro puede ser destruido o corroído por el moho).</p>
+          <p><strong>Facticidad:</strong> remite a las invariantes estructurales mismas (leyes lógicas, principios de causalidad, el hecho de que haya un mundo). No procura ningún saber positivo: expresa la ignorancia esencial acerca de por qué la estructura correlacional es así y no de otra manera, abriendo un «posible de ignorancia» en que todo podría ser Todo-Otro.</p>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="mod-implicacion" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Módulo 2B · Distinción clave</span>
+            <span class="module-title">Especulación vs. Metafísica dogmática</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="mod-implicacion" hidden>
+          <p>Meillassoux llama <strong>especulativo</strong> a todo pensamiento que pretende acceder a un absoluto en general, y <strong>metafísico</strong> a aquel que pretende acceder a un <em>ente absoluto</em> mediante el principio de razón (como la prueba ontológica o la inevitabilidad ideológica de un régimen dado).</p>
+          <p>La «implicación desabsolutoria» afirma falsamente: <em>«si la metafísica está perimida, también lo está el absoluto»</em>. Romperla exige hallar un pensamiento absolutorio que no sea absolutista: pensar un absoluto que no sea ningún ente necesario.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 03: PRINCIPIO DE FACTUALIDAD -->
+  <section class="chapter reveal-block" id="factualidad" aria-labelledby="h-factualidad">
+    <div class="chapter-header">
+      <p class="coord-label">Capítulo III · El principio de factualidad</p>
+      <h2 class="section-title" id="h-factualidad">La irrazón no es un límite del saber, sino la <em>propiedad absoluta</em> del ente</h2>
+      <p class="muted">Al absolutizar la segunda decisión del correlacionismo fuerte —la facticidad misma—, se atraviesa el círculo sin recaer en ningún ente necesario.</p>
+    </div>
+
+    <div class="prose-col">
+      <p>
+        ¿Por dónde puede franquearse el pensamiento un camino hacia el Afuera? Meillassoux sigue la estrategia inversa a la del idealismo subjetivista: en lugar de absolutizar el correlato (como Hegel), absolutiza la <strong>facticidad del correlato</strong>. El círculo correlacional es incapaz de desabsolutizar al mismo tiempo sus dos decisiones: para refutar al idealista (como en el debate sobre la mortalidad o la nada <em>post mortem</em>), el agnóstico debe pensar nuestro poder-no-ser y el poder-ser-otro como posibilidades reales absolutas, no como simples «posibles de ignorancia».
+      </p>
+      <p>
+        De esa brecha brota el <strong>principio de factualidad</strong> (antes formulado negativamente como <strong>principio de irrazón</strong>): <em>solo la facticidad no es factual; solo la contingencia de lo que es no es ella misma contingente</em>. Ningún ente tiene razón necesaria para existir o permanecer tal como es; todo puede sin razón dejar de ser o devenir otro.
+      </p>
+    </div>
+
+    <div class="steps-grid" aria-label="Secuencia deductiva del principio de factualidad">
+      <article class="step-card">
+        <span class="step-num">PASO 01 · ANHIPOTÉTICO</span>
+        <h3>Demostración indirecta de la irrazón</h3>
+        <p>A la manera aristotélica, el principio de factualidad no se deduce de otro axioma, sino por vía refutativa: quien intenta dudar de la absolutidad de la facticidad presupone en su acto de pensar una facticidad de segundo orden absoluta, cayendo en una regresión al infinito o en la autorrefutación.</p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-num">PASO 02 · HIPERCAOS</span>
+        <h3>Un absoluto sin ley superior</h3>
+        <p>El absoluto develado es el Caos: una Todo-Potencia ciega, sin bondad ni sabiduría, capaz de destruir sin causa toda ley física o producir un universo inmóvil para siempre. Pero este Caos tiene una imposibilidad absoluta: nunca puede producir un <em>ente necesario</em>.</p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-num">PASO 03 · FIGURA I</span>
+        <h3>Derivación de la no-contradicción</h3>
+        <p>¿Por qué la contradicción real es imposible en sí? Porque un ente contradictorio sería a la vez esto y su contrario, anulando toda alteridad posible: sería inalterable y necesario. Para poder devenir-otro, lo que es debe estar determinado. La no-contradicción es condición del Caos.</p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-num">PASO 04 · FIGURA II</span>
+        <h3>Derivación deflacionista del «hay»</h3>
+        <p>A la pregunta «¿por qué hay algo y no nada?», la respuesta no es Dios sino el no-redoblamiento de la facticidad (interpretación fuerte): es necesario que haya cosas factuales, pues no puede pensarse la facticidad solo como virtualidad negativa sin destruir la pensabilidad de existir y no existir.</p>
+      </article>
+    </div>
+
+    <div class="modules-grid" aria-label="Módulos desplegables sobre factualidad">
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="mod-leibniz-hegel" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Módulo 3A · Historia de los principios</span>
+            <span class="module-title">Leibniz, Hegel y el principio de irrazón</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="mod-leibniz-hegel" hidden>
+          <p>Leibniz fundó la metafísica en dos principios absolutos: no-contradicción y razón suficiente. Hegel comprendió que llevar el principio de razón al absoluto exigía devaluar la no-contradicción (y reducir la contingencia a un momento defectuoso dentro del Todo racional).</p>
+          <p>El correlacionismo fuerte desabsolutizó ambos principios. Meillassoux invierte la ecuación: es precisamente <em>porque el principio de razón es absolutamente falso que el principio de no-contradicción es absolutamente verdadero</em>.</p>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="mod-precipitado" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Módulo 3B · Método filosófico</span>
+            <span class="module-title">De la disolución al precipitado metafísico</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="mod-precipitado" hidden>
+          <p>Frente a preguntas como «¿por qué existimos?» o el problema de Hume, el gesto wittgensteiniano intenta disolverlas como «falsos problemas» lingüísticos. Meillassoux sostiene que solo parecen insolubles mientras se crea que responder exige hallar una razón última.</p>
+          <p>Lo factual sustituye la disolución por un precipitado de esas preguntas: son preguntas legítimas que admiten respuestas prosaicas y deflacionistas —«de ninguna parte, por ninguna razón»— que recuerdan la ausencia eterna de causa primera.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 04: PROBLEMA DE HUME Y TRANSFINITO -->
+  <section class="chapter reveal-block" id="hume" aria-labelledby="h-hume">
+    <div class="chapter-header">
+      <p class="coord-label">Capítulo IV · El problema de Hume</p>
+      <h2 class="section-title" id="h-hume">La estabilidad física no prueba necesidad: lo posible es <em>intotalizable</em></h2>
+      <p class="muted">¿Por qué el mundo no colapsa en un desorden frenético si las leyes naturales carecen de fundamento necesario? La respuesta reside en lo transfinito cantoriano.</p>
+    </div>
+
+    <div class="chapter-layout">
+      <div class="prose-col">
+        <p>
+          David Hume advirtió que la experiencia sensible jamás demuestra que de idénticas causas deban seguirse en el futuro idénticos efectos: lógicamente, «cien acontecimientos diferentes» pueden resultar de una misma colisión en una mesa de billar. Kant intentó salvar la necesidad causal por el absurdo: sin leyes necesarias, el desorden fenoménico destruiría toda conciencia y representación.
+        </p>
+        <p>
+          Meillassoux reformula el problema de raíz: no debemos demostrar la supuesta necesidad de las leyes, sino <strong>explicar su estabilidad manifiesta suponiendo que son realmente contingentes</strong>. Del mismo modo en que Lobatchevski suprimió el postulado de Euclides y halló una geometría no-euclideana coherente, suprimir la necesidad causal libera al pensamiento de enigmas metafísicos sin destruir la coherencia del mundo.
+        </p>
+        <p>
+          El argumento necesitarista descansa en la <strong>implicación frecuencial</strong>: supone que si las leyes pudieran variar sin razón, variarían frecuentemente (como un dado lanzado al azar). Meillassoux muestra el vicio oculto de ese cálculo probabilístico: para asignar frecuencias y probabilidades a las leyes mismas, hay que presuponer que todos los mundos posibles forman un <strong>Todo numérico determinado</strong>.
+        </p>
+        <p>
+          Apoyándose en la teoría estándar de los conjuntos y lo <strong>transfinito</strong> de Cantor, Meillassoux destaca que disponemos de una axiomática rigurosa en la cual lo posible pensable es <strong>intotalizable (no-Todo)</strong>. Sin una totalidad numérica de universos posibles, la inferencia frecuencial se derrumba y aplicamos la navaja de Ockham a la necesidad física.
+        </p>
+      </div>
+
+      <div class="observation-well">
+        <div class="well-header">
+          <h3 class="well-title">Esquema conceptual · Implicación frecuencial vs. No-Todo</h3>
+          <div class="toggle-group" role="group" aria-label="Comparar hipótesis sobre lo posible">
+            <button type="button" class="toggle-btn" id="btn-hume-total" aria-pressed="true" onclick="setHumeMode('totalizable')">Totalidad cerrada (Dado)</button>
+            <button type="button" class="toggle-btn" id="btn-hume-trans" aria-pressed="false" onclick="setHumeMode('transfinito')">Transfinito (Intotalizable)</button>
+          </div>
+        </div>
+
+        <div class="schematic-box" id="hume-schematic">
+          <!-- Renderizado dinámico SVG accesible -->
+        </div>
+
+        <p class="well-caption" id="hume-caption"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 05: ESQUICIA Y MATERIALISMO ESPECULATIVO -->
+  <section class="chapter reveal-block" id="esquicia" aria-labelledby="h-esquicia">
+    <div class="chapter-header">
+      <p class="coord-label">Capítulo V · La revancha de Ptolomeo</p>
+      <h2 class="section-title" id="h-esquicia">Superar la <em>esquicia</em> moderna: del en-sí kantiano al en-sí cartesiano</h2>
+      <p class="muted">La revolución trascendental subordinó el copernicanismo de la ciencia matemática a un ptolemaísmo filosófico centrado en el sujeto.</p>
+    </div>
+
+    <div class="chapter-layout">
+      <div class="prose-col">
+        <p>
+          Meillassoux describe una fractura estructural —la <strong>esquicia de la modernidad</strong>— abierta en tres momentos históricos:
+        </p>
+        <p>
+          <strong>1. El acontecimiento Galileo–Descartes:</strong> la física matematiza la naturaleza despojándola de sus cualidades sensibles (<em>qualia</em>). Descartes ratifica que la matemática capta propiedades efectivas del mundo sin pensamiento, pero funda esa validez en un Dios metafísico veraz.
+        </p>
+        <p>
+          <strong>2. El acontecimiento Hume:</strong> la ciencia nueva destruye los saberes dogmáticos antiguos (incluidos los remolinos cartesianos) y demuestra la invalidez de todo saber <em>a priori</em> sobre el ser-así empírico del mundo.
+        </p>
+        <p>
+          <strong>3. El acontecimiento Kant («La revancha de Ptolomeo»):</strong> frente al colapso de la metafísica, Kant funda la objetividad en la correlación sujeto-objeto. Aunque Kant habló de una «revolución copernicana», Meillassoux sostiene que operó una contrarrevolución ptolemaica: reubicó la conciencia humana en el centro originario del sentido y del tiempo.
+        </p>
+        <p>
+          La tarea final del <strong>materialismo especulativo</strong> consiste en resolver en conjunto el problema del archifósil y el problema de Hume mediante la <strong>derivación factual</strong>: no basta con haber pasado del Caos sin ley al <em>en-sí</em> kantiano (no-contradictorio y existente), ni con suponer lo transfinito como mera hipótesis; es necesario deducir desde el principio de factualidad el alcance absoluto del discurso matemático y del teorema de intotalización, conquistando un <em>en-sí</em> cartesiano sin metafísica dogmática.
+        </p>
+      </div>
+
+      <div class="panel">
+        <p class="coord-label">Hoja de ruta especulativa</p>
+        <h3 class="subhead" style="margin-top:0;">Transición entre las tres figuras del en-sí</h3>
+        <div class="prose-col" style="margin-top: var(--space-md);">
+          <div class="observation-well">
+            <span class="badge">1. Caos del correlacionismo fuerte</span>
+            <p class="well-caption">Todo es posible, incluso lo impensable (posible de ignorancia abierto al Todo-Otro).</p>
+          </div>
+          <div class="observation-well">
+            <span class="badge badge-brass">2. En-sí kantiano (derivado)</span>
+            <p class="well-caption">El principio de factualidad demuestra la no-contradicción absoluta y el «hay» necesario de entes contingentes.</p>
+          </div>
+          <div class="observation-well">
+            <span class="badge">3. En-sí cartesiano (meta factual)</span>
+            <p class="well-caption">Derivar factualmente el alcance absoluto de los enunciados matemáticos y de la intotalización transfinita, sin apelar a un Dios garante.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 06: MATRIZ COMPARATIVA -->
+  <section class="chapter reveal-block" id="matriz" aria-labelledby="h-matriz">
+    <div class="chapter-header">
+      <p class="coord-label">Análisis estructural · Posiciones filosóficas</p>
+      <h2 class="section-title" id="h-matriz">Matriz comparativa frente al <em>absoluto</em> y la ciencia</h2>
+      <p class="muted">Selecciona una corriente o filtra por eje problemático para contrastar cómo responde cada tradición al archifósil, al principio de razón y a Hume.</p>
+    </div>
+
+    <div class="matrix-controls">
+      <div class="filter-pills" role="group" aria-label="Resaltar posición filosófica">
+        <button type="button" class="toggle-btn" id="mat-all" aria-pressed="true" onclick="highlightPosition('todas')">Ver todas</button>
+        <button type="button" class="toggle-btn" id="mat-ingenuo" aria-pressed="false" onclick="highlightPosition('ingenuo')">Realismo ingenuo</button>
+        <button type="button" class="toggle-btn" id="mat-debil" aria-pressed="false" onclick="highlightPosition('debil')">Correl. débil</button>
+        <button type="button" class="toggle-btn" id="mat-fuerte" aria-pressed="false" onclick="highlightPosition('fuerte')">Correl. fuerte</button>
+        <button type="button" class="toggle-btn" id="mat-metafisica" aria-pressed="false" onclick="highlightPosition('metafisica')">Metafísica dogmática</button>
+        <button type="button" class="toggle-btn" id="mat-especulativo" aria-pressed="false" onclick="highlightPosition('especulativo')">Materialismo especulativo</button>
+      </div>
+      <div class="field-group" style="min-width: 240px;">
+        <label class="field-label" for="matrix-focus-col">Eje de comparación destacado</label>
+        <select id="matrix-focus-col" class="select-input" onchange="filterMatrixColumn(this.value)">
+          <option value="all">Todas las dimensiones</option>
+          <option value="ensi">Acceso al en-sí</option>
+          <option value="razon">Principio de razón y no-contradicción</option>
+          <option value="ancestral">Lectura del archifósil</option>
+          <option value="fideismo">Vínculo con metafísica o fideísmo</option>
+          <option value="hume">Leyes naturales (Hume)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="matrix-table-wrap">
+      <table class="matrix-table" id="comparison-table">
+        <thead>
+          <tr>
+            <th>Posición filosófica</th>
+            <th data-col="ensi">Acceso al en-sí</th>
+            <th data-col="razon">Principio de razón y no-contradicción</th>
+            <th data-col="ancestral">Lectura del archifósil</th>
+            <th data-col="fideismo">Relación con metafísica / fideísmo</th>
+            <th data-col="hume">Problema de Hume y leyes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-pos="ingenuo">
+            <td>
+              <span class="pos-name">Realismo ingenuo</span>
+              <span class="pos-thinker">Física precrítica / Descartes dogmático</span>
+            </td>
+            <td class="matrix-cell-text" data-col="ensi">Conocible directamente mediante cualidades primarias matematizables.</td>
+            <td class="matrix-cell-text" data-col="razon">Suele apoyarse en un Dios veraz y perfecto como garante metafísico.</td>
+            <td class="matrix-cell-text" data-col="ancestral">Literal: los referentes (4,56 Ga) existieron sin conciencia previa.</td>
+            <td class="matrix-cell-text" data-col="fideismo">Metafísica teológica clásica; ignora la objeción del círculo correlacional.</td>
+            <td class="matrix-cell-text" data-col="hume">Presupone uniformidad causal fundada en el orden divino o sustancial.</td>
+          </tr>
+          <tr data-pos="debil">
+            <td>
+              <span class="pos-name">Correlacionismo débil</span>
+              <span class="pos-thinker">Kant · Idealismo trascendental</span>
+            </td>
+            <td class="matrix-cell-text" data-col="ensi">Incognoscible, pero aún pensable a priori (existe y es no-contradictorio).</td>
+            <td class="matrix-cell-text" data-col="razon">Desabsolutiza el principio de razón (rechaza la prueba ontológica), pero preserva la no-contradicción del en-sí.</td>
+            <td class="matrix-cell-text" data-col="ancestral">Objetividad por verificabilidad intersubjetiva presente; retroyección implícita.</td>
+            <td class="matrix-cell-text" data-col="fideismo">Limita el saber para dejar espacio a la fe, aunque exige no-contradicción a la teología.</td>
+            <td class="matrix-cell-text" data-col="hume">Deducción trascendental: la necesidad causal es condición de posibilidad de la representación.</td>
+          </tr>
+          <tr data-pos="fuerte">
+            <td>
+              <span class="pos-name">Correlacionismo fuerte</span>
+              <span class="pos-thinker">Heidegger · Wittgenstein · Posmodernidad</span>
+            </td>
+            <td class="matrix-cell-text" data-col="ensi">Ni conocible ni pensable: primado del correlato y facticidad radical.</td>
+            <td class="matrix-cell-text" data-col="razon">Desabsolutiza ambos: la no-contradicción es solo norma de lo pensable para nosotros, no del en-sí.</td>
+            <td class="matrix-cell-text" data-col="ancestral">Desdoblamiento del sentido y retroyección lógica a partir del presente humano.</td>
+            <td class="matrix-cell-text" data-col="fideismo">Produce el en-religamiento de la razón: legitima toda creencia en un Todo-Otro impensable.</td>
+            <td class="matrix-cell-text" data-col="hume">Remite la estabilidad a la facticidad del ser-en-el-mundo o juegos de lenguaje finitos.</td>
+          </tr>
+          <tr data-pos="metafisica">
+            <td>
+              <span class="pos-name">Metafísica dogmática</span>
+              <span class="pos-thinker">Leibniz · Hegel · Idealismo especulativo</span>
+            </td>
+            <td class="matrix-cell-text" data-col="ensi">Absolutiza un ente necesario o absolutiza la correlación misma (Espíritu, Vida).</td>
+            <td class="matrix-cell-text" data-col="razon">Afirma el principio de razón; en Hegel, la totalidad racional devalúa la no-contradicción.</td>
+            <td class="matrix-cell-text" data-col="ancestral">En el idealismo especulativo, postula un Testigo o Espíritu eterno del correlato.</td>
+            <td class="matrix-cell-text" data-col="fideismo">Absolutismo dogmático: legitima ideologías afirmando que lo que existe debe existir necesariamente.</td>
+            <td class="matrix-cell-text" data-col="hume">Deriva la necesidad de las leyes de una razón suprema o del despliegue del Todo.</td>
+          </tr>
+          <tr data-pos="especulativo">
+            <td>
+              <span class="pos-name">Materialismo especulativo</span>
+              <span class="pos-thinker">Quentin Meillassoux · Lo factual</span>
+            </td>
+            <td class="matrix-cell-text" data-col="ensi">Pensable y conocible en sus condiciones absolutas al absolutizar la facticidad.</td>
+            <td class="matrix-cell-text" data-col="razon">Principio de razón absolutamente falso; no-contradicción absolutamente verdadera como condición del devenir.</td>
+            <td class="matrix-cell-text" data-col="ancestral">Realismo irremediable: la matemática capta un mundo anterior y posterior a toda conciencia.</td>
+            <td class="matrix-cell-text" data-col="fideismo">Crítica especulativa de ideologías y fideísmo: no hay Razón última oculta ni Todo-Otro religioso.</td>
+            <td class="matrix-cell-text" data-col="hume">Leyes contingentes pero estables porque lo posible es intotalizable (transfinito cantoriano).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 07: GLOSARIO TÉCNICO BUSCABLE -->
+  <section class="chapter reveal-block" id="glosario" aria-labelledby="h-glosario">
+    <div class="chapter-header">
+      <p class="coord-label">Léxico técnico · Consulta rápida</p>
+      <h2 class="section-title" id="h-glosario">Glosario de conceptos <em>fundamentales</em></h2>
+      <p class="muted">Filtra por término o ámbito teórico para explorar el vocabulario exacto acuñado y analizado en el ensayo.</p>
+    </div>
+
+    <div class="glossary-toolbar">
+      <div class="field-group">
+        <label class="field-label" for="glossary-search">Buscar concepto o definición</label>
+        <input type="search" id="glossary-search" class="text-input" placeholder="Ej.: archifósil, retroyección, factualidad, transfinito..." oninput="filterGlossary()">
+      </div>
+      <div class="field-group" style="min-width: 220px;">
+        <label class="field-label" for="glossary-cat">Categoría conceptual</label>
+        <select id="glossary-cat" class="select-input" onchange="filterGlossary()">
+          <option value="todas">Todas las categorías</option>
+          <option value="Ancestralidad">Ancestralidad y ciencia</option>
+          <option value="Correlacionismo">Crítica al correlacionismo</option>
+          <option value="Factualidad">Ontología factual</option>
+          <option value="Hume">Hume y matemática</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="glossary-count" class="coord-label" aria-live="polite"></div>
+
+    <div class="glossary-grid" id="glossary-grid"></div>
+  </section>
+
+  <!-- SECCIÓN 08: CUESTIONARIO DE AUTOEVALUACIÓN -->
+  <section class="chapter reveal-block" id="cuestionario" aria-labelledby="h-cuestionario">
+    <div class="chapter-header">
+      <p class="coord-label">Evaluación interactiva · Comprensión del ensayo</p>
+      <h2 class="section-title" id="h-cuestionario">Cuestionario sobre el argumento de <em>Después de la finitud</em></h2>
+      <p class="muted">Comprueba tu dominio de las distinciones clave de Meillassoux. Tu progreso se guarda automáticamente en esta sesión.</p>
+    </div>
+
+    <div class="quiz-shell">
+      <div class="quiz-status-bar">
+        <div class="quiz-metrics">
+          <div>
+            <span class="figure-label">Respondidas</span>
+            <div class="quiz-score-readout" id="quiz-answered-count">0 / 8</div>
+          </div>
+          <div>
+            <span class="figure-label">Aciertos</span>
+            <div class="quiz-score-readout" id="quiz-correct-count">0 / 8</div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 09: PREGUNTAS FRECUENTES (FAQ) -->
+  <section class="chapter reveal-block" id="faq" aria-labelledby="h-faq">
+    <div class="chapter-header">
+      <p class="coord-label">Objeciones y aclaraciones · Síntesis crítica</p>
+      <h2 class="section-title" id="h-faq">Preguntas frecuentes sobre la obra</h2>
+      <p class="muted">Respuestas directas a las objeciones más habituales frente al realismo especulativo y al principio de factualidad.</p>
+    </div>
+
+    <div class="faq-list" id="faq-list">
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="faq-1" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Objeción 01 · Metafísica</span>
+            <span class="module-title">¿Afirmar la necesidad de la contingencia no es recaer en la metafísica dogmática?</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="faq-1" hidden>
+          <p>No. Toda metafísica dogmática sostiene que al menos un ente determinado (Dios, la Sustancia, el Espíritu, la Voluntad) existe de manera absolutamente necesaria según el principio de razón. El principio de factualidad es especulativo porque accede a un absoluto, pero no es metafísico porque ese absoluto es la imposibilidad absoluta de todo ente necesario. Ningún ente ni ninguna estructura determinada debe ser necesariamente.</p>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="faq-2" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Objeción 02 · Estabilidad</span>
+            <span class="module-title">Si las leyes físicas pueden cambiar sin razón, ¿por qué no vemos milagros caóticos a cada segundo?</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="faq-2" hidden>
+          <p>Suponer que lo posible cambiaría frecuentemente si no fuera necesario comete la falacia de la «implicación frecuencial»: trata a las leyes como caras de un dado dentro de un conjunto total cerrado. Con la axiomática estándar de conjuntos y lo transfinito de Cantor, lo posible concebible es intotalizable (no forma un Todo numérico), por lo que no se le puede aplicar un cálculo probabilístico. La estabilidad manifiesta del mundo es plenamente compatible con su contingencia radical.</p>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="faq-3" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Objeción 03 · Destrucción</span>
+            <span class="module-title">¿Significa la contingencia absoluta que todo acabará siendo destruido inevitablemente?</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="faq-3" hidden>
+          <p>No. Afirmar que todo debe necesariamente perecer seguiría siendo una tesis metafísica gobernada por el principio de razón (habría una ley superior que impondría la destrucción sobre la preservación). La contingencia absoluta designa un puro posible que tal vez nunca se cumpla: todo puede colapsar sin razón, pero también puede perdurar indefinidamente sin razón.</p>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="faq-4" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Objeción 04 · Religión y política</span>
+            <span class="module-title">¿Por qué Meillassoux vincula el correlacionismo fuerte con el retorno de lo religioso?</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="faq-4" hidden>
+          <p>Porque al desabsolutizar incluso el principio de no-contradicción, el correlacionismo fuerte declara que lo impensable para la razón podría ser verdadero en sí. De este modo vuelve conceptualmente inmune a toda crítica racional cualquier profesión de fe o apelación a un Todo-Otro misterioso. La crítica a la metafísica se transmuta en una coartada teórica para el fideísmo.</p>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <button type="button" class="module-trigger" aria-expanded="false" aria-controls="faq-5" onclick="toggleModule(this)">
+          <span class="module-trigger-text">
+            <span class="module-kicker">Objeción 05 · Ciencia</span>
+            <span class="module-title">¿Logra este ensayo resolver por completo el problema de la ancestralidad?</span>
+          </span>
+          <i class="module-icon" data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <div class="module-body" id="faq-5" hidden>
+          <p>El propio Meillassoux aclara que este ensayo breve plantea el problema con rigor y recorre los primeros pasos: demuestra la falsedad del principio de razón, deriva la no-contradicción y el «hay» (alcanzando el en-sí kantiano), y formula la hipótesis transfinita frente al problema de Hume. La derivación factual completa del alcance absoluto de las matemáticas —el paso definitivo al en-sí cartesiano— queda trazada como programa futuro de la especulación factual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="prose-col">
+      <p class="coord-label">Fuentes y síntesis</p>
+      <p class="muted" style="margin:0;">
+        Todo el contenido de esta base de conocimientos procede íntegramente de los extractos de <strong>Después de la finitud: Ensayo sobre la necesidad de la contingencia</strong> de Quentin Meillassoux (edición original francesa de 2006; traducción castellana de Margarita Martínez; prefacio de Alain Badiou).
+      </p>
+    </div>
+    <div class="footer-actions" aria-label="Acciones de repaso">
+      <a class="btn btn-primary" href="#matriz">Revisar matriz comparativa</a>
+      <a class="btn btn-secondary" href="#glosario">Consultar glosario</a>
+      <a class="btn btn-subtle" href="#inicio">Volver arriba</a>
+    </div>
+  </div>
+</footer>
+
+<api-shim></api-shim>
+<script>
+// === DATOS DEL GLOSARIO ===
+const glossaryData = [
+  {
+    term: `Ancestral`,
+    category: `Ancestralidad`,
+    def: `Toda realidad anterior a la aparición de la especie humana, e incluso anterior a toda forma registrada de vida sobre la Tierra.`,
+    example: `Ejemplo en la obra: el período de acreción de la Tierra hace 4,56 miles de millones de años.`
+  },
+  {
+    term: `Archifósil (materia fósil)`,
+    category: `Ancestralidad`,
+    def: `Soporte material presente a partir del cual se realiza la experimentación que permite estimar un fenómeno ancestral anterior a la vida terrestre. No debe confundirse con los fósiles biológicos.`,
+    example: `Ejemplos: velocidad de descomposición de isótopos radiactivos o naturaleza de la emisión estelar.`
+  },
+  {
+    term: `Diacronicidad`,
+    category: `Ancestralidad`,
+    def: `Carácter de todo enunciado científico cuyo sentido incluye un desfasaje temporal entre pensamiento y ser: abarca tanto eventos anteriores a la emergencia humana como posteriores a su eventual extinción.`,
+    example: `Ejemplo: hipótesis sobre consecuencias geológicas tras la caída de un meteorito que extinga toda vida.`
+  },
+  {
+    term: `Gran Afuera`,
+    category: `Ancestralidad`,
+    def: `El mundo en sí independiente del pensamiento y anterior o posterior a toda conciencia; aquello que la ciencia matematizada describe pero el correlacionismo declara impensable.`,
+    example: `Enigma central: la capacidad de las matemáticas para discurrir sobre un pasado sin vida ni testigos.`
+  },
+  {
+    term: `Correlación y Correlacionismo`,
+    category: `Correlacionismo`,
+    def: `Idea poskantiana según la cual solo tenemos acceso a la correlación entre pensamiento y ser, nunca a alguno de los dos términos tomados aisladamente. Toda filosofía no ingenua moderna adopta alguna variante de esta tesis.`,
+    example: `Se divide en modelo débil (Kant: en-sí pensable) y modelo fuerte (Heidegger/Wittgenstein: en-sí ni conocible ni pensable).`
+  },
+  {
+    term: `Círculo correlacional`,
+    category: `Correlacionismo`,
+    def: `Argumento según el cual es autocontradictorio pretender pensar el en-sí independiente, pues al pensarlo queda inmediatamente convertido en un para-nosotros.`,
+    example: `Metáfora de Hegel citada en el texto: no podemos «sorprender» al objeto «por detrás».`
+  },
+  {
+    term: `Paso de baile correlacional`,
+    category: `Correlacionismo`,
+    def: `Figura argumentativa que rechaza pensar sujeto y objeto como entes previos cuya relación se añadiría desde fuera, postulando que la relación misma es originariamente anterior.`,
+    example: `Fórmula típica: «el mundo solo tiene sentido como mundo que se me aparece».`
+  },
+  {
+    term: `Codicilo de la modernidad`,
+    category: `Correlacionismo`,
+    def: `Agregado discreto que el filósofo correlacionista añade mentalmente al final de todo enunciado científico ancestral: «…para el hombre», subordinando su sentido realista.`,
+    example: `Convierte un enunciado sobre referentes reales en un enunciado «objetivo» sin objeto pensable.`
+  },
+  {
+    term: `Retroyección`,
+    category: `Correlacionismo`,
+    def: `Operación por la cual el correlacionista invierte el orden cronológico realista y afirma que lo dado presente retroyecta lógicamente un pasado que solo parece anterior a la donación.`,
+    example: `Implica ir del presente correlacional al pasado, produciendo un contrasentido respecto al discurso científico.`
+  },
+  {
+    term: `En-religamiento y Fideísmo`,
+    category: `Correlacionismo`,
+    def: `Devenir-religioso de la razón provocado por el escepticismo radical del correlacionismo fuerte: al renunciar a todo absoluto racional, la filosofía legitima de derecho cualquier creencia en un Todo-Otro inaccesible al concepto.`,
+    example: `Movimiento inverso a la racionalización griega del pensamiento: el fideísmo es el otro nombre del correlacionismo fuerte.`
+  },
+  {
+    term: `Facticidad`,
+    category: `Factualidad`,
+    def: `Ausencia de razón de ser de las invariantes estructurales de la correlación (lógica, causalidad, formas de percepción, el hecho de que haya un mundo). Para el correlacionista señala ignorancia; para Meillassoux revela la propiedad absoluta del en-sí.`,
+    example: `Se distingue de la contingencia intramundana porque afecta a las invariantes mismas y no solo a objetos del mundo.`
+  },
+  {
+    term: `Principio de factualidad (e Irrazón)`,
+    category: `Factualidad`,
+    def: `Principio especulativo no metafísico que enuncia la necesidad absoluta de la contingencia: solo la facticidad no es factual; ningún ente ni ley física puede tener razón necesaria de ser.`,
+    example: `Es un principio anhipotético demostrable indirectamente, pues dudar de él presupone su absolutidad.`
+  },
+  {
+    term: `Caos (Hipercaos)`,
+    category: `Factualidad`,
+    def: `La Todo-Potencia ciega revelada por el principio de irrazón: un Tiempo sin ley capaz de destruir toda ley física y todo ente determinado, o de producir un universo inmóvil, pero incapaz de engendrar un ente necesario.`,
+    example: `No es un tiempo heracliteano (ley eterna del devenir), sino el devenir posible y sin ley de toda ley.`
+  },
+  {
+    term: `Implicación desabsolutoria`,
+    category: `Factualidad`,
+    def: `Inferencia cuestionada por Meillassoux según la cual, si la metafísica dogmática está perimida, entonces todo pensamiento sobre lo absoluto también debe ser abandonado.`,
+    example: `Refutarla permite distinguir lo especulativo (acceso a un absoluto) de lo metafísico (ente necesario).`
+  },
+  {
+    term: `Implicación frecuencial`,
+    category: `Hume`,
+    def: `Premisa oculta de las inferencias necesitaristas frente al problema de Hume: sostiene que si las leyes físicas fueran contingentes y pudieran cambiar sin razón, se modificarían frecuentemente.`,
+    example: `Presupone ilícitamente equiparar los universos posibles a las caras de un dado numérico totalizado.`
+  },
+  {
+    term: `Transfinito (Intotalización)`,
+    category: `Hume`,
+    def: `Propiedad matemática derivada de la teoría estándar de conjuntos (Cantor) según la cual el conjunto de todos los posibles es intotalizable (no-Todo), invalidando el cálculo probabilístico aplicado a las leyes de la naturaleza.`,
+    example: `Explica por qué la contingencia real de las leyes físicas no contradice la estabilidad manifiesta del mundo.`
+  },
+  {
+    term: `Esquicia de la modernidad (Revancha de Ptolomeo)`,
+    category: `Hume`,
+    def: `Escisión paradójica por la que la filosofía trascendental subordinó la revolución copernicana de la ciencia (que descentró al humano en el cosmos) a un ptolemaísmo del pensamiento (el sujeto como centro de la donación).`,
+    example: `Superarla exige derivar factualmente el alcance absoluto de las matemáticas hasta el en-sí cartesiano.`
+  }
+];
+
+// === DATOS DEL CUESTIONARIO ===
+const quizQuestions = [
+  {
+    id: `q1`,
+    question: `1. ¿Qué designa exactamente el término «archifósil» en la obra de Quentin Meillassoux?`,
+    options: [
+      `Un fósil biológico perteneciente a los primeros homínidos prehistóricos.`,
+      `El soporte material presente que manifiesta la existencia de una realidad anterior a toda vida terrestre.`,
+      `Una categoría a priori de la sensibilidad en la Crítica de la razón pura de Kant.`,
+      `Un argumento teológico que postula un Testigo divino en el origen del universo.`
+    ],
+    correct: 1,
+    explanation: `Meillassoux distingue los fósiles biológicos (huellas de vida pasada) del archifósil o materia fósil: el soporte material presente (isótopos radiactivos, emisión estelar) a partir del cual se estima un acontecimiento ancestral anterior a toda vida.`
+  },
+  {
+    id: `q2`,
+    question: `2. ¿En qué se diferencia el correlacionismo fuerte del correlacionismo débil (kantiano)?`,
+    options: [
+      `El modelo fuerte acepta el conocimiento científico directo de la cosa en sí, mientras que el débil lo niega.`,
+      `El modelo débil conserva la pensabilidad y no-contradicción del en-sí, mientras que el fuerte niega incluso que podamos pensarlo o excluir que sea contradictorio.`,
+      `El modelo fuerte defiende la prueba ontológica de Dios y el modelo débil la rechaza.`,
+      `No existe ninguna diferencia: ambos identifican la cosa en sí con el Espíritu absoluto hegeliano.`
+    ],
+    correct: 1,
+    explanation: `Kant (modelo débil) prohíbe conocer la cosa en sí pero admite a priori que existe y es no-contradictoria. El correlacionismo fuerte radicaliza el círculo correlacional y declara ilegítimo incluso pensar el en-sí o someterlo al principio de no-contradicción.`
+  },
+  {
+    id: `q3`,
+    question: `3. ¿Por qué sostiene Meillassoux que «el fideísmo es el otro nombre del correlacionismo fuerte»?`,
+    options: [
+      `Porque todos los filósofos correlacionistas profesan una religión dogmática explícita.`,
+      `Porque al declarar que la razón no tiene derecho a juzgar lo impensable en sí, vuelve inmune a la crítica racional cualquier creencia en un Todo-Otro.`,
+      `Porque el fideísmo demuestra matemáticamente la existencia de un ente necesario.`,
+      `Porque el correlacionismo exige retornar a la física cartesiana garantizada por un Dios veraz.`
+    ],
+    correct: 1,
+    explanation: `El escepticismo radical del modelo fuerte desabsolutiza la no-contradicción y legitima de derecho cualquier profesión de fe, delegando toda verdad última a la piedad y produciendo un «en-religamiento» de la razón.`
+  },
+  {
+    id: `q4`,
+    question: `4. ¿Cuál es la tesis central del principio de factualidad (o principio de irrazón)?`,
+    options: [
+      `Todo lo que existe tiene una razón suficiente oculta que la ciencia descubrirá en el futuro.`,
+      `La correlación entre conciencia y mundo es eterna e indestructible.`,
+      `Solo la facticidad no es factual: es absolutamente necesario que todo ente y toda ley sean contingentes.`,
+      `La nada absoluta es necesaria y la existencia del mundo es un mero sueño subjetivo.`
+    ],
+    correct: 2,
+    explanation: `Absolutizando la segunda decisión del correlacionismo fuerte, Meillassoux demuestra que la ausencia de razón es una propiedad ontológica del ser: ningún ente puede ser necesario; solo la contingencia es necesaria.`
+  },
+  {
+    id: `q5`,
+    question: `5. Según Meillassoux, ¿por qué el principio de no-contradicción es absolutamente verdadero en sí?`,
+    options: [
+      `Porque un ente contradictorio sería a la vez esto y su contrario, anulando todo devenir posible y convirtiéndose en necesario.`,
+      `Porque así lo impone la estructura psicológica de la mente humana según Hume.`,
+      `Porque la física experimental ha demostrado que no existen partículas contradictorias.`,
+      `Porque lo exige el principio leibniziano de razón suficiente.`
+    ],
+    correct: 0,
+    explanation: `A través del principio de irrazón, un ente real contradictorio indiferenciaría todo ser-otro posible y sería inalterable (necesario). Para que todo pueda devenir-otro sin razón, lo que es debe estar determinado (no-contradicción).`
+  },
+  {
+    id: `q6`,
+    question: `6. ¿Cómo refuta Meillassoux la «implicación frecuencial» en su solución especulativa al problema de Hume?`,
+    options: [
+      `Demostrando que las leyes de la naturaleza están garantizadas por las categorías kantianas.`,
+      `Afirmando que nuestro universo ha tenido hasta ahora una racha de tiradas de dado favorables.`,
+      `Mostrando que dicha inferencia presupone totalizar los mundos posibles, cuando lo transfinito cantoriano permite pensar lo posible como intotalizable.`,
+      `Sosteniendo que las leyes físicas cambian de forma imperceptible cada día.`
+    ],
+    correct: 2,
+    explanation: `La implicación frecuencial razona probabilísticamente sobre las leyes asumiendo un Todo numérico cerrado de posibles. Bajo una axiomática intotalizante (lo transfinito), lo posible es no-Todo y carece de denominador probabilístico.`
+  },
+  {
+    id: `q7`,
+    question: `7. ¿Qué distingue a lo «especulativo» (factual) de lo «metafísico» en el léxico de Meillassoux?`,
+    options: [
+      `Lo especulativo rechaza toda verdad absoluta, mientras que lo metafísico busca absolutos.`,
+      `Lo especulativo accede a un absoluto sin postular ningún ente necesario, mientras que lo metafísico afirma al menos un ente absoluto vía el principio de razón.`,
+      `Lo especulativo es exclusivo de la teología y lo metafísico pertenece a las matemáticas.`,
+      `Son términos sinónimos que designan toda filosofía anterior a Kant.`
+    ],
+    correct: 1,
+    explanation: `Toda metafísica es especulativa, pero no toda especulación es metafísica: el materialismo especulativo piensa un absoluto (la contingencia necesaria) sin ningún ente absoluto ni razón última.`
+  },
+  {
+    id: `q8`,
+    question: `8. ¿A qué alude la expresión «La revancha de Ptolomeo»?`,
+    options: [
+      `Al retorno del modelo geocéntrico en la astronomía contemporánea del siglo XXI.`,
+      `Al giro trascendental que subordinó el descentramiento científico copernicano a un recentramiento filosófico en la relación sujeto-mundo.`,
+      `A la refutación de las geometrías no-euclideanas de Lobatchevski.`,
+      `A la victoria del epicureísmo antiguo sobre el cartesianismo.`
+    ],
+    correct: 1,
+    explanation: `Mientras la ciencia galileano-copernicana matematizó un universo indiferente a la presencia humana, el criticismo poskantiano recentró el sentido y el tiempo en la correlación humana (la esquicia de la modernidad).`
+  }
+];
+
+// === ESTADO DE LA APLICACIÓN ===
+const appState = {
+  archMode: `realista`,
+  humeMode: `totalizable`,
+  activePosition: `todas`,
+  quizAnswers: {}
+};
+
+// === RENDERIZADO SIMULADOR ANCESTRALIDAD ===
+function setArchMode(mode, skipPersist) {
+  appState.archMode = mode;
+  const btnReal = document.getElementById(`btn-arch-real`);
+  const btnCorr = document.getElementById(`btn-arch-corr`);
+  if (btnReal) btnReal.setAttribute(`aria-pressed`, mode === `realista` ? `true` : `false`);
+  if (btnCorr) btnCorr.setAttribute(`aria-pressed`, mode === `correlacionista` ? `true` : `false`);
+
+  const box = document.getElementById(`arch-schematic`);
+  const cap = document.getElementById(`arch-caption`);
+  if (!box || !cap) return;
+
+  if (mode === `realista`) {
+    box.innerHTML = `
+      <svg viewBox="0 0 560 210" role="img" aria-label="Cronología realista copernicana desde hace 4,56 miles de millones de años hasta el presente científico">
+        <defs>
+          <marker id="arrow-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+          </marker>
+        </defs>
+        <line x1="50" y1="105" x2="500" y2="105" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-brass)"/>
+        <circle cx="85" cy="105" r="8" fill="var(--primary)"/>
+        <text x="85" y="72" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">4,56 Ga</text>
+        <text x="85" y="138" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Acreción terrestre</text>
+        <text x="85" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Ser sin donación</text>
+
+        <circle cx="280" cy="105" r="7" fill="var(--tertiary)"/>
+        <text x="280" y="72" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">EMERGENCIA</text>
+        <text x="280" y="138" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Vida y conciencia</text>
+        <text x="280" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Evento intramundano</text>
+
+        <circle cx="470" cy="105" r="8" fill="var(--data-3)"/>
+        <text x="470" y="72" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="11">PRESENTE</text>
+        <text x="470" y="138" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Archifósil medido</text>
+        <text x="470" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Sentido literal válido</text>
+
+        <text x="280" y="30" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">ORDEN CRONOLÓGICO REAL · LO QUE ES PRECEDE A LA MANIFESTACIÓN</text>
+      </svg>
+    `;
+    cap.innerHTML = `<strong>Sentido realista irremediable:</strong> el ser no es coextensivo a la manifestación. La acreción ocurrió efectivamente antes de toda vida, y el archifósil manifiesta hoy esa anterioridad real.`;
+  } else {
+    box.innerHTML = `
+      <svg viewBox="0 0 560 210" role="img" aria-label="Retroyección correlacionista desde el presente humano hacia un pasado proyectado">
+        <defs>
+          <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"/>
+          </marker>
+        </defs>
+        <path d="M 465 95 C 350 38, 210 38, 95 95" fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-coral)"/>
+        <line x1="60" y1="115" x2="495" y2="115" stroke="var(--outline)" stroke-width="1"/>
+
+        <circle cx="85" cy="115" r="7" fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="3 2"/>
+        <text x="85" y="146" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-body)" font-size="12" font-weight="600">«Pasado» retroyectado</text>
+        <text x="85" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Referente impensable en sí</text>
+
+        <rect x="355" y="92" width="160" height="46" rx="4" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+        <text x="435" y="112" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">PRESENTE CORRELACIONAL</text>
+        <text x="435" y="128" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">Donación intersubjetiva</text>
+
+        <text x="280" y="30" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">ORDEN LÓGICO INVERTIDO · RETROYECCIÓN DESDE EL PRESENTE</text>
+      </svg>
+    `;
+    cap.innerHTML = `<strong>Contrasentido de la retroyección:</strong> al subordinar el pasado ancestral a la donación presente («para el hombre»), el enunciado resulta objetivamente verificable pero carente de referente real posible.`;
+  }
+  if (!skipPersist) {
+    persistState();
+  }
+}
+
+// === RENDERIZADO SIMULADOR HUME / TRANSFINITO ===
+function setHumeMode(mode, skipPersist) {
+  appState.humeMode = mode;
+  const btnTotal = document.getElementById(`btn-hume-total`);
+  const btnTrans = document.getElementById(`btn-hume-trans`);
+  if (btnTotal) btnTotal.setAttribute(`aria-pressed`, mode === `totalizable` ? `true` : `false`);
+  if (btnTrans) btnTrans.setAttribute(`aria-pressed`, mode === `transfinito` ? `true` : `false`);
+
+  const box = document.getElementById(`hume-schematic`);
+  const cap = document.getElementById(`hume-caption`);
+  if (!box || !cap) return;
+
+  if (mode === `totalizable`) {
+    box.innerHTML = `
+      <svg viewBox="0 0 560 210" role="img" aria-label="Modelo de totalidad cerrada de posibles donde opera la implicación frecuencial">
+        <rect x="40" y="38" width="220" height="140" rx="6" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5"/>
+        <text x="150" y="60" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">TODO NUMÉRICO CERRADO</text>
+        <circle cx="95" cy="95" r="14" fill="var(--surface-container-high)" stroke="var(--outline)"/>
+        <text x="95" y="99" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">L₁</text>
+        <circle cx="150" cy="95" r="14" fill="var(--surface-container-high)" stroke="var(--outline)"/>
+        <text x="150" y="99" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">L₂</text>
+        <circle cx="205" cy="95" r="14" fill="var(--surface-container-high)" stroke="var(--outline)"/>
+        <text x="205" y="99" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">L₃</text>
+        <circle cx="122" cy="140" r="14" fill="var(--primary-container)" stroke="var(--primary)"/>
+        <text x="122" y="144" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">Lₙ</text>
+        <circle cx="178" cy="140" r="14" fill="var(--surface-container-high)" stroke="var(--outline)"/>
+        <text x="178" y="144" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">...</text>
+
+        <line x1="275" y1="108" x2="325" y2="108" stroke="var(--data-4)" stroke-width="2"/>
+        <rect x="335" y="54" width="185" height="108" rx="6" fill="var(--background)" stroke="var(--data-4)" stroke-width="1"/>
+        <text x="427" y="84" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">CÁLCULO DE AZAR</text>
+        <text x="427" y="110" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">Estabilidad = improbable</text>
+        <text x="427" y="132" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Exige postular necesidad</text>
+      </svg>
+    `;
+    cap.innerHTML = `<strong>Hipótesis totalizante (necesitarista):</strong> equipara las leyes físicas a las caras de un dado. Si todos los mundos posibles sumaran un conjunto total determinado, la estabilidad constante parecería un milagro probabilístico.`;
+  } else {
+    box.innerHTML = `
+      <svg viewBox="0 0 560 210" role="img" aria-label="Horizonte transfinito intotalizable donde no existe denominador último de mundos posibles">
+        <rect x="40" y="38" width="240" height="140" rx="6" fill="none" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="160" y="60" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">NO-TODO · TRANSFINITO (CANTOR)</text>
+        <text x="115" y="96" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13">ℵ₀</text>
+        <text x="175" y="96" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="13">&lt; P(ℵ₀)</text>
+        <text x="235" y="96" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="13">&lt; P(P(ℵ₀))</text>
+        <text x="160" y="138" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">Serie sin conjunto último que la cierre</text>
+
+        <line x1="292" y1="108" x2="332" y2="108" stroke="var(--positive)" stroke-width="2"/>
+        <rect x="342" y="54" width="180" height="108" rx="6" fill="var(--background)" stroke="var(--positive)" stroke-width="1"/>
+        <text x="432" y="84" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11">SIN PROBABILIDAD</text>
+        <text x="432" y="110" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">Frecuencia indeterminada</text>
+        <text x="432" y="132" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Estabilidad sin necesidad</text>
+      </svg>
+    `;
+    cap.innerHTML = `<strong>Destotalización cantoriana:</strong> en la teoría estándar de conjuntos no existe el «conjunto de todos los posibles». Sin totalidad numérica, la implicación frecuencial pierde su condición de validez y las leyes pueden ser estables siendo contingentes.`;
+  }
+  if (!skipPersist) {
+    persistState();
+  }
+}
+
+// === MÓDULOS DESPLEGABLES ===
+function toggleModule(btn) {
+  if (!btn) return;
+  const targetId = btn.getAttribute(`aria-controls`);
+  if (!targetId) return;
+  const body = document.getElementById(targetId);
+  if (!body) return;
+  const isExpanded = btn.getAttribute(`aria-expanded`) === `true`;
+  btn.setAttribute(`aria-expanded`, isExpanded ? `false` : `true`);
+  if (isExpanded) {
+    body.setAttribute(`hidden`, ``);
+  } else {
+    body.removeAttribute(`hidden`);
+  }
+}
+
+// === MATRIZ COMPARATIVA ===
+function highlightPosition(pos) {
+  appState.activePosition = pos;
+  const btnMap = {
+    todas: `mat-all`,
+    ingenuo: `mat-ingenuo`,
+    debil: `mat-debil`,
+    fuerte: `mat-fuerte`,
+    metafisica: `mat-metafisica`,
+    especulativo: `mat-especulativo`
+  };
+  Object.keys(btnMap).forEach(function(key) {
+    const el = document.getElementById(btnMap[key]);
+    if (el) el.setAttribute(`aria-pressed`, key === pos ? `true` : `false`);
+  });
+
+  const rows = document.querySelectorAll(`#comparison-table tbody tr`);
+  rows.forEach(function(row) {
+    const rowPos = row.getAttribute(`data-pos`);
+    if (pos === `todas`) {
+      row.classList.remove(`is-highlighted`);
+      row.style.display = ``;
+    } else {
+      if (rowPos === pos) {
+        row.classList.add(`is-highlighted`);
+        row.style.display = ``;
+      } else {
+        row.classList.remove(`is-highlighted`);
+        row.style.display = ``;
+      }
+    }
+  });
+}
+
+function filterMatrixColumn(col) {
+  const cells = document.querySelectorAll(`#comparison-table [data-col]`);
+  cells.forEach(function(cell) {
+    const colName = cell.getAttribute(`data-col`);
+    if (col === `all` || colName === col) {
+      cell.style.display = ``;
+    } else {
+      cell.style.display = `none`;
+    }
+  });
+}
+
+// === GLOSARIO BUSCABLE ===
+function filterGlossary() {
+  const searchEl = document.getElementById(`glossary-search`);
+  const catEl = document.getElementById(`glossary-cat`);
+  const grid = document.getElementById(`glossary-grid`);
+  const countEl = document.getElementById(`glossary-count`);
+  if (!grid || !countEl) return;
+
+  const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+  const cat = catEl ? catEl.value : `todas`;
+
+  const matches = glossaryData.filter(function(item) {
+    const matchCat = cat === `todas` || item.category === cat;
+    const matchQuery = !query ||
+      item.term.toLowerCase().includes(query) ||
+      item.def.toLowerCase().includes(query) ||
+      item.example.toLowerCase().includes(query);
+    return matchCat && matchQuery;
+  });
+
+  countEl.textContent = `Mostrando ${matches.length} de ${glossaryData.length} conceptos`;
+
+  if (matches.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <p style="margin:0; color: var(--on-surface);">No se encontraron conceptos que coincidan con tu búsqueda.</p>
+        <p style="margin:0; color: var(--on-surface-variant); font-size: 0.9375rem;">Prueba con otra palabra clave o restablece los filtros del glosario.</p>
+        <button type="button" class="btn btn-secondary" onclick="clearGlossaryFilters()">Mostrar todos los términos</button>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = matches.map(function(item) {
+    return `
+      <article class="glossary-card">
+        <div class="glossary-head">
+          <h3 class="glossary-term">${item.term}</h3>
+          <span class="badge">${item.category}</span>
+        </div>
+        <p class="glossary-def">${item.def}</p>
+        <div class="glossary-example">${item.example}</div>
+      </article>
+    `;
+  }).join(``);
+}
+
+function clearGlossaryFilters() {
+  const searchEl = document.getElementById(`glossary-search`);
+  const catEl = document.getElementById(`glossary-cat`);
+  if (searchEl) searchEl.value = ``;
+  if (catEl) catEl.value = `todas`;
+  filterGlossary();
+}
+
+// === CUESTIONARIO INTERACTIVO ===
+function renderQuiz() {
+  const list = document.getElementById(`quiz-list`);
+  const answeredEl = document.getElementById(`quiz-answered-count`);
+  const correctEl = document.getElementById(`quiz-correct-count`);
+  if (!list || !answeredEl || !correctEl) return;
+
+  let answeredCount = 0;
+  let correctCount = 0;
+  const letters = [`A`, `B`, `C`, `D`];
+
+  list.innerHTML = quizQuestions.map(function(q) {
+    const selected = appState.quizAnswers[q.id];
+    const hasAnswered = typeof selected === `number`;
+    if (hasAnswered) {
+      answeredCount += 1;
+      if (selected === q.correct) correctCount += 1;
+    }
+
+    const optionsHtml = q.options.map(function(opt, idx) {
+      let cls = `quiz-opt-btn`;
+      if (hasAnswered) {
+        if (idx === q.correct) cls += ` is-correct`;
+        else if (idx === selected) cls += ` is-wrong`;
+      }
+      return `
+        <button type="button" class="${cls}" onclick="selectQuizOption('${q.id}', ${idx})" ${hasAnswered ? `aria-disabled="true"` : ``}>
+          <span class="quiz-opt-key">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    }).join(``);
+
+    let feedbackHtml = ``;
+    if (hasAnswered) {
+      const isRight = selected === q.correct;
+      feedbackHtml = `
+        <div class="quiz-feedback ${isRight ? `correct` : `wrong`}">
+          <strong>${isRight ? `Respuesta correcta.` : `Respuesta incorrecta.`}</strong> ${q.explanation}
+        </div>
+      `;
+    }
+
+    return `
+      <article class="quiz-card">
+        <div class="quiz-q-header">
+          <span class="coord-label" style="margin:0;">Pregunta ${q.id.replace(`q`, `0`)}</span>
+          ${hasAnswered ? `<span class="badge ${selected === q.correct ? `` : `badge-brass`}">${selected === q.correct ? `Acertada` : `Revisar`}</span>` : ``}
+        </div>
+        <h3 class="quiz-q-title">${q.question}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+      </article>
+    `;
+  }).join(``);
+
+  answeredEl.textContent = `${answeredCount} / ${quizQuestions.length}`;
+  correctEl.textContent = `${correctCount} / ${quizQuestions.length}`;
+}
+
+async function selectQuizOption(qId, optIdx) {
+  if (typeof appState.quizAnswers[qId] === `number`) return;
+  appState.quizAnswers[qId] = optIdx;
+  renderQuiz();
+  await persistState();
+}
+
+async function resetQuiz(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Confirmar reinicio`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reiniciar cuestionario`;
+  appState.quizAnswers = {};
+  renderQuiz();
+  await persistState();
+}
+
+// === PERSISTENCIA CON NOTEBOOK APP API ===
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState({
+        quizAnswers: appState.quizAnswers,
+        archMode: appState.archMode,
+        humeMode: appState.humeMode
+      });
+    } catch (err) {
+      // Ignorar errores transitorios de almacenamiento en vista previa
+    }
+  }
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+          appState.quizAnswers = saved.quizAnswers;
+        }
+        if (saved.archMode === `realista` || saved.archMode === `correlacionista`) {
+          appState.archMode = saved.archMode;
+        }
+        if (saved.humeMode === `totalizable` || saved.humeMode === `transfinito`) {
+          appState.humeMode = saved.humeMode;
+        }
+      }
+    } catch (err) {
+      // Continuar con estado inicial por defecto
+    }
+  }
+
+  setArchMode(appState.archMode, true);
+  setHumeMode(appState.humeMode, true);
+  filterGlossary();
+  renderQuiz();
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+
+  // Observador de aparición suave para secciones
+  const revealEls = document.querySelectorAll(`.reveal-block`);
+  if (`IntersectionObserver` in window) {
+    const observer = new IntersectionObserver(function(entries, obs) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add(`is-visible`);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function(el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function(el) { el.classList.add(`is-visible`); });
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, function() {
+  initApp();
+});
+</script>
+</body>
+</html>

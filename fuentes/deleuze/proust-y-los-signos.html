@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>Proust y los signos — Base de conocimientos interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Crimson+Pro:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sonnet) */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
+
+      /* Ink */
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
+
+      /* Rules */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
+
+      /* Accents */
+      --primary: #6b1424;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
+      --secondary: #2f4a3a;
+      --secondary-container: #e3ebe5;
+      --tertiary: #a8843f;
+      --error: #9b2c1f;
+      --on-error: #f5efe0;
+
+      /* Data series */
+      --data-1: #6b1424;
+      --data-2: #2f4a3a;
+      --data-3: #a8843f;
+      --data-4: #3d5a73;
+      --data-context: #b9ad9c;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Crimson Pro', serif;
+      --font-label: 'Cormorant Garamond', serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-rule-soft: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --paper-vignette: inset 0 0 90px rgb(120 90 40 / 0.16);
+      --ink-underline: 1px solid var(--on-surface);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2f4a3a;
+      --warning: #7a4b14;
+      --focus: #6b1424;
+
+      /* Type scale (Narrative, stepped slightly for Cormorant Garamond's x-height) */
+      --display-size:  clamp(2.85rem, 1.6rem + 4.4vw, 5.1rem);
+      --headline-size: clamp(1.95rem, 1.3rem + 2.1vw, 2.85rem);
+      --subhead-size:  clamp(1.3rem, 1.12rem + 0.65vw, 1.65rem);
+      --body-size:     clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+      --label-size:    clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long:  420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      font-variant-numeric: oldstyle-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      box-shadow: var(--paper-vignette);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Links */
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      color: var(--on-primary-container);
+    }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      font-style: italic;
+      line-height: 1.06;
+      letter-spacing: -0.005em;
+    }
+
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--gilt-rule-soft);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-style: italic;
+      line-height: 1.14;
+      letter-spacing: -0.005em;
+      margin-top: var(--space-xs);
+    }
+
+    .section-subtitle {
+      font-size: var(--subhead-size);
+      font-style: italic;
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: var(--space-sm) auto 0;
+      line-height: 1.4;
+    }
+
+    .measure {
+      max-width: 65ch;
+      margin-inline: auto;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 3.6em;
+      line-height: 0.85;
+      padding: 0.06em 0.09em 0 0;
+      color: var(--primary);
+    }
+
+    .verse {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.12rem + 0.45vw, 1.45rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      border-left: var(--gilt-rule);
+      padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
+      max-width: 44ch;
+      margin: var(--space-lg) auto;
+    }
+
+    .verse footer {
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Sonnet signature gilt double frame (used strictly once: opening title block) */
+    .gilt-frame {
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-2xl) var(--space-xl);
+      text-align: center;
+      background-color: var(--surface-container-low);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.18rem, 1.08rem + 0.35vw, 1.35rem);
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: var(--space-md) auto var(--space-lg);
+      line-height: 1.55;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Navigation bar */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-xs) var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: var(--gilt-rule-soft);
+      margin-top: var(--space-lg);
+    }
+
+    .toc-nav a {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+    }
+    .toc-sep {
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+
+    /* Key figures row */
+    .ruled {
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-lg);
+    }
+
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-lg);
+      text-align: center;
+    }
+
+    .figure-item {
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .figure-caption {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--secondary);
+    }
+
+    /* Ruled cards & containers */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .ruled-entry {
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule-soft);
+      padding: var(--space-md) 0 var(--space-lg);
+    }
+
+    .ruled-entry h3 {
+      font-size: var(--subhead-size);
+      font-style: italic;
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    .panel-inset {
+      background-color: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+      padding: var(--space-lg);
+    }
+
+    .panel-parchment {
+      background-color: var(--surface-container);
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      padding: var(--space-lg);
+    }
+
+    /* Interactive switcher buttons (within-section controls) */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      background-color: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .tab-btn[aria-pressed="true"],
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: lining-nums tabular-nums;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--primary);
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: bottom;
+    }
+
+    td {
+      border-bottom: var(--gilt-rule-soft);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: top;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    tr.highlight-row td {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Container queries for explorer panels */
+    .explorer-wrap {
+      container-type: inline-size;
+    }
+
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @container (min-width: 680px) {
+      .split-panel {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      }
+    }
+
+    .criteria-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    @container (min-width: 560px) {
+      .criteria-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .criterion-card {
+      border-top: var(--gilt-rule-soft);
+      padding-top: var(--space-sm);
+    }
+
+    /* Expandable disclosures / accordions */
+    .accordion-group {
+      border-top: var(--gilt-rule);
+    }
+
+    .accordion-item {
+      border-bottom: var(--gilt-rule-soft);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+      color: var(--on-surface);
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      color: var(--primary);
+    }
+
+    .accordion-icon {
+      flex-shrink: 0;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      padding: 0 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xs);
+      background: transparent;
+      border: 0;
+      border-bottom: var(--ink-underline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    /* Timeline */
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .timeline-step-btn {
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .timeline-step-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .timeline-step-btn.active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-top-color: var(--primary);
+    }
+
+    .timeline-step-num {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+    }
+
+    .timeline-step-name {
+      display: block;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+    }
+
+    /* Quiz */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .quiz-option.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--positive);
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .quiz-option.incorrect {
+      border-color: var(--error);
+      background-color: var(--primary-container);
+      color: var(--error);
+    }
+
+    .quiz-options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-left: 3px solid var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    .quiz-feedback.is-correct {
+      border-left-color: var(--positive);
+    }
+
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    /* SVG Diagram styling */
+    .diagram-frame {
+      background-color: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+      padding: var(--space-lg);
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      max-width: 56ch;
+      margin-inline: auto;
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--gilt-rule);
+      padding: var(--space-xl) 0 var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .gilt-frame {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .panel-inset, .panel-parchment, .diagram-frame {
+        padding: var(--space-md);
+      }
+      .toc-nav {
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:  0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior:     auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-grid">
+
+      <!-- PORTADA / PÁGINA DE INICIO -->
+      <header id="inicio">
+        <div class="gilt-frame">
+          <p class="kicker">Gilles Deleuze · 1964 · 2.ª edición ampliada</p>
+          <h1 class="display-title">Proust y <em>los signos</em></h1>
+          <p class="hero-lede">
+            La obra de Marcel Proust no es un tratado sobre la memoria involuntaria, sino la narración de un aprendizaje orientado hacia el futuro: la búsqueda de la verdad mediante el desciframiento forzado de los signos y la producción de una máquina literaria.
+          </p>
+          <div class="btn-row">
+            <a href="#mundos" class="btn btn-primary">Explorar los cuatro mundos</a>
+            <a href="#autoevaluacion" class="btn btn-secondary">Ir a la autoevaluación</a>
+          </div>
+        </div>
+
+        <nav class="toc-nav" aria-label="Navegación principal">
+          <a href="#tesis">Tesis</a>
+          <span class="toc-sep" aria-hidden="true">·</span>
+          <a href="#mundos">Cuatro mundos</a>
+          <span class="toc-sep" aria-hidden="true">·</span>
+          <a href="#memoria">Memoria e interpretación</a>
+          <span class="toc-sep" aria-hidden="true">·</span>
+          <a href="#esencia">Esencia y estilo</a>
+          <span class="toc-sep" aria-hidden="true">·</span>
+          <a href="#maquina">Máquina literaria</a>
+          <span class="toc-sep" aria-hidden="true">·</span>
+          <a href="#aprendizaje">Línea de aprendizaje</a>
+          <span class="toc-sep" aria-hidden="true">·</span>
+          <a href="#glosario-faq">Preguntas frecuentes</a>
+          <span class="toc-sep" aria-hidden="true">·</span>
+          <a href="#autoevaluacion">Quiz</a>
+        </nav>
+
+        <div class="ruled" style="margin-top: var(--space-lg);">
+          <div class="figures-grid">
+            <div class="figure-item">
+              <span class="label">Mundos de signos</span>
+              <p class="figure-value">4</p>
+              <p class="figure-caption">Mundanidad, amor, cualidades sensibles y arte</p>
+            </div>
+            <div class="figure-item">
+              <span class="label">Líneas del tiempo</span>
+              <p class="figure-value">4</p>
+              <p class="figure-caption">Tiempo que perdemos, perdido, que recobramos y recobrado</p>
+            </div>
+            <div class="figure-item">
+              <span class="label">Máquinas del libro</span>
+              <p class="figure-value">3</p>
+              <p class="figure-caption">Objetos parciales, resonancias y movimiento forzado</p>
+            </div>
+            <div class="figure-item">
+              <span class="label">Criterios del sistema</span>
+              <p class="figure-value">7</p>
+              <p class="figure-caption">Clasificación pluralista de cada signo y su verdad</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-grid" style="padding: 0; max-width: 100%; overflow: visible;">
+
+        <!-- SECCIÓN 1: TESIS INICIAL Y ANTILOGOS -->
+        <section id="tesis" class="reveal-section">
+          <div class="section-header">
+            <span class="label">I · El aprendizaje del hombre de letras</span>
+            <h2 class="section-title">Aprender no es recordar, sino interrogar los signos</h2>
+            <p class="section-subtitle">
+              Por qué el azar del encuentro y la coacción sustituyen al método filosófico y a la memoria.
+            </p>
+          </div>
+
+          <div class="measure">
+            <p class="drop-cap">
+              Para Gilles Deleuze, la unidad de <em>En busca del tiempo perdido</em> (<em>À la recherche du temps perdu</em>) no descansa ni en la memoria ni en el recuerdo involuntario. Lo esencial de la obra no está en la magdalena ni en las losas de Venecia por sí mismas: <em>búsqueda</em> debe entenderse en su sentido estricto de «búsqueda de la verdad», y <em>tiempo perdido</em> designa tanto el tiempo que pasa y altera los seres como el tiempo que aparentemente malgastamos en el mundo o en el amor.
+            </p>
+            <p>
+              Lejos de mirar hacia el pasado, la <em>Recherche</em> está enfocada hacia el futuro y narra el aprendizaje progresivo de un hombre de letras. Aprender consiste siempre en volverse sensible a una materia que emite signos por descifrar: el carpintero aprende con los signos del bosque; el médico Cottard, con los síntomas clínicos; el diplomático Norpois, con las cifras protocolarias; el estratega Saint-Loup, con los indicios de la guerra.
+            </p>
+
+            <blockquote class="verse">
+              «Todo aquello que nos enseña algo emite signos, todo acto de aprender es una interpretación de signos o de jeroglíficos. No hay aprendiz que no sea “egiptólogo” de algo.»
+              <footer>Gilles Deleuze, Proust y los signos, cap. I</footer>
+            </blockquote>
+
+            <p>
+              A diferencia de la filosofía clásica, que presupone un espíritu dotado de buena voluntad que busca lo verdadero mediante un método premeditado, Proust sostiene que la verdad depende siempre de un <strong>encuentro fortuito e inevitable</strong>. Solo pensamos cuando un signo ejerce violencia sobre nuestras facultades y nos fuerza a descifrarlo. Por ello, la inteligencia no precede al encuentro: <strong>siempre llega después</strong>, empujada por el sufrimiento, la exaltación o la impresión sensible.
+            </p>
+          </div>
+
+          <!-- Comparador interactivo: Logos vs Antilogos -->
+          <div class="panel-inset" style="margin-top: var(--space-xl);">
+            <div style="text-align: center; margin-bottom: var(--space-md);">
+              <span class="tag">Comparador filosófico</span>
+              <h3 style="font-size: var(--subhead-size); font-style: italic; margin-top: var(--space-sm);">
+                Logos griego frente al Antilogos proustiano
+              </h3>
+              <p class="measure" style="color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Deleuze confronta la dialéctica racional clásica con la lógica de los signos en cinco dimensiones. Selecciona un eje para examinar el contraste.
+              </p>
+            </div>
+
+            <div class="control-bar" role="group" aria-label="Ejes de contraste entre Logos y Antilogos">
+              <button type="button" class="tab-btn active" onclick="selectLogosAxis(0)">1. Partes y todo</button>
+              <button type="button" class="tab-btn" onclick="selectLogosAxis(1)">2. Naturaleza de la ley</button>
+              <button type="button" class="tab-btn" onclick="selectLogosAxis(2)">3. Uso de facultades</button>
+              <button type="button" class="tab-btn" onclick="selectLogosAxis(3)">4. Tipo de unidad</button>
+              <button type="button" class="tab-btn" onclick="selectLogosAxis(4)">5. Lenguaje y estilo</button>
+            </div>
+
+            <div id="logos-detail" class="explorer-wrap"></div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: LOS CUATRO MUNDOS DE SIGNOS -->
+        <section id="mundos" class="reveal-section">
+          <div class="section-header">
+            <span class="label">II · El sistema pluralista</span>
+            <h2 class="section-title">Los cuatro mundos de signos y sus líneas de tiempo</h2>
+            <p class="section-subtitle">
+              La obra explora círculos heterogéneos que se interfieren en el aprendizaje y convergen en el arte.
+            </p>
+          </div>
+
+          <div class="measure">
+            <p class="drop-cap">
+              La palabra «signo» atraviesa toda la <em>Recherche</em> y funda a la vez su unidad y su pluralismo. Cada mundo constituye un sistema específico de signos que difieren por su materia, su modo de emisión, la emoción que provocan, su relación con el sentido, la facultad que los descifra, su estructura temporal y su grado de encarnación de la esencia.
+            </p>
+            <p>
+              Durante el aprendizaje se dibuja una «dialéctica ascendente» desde la vacuidad mundana hasta los signos inmateriales del arte; pero solo tras alcanzar la revelación artística podemos «redescender» la serie del tiempo y comprender que la esencia ya animaba, aunque degradada u opaca, los mundos inferiores.
+            </p>
+          </div>
+
+          <!-- Diagrama SVG interactivo de los 4 mundos -->
+          <div class="diagram-frame" style="margin-top: var(--space-xl);">
+            <span class="label">Esquema interactivo · Haz clic en un círculo para inspeccionar su mundo</span>
+            <svg viewBox="0 0 760 320" width="100%" style="max-width: 720px; height: auto; display: block; margin: var(--space-md) auto 0;" role="img" aria-label="Diagrama de los cuatro mundos de signos: mundanos, del amor, sensibles y del arte, con ascenso hacia la esencia y redescenso estético">
+              <!-- Fondo sutil de ejes -->
+              <line x1="60" y1="265" x2="700" y2="265" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+              <text x="60" y="288" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" letter-spacing="1.5">MAYOR GENERALIDAD Y OPACIDAD MATERIAL</text>
+              <text x="700" y="288" text-anchor="end" fill="var(--primary)" font-family="var(--font-label)" font-size="11" letter-spacing="1.5">INMATERIALIDAD Y ESENCIA SINGULAR</text>
+
+              <!-- Flecha superior: Ascenso del aprendizaje -->
+              <path d="M 110 72 Q 380 24 650 72" fill="none" stroke="var(--outline)" stroke-width="1.5"></path>
+              <polygon points="650,72 640,66 642,76" fill="var(--outline)"></polygon>
+              <text x="380" y="38" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-headline)" font-style="italic" font-size="14">Dialéctica ascendente del aprendizaje</text>
+
+              <!-- Flecha inferior: Redescenso del arte -->
+              <path d="M 650 232 Q 380 264 110 232" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 3"></path>
+              <polygon points="110,232 120,226 118,236" fill="var(--primary)"></polygon>
+              <text x="380" y="242" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-style="italic" font-size="14">Redescenso retroactivo e integración estética</text>
+
+              <!-- Nodo 1: Mundanos -->
+              <g class="svg-node" id="svg-world-0" onclick="selectWorld(0)">
+                <circle cx="120" cy="152" r="56" fill="var(--surface-container)" stroke="var(--data-context)" stroke-width="2"></circle>
+                <text x="120" y="144" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-style="italic" font-weight="600" font-size="18">1. Mundanos</text>
+                <text x="120" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="13">Vacíos · Grupo</text>
+                <text x="120" y="182" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10" letter-spacing="1">TIEMPO QUE PERDEMOS</text>
+              </g>
+
+              <!-- Nodo 2: Amor -->
+              <g class="svg-node" id="svg-world-1" onclick="selectWorld(1)">
+                <circle cx="290" cy="152" r="60" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="2"></circle>
+                <text x="290" y="144" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-style="italic" font-weight="600" font-size="18">2. Del amor</text>
+                <text x="290" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="13">Mentirosos · Serie</text>
+                <text x="290" y="182" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10" letter-spacing="1">TIEMPO PERDIDO</text>
+              </g>
+
+              <!-- Nodo 3: Sensibles -->
+              <g class="svg-node" id="svg-world-2" onclick="selectWorld(2)">
+                <circle cx="468" cy="152" r="64" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="2"></circle>
+                <text x="468" y="144" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-style="italic" font-weight="600" font-size="18">3. Sensibles</text>
+                <text x="468" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="13">Verídicos · Materiales</text>
+                <text x="468" y="182" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10" letter-spacing="1">TIEMPO QUE RECOBRAMOS</text>
+              </g>
+
+              <!-- Nodo 4: Arte -->
+              <g class="svg-node" id="svg-world-3" onclick="selectWorld(3)">
+                <circle cx="646" cy="152" r="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"></circle>
+                <text x="646" y="144" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-style="italic" font-weight="600" font-size="19">4. Del arte</text>
+                <text x="646" y="164" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-body)" font-size="13">Inmateriales · Esencia</text>
+                <text x="646" y="182" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10" letter-spacing="1">TIEMPO RECOBRADO</text>
+              </g>
+            </svg>
+            <p class="diagram-caption">
+              Cada círculo posee su propia línea temporal privilegiada, pero al desarrollarse interfiere con los demás; solo el arte reúne todas las dimensiones temporales desde la esencia.
+            </p>
+          </div>
+
+          <!-- Explorador detallado de los 7 criterios por mundo -->
+          <div class="panel-inset explorer-wrap" style="margin-top: var(--space-lg);">
+            <div class="control-bar" role="group" aria-label="Seleccionar mundo de signos">
+              <button type="button" class="tab-btn active" onclick="selectWorld(0)">Signos mundanos</button>
+              <button type="button" class="tab-btn" onclick="selectWorld(1)">Signos del amor</button>
+              <button type="button" class="tab-btn" onclick="selectWorld(2)">Signos sensibles</button>
+              <button type="button" class="tab-btn" onclick="selectWorld(3)">Signos del arte</button>
+            </div>
+            <div id="world-inspector"></div>
+          </div>
+
+          <!-- Tabla comparativa sintética -->
+          <div class="table-wrap">
+            <table>
+              <caption class="label" style="text-align: left; padding-bottom: var(--space-sm);">
+                Síntesis comparativa de los cuatro círculos según el capítulo VII
+              </caption>
+              <thead>
+                <tr>
+                  <th>Mundo</th>
+                  <th>Carácter del signo</th>
+                  <th>Efecto emocional</th>
+                  <th>Facultad intérprete</th>
+                  <th>Línea temporal</th>
+                  <th>Grado de esencia</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Mundanos</strong></td>
+                  <td>Vacíos; sustituyen acción y pensamiento</td>
+                  <td>Exaltación nerviosa artificial</td>
+                  <td>Inteligencia <em>a posteriori</em></td>
+                  <td>Tiempo que perdemos</td>
+                  <td>Generalidad de grupo (último grado)</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Del amor</strong></td>
+                  <td>Mentirosos; envuelven mundos que excluyen</td>
+                  <td>Sufrimiento, angustia y celos</td>
+                  <td>Inteligencia forzada por el pesar</td>
+                  <td>Tiempo perdido</td>
+                  <td>Generalidad serial (ley de repetición)</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Sensibles</strong></td>
+                  <td>Verídicos pero materiales; sentido en otra cosa</td>
+                  <td>Gozo extraordinario (con sombra de nada)</td>
+                  <td>Memoria involuntaria o imaginación</td>
+                  <td>Tiempo que recobramos</td>
+                  <td>Esencia local (Combray, Venecia)</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>4. Del arte</strong></td>
+                  <td>Inmateriales; unidad pura signo-sentido</td>
+                  <td>Goce puro y certeza estética</td>
+                  <td>Pensamiento puro (facultad de esencias)</td>
+                  <td>Tiempo recobrado</td>
+                  <td>Esencia singular e individualizante</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Explicaciones desplegables de cada mundo -->
+          <div style="margin-top: var(--space-xl);">
+            <h3 class="label" style="margin-bottom: var(--space-sm);">Explicaciones desplegables · Casos proustianos</h3>
+            <div class="accordion-group">
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                  <span>La mundanidad: salón Verdurin, Guermantes y la teatralidad de Charlus</span>
+                  <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-panel" hidden>
+                  <p>
+                    En casa de Mme. Verdurin nadie dice nada gracioso ni ríe de verdad: Cottard emite el signo de que dice algo ingenioso y Mme. Verdurin emite la mímica de la risa. Mme. de Guermantes, a menudo dura y mediocre en su pensar, prodiga signos encantadores. Aunque parezcan frívolos y estúpidos, su vacuidad les otorga una perfección ritual que causa una exaltación nerviosa indispensable: sin atravesar este círculo no aprenderíamos que todo saludo, gesto o entonación exige interpretación. Al envejecer la sociedad, su observación deja de ser microscópica para volverse telescópica: los rostros se convierten en leyes estadísticas donde reina el Olvido.
+                  </p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                  <span>El amor, los celos y las series malditas de Gomorra y Sodoma</span>
+                  <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-panel" hidden>
+                  <p>
+                    Enamorarse es individualizar a alguien a partir de un grupo (como Albertine entre las muchachas en flor) por los signos que emite y los paisajes que envuelve en su rostro. Sin embargo, toda caricia y todo signo de preferencia expresan también mundos desconocidos en los que el amante es excluido. La primera ley del amor es subjetiva: los celos son más profundos que el amor porque llegan más lejos en el desciframiento de las mentiras. Para la mujer amada, el secreto último hacia el que convergen sus mentiras es el mundo de Gomorra; para los amantes, el secreto simétrico es Sodoma (revelados en las escenas paralelas de Mlle. Vinteuil y del encuentro Charlus-Jupien).
+                  </p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                  <span>Signos sensibles: reminiscencias de la memoria vs. descubrimientos del deseo</span>
+                  <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-panel" hidden>
+                  <p>
+                    Deleuze subraya que Proust divide los signos sensibles en dos géneros distintos. Por un lado están las <em>reminiscencias</em> («resurrecciones de la memoria»): la magdalena remite a Combray, las losas desiguales del patio a Venecia, la servilleta almidonada a Balbec. Por otro lado están los <em>descubrimientos</em> («verdades escritas con ayuda de figuras»), que no apelan a la memoria sino al deseo y a la imaginación: los campanarios de Martinville se explican por la figura de tres muchachas. Cuando el esfuerzo fracasa, como ante los tres árboles de Hudimesnil, permanece la duda de si el sentido velado pertenecía a la Memoria o al Sueño.
+                  </p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                  <span>El arte como esfera superior: Vinteuil, Elstir y la Berma</span>
+                  <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-panel" hidden>
+                  <p>
+                    Todos los demás signos permanecen atados a la materia: las mejillas del amado, los olores y sabores, o las dos impresiones separadas de la magdalena. Solo el arte desmaterializa su soporte y vuelve espiritual el sentido. La corta frase de Vinteuil no se explica por cinco notas físicas del piano y el violín: aparece <em>sine materia</em> como entidad espiritual desvelada por los instrumentistas. Del mismo modo, la actriz Berma deja de ser una persona designable para fundirse con el papel de <em>Fedra</em>, abriendo un mundo de esencias puras, y Elstir transmuta la tierra en mar y el mar en tierra mediante la metáfora pictórica.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 3: MEMORIA VS. INTERPRETACIÓN -->
+        <section id="memoria" class="reveal-section">
+          <div class="section-header">
+            <span class="label">III · Crítica de la memoria</span>
+            <h2 class="section-title">Memoria frente a interpretación: por qué el recuerdo no basta</h2>
+            <p class="section-subtitle">
+              El papel subalterno de la memoria voluntaria e involuntaria frente al trabajo creador de desciframiento.
+            </p>
+          </div>
+
+          <div class="measure">
+            <p class="drop-cap">
+              Uno de los giros más incisivos de Deleuze consiste en desplazar la memoria involuntaria del centro de la obra proustiana. En el círculo del amor, el celoso intenta movilizar la <strong>memoria voluntaria</strong> para retener cada frase y cada gesto del ser amado ante posibles mentiras; sin embargo, esa memoria siempre llega demasiado tarde porque no supo distinguir en el instante qué detalle contenía el síntoma. Lo que permite pasar de un amor a otro no es el recuerdo, sino el <strong>Olvido</strong> y la inteligencia interpretativa.
+            </p>
+            <p>
+              La célebre <strong>memoria involuntaria</strong> solo interviene ante un tipo particular de signos sensibles: las reminiscencias. Aunque rompe con la percepción consciente y nos abre un pasado en estado puro —próximo a lo «virtual» de Bergson en <em>Matière et Mémoire</em>: «reales sin ser actuales, ideales sin ser abstractos»—, sufre una doble inferioridad frente al arte: su explicación sigue siendo material (Combray o Venecia) y apenas esboza «malas metáforas» en el seno de la vida. Es un «principio de arte», una preparación, pero nunca la esencia última de la obra.
+            </p>
+          </div>
+
+          <!-- Simulador interactivo de interpretación de signos -->
+          <div class="panel-parchment explorer-wrap" style="margin-top: var(--space-xl);">
+            <div style="text-align: center; margin-bottom: var(--space-md);">
+              <span class="tag">Simulador de desciframiento</span>
+              <h3 style="font-size: var(--subhead-size); font-style: italic; margin-top: var(--space-sm);">
+                ¿Cómo actúa el intérprete ante cada encuentro?
+              </h3>
+              <p class="measure" style="color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Elige un episodio de la <em>Recherche</em> para recorrer sus tres momentos: ilusión objetivista, rodeo subjetivo y verdad producida por la facultad coaccionada.
+              </p>
+            </div>
+
+            <div class="control-bar" role="group" aria-label="Episodios proustianos para simular">
+              <button type="button" class="tab-btn active" onclick="selectEncounter(0)">Nombre de Guermantes</button>
+              <button type="button" class="tab-btn" onclick="selectEncounter(1)">Mentira de Albertine</button>
+              <button type="button" class="tab-btn" onclick="selectEncounter(2)">La magdalena</button>
+              <button type="button" class="tab-btn" onclick="selectEncounter(3)">Campanarios de Martinville</button>
+              <button type="button" class="tab-btn" onclick="selectEncounter(4)">Frase de Vinteuil</button>
+            </div>
+
+            <div id="encounter-output"></div>
+          </div>
+
+          <div class="measure" style="margin-top: var(--space-xl);">
+            <div class="accordion-group">
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                  <span>Proust y Bergson: ¿en qué coinciden y dónde divergen sobre el pasado?</span>
+                  <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-panel" hidden>
+                  <p>
+                    Deleuze precisa que la semejanza entre Bergson y Proust no reside en la «duración», sino en la teoría de la memoria: el pasado no se recompone a partir de presentes anteriores, sino que se conserva <em>en sí</em> como pasado virtual que coexiste con el presente. Pero mientras a Bergson le basta afirmar que el pasado se conserva en sí mismo, Proust plantea la pregunta dramática del «filósofo noruego»: «¿qué es un recuerdo del que no podemos acordarnos?». La memoria involuntaria responde parcialmente salvando ese pasado en nosotros, pero solo el arte conquista un tiempo original absoluto más allá de la memoria y de la contigüidad vivida.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 4: LA NOCIÓN DE ESENCIA Y EL ESTILO -->
+        <section id="esencia" class="reveal-section">
+          <div class="section-header">
+            <span class="label">IV · Ontología del signo</span>
+            <h2 class="section-title">La Esencia: complicación, diferencia absoluta y estilo</h2>
+            <p class="section-subtitle">
+              Ni propiedad del objeto ni estado del sujeto: el punto de vista que engendra al individuo y al mundo.
+            </p>
+          </div>
+
+          <div class="measure">
+            <p class="drop-cap">
+              A lo largo de su aprendizaje, el protagonista oscila entre dos errores simétricos: la tentación objetivista (creer que el secreto del signo reside en el objeto, la persona o el nombre) y la compensación subjetiva (refugiarse en cadenas asociativas privadas, como Swann cuando asocia la corta frase de Vinteuil a Odette y al follaje del bosque). Más allá del objeto emisor y del sujeto intérprete, la revelación última descubre la <strong>Esencia</strong>.
+            </p>
+            <p>
+              ¿Qué es la esencia en el arte? Es una <strong>Diferencia última y absoluta</strong>, no empírica sino cualitativa e interna. Como las mónadas de Leibniz —que carecen de puertas y ventanas y expresan el universo entero desde un punto de vista irreductible—, la esencia es la cualidad desconocida de un mundo único que no pertenece al sujeto psicológico, sino que <em>se envuelve en él y lo constituye</em>.
+            </p>
+
+            <blockquote class="verse">
+              «No son los individuos los que constituyen el mundo, sino los mundos envueltos, las esencias, los que constituyen los individuos: “Estos mundos que llamamos los individuos, y que sin el arte nunca conoceríamos”.»
+              <footer>Gilles Deleuze, Proust y los signos, cap. IV</footer>
+            </blockquote>
+          </div>
+
+          <!-- Tríada Implicación / Explicación / Complicación -->
+          <div class="card-grid" style="margin-top: var(--space-xl);">
+            <article class="ruled-entry">
+              <span class="label">Categoría 1 · Envolvimiento</span>
+              <h3>Implicación</h3>
+              <p>
+                El sentido está enrollado, aprisionado en el signo como un alma cautiva en un árbol, una caja o un vaso cerrado (la «creencia céltica» que ama Proust). Los nombres, los rostros y las cosas ocultan un contenido heterogéneo que pugna por entreabrir su tapa.
+              </p>
+            </article>
+
+            <article class="ruled-entry">
+              <span class="label">Categoría 2 · Desenvolvimiento</span>
+              <h3>Explicación</h3>
+              <p>
+                Interpretar es explicar: desplegar y desarrollar lo que estaba envuelto en el signo, como los trocitos de papel japonés que, sumergidos en el agua, se abren para liberar flores, casas y personajes o los mundos posibles encerrados en el ser amado.
+              </p>
+            </article>
+
+            <article class="ruled-entry">
+              <span class="label">Categoría 3 · Síntesis superior</span>
+              <h3>Complicación</h3>
+              <p>
+                La Esencia es el tercer término que domina y complica el signo y el sentido: los mantiene unidos en estado primordial (análogo al sueño o al tiempo en estado de nacimiento) y determina en cada esfera su grado de proximidad o de distancia.
+              </p>
+            </article>
+          </div>
+
+          <div class="measure" style="margin-top: var(--space-lg);">
+            <div class="accordion-group">
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                  <span>El estilo como metáfora, metamorfosis y nacimiento del mundo</span>
+                  <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-panel" hidden>
+                  <p>
+                    Al ser cualidad última de un mundo, la esencia se encarna en materias espiritualizadas (el amarillo de Ver Meer, la altura aérea en Stendhal, los bloques de piedra en Thomas Hardy). El estilo consiste en tomar dos objetos diferentes, establecer su relación necesaria y encerrarlos en los anillos del lenguaje o de la pintura. La metáfora es así <em>metamorfosis</em>: en los cuadros de Elstir, la ciudad se describe en términos marinos y el agua en términos urbanos. Porque la esencia es diferencia irreemplazable, solo puede repetirse idéntica a sí misma («la misma y sin embargo otra»). Por ello declara Deleuze: «El estilo no es el hombre, el estilo es la propia esencia».
+                  </p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                  <span>Diferencia entre las Ideas platónicas y las esencias leibnizianas en Proust</span>
+                  <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="accordion-panel" hidden>
+                  <p>
+                    Aunque en <em>La República</em> Platón ya distingue entre objetos de reconocimiento (que dejan inactivo al pensamiento) y percepciones contrarias que fuerzan a pensar, en Platón la Idea estable está presupuesta «antes» y unifica el mundo en un Logos armónico. En Proust, la fusión mutua e inestable ocurre en un estado del alma, las asociaciones se rompen sin reconciliación y la esencia surge como un punto de vista creador que fragmenta el mundo en mónadas incomunicantes, sin totalidad previa ni amistad comunicativa.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 5: LA MÁQUINA LITERARIA Y LA TRANSVERSALIDAD -->
+        <section id="maquina" class="reveal-section">
+          <div class="section-header">
+            <span class="label">V · Capítulo VIII (2.ª edición)</span>
+            <h2 class="section-title">La obra de arte como máquina productora de signos</h2>
+            <p class="section-subtitle">
+              De la interpretación de los signos a la fabricación de efectos literarios, cajas entreabiertas, vasos cerrados y transversalidad.
+            </p>
+          </div>
+
+          <div class="measure">
+            <p class="drop-cap">
+              En el capítulo VIII añadido en la segunda edición, Deleuze invierte la perspectiva: la interpretación es solo el reverso de una <strong>producción</strong>. Proust no concibe el libro como una totalidad orgánica (un animal o un Logos donde cada parte prefigura el todo), sino como una catedral inacabada, un vestido de remiendos, un instrumento óptico —una <strong>máquina literaria</strong> que funciona y produce verdades como «equivalentes espirituales» sobre el lector y sobre sí misma. La obra de arte moderna ya no plantea un problema de sentido, sino de uso.
+            </p>
+            <p>
+              Todo el material de la <em>Recherche</em> está escindido en dos figuras formales de no-totalización: las <strong>cajas entreabiertas</strong> (relación continente-contenido sin medida común, como un nombre propio o una piedra que estallan al abrirse) y los <strong>vasos cerrados</strong> (relación partes-todo sin comunicación, como el lado de Méséglise y el lado de Guermantes, o las caras irreconciliables de Rachel y Albertine).
+            </p>
+          </div>
+
+          <!-- Esquema interactivo de las 3 máquinas + transversalidad -->
+          <div class="diagram-frame explorer-wrap" style="margin-top: var(--space-xl);">
+            <span class="label">Arquitectura de la máquina literaria · Selecciona un orden de producción</span>
+
+            <div class="control-bar" style="margin-top: var(--space-md);" role="group" aria-label="Órdenes de producción de la máquina literaria">
+              <button type="button" class="tab-btn active" onclick="selectMachine(0)">1. Objetos parciales (Pulsiones)</button>
+              <button type="button" class="tab-btn" onclick="selectMachine(1)">2. Resonancia (Eros)</button>
+              <button type="button" class="tab-btn" onclick="selectMachine(2)">3. Movimiento forzado (Thanatos)</button>
+              <button type="button" class="tab-btn" onclick="selectMachine(3)">4. Transversalidad (Unidad)</button>
+            </div>
+
+            <div class="split-panel" style="text-align: left; align-items: center;">
+              <div>
+                <svg viewBox="0 0 380 280" width="100%" style="max-width: 380px; height: auto; display: block; margin-inline: auto;" role="img" aria-label="Esquema de los tres órdenes de máquinas y la línea transversal que comunica vasos cerrados">
+                  <!-- Vasos cerrados (fondo) -->
+                  <rect x="26" y="34" width="144" height="92" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+                  <rect x="210" y="34" width="144" height="92" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+                  <rect x="118" y="158" width="144" height="92" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+
+                  <!-- Máquina 1: Objetos parciales -->
+                  <g class="svg-node" id="svg-mach-0" onclick="selectMachine(0)">
+                    <circle cx="98" cy="80" r="30" fill="var(--background)" stroke="var(--data-4)" stroke-width="2"></circle>
+                    <text x="98" y="77" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="9" font-weight="600" letter-spacing="0.8">MÁQUINA I</text>
+                    <text x="98" y="92" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-headline)" font-style="italic" font-size="12">Pulsiones</text>
+                  </g>
+
+                  <!-- Máquina 2: Resonancia -->
+                  <g class="svg-node" id="svg-mach-1" onclick="selectMachine(1)">
+                    <circle cx="282" cy="80" r="30" fill="var(--background)" stroke="var(--data-2)" stroke-width="2"></circle>
+                    <text x="282" y="77" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="9" font-weight="600" letter-spacing="0.8">MÁQUINA II</text>
+                    <text x="282" y="92" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-headline)" font-style="italic" font-size="12">Eros</text>
+                  </g>
+
+                  <!-- Máquina 3: Movimiento forzado -->
+                  <g class="svg-node" id="svg-mach-2" onclick="selectMachine(2)">
+                    <circle cx="190" cy="204" r="30" fill="var(--background)" stroke="var(--primary)" stroke-width="2"></circle>
+                    <text x="190" y="201" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="9" font-weight="600" letter-spacing="0.8">MÁQUINA III</text>
+                    <text x="190" y="216" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-style="italic" font-size="12">Thanatos</text>
+                  </g>
+
+                  <!-- Transversalidad: línea diagonal que enlaza sin totalizar -->
+                  <g class="svg-node" id="svg-mach-3" onclick="selectMachine(3)">
+                    <path d="M 38 142 L 342 142 M 98 110 L 190 174 L 282 110" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 3"></path>
+                    <rect x="116" y="130" width="148" height="22" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1"></rect>
+                    <text x="190" y="145" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="9.5" font-weight="600" letter-spacing="1.2">TRANSVERSALIDAD</text>
+                  </g>
+                </svg>
+              </div>
+              <div id="machine-detail"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 6: LÍNEA DE TIEMPO DEL APRENDIZAJE -->
+        <section id="aprendizaje" class="reveal-section">
+          <div class="section-header">
+            <span class="label">VI · Itinerario temporal</span>
+            <h2 class="section-title">Línea de tiempo del aprendizaje del signo</h2>
+            <p class="section-subtitle">
+              Un recorrido discontinuo marcado por ilusiones, decepciones y saltos cualitativos hasta la vocación final.
+            </p>
+          </div>
+
+          <div class="measure">
+            <p class="drop-cap">
+              El aprendizaje proustiano no es una escalera lineal ni un progreso sin recaídas: el protagonista experimenta regresiones, perezas y decepciones sucesivas («creía…», «no sabía aún…»). Sin embargo, el ritmo de la obra dibuja seis hitos fundamentales desde la ingenuidad objetivista inicial hasta la comprensión retroactiva de que toda la vida formaba parte de una misma vocación artística.
+            </p>
+          </div>
+
+          <div class="panel-inset" style="margin-top: var(--space-xl);">
+            <div class="timeline-track" role="group" aria-label="Etapas del aprendizaje del signo">
+              <button type="button" class="timeline-step-btn active" onclick="selectTimelineStep(0)">
+                <span class="timeline-step-num">Etapa I</span>
+                <span class="timeline-step-name">Ilusión objetivista</span>
+              </button>
+              <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(1)">
+                <span class="timeline-step-num">Etapa II</span>
+                <span class="timeline-step-name">Compensación subjetiva</span>
+              </button>
+              <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(2)">
+                <span class="timeline-step-num">Etapa III</span>
+                <span class="timeline-step-name">Mundanidad y vacío</span>
+              </button>
+              <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(3)">
+                <span class="timeline-step-num">Etapa IV</span>
+                <span class="timeline-step-name">Amor, celos y serie</span>
+              </button>
+              <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(4)">
+                <span class="timeline-step-num">Etapa V</span>
+                <span class="timeline-step-name">Éxtasis sensibles</span>
+              </button>
+              <button type="button" class="timeline-step-btn" onclick="selectTimelineStep(5)">
+                <span class="timeline-step-num">Etapa VI</span>
+                <span class="timeline-step-name">Arte y redescenso</span>
+              </button>
+            </div>
+
+            <div id="timeline-detail"></div>
+
+            <div class="btn-row" style="justify-content: space-between; border-top: var(--gilt-rule-soft); padding-top: var(--space-md);">
+              <button type="button" class="btn btn-secondary" id="tl-prev-btn" onclick="stepTimeline(-1)">Etapa anterior</button>
+              <span class="label" id="tl-counter" style="align-self: center;">Etapa 1 de 6</span>
+              <button type="button" class="btn btn-primary" id="tl-next-btn" onclick="stepTimeline(1)">Siguiente etapa</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 7: BASE DE CONOCIMIENTOS BUSCABLE Y PREGUNTAS FRECUENTES -->
+        <section id="glosario-faq" class="reveal-section">
+          <div class="section-header">
+            <span class="label">VII · Base de conocimientos y preguntas frecuentes</span>
+            <h2 class="section-title">Conceptos clave y dudas frecuentes</h2>
+            <p class="section-subtitle">
+              Filtra por tema o busca cualquier noción de <em>Proust y los signos</em> para consultar definiciones concisas.
+            </p>
+          </div>
+
+          <div class="panel-inset">
+            <div class="split-panel" style="gap: var(--space-md); align-items: end; margin-bottom: var(--space-lg);">
+              <div class="field-group">
+                <label for="kb-search" class="field-label">Buscar concepto o pregunta</label>
+                <input type="search" id="kb-search" class="text-input" placeholder="Ej.: magdalena, Gomorra, Leibniz, transversalidad, estilo…" oninput="filterKnowledgeBase()">
+              </div>
+              <div>
+                <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Filtrar por eje</span>
+                <div class="control-bar" style="justify-content: flex-start; margin-bottom: 0;" role="group" aria-label="Filtrar base de conocimientos por categoría">
+                  <button type="button" class="tab-btn active" onclick="setKbCategory('todos', this)">Todos</button>
+                  <button type="button" class="tab-btn" onclick="setKbCategory('signos', this)">Signos</button>
+                  <button type="button" class="tab-btn" onclick="setKbCategory('tiempo', this)">Tiempo y memoria</button>
+                  <button type="button" class="tab-btn" onclick="setKbCategory('esencia', this)">Esencia</button>
+                  <button type="button" class="tab-btn" onclick="setKbCategory('maquina', this)">Máquina</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="kb-results-count" class="label" style="margin-bottom: var(--space-md); color: var(--secondary);"></div>
+            <div id="kb-list" class="accordion-group"></div>
+            <div id="kb-empty" hidden style="text-align: center; padding: var(--space-xl) var(--space-md);">
+              <p style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+                No se encontraron entradas que coincidan con tu búsqueda en la base de conocimientos.
+              </p>
+              <button type="button" class="btn btn-secondary" onclick="resetKnowledgeFilter()">Restablecer filtros</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 8: MÓDULO DE AUTOEVALUACIÓN / QUIZ -->
+        <section id="autoevaluacion" class="reveal-section">
+          <div class="section-header">
+            <span class="label">VIII · Autoevaluación filosófica</span>
+            <h2 class="section-title">Comprueba tu dominio de los signos</h2>
+            <p class="section-subtitle">
+              Ocho cuestiones basadas directamente en la argumentación de Gilles Deleuze sobre Marcel Proust.
+            </p>
+          </div>
+
+          <div class="panel-parchment">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); border-bottom: var(--gilt-rule-soft); padding-bottom: var(--space-md); margin-bottom: var(--space-lg);">
+              <div>
+                <span class="label" id="quiz-progress-label">Respondidas: 0 de 8</span>
+                <p id="quiz-score-label" style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-style: italic;">
+                  Selecciona una respuesta en cada cuestión para obtener explicación inmediata.
+                </p>
+              </div>
+              <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar quiz</button>
+            </div>
+
+            <div id="quiz-container"></div>
+            <div id="quiz-summary" style="margin-top: var(--space-xl);"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <p class="measure">
+          Contenido elaborado exclusivamente a partir de <strong>Gilles Deleuze, <em>Proust y los signos</em></strong> (1964; 2.ª edición ampliada con el capítulo VIII; traducción de Francisco Monge) y de las referencias a <em>En busca del tiempo perdido</em> de Marcel Proust recogidas en dicho estudio.
+        </p>
+        <p style="margin-top: var(--space-sm);">
+          <a href="#inicio">Volver al inicio</a>
+        </p>
+      </footer>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const LOGOS_AXES = [
+      {
+        title: `1. Partes y todo: totalidad orgánica frente a fragmentos inconmensurables`,
+        logos: `Concibe el mundo y la obra como un gran Viviente donde cada parte es un microcosmos que prefigura el macrocosmos; los fragmentos pueden restaurarse para recomponer la estatua perdida.`,
+        antilogos: `Arrastra fragmentos de tallas y velocidades irreductibles que no pertenecen a un todo previo ni pueden pegarse. Ejemplos: el pequeño muro amarillo de Ver Meer, los dragones chinos de la iglesia de Balbec o el viento de Terranova de Chateaubriand sin simpatía con la planta exiliada.`
+      },
+      {
+        title: `2. Naturaleza de la ley: medida armónica frente a distancias y separaciones`,
+        logos: `La ley dialéctica reúne los contrarios en una justa medida, vinculando la Parte con el Todo mediante una significación explícita e ideal.`,
+        antilogos: `Las leyes en Proust no totalizan: regulan distancias, alejamientos, repeticiones amorosas y oposiciones sin comunicación. El tiempo es precisamente la instancia que impide el todo, operando como «distancia sin intervalos» entre vasos cerrados.`
+      },
+      {
+        title: `3. Uso de las facultades: convergencia voluntaria frente a ejercicio disjunto`,
+        logos: `Todas las facultades colaboran voluntariamente bajo la presidencia de la Inteligencia en la ficción de un «alma total»; la inteligencia precede al encuentro.`,
+        antilogos: `Nunca disponemos de todas las facultades a la vez. Cada clase de signo violenta una facultad distinta en su límite involuntario —inteligencia a posteriori, memoria involuntaria, imaginación o pensamiento puro—.`
+      },
+      {
+        title: `4. Tipo de unidad: principio previo frente a efecto transversal a posteriori`,
+        logos: `La unidad precede a las partes como un organismo o un Logos que fundamenta la armonía previa de la conversación entre amigos.`,
+        antilogos: `No existe unidad previa: la unidad surge a posteriori como efecto formal de la máquina literaria. Es la transversalidad —como las veredas entre Méséglise y Guermantes o la vista desde un tren— la que comunica mundos cerrados sin suprimir su diferencia.`
+      },
+      {
+        title: `5. Lenguaje y estilo: escritura fonética frente a jeroglíficos y no-estilo`,
+        logos: `Privilegia el enunciado directo, la conversación genial, el diálogo filosófico y la significación convencional y transparente de las palabras.`,
+        antilogos: `Opone los nombres propios y los ideogramas a las palabras comunes. El estilo explicativo se vuelve «no-estilo»: multiplica puntos de vista en la misma frase, disloca los objetos mediante incisos y los funde por metamorfosis.`
+      }
+    ];
+
+    const WORLDS_DATA = [
+      {
+        name: `1. Signos mundanos`,
+        tag: `Círculo de la mundanidad`,
+        examples: `Salón de Mme. Verdurin, Cottard, duque y duquesa de Guermantes, barón de Charlus.`,
+        material: `Materiales pese a evolucionar en el vacío social (gestos, saludos, mímicas, entonaciones).`,
+        emission: `Emitidos a gran velocidad en espacios reducidos. Peligro objetivista: creer que quienes los emiten poseen la clave de su prestigio (la «luz naranja» de la sílaba -antes en Guermantes).`,
+        emotion: `Exaltación nerviosa artificial, derivada de una perfección ritual y un formalismo único.`,
+        meaning: `Signos vacíos: sustituyen la acción y el pensamiento y pretenden valer por su propio sentido (Mme. Verdurin significa que ríe sin reír).`,
+        faculty: `Inteligencia a posteriori, que descubre las leyes mecánicas del grupo social y del Olvido.`,
+        time: `Tiempo que perdemos: tras sus metamorfosis los signos reaparecen idénticos e intactos; su estudio en la vejez es telescópico.`,
+        essence: `Último grado de la esencia: se encarna inmediatamente en sociedades bajo la forma de una generalidad de grupo.`
+      },
+      {
+        name: `2. Signos del amor`,
+        tag: `Círculo del amor y los celos`,
+        examples: `Swann y Odette, el narrador con Gilberte y Albertine, el encuentro Charlus-Jupien, Mlle. Vinteuil.`,
+        material: `Inseparables del peso de un rostro, el grano de una piel o el rubor de una mejilla (solo se espiritualizan cuando el amado duerme).`,
+        emission: `El ser amado envuelve mundos posibles que nos excluyen (Albertine envuelve la playa y la ola). Peligro objetivista: rendir homenaje al objeto mediante la confesión amorosa.`,
+        emotion: `Sufrimiento, angustia y celos: «amar sin ser amado». Subjetivamente los celos superan al amor porque excavan más hondo.`,
+        meaning: `Signos mentirosos: las mentiras del amado son los jeroglíficos del amor y convergen hacia los mundos ocultos de Gomorra y Sodoma.`,
+        faculty: `Inteligencia coaccionada por el pesar sensible (la memoria voluntaria del celoso siempre llega tarde; el paso de un amor a otro obedece al Olvido).`,
+        time: `Tiempo perdido: altera y aniquila a los seres; la verdad sobre Gilberte o Albertine llega cuando el Yo que amaba ya ha desaparecido.`,
+        essence: `Generalidad serial: la esencia se repite inconscientemente como ley de una serie de amores (Gilberte prefigura a Albertine), transformando el dolor singular en alegría general al comprender la ley.`
+      },
+      {
+        name: `3. Signos sensibles`,
+        tag: `Cualidades, reminiscencias y figuras`,
+        examples: `Magdalena (Combray), losas del patio (Venecia), servilleta y cuchara, campanarios de Martinville, tres árboles de Hudimesnil.`,
+        material: `Cualidades materiales (sobre todo olores y sabores) y explicación aún material porque remiten a otro objeto distinto.`,
+        emission: `Un estímulo fortuito retiene cautiva el alma de otro objeto. Peligro objetivista: inclinarse sobre la taza de té creyendo que el objeto guarda el secreto.`,
+        emotion: `Gozo extraordinario e inmediato, aunque atravesado por la angustia entre supervivencia y nada (como en el recuerdo de la abuela).`,
+        meaning: `Signos verídicos pero insuficientes por sí solos: la magdalena es citada finalmente como ejemplo de insuficiencia si no encarna una esencia ideal.`,
+        faculty: `Memoria involuntaria (para las reminiscencias) o Imaginación nacida del deseo (para figuras como los campanarios comparados con tres muchachas).`,
+        time: `Tiempo que recobramos en el seno del tiempo perdido: imagen simple de la eternidad que resucita al Yo antiguo correspondiente.`,
+        essence: `Esencia local (Combray, Balbec, Venecia): aún particular y envolvente («real sin ser actual, ideal sin ser abstracta»), pero inicia un mínimo de generalidad por la sensación común a dos momentos.`
+      },
+      {
+        name: `4. Signos del arte`,
+        tag: `Esencia pura e inmaterialidad`,
+        examples: `Corta frase y septeto de Vinteuil, marinas urbanas de Elstir, la Berma en Fedra, pequeño muro amarillo de Ver Meer, el Libro.`,
+        material: `Únicos signos inmateriales: la materia (sonido, color, palabra) se ablanda y espiritualiza por completo (la frase de Vinteuil aparece sine materia).`,
+        emission: `Superan tanto al objeto observado como a las cadenas asociativas subjetivas (que aprisionaron a Swann).`,
+        emotion: `Goce puro y certeza absoluta, suficiente para volver indiferente la muerte.`,
+        meaning: `Adecuación perfecta: el signo como estilo y el sentido como esencia espiritual se funden sin residuo ni opacidad.`,
+        faculty: `Pensamiento puro como facultad de las esencias.`,
+        time: `Tiempo recobrado: tiempo original absoluto, enrollado en la esencia y coextensivo a la eternidad; reacciona sobre todas las demás líneas del tiempo.`,
+        essence: `Diferencia última y absoluta, individual e individualizante: «cualidad desconocida de un mundo único» que constituye al artista como patria singular.`
+      }
+    ];
+
+    const ENCOUNTERS_DATA = [
+      {
+        title: `El nombre y saludo del duque y duquesa de Guermantes`,
+        world: `Mundo de la mundanidad`,
+        step1: `Ilusión objetivista: el protagonista cree que la duquesa posee el secreto de su nombre, «bañada por una luz naranja que mana de esta última sílaba -antes», y que un saludo contiene una valoración real.`,
+        step2: `Decepción y rodeo: al frecuentar los salones descubre la mediocridad y dureza de los Guermantes; sus signos no expresan pensamiento ni afecto, sino un vacío ritual.`,
+        step3: `Facultad y verdad producida: la inteligencia a posteriori capta las leyes mecánicas del grupo social y transforma esa pérdida de tiempo en conocimiento de la mundanidad.`
+      },
+      {
+        title: `Las mentiras y el rostro plural de Albertine`,
+        world: `Mundo del amor y los celos`,
+        step1: `Ilusión objetivista: el amante quiere poseer a Albertine y cree que sus gestos le pertenecen o que la memoria voluntaria retendrá cada coartada para desenmascararla.`,
+        step2: `Decepción y rodeo: la memoria voluntaria llega tarde; cada mentira abre el abismo de Gomorra y multiplica las Albertines incomunicantes que excluyen al amante.`,
+        step3: `Facultad y verdad producida: el sufrimiento fuerza a la inteligencia a descubrir la ley general de la serie amorosa (el paso de Gilberte a Albertine mediante el Olvido), convirtiendo el pesar en idea alegre.`
+      },
+      {
+        title: `El sabor de la pequeña magdalena mojada en el té`,
+        world: `Mundo de los signos sensibles (Reminiscencia)`,
+        step1: `Ilusión objetivista: sobrecogido por un gozo súbito, el protagonista bebe un segundo y tercer sorbo esperando que la taza de té le entregue el secreto del signo.`,
+        step2: `Decepción y rodeo: el recuerdo asociativo explica el sabor por el Combray vivido en la infancia, pero deja sin explicar por qué Combray resurge en su esencia con tanta certeza.`,
+        step3: `Facultad y verdad producida: la memoria involuntaria recobra Combray como esencia local («real sin ser actual») y sirve de «principio de arte», aunque solo la revelación artística explicará después su sentido espiritual.`
+      },
+      {
+        title: `Los tres campanarios de Martinville vistos desde el coche`,
+        world: `Mundo de los signos sensibles (Descubrimiento)`,
+        step1: `Ilusión objetivista: ante la movilidad aparente de los campanarios en el horizonte, el joven protagonista intenta describir fielmente lo que observa.`,
+        step2: `Decepción y rodeo: aquí no interviene ningún recuerdo del pasado ni resurrección de la memoria; la impresión sensible solicita una figura oculta en el presente.`,
+        step3: `Facultad y verdad producida: el deseo y la imaginación traducen el signo mediante una figura («tres muchachas»), componiendo una página escrita más cercana al arte que la reminiscencia, aunque aún ligada a una imagen distinta.`
+      },
+      {
+        title: `La corta frase de la sonata y el septeto de Vinteuil`,
+        world: `Mundo del arte`,
+        step1: `Ilusión objetivista: creer que la frase está hecha físicamente por cinco notas del piano y el violín, o por la habilidad técnica de los intérpretes.`,
+        step2: `Decepción y rodeo (error de Swann): reducir la frase a una cadena de asociaciones subjetivas vinculadas a Odette y al follaje del bosque.`,
+        step3: `Facultad y verdad producida: el pensamiento puro capta la frase sine materia como una esencia singular, diferencia absoluta que revela un mundo único y desvela la unidad perfecta entre estilo y sentido.`
+      }
+    ];
+
+    const MACHINES_DATA = [
+      {
+        name: `Máquina I · Objetos parciales (Pulsiones)`,
+        role: `Fragmentación y leyes generales`,
+        material: `Signos mundanos, signos del amor y el dormir/sueño (que telescopia universos y toma partes sueltas de las personas).`,
+        product: `Produce fragmentos sin totalidad («objetos parciales»), escenas separadas por tabiques y leyes estadísticas de grupo o de serie que regulan las distancias entre partes incomunicantes.`,
+        timeEffect: `Tiempo perdido y tiempo que perdemos: fragmentación de los seres amados en múltiples personas parciales y leyes mecánicas de la sociedad.`
+      },
+      {
+        name: `Máquina II · Resonancia (Eros)`,
+        role: `Enlace de dos objetos distantes`,
+        material: `Reminiscencias involuntarias (magdalena, losas), deseos imaginativos (campanarios) y metáforas artísticas («alianza de las palabras»).`,
+        product: `Extrae sus propios trozos y hace resonar dos momentos u objetos lejanos en un «cuerpo a cuerpo», produciendo la esencia singular o el punto de vista superior sin totalizarlos.`,
+        timeEffect: `Tiempo recobrado: instantes privilegiados convertidos en efecto literario producido por la máquina (como los lentes ópticos que transforman la visión del lector).`
+      },
+      {
+        name: `Máquina III · Movimiento forzado (Thanatos)`,
+        role: `Amplitud temporal y muerte`,
+        material: `El envejecimiento en los salones de Guermantes (donde el Tiempo busca cuerpos para mostrar su linterna mágica) y el recuerdo tardío de la abuela.`,
+        product: `Un movimiento de gran amplitud que barre los instantes resonantes, descuartiza los rasgos del rostro y produce la idea de la muerte haciendo sensible al Tiempo mismo.`,
+        timeEffect: `Tiempo perdido asumido dentro de la obra como condición de su propia forma («gigantes sumergidos en los años»).`
+      },
+      {
+        name: `Transversalidad · La estructura formal del Libro`,
+        role: `Comunicación sin totalización`,
+        material: `Las veredas transversales entre Méséglise y Guermantes, las ventanas cambiantes del tren ante el paisaje, el moscardón que fecunda flores separadas y las correspondencias entre frases.`,
+        product: `No funde las partes en un Logos orgánico ni suprime las distancias entre vasos cerrados: establece una línea transversal que permite comunicar entre sí mundos astronómicamente distintos.`,
+        timeEffect: `Unidad a posteriori de la obra: enlaza el libro de Proust con su lector y con otros autores (Nerval, Chateaubriand, Balzac).`
+      }
+    ];
+
+    const TIMELINE_STEPS = [
+      {
+        stage: `Etapa I · El punto de partida`,
+        title: `La ilusión objetivista del nombre y del objeto`,
+        summary: `Al principio del aprendizaje, el protagonista proyecta todo el misterio sobre el objeto que emite el signo: cree que la duquesa de Guermantes encarna el brillo naranja de su apellido, que el amor reside fuera de nosotros en Gilberte y que el arte depende de saber observar y describir paisajes.`,
+        crisis: `Decepción inevitable: la realidad empírica de los lugares y las personas se muestra mediocre frente al contenido asociado a sus nombres.`,
+        faculty: `Percepción voluntaria y observación (destinadas al fracaso).`,
+        quote: `«Me dije que el nombre de duquesa de Guermantes para todo el mundo designaba precisamente a ella; este cuerpo contenía a la perfección la vida inconcebible que este nombre significaba.»`
+      },
+      {
+        stage: `Etapa II · El refugio interior`,
+        title: `La compensación subjetivista y sus cadenas`,
+        summary: `Decepcionado por los objetos, el aprendiz busca el sentido dentro de su propia subjetividad, reconstruyendo asociaciones personales. Es el peligro en el que queda atrapado Swann al vincular la música de Vinteuil a su amor por Odette.`,
+        crisis: `Aunque el sentido sea más profundo que el sujeto, queda aprisionado en estados psicológicos perecederos y contingentes.`,
+        faculty: `Asociación subjetiva y memoria voluntaria.`,
+        quote: `«Vamos del uno al otro, saltamos del uno al otro, llenamos la decepción del objeto con una compensación subjetiva.»`
+      },
+      {
+        stage: `Etapa III · El primer círculo`,
+        title: `Travesía de la mundanidad y el tiempo que perdemos`,
+        summary: `En los salones de Verdurin y Guermantes el aprendiz descifra saludos, mímicas y exclusiones. Descubre que los signos mundanos están vacíos, pero su formalismo provoca una exaltación nerviosa indispensable para volverse «egiptólogo» de los signos.`,
+        crisis: `Pérdida aparente de tiempo y estupidez mundana; solo al final se comprende que la inteligencia extraía allí las leyes del grupo.`,
+        faculty: `Inteligencia a posteriori (leyes generales de grupo y del Olvido).`,
+        quote: `«No se piensa, no se actúa, se indican signos.»`
+      },
+      {
+        stage: `Etapa IV · El segundo círculo`,
+        title: `La prueba del amor, los celos y el tiempo perdido`,
+        summary: `Al individualizar a Albertine y sufrir las mentiras que ocultan el mundo de Gomorra, el aprendiz descubre que el sufrimiento es el motor involuntario de la inteligencia. La verdad llega siempre tarde, cuando el Yo amante ya ha pasado.`,
+        crisis: `Contradicción del amor: las caricias destinadas a poseer al amado alimentan la autonomía de los celos.`,
+        faculty: `Sensibilidad herida que fuerza a la inteligencia a captar la repetición serial.`,
+        quote: `«Las ideas son sucedáneos de los dolores… el dolor sólo es el modo con que ciertas ideas entran al principio en nosotros.»`
+      },
+      {
+        stage: `Etapa V · El tercer círculo`,
+        title: `El despertar de los signos sensibles`,
+        summary: `La magdalena, las losas de Venecia o los campanarios de Martinville irrumpen fortuitamente con una alegría superior a la muerte. Nos devuelven un tiempo en el seno del tiempo perdido, pero permanecen ligados a materias opacas y esencias locales.`,
+        crisis: `Los tres árboles de Hudimesnil fracasan sin revelar su secreto; la magdalena misma resulta insuficiente sin el esclarecimiento del Arte.`,
+        faculty: `Memoria involuntaria (reminiscencias) e imaginación deseante (figuras).`,
+        quote: `«Las reminiscencias son metáforas de la vida; las metáforas son las reminiscencias del arte.»`
+      },
+      {
+        stage: `Etapa VI · La revelación final`,
+        title: `El Arte, la máquina literaria y el redescenso`,
+        summary: `A través de Vinteuil, Elstir y el encuentro múltiple en casa de Guermantes, el protagonista descubre las esencias inmateriales y asume su vocación de escritor. Entonces redescenderá toda su vida anterior para integrar cada signo en la máquina del Libro.`,
+        crisis: `Superación definitiva de la pereza: incluso el envejecimiento y la muerte (Thanatos) hallan su lugar productivo en la forma de la obra.`,
+        faculty: `Pensamiento puro como facultad de las esencias y transversalidad creadora.`,
+        quote: `«Nos damos cuenta de que nuestra vida perezosa formaba una unidad con nuestra obra: “Toda mi vida… una vocación”.»`
+      }
+    ];
+
+    const KB_ITEMS = [
+      {
+        category: `signos`,
+        categoryLabel: `Signos`,
+        q: `¿Por qué afirma Deleuze que la Recherche no trata de la memoria sino del aprendizaje?`,
+        a: `Porque buscar («recherche») significa buscar la verdad de los signos en el tiempo, orientada hacia el futuro de una vocación literaria. La memoria solo interviene como un instrumento subordinado en ciertos signos sensibles; lo decisivo es el progreso discontinuo del intérprete que aprende a descifrar mundos de signos.`
+      },
+      {
+        category: `signos`,
+        categoryLabel: `Signos`,
+        q: `¿Qué distingue a los cuatro mundos de signos entre sí?`,
+        a: `Se distinguen por siete criterios: la materia del signo, la forma de emisión y los peligros objetivista/subjetivista, la emoción provocada, la relación con su sentido (vacío, mentiroso, verídico-material o esencial-inmaterial), la facultad intérprete, la estructura temporal y el grado de generalidad o singularidad de la esencia.`
+      },
+      {
+        category: `signos`,
+        categoryLabel: `Signos`,
+        q: `¿Por qué las mentiras del ser amado son «los jeroglíficos del amor»?`,
+        a: `Porque el ser amado envuelve mundos posibles desconocidos que excluyen al amante. Incluso cuando envía signos de preferencia, oculta su pertenencia a otros universos (culminando en el secreto de Gomorra o Sodoma). Por ello, los celos llegan más lejos que el amor en la interpretación.`
+      },
+      {
+        category: `tiempo`,
+        categoryLabel: `Tiempo y memoria`,
+        q: `¿Qué diferencia hay entre «tiempo que perdemos» y «tiempo perdido»?`,
+        a: `El «tiempo que perdemos» es el tiempo malgastado en frivolidades mundanas o disipación amorosa antes de escribir, pero que encierra una maduración secreta del intérprete. El «tiempo perdido» es el tiempo que pasa, altera los rostros, borra el Yo amante y nos entrega verdades tardías sobre el amor.`
+      },
+      {
+        category: `tiempo`,
+        categoryLabel: `Tiempo y memoria`,
+        q: `¿Qué diferencia hay entre «tiempo que recobramos» y «tiempo recobrado»?`,
+        a: `El «tiempo que recobramos» corresponde a los signos sensibles (como la magdalena): devuelve un fragmento de eternidad en medio del tiempo perdido, aún dependiente de la memoria involuntaria y de una materia local. El «tiempo recobrado» en estado puro pertenece solo al Arte: es el tiempo primordial complicado en la esencia, idéntico a la eternidad.`
+      },
+      {
+        category: `tiempo`,
+        categoryLabel: `Tiempo y memoria`,
+        q: `¿Cuál es la diferencia entre los campanarios de Martinville y la magdalena?`,
+        a: `Ambos son signos sensibles que provocan alegría e imperativo de pensar, pero la magdalena es una reminiscencia explicada por la memoria involuntaria (que remite a un pasado vivido en Combray), mientras que los campanarios son un descubrimiento del deseo y la imaginación («verdades escritas con ayuda de figuras») sin recuerdo alguno.`
+      },
+      {
+        category: `esencia`,
+        categoryLabel: `Esencia`,
+        q: `¿Qué significa que la esencia en Proust es leibniziana y no meramente subjetiva?`,
+        a: `Como las mónadas de Leibniz sin puertas ni ventanas, la esencia es un punto de vista último y una diferencia absoluta anterior al sujeto psicológico. No es el sujeto quien inventa la esencia, sino la esencia quien se envuelve en el sujeto y lo individualiza como ciudadano de una patria desconocida.`
+      },
+      {
+        category: `esencia`,
+        categoryLabel: `Esencia`,
+        q: `¿Qué quieren decir Implicación, Explicación y Complicación?`,
+        a: `Implicación es el enrollamiento del sentido dentro del signo (como un alma cautiva en un objeto); Explicación es el despliegue interpretativo del sentido (como los papelitos japoneses en el agua); Complicación es el estado superior de la Esencia que mantiene unidos signo y sentido y mide su distancia.`
+      },
+      {
+        category: `maquina`,
+        categoryLabel: `Máquina`,
+        q: `¿Por qué la obra de arte es llamada «Antilogos» o «máquina literaria»?`,
+        a: `Porque rechaza la concepción griega de la obra como totalidad orgánica gobernada por una Inteligencia previa (Logos). La obra moderna funciona como una maquinaria hecha de fragmentos dispares (cajas entreabiertas y vasos cerrados) cuya verdad no se contempla como sentido previo, sino que se produce como efecto óptico sobre el lector.`
+      },
+      {
+        category: `maquina`,
+        categoryLabel: `Máquina`,
+        q: `¿Qué función cumple la transversalidad en el sistema de la obra?`,
+        a: `La transversalidad es la estructura formal que permite comunicar partes cerradas e inconmensurables (el lado de Méséglise y el de Guermantes, dos sexos separados como en la metáfora del moscardón, o distintas vistas desde un tren) sin fusionarlas en una totalidad homogénea ni abolir su distancia.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Según el capítulo I de Proust y los signos, ¿en qué consiste la verdadera unidad de En busca del tiempo perdido?`,
+        options: [
+          `En la exposición sistemática de la memoria involuntaria y la nostalgia por el pasado.`,
+          `En la narración de un aprendizaje temporal de los signos orientado hacia el futuro.`,
+          `En la aplicación rigurosa de un método racionalista previo al encuentro con las cosas.`
+        ],
+        correct: 1,
+        explanation: `Deleuze rechaza que la unidad resida en la memoria o en el pasado: la Recherche es el aprendizaje de un hombre de letras que interroga signos y avanza hacia la revelación futura.`
+      },
+      {
+        q: `2. ¿Qué rasgo define propiamente al signo mundano (salón Verdurin o Guermantes)?`,
+        options: [
+          `Es un signo vacío que reemplaza la acción y el pensamiento pretendiendo valer por su sentido.`,
+          `Es un signo mentiroso que remite a mundos posibles secretos como Gomorra.`,
+          `Es un signo inmaterial cuya esencia espiritual coincide plenamente con el estilo.`
+        ],
+        correct: 0,
+        explanation: `El signo mundano ocupa el lugar de la acción y del pensamiento (Cottard significa que dice algo gracioso, Mme. Verdurin significa que ríe), produciendo una exaltación nerviosa artificial.`
+      },
+      {
+        q: `3. ¿Por qué afirma Deleuze que subjetivamente los celos son más profundos que el amor?`,
+        options: [
+          `Porque la memoria voluntaria del celoso siempre logra anticipar con exactitud las pruebas.`,
+          `Porque los celos llegan más lejos en la recogida e interpretación de los signos mentirosos del amado.`,
+          `Porque el amor carece de relación alguna con las leyes generales o las repeticiones.`
+        ],
+        correct: 1,
+        explanation: `El sufrimiento de los celos obliga a descifrar los jeroglíficos y mentiras del ser amado, descubriendo los mundos desconocidos que nos excluyen y la ley general de la serie amorosa.`
+      },
+      {
+        q: `4. ¿Cómo valora Proust finalmente el episodio de la magdalena dentro del conjunto del aprendizaje?`,
+        options: [
+          `Como la cumbre inmaterial del arte, idéntica a la corta frase de Vinteuil.`,
+          `Como un mero mecanismo de la memoria voluntaria sin vínculo con la esencia.`,
+          `Como un «principio de arte» aún insuficiente, porque su explicación sigue siendo material.`
+        ],
+        correct: 2,
+        explanation: `La magdalena es un signo sensible verídico que da una alegría extraordinaria, pero su sentido («Combray») permanece ligado a la materia y a la vida hasta que el Arte revela la esencia ideal.`
+      },
+      {
+        q: `5. En la oposición entre el filósofo del Logos y el aprendiz proustiano, ¿cuándo interviene la inteligencia?`,
+        options: [
+          `Antes del encuentro, guiando voluntariamente la búsqueda de verdades lógicas.`,
+          `Después del encuentro violento con el signo, forzada por la exaltación o el dolor.`,
+          `Nunca interviene en el aprendizaje de los signos mundanos ni en los del amor.`
+        ],
+        correct: 1,
+        explanation: `Para Proust la inteligencia «siempre llega después»: las verdades lógicas voluntarias carecen de necesidad; solo bajo la coacción de un encuentro fortuito e inevitable busca la inteligencia la ley del signo.`
+      },
+      {
+        q: `6. ¿Cómo define Deleuze la Esencia revelada en el mundo del Arte?`,
+        options: [
+          `Una Diferencia última y absoluta, punto de vista singular que constituye al individuo como mónada.`,
+          `Una propiedad empírica observable directamente en los objetos materiales mediante la descripción.`,
+          `Una cadena de asociaciones psicológicas privadas vinculadas a la historia afectiva del sujeto.`
+        ],
+        correct: 0,
+        explanation: `Más allá del objeto y de la subjetividad asociativa, la esencia es una cualidad última de un mundo único —cercana a las mónadas de Leibniz— que individualiza al artista y se encarna en el estilo.`
+      },
+      {
+        q: `7. En el capítulo VIII, ¿qué produce la «máquina de movimiento forzado» (Thanatos)?`,
+        options: [
+          `La unificación armónica del lado de Méséglise y el lado de Guermantes en un todo orgánico.`,
+          `Una amplitud temporal que produce la idea de muerte y vuelve visible al Tiempo en los cuerpos envejecidos.`,
+          `El recuerdo alegre e intacto de la infancia en Combray a partir de una sensación gustativa.`
+        ],
+        correct: 1,
+        explanation: `Junto a las máquinas de objetos parciales (pulsiones) y de resonancia (Eros), la máquina de movimiento forzado barre los instantes resonantes y hace visible al Tiempo mediante la vejez y la muerte.`
+      },
+      {
+        q: `8. ¿Qué papel desempeña la «transversalidad» en la arquitectura formal de la Recherche?`,
+        options: [
+          `Reemplazar los fragmentos dispersos por una totalidad clásica de tipo platónico.`,
+          `Anular las diferencias entre los signos sensibles y los signos mundanos desde el inicio.`,
+          `Hacer comunicar vasos cerrados y puntos de vista incomunicantes respetando su distancia y diferencia.`
+        ],
+        correct: 2,
+        explanation: `La transversalidad constituye la unidad a posteriori de la obra: enlaza caminos y universos cerrados (como el tren, las veredas entre los dos lados o el moscardón entre flores) sin totalizarlos.`
+      }
+    ];
+
+    const appState = {
+      activeLogosAxis: 0,
+      activeWorld: 0,
+      activeEncounter: 0,
+      activeMachine: 0,
+      activeTimelineStep: 0,
+      kbCategory: `todos`,
+      kbQuery: ``,
+      quizAnswers: {}
+    };
+
+    function setActiveTabInParent(containerSelector, activeIndex) {
+      const container = document.querySelector(containerSelector);
+      if (!container) return;
+      const buttons = container.querySelectorAll('.tab-btn');
+      buttons.forEach(function (btn, idx) {
+        const isActive = idx === activeIndex;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
+    function selectLogosAxis(index) {
+      appState.activeLogosAxis = index;
+      const axis = LOGOS_AXES[index];
+      const host = document.getElementById('logos-detail');
+      if (!axis || !host) return;
+      setActiveTabInParent('#tesis .control-bar', index);
+      host.innerHTML = `
+        <h4 style="font-size: var(--subhead-size); font-style: italic; text-align: center; margin-bottom: var(--space-md);">${axis.title}</h4>
+        <div class="split-panel">
+          <div class="ruled-entry">
+            <span class="label">Logos clásico (Atenas · Filosofía)</span>
+            <p style="margin-top: var(--space-sm); margin-bottom: 0;">${axis.logos}</p>
+          </div>
+          <div class="ruled-entry" style="border-top-color: var(--primary);">
+            <span class="label">Antilogos proustiano (Jeroglífico · Signo)</span>
+            <p style="margin-top: var(--space-sm); margin-bottom: 0;">${axis.antilogos}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectWorld(index) {
+      appState.activeWorld = index;
+      const w = WORLDS_DATA[index];
+      const host = document.getElementById('world-inspector');
+      if (!w || !host) return;
+      setActiveTabInParent('#mundos .control-bar', index);
+
+      for (let i = 0; i < WORLDS_DATA.length; i++) {
+        const node = document.getElementById('svg-world-' + i);
+        if (node) {
+          node.style.opacity = i === index ? '1' : '0.62';
+        }
+      }
+
+      host.innerHTML = `
+        <div style="border-bottom: var(--gilt-rule-soft); padding-bottom: var(--space-sm); margin-bottom: var(--space-md); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <h3 style="font-size: var(--subhead-size); font-style: italic;">${w.name}</h3>
+          <span class="tag">${w.tag}</span>
+        </div>
+        <p style="margin-bottom: var(--space-md);"><strong>Ejemplos clave:</strong> ${w.examples}</p>
+        <div class="criteria-list">
+          <div class="criterion-card">
+            <span class="label">1. Materia del signo</span>
+            <p style="margin: var(--space-xs) 0 0;">${w.material}</p>
+          </div>
+          <div class="criterion-card">
+            <span class="label">2. Emisión y peligros</span>
+            <p style="margin: var(--space-xs) 0 0;">${w.emission}</p>
+          </div>
+          <div class="criterion-card">
+            <span class="label">3. Efecto emocional</span>
+            <p style="margin: var(--space-xs) 0 0;">${w.emotion}</p>
+          </div>
+          <div class="criterion-card">
+            <span class="label">4. Relación con el sentido</span>
+            <p style="margin: var(--space-xs) 0 0;">${w.meaning}</p>
+          </div>
+          <div class="criterion-card">
+            <span class="label">5. Facultad intérprete</span>
+            <p style="margin: var(--space-xs) 0 0;">${w.faculty}</p>
+          </div>
+          <div class="criterion-card">
+            <span class="label">6. Estructura temporal</span>
+            <p style="margin: var(--space-xs) 0 0;">${w.time}</p>
+          </div>
+          <div class="criterion-card" style="grid-column: 1 / -1;">
+            <span class="label">7. Encarnación de la esencia</span>
+            <p style="margin: var(--space-xs) 0 0;">${w.essence}</p>
+          </div>
+        </div>
+      `;
+      persistAppState();
+    }
+
+    function selectEncounter(index) {
+      appState.activeEncounter = index;
+      const enc = ENCOUNTERS_DATA[index];
+      const host = document.getElementById('encounter-output');
+      if (!enc || !host) return;
+      setActiveTabInParent('#memoria .control-bar', index);
+      host.innerHTML = `
+        <div style="text-align: center; margin-bottom: var(--space-md);">
+          <span class="label">${enc.world}</span>
+          <h4 style="font-size: var(--subhead-size); font-style: italic; margin-top: var(--space-xs);">${enc.title}</h4>
+        </div>
+        <div class="card-grid">
+          <div class="ruled-entry">
+            <span class="label">Paso 1 · Ilusión inicial</span>
+            <p style="margin: var(--space-sm) 0 0;">${enc.step1}</p>
+          </div>
+          <div class="ruled-entry">
+            <span class="label">Paso 2 · Decepción y rodeo</span>
+            <p style="margin: var(--space-sm) 0 0;">${enc.step2}</p>
+          </div>
+          <div class="ruled-entry" style="border-top-color: var(--primary);">
+            <span class="label">Paso 3 · Facultad y verdad</span>
+            <p style="margin: var(--space-sm) 0 0;">${enc.step3}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMachine(index) {
+      appState.activeMachine = index;
+      const m = MACHINES_DATA[index];
+      const host = document.getElementById('machine-detail');
+      if (!m || !host) return;
+      setActiveTabInParent('#maquina .control-bar', index);
+
+      for (let i = 0; i < MACHINES_DATA.length; i++) {
+        const node = document.getElementById('svg-mach-' + i);
+        if (node) {
+          node.style.opacity = i === index ? '1' : '0.45';
+        }
+      }
+
+      host.innerHTML = `
+        <div class="ruled-entry" style="border-top-color: var(--primary);">
+          <span class="label">${m.role}</span>
+          <h3 style="font-size: var(--subhead-size); font-style: italic;">${m.name}</h3>
+          <p><strong>Material que moviliza:</strong> ${m.material}</p>
+          <p><strong>Qué produce:</strong> ${m.product}</p>
+          <p style="margin-bottom: 0;"><strong>Efecto temporal:</strong> ${m.timeEffect}</p>
+        </div>
+      `;
+      persistAppState();
+    }
+
+    function selectTimelineStep(index) {
+      if (index < 0 || index >= TIMELINE_STEPS.length) return;
+      appState.activeTimelineStep = index;
+      const step = TIMELINE_STEPS[index];
+      const detail = document.getElementById('timeline-detail');
+      const prevBtn = document.getElementById('tl-prev-btn');
+      const nextBtn = document.getElementById('tl-next-btn');
+      const counter = document.getElementById('tl-counter');
+
+      const stepBtns = document.querySelectorAll('.timeline-step-btn');
+      stepBtns.forEach(function (btn, idx) {
+        btn.classList.toggle('active', idx === index);
+      });
+
+      if (detail && step) {
+        detail.innerHTML = `
+          <div class="ruled-entry" style="border-top-color: var(--primary); border-bottom: 0;">
+            <span class="label">${step.stage}</span>
+            <h3 style="font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem); font-style: italic;">${step.title}</h3>
+            <p>${step.summary}</p>
+            <div class="criteria-list" style="margin-top: var(--space-md);">
+              <div class="criterion-card">
+                <span class="label">Crisis o límite</span>
+                <p style="margin: var(--space-xs) 0 0;">${step.crisis}</p>
+              </div>
+              <div class="criterion-card">
+                <span class="label">Facultad dominante</span>
+                <p style="margin: var(--space-xs) 0 0;">${step.faculty}</p>
+              </div>
+            </div>
+            <blockquote class="verse" style="margin-bottom: 0;">${step.quote}</blockquote>
+          </div>
+        `;
+      }
+
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === TIMELINE_STEPS.length - 1;
+      if (counter) counter.textContent = `Etapa ${index + 1} de ${TIMELINE_STEPS.length}`;
+      persistAppState();
+    }
+
+    function stepTimeline(delta) {
+      selectTimelineStep(appState.activeTimelineStep + delta);
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const panel = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (panel) {
+        panel.hidden = expanded;
+      }
+    }
+
+    function setKbCategory(cat, btn) {
+      appState.kbCategory = cat;
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('.tab-btn').forEach(function (b) {
+          const match = b === btn;
+          b.classList.toggle('active', match);
+          b.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+      }
+      renderKnowledgeBase();
+    }
+
+    function filterKnowledgeBase() {
+      const input = document.getElementById('kb-search');
+      appState.kbQuery = input ? input.value.trim().toLowerCase() : ``;
+      renderKnowledgeBase();
+    }
+
+    function resetKnowledgeFilter() {
+      appState.kbCategory = `todos`;
+      appState.kbQuery = ``;
+      const input = document.getElementById('kb-search');
+      if (input) input.value = ``;
+      const catButtons = document.querySelectorAll('#glosario-faq .tab-btn');
+      catButtons.forEach(function (b, idx) {
+        const isAll = idx === 0;
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+      });
+      renderKnowledgeBase();
+    }
+
+    function renderKnowledgeBase() {
+      const list = document.getElementById('kb-list');
+      const countEl = document.getElementById('kb-results-count');
+      const emptyEl = document.getElementById('kb-empty');
+      if (!list || !countEl || !emptyEl) return;
+
+      const filtered = KB_ITEMS.filter(function (item) {
+        const catOk = appState.kbCategory === `todos` || item.category === appState.kbCategory;
+        if (!catOk) return false;
+        if (!appState.kbQuery) return true;
+        const haystack = (item.q + ` ` + item.a + ` ` + item.categoryLabel).toLowerCase();
+        return haystack.indexOf(appState.kbQuery) !== -1;
+      });
+
+      countEl.textContent = `Mostrando ${filtered.length} de ${KB_ITEMS.length} entradas`;
+      if (filtered.length === 0) {
+        list.innerHTML = ``;
+        emptyEl.hidden = false;
+        return;
+      }
+
+      emptyEl.hidden = true;
+      list.innerHTML = filtered.map(function (item) {
+        return `
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>
+                <span class="label" style="display: block; font-size: 0.72rem; margin-bottom: var(--space-xs);">${item.categoryLabel}</span>
+                ${item.q}
+              </span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p style="margin-bottom: 0;">${item.a}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIndex, optIndex) {
+      appState.quizAnswers[qIndex] = optIndex;
+      renderQuiz();
+      persistAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reiniciar quiz`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistAppState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const progressLabel = document.getElementById('quiz-progress-label');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      const summaryEl = document.getElementById('quiz-summary');
+      if (!container || !progressLabel || !scoreLabel || !summaryEl) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function (item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = typeof chosen === 'number';
+        if (hasAnswered) {
+          answeredCount++;
+          if (chosen === item.correct) correctCount++;
+        }
+
+        const optionsHtml = item.options.map(function (optText, optIdx) {
+          let cls = 'quiz-option';
+          if (hasAnswered) {
+            if (optIdx === item.correct) {
+              cls += ' correct';
+            } else if (optIdx === chosen) {
+              cls += ' incorrect';
+            }
+          }
+          const letter = ['A', 'B', 'C'][optIdx];
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${optIdx})" ${hasAnswered ? 'disabled' : ''}>
+              <strong style="font-family: var(--font-label); color: var(--primary);">${letter}.</strong>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          const isRight = chosen === item.correct;
+          feedbackHtml = `
+            <div class="quiz-feedback ${isRight ? 'is-correct' : 'is-wrong'}">
+              <span class="label" style="color: ${isRight ? 'var(--positive)' : 'var(--error)'};">
+                ${isRight ? 'Respuesta correcta' : 'Revisa la tesis de Deleuze'}
+              </span>
+              <p style="margin: var(--space-xs) 0 0;">${item.explanation}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="ruled-entry" style="padding-block: var(--space-lg);">
+            <h3 style="font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem); font-style: italic; margin-top: 0;">${item.q}</h3>
+            <div class="quiz-options-list">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      progressLabel.textContent = `Respondidas: ${answeredCount} de ${QUIZ_QUESTIONS.length}`;
+      if (answeredCount === 0) {
+        scoreLabel.textContent = `Selecciona una respuesta en cada cuestión para obtener explicación inmediata.`;
+        summaryEl.innerHTML = ``;
+      } else {
+        scoreLabel.textContent = `Aciertos actuales: ${correctCount} de ${answeredCount}`;
+        if (answeredCount === QUIZ_QUESTIONS.length) {
+          const ratio = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+          let diagnosis = `Buen punto de partida: conviene repasar la distinción entre signos materiales y esencia artística.`;
+          if (correctCount >= 7) {
+            diagnosis = `Dominio sobresaliente del sistema pluralista de signos, el papel secundario de la memoria y la máquina literaria.`;
+          } else if (correctCount >= 5) {
+            diagnosis = `Comprensión sólida del aprendizaje proustiano; revisa las máquinas del capítulo VIII para afianzar los matices.`;
+          }
+          summaryEl.innerHTML = `
+            <div class="panel-inset" style="text-align: center;">
+              <span class="label">Resultado final de la autoevaluación</span>
+              <p class="figure-value" style="margin: var(--space-xs) 0;">${correctCount} / ${QUIZ_QUESTIONS.length} (${ratio}%)</p>
+              <p class="measure" style="color: var(--on-surface-variant); margin-bottom: 0;">${diagnosis}</p>
+            </div>
+          `;
+        } else {
+          summaryEl.innerHTML = ``;
+        }
+      }
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeWorld: appState.activeWorld,
+            activeMachine: appState.activeMachine,
+            activeTimelineStep: appState.activeTimelineStep,
+            quizAnswers: appState.quizAnswers
+          });
+        } catch (err) {
+          // Persistencia opcional no disponible en entorno local
+        }
+      }
+    }
+
+    function restoreAppState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.activeWorld === 'number' && saved.activeWorld >= 0 && saved.activeWorld < WORLDS_DATA.length) {
+        appState.activeWorld = saved.activeWorld;
+      }
+      if (typeof saved.activeMachine === 'number' && saved.activeMachine >= 0 && saved.activeMachine < MACHINES_DATA.length) {
+        appState.activeMachine = saved.activeMachine;
+      }
+      if (typeof saved.activeTimelineStep === 'number' && saved.activeTimelineStep >= 0 && saved.activeTimelineStep < TIMELINE_STEPS.length) {
+        appState.activeTimelineStep = saved.activeTimelineStep;
+      }
+      if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+        appState.quizAnswers = saved.quizAnswers;
+      }
+    }
+
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      sections.forEach(function (sec) {
+        sec.classList.add('is-pending');
+      });
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
+
+    async function initArtifact() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreAppState(saved);
+        } catch (err) {
+          // Continuar con estado inicial limpio
+        }
+      }
+
+      selectLogosAxis(appState.activeLogosAxis);
+      selectWorld(appState.activeWorld);
+      selectEncounter(appState.activeEncounter);
+      selectMachine(appState.activeMachine);
+      selectTimelineStep(appState.activeTimelineStep);
+      renderKnowledgeBase();
+      renderQuiz();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initArtifact);
+  </script>
+</body>
+</html>
