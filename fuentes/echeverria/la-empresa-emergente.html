@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>La empresa emergente — Base de conocimiento interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules and borders */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --secondary-soft: #e7eff2;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.2em;
+    }
+    a:hover { color: var(--on-surface); }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.45vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 68ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose:last-child { margin-bottom: 0; }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Navigation */
+    .toc-nav {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .toc-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+      display: block;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+      color: var(--secondary);
+    }
+
+    /* Hero KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-sm);
+    }
+    .figure-card .kpi-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Asymmetric Editorial Grid inside sections */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Aside / methodology callouts */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+      font-weight: 600;
+    }
+
+    /* Quote callout */
+    .quote-block {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      max-width: 65ch;
+    }
+    .quote-block blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.05em;
+    }
+
+    /* Buttons and Chips */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .chip-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-chip-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+    }
+    .dossier-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .dossier-table tr:last-child td { border-bottom: none; }
+    .dossier-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dossier-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .dossier-table tbody tr.row-selected {
+      background: var(--secondary-soft);
+    }
+
+    /* Interactive containers */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input { padding-right: 2.25rem; }
+
+    /* Expandable details / accordions */
+    details.accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    details.accordion-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 2.75rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    details.accordion-item summary::-webkit-details-marker { display: none; }
+    details.accordion-item summary:hover {
+      background: var(--surface-container);
+    }
+    details.accordion-item[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+    }
+    .accordion-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    details.accordion-item[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+    }
+
+    /* Interactive Diagram & Loop nodes */
+    .svg-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .node-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 2.75rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .node-btn:hover { background: var(--surface-container); }
+    .node-btn[aria-pressed="true"] {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+
+    /* Sliders for Systemic Trust Simulator */
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .slider-row:last-child { border-bottom: none; }
+    .slider-input {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 2.75rem;
+    }
+    .meter-track {
+      width: 100%;
+      height: 0.875rem;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz styles */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      min-height: 2.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) { background: var(--surface-container); }
+    .quiz-option.opt-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.opt-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Reveal animation */
+    .reveal-block {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Container query for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    .card-inner-grid {
+      display: grid;
+      gap: var(--space-md);
+      grid-template-columns: 1fr;
+    }
+    @container (min-width: 520px) {
+      .card-inner-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 820px) {
+      .split-grid, .split-grid-even {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .interactive-panel {
+        padding: var(--space-md);
+      }
+      .toc-nav {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+
+    <!-- ==================== PORTADA E INICIO ==================== -->
+    <header id="inicio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Base de conocimiento</span>
+          <span class="dossier-meta">Rafael Echeverría (2000) · Ontología del lenguaje y organizaciones</span>
+        </div>
+        <span class="dossier-meta">Guía interactiva de estudio</span>
+      </div>
+
+      <h1 class="display-title">La empresa emergente: la confianza y los desafíos de la transformación</h1>
+      <p class="standfirst">
+        Cómo superar la crisis estructural de la empresa tradicional —sustentada en el trabajo manual, el mando y control y el miedo— para construir organizaciones basadas en competencias conversacionales, liderazgo <em>coach</em> y confianza.
+      </p>
+
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <span class="kpi-label">Brecha de desempeño</span>
+          <span class="value">20 %</span>
+          <p class="kpi-desc">Potencial intelectual que los trabajadores reportan utilizar bajo el esquema tradicional (Warren Bennis); un 80 % queda desaprovechado.</p>
+        </article>
+        <article class="figure-card">
+          <span class="kpi-label">Arquitectura del trabajo</span>
+          <span class="value">3 dimensiones</span>
+          <p class="kpi-desc">La productividad real exige articular la tarea individual, las actividades de coordinación y el trabajo reflexivo de aprendizaje.</p>
+        </article>
+        <article class="figure-card">
+          <span class="kpi-label">Sustrato relacional</span>
+          <span class="value">6 mecanismos</span>
+          <p class="kpi-desc">Factores sistémicos —normas, propiedad, información, solidaridad, valores y trascendencia— que construyen o erosionan la confianza.</p>
+        </article>
+      </div>
+
+      <nav class="toc-nav" aria-label="Navegación principal del contenido">
+        <span class="toc-label">Mapa de navegación · Explorar por módulo</span>
+        <ul class="toc-list">
+          <li><a class="toc-link" href="#sec-crisis"><span class="index-num">01</span> Crisis y transición estructural</a></li>
+          <li><a class="toc-link" href="#sec-ontologia"><span class="index-num">02</span> Ontología del lenguaje y trabajo</a></li>
+          <li><a class="toc-link" href="#sec-observador"><span class="index-num">03</span> Observador, acción y aprendizaje</a></li>
+          <li><a class="toc-link" href="#sec-liderazgo"><span class="index-num">04</span> Del capataz al gerente coach</a></li>
+          <li><a class="toc-link" href="#sec-confianza"><span class="index-num">05</span> Compromisos y confianza</a></li>
+          <li><a class="toc-link" href="#sec-practica"><span class="index-num">06</span> Buscador, FAQ y autoevaluación</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ==================== SECCIÓN 01 ==================== -->
+    <section id="sec-crisis" class="reveal-block" aria-labelledby="h-crisis">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Módulo 01</span>
+          <span class="dossier-meta">Diagnóstico histórico · Crisis del siglo XX</span>
+        </div>
+        <span class="dossier-meta">Taylor, Ford y el agotamiento piramidal</span>
+      </div>
+
+      <h2 id="h-crisis" class="section-title">La empresa tradicional ha muerto, pero confunde las dos formas de transformación</h2>
+      <p class="standfirst">
+        Aplicar modas sucesivas —calidad total, <em>benchmarking</em>, reingeniería o paquetes de TI— fracasa cuando el problema exige cambiar el modo mismo de hacer empresa.
+      </p>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div>
+          <p class="prose">
+            Rafael Echeverría parte de una constatación paradójica: las empresas son hoy el principal motor de transformación histórica, pero sus directivos sienten que dan «palos de ciego» al intentar transformarlas. La raíz de esa frustración radica en confundir dos tipos distintos de cambio organizacional:
+          </p>
+          <div class="card-grid" style="margin: var(--space-md) 0 var(--space-lg);">
+            <article class="figure-card">
+              <span class="tag-chip tag-chip-slate">Transformación lineal</span>
+              <h3 class="subhead-title" style="margin-top: var(--space-sm);">Adecuación acumulativa</h3>
+              <p class="prose" style="font-size: 0.95rem;">
+                Introduce sistemas y mejoras para adaptarse al entorno y elevar la rentabilidad conservando intactos los patrones organizativos básicos. Es insuficiente cuando el modelo de base está agotado.
+              </p>
+            </article>
+            <article class="figure-card">
+              <span class="tag-chip">Transformación con ruptura</span>
+              <h3 class="subhead-title" style="margin-top: var(--space-sm);">Rediseño del modo de hacer empresa</h3>
+              <p class="prose" style="font-size: 0.95rem;">
+                Cuestiona el fundamento mismo de la organización. Echeverría evoca a Marguerite Yourcenar en <em>Memorias de Adriano</em>: los dioses antiguos se extinguieron y los nuevos aún no nacen, dejando un vacío de sentido que exige crear nuevas coordenadas.
+              </p>
+            </article>
+          </div>
+
+          <h3 class="subhead-title">El origen tayloriano y su límite interno</h3>
+          <p class="prose">
+            Todo modo de hacer empresa busca potenciar la capacidad productiva del trabajo y su generación de valor. A comienzos del siglo XX, cuando predominaba el trabajo manual, <strong>Frederick W. Taylor</strong> (1856–1915) resolvió su productividad en <em>Los principios de administración científica</em> (1911) mediante dos operaciones: desagregar la destreza física en <strong>movimientos y tiempos</strong>, y separar radicalmente el <strong>músculo</strong> (ejecución del obrero, a quien se le pagaba por no pensar) de la <strong>mente</strong> (diseño del ingeniero).
+          </p>
+          <p class="prose">
+            En 1914, <strong>Henry Ford</strong> complementó este sistema duplicando el salario diario a 5 dólares e inventando la <strong>línea de ensamblaje</strong> para coordinar tareas individuales. El modelo impulsó la mayor movilidad social de Occidente, sostuvo el esfuerzo industrial de ambas guerras mundiales e incluso fue adoptado con entusiasmo por Lenin en 1918 y por Gramsci en Italia. Sin embargo, al desplazarse la generación de valor hacia el trabajo no manual, la rigidez tayloriana terminó asfixiando al bloque socialista y sumió a la gran corporación piramidal (de hasta 15 o 20 niveles jerárquicos) en su crisis actual.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <h3 class="aside-title">Por qué colapsó la estructura piramidal</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <strong>Variables externas:</strong> aceleración del cambio, globalización, mayor competitividad y tecnologías digitales (correo electrónico, <em>intranets</em>, <em>groupwares</em>) que hacen obsoleta la comunicación vertical zigzagueante del organigrama.
+          </p>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <strong>Variables internas:</strong> el trabajador no manual es hoy el más numeroso y el que más valor genera. Bajo el mecanismo de <strong>mando y control</strong> —que impone un «techo» al desempeño y se apoya en el miedo al despido—, los jefes saben menos que sus especialistas sobre cómo ejecutar su labor, desaprovechando el 80 % de su capacidad intelectual.
+          </p>
+          <div class="quote-block" style="margin: var(--space-md) 0 0;">
+            <blockquote>«A ustedes los tenemos por su fuerza y habilidad mecánica, les pagamos a otros para que piensen».</blockquote>
+            <cite>Frederick W. Taylor, citado por Echeverría</cite>
+          </div>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVO 1: Comparador estructural de los 11 parámetros -->
+      <div class="interactive-panel" style="margin-top: var(--space-xl);" aria-labelledby="h-comp">
+        <div class="panel-header">
+          <div>
+            <span class="tag-chip">Explorador comparativo</span>
+            <h3 id="h-comp" class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Los 11 parámetros de ruptura: empresa tradicional vs. emergente</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Filtrar parámetros comparativos">
+            <button type="button" class="btn btn-secondary chip-btn" aria-pressed="true" onclick="filterParams('all', this)">Todos (11)</button>
+            <button type="button" class="btn btn-secondary chip-btn" aria-pressed="false" onclick="filterParams('trabajo', this)">Trabajo y coordinación</button>
+            <button type="button" class="btn btn-secondary chip-btn" aria-pressed="false" onclick="filterParams('poder', this)">Autoridad, emoción y estructura</button>
+          </div>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="card-inner-grid">
+            <div class="table-wrap">
+              <table class="dossier-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Criterio</th>
+                    <th scope="col">Empresa tradicional</th>
+                    <th scope="col">Empresa emergente</th>
+                  </tr>
+                </thead>
+                <tbody id="params-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="aside-box" id="param-detail-box" aria-live="polite">
+              <span class="aside-title">Detalle conceptual del criterio</span>
+              <h4 id="param-detail-title" class="subhead-title">Selecciona una fila de la tabla</h4>
+              <p id="param-detail-body" class="prose" style="font-size: 0.95rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 02 ==================== -->
+    <section id="sec-ontologia" class="reveal-block" aria-labelledby="h-ontologia">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Módulo 02</span>
+          <span class="dossier-meta">Ontología del lenguaje · Productividad del trabajo</span>
+        </div>
+        <span class="dossier-meta">De Drucker a Austin y Fernando Flores</span>
+      </div>
+
+      <h2 id="h-ontologia" class="section-title">El fundamento del trabajo emergente no es solo el conocimiento, sino el poder transformador de la palabra</h2>
+      <p class="standfirst">
+        Al hablar actuamos: creamos posibilidades, coordinamos compromisos y generamos oportunidades de negocio que no existirían sin la conversación.
+      </p>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div>
+          <p class="prose">
+            <strong>Peter Drucker</strong> advirtió que la empresa del siglo XXI depende de resolver la productividad del trabajo no manual —como Taylor resolvió el manual— y distinguió entre eficiencia (<em>doing things right</em>) y efectividad (<em>doing the right thing</em>, que Russell Ackoff resume en que es preferible hacer mal lo necesario a hacer bien lo innecesario). Además, frente al supuesto marxista de la <em>homogeneidad del trabajo</em>, Drucker reivindicó su heterogeneidad.
+          </p>
+          <p class="prose">
+            Sin embargo, siguiendo a Gaston Bachelard («un problema sin solución suele ser un problema mal formulado»), Echeverría cuestiona la dicotomía «manual / no manual»: todo trabajo implica cierta manualidad y todo trabajo eficaz requiere conocimiento (<em>know-how</em>). La distinción decisiva radica en dónde reside el <strong>poder transformador</strong>: en la <strong>fuerza física</strong> o en <strong>la palabra</strong>.
+          </p>
+          <p class="prose">
+            Apoyado en el filósofo J. L. Austin (<em>Cómo hacer cosas con palabras</em>, 1962), en la raíz aramea <em>avara ka d'avara</em> («la palabra transforma», origen de <em>abracadabra</em>) y en el <em>Logos</em> de Heráclito, Echeverría demuestra que el lenguaje es activo y generativo. Así se disuelve el prejuicio marxista de que directivos y gerentes son «agentes parasitarios»: conversar es precisamente su modo de trabajar y producir valor.
+          </p>
+        </div>
+
+        <div class="aside-box">
+          <h3 class="aside-title">Nueva tipología del trabajo</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <strong>1. Trabajo rutinario:</strong> aplica procedimientos estándar. Ya sea físico (robotizable) o basado en la palabra (automatizable por software), tiene alta tasa de sustitución tecnológica.
+          </p>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <strong>2. Trabajo creativo contingente:</strong> maneja lo no programable dentro de parámetros establecidos (típico de los gerentes). Exige <em>competencias genéricas</em> flexibles.
+          </p>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <strong>3. Trabajo creativo innovador:</strong> diseña nuevas inquietudes, procesos y oportunidades de negocio; lo que una empresa realmente produce no son bienes aislados, sino <em>oportunidades de negocio</em>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Diagrama y explorador de Tridimensionalidad y Subdominios Conversacionales -->
+      <div class="interactive-panel" style="margin-top: var(--space-xl);" aria-labelledby="h-tridim">
+        <div class="panel-header">
+          <div>
+            <span class="tag-chip tag-chip-slate">Anatomía de la productividad</span>
+            <h3 id="h-tridim" class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Tridimensionalidad del trabajo y competencias conversacionales</h3>
+          </div>
+          <span class="dossier-meta">Haz clic en cada bloque para explorar su impacto</span>
+        </div>
+
+        <div class="split-grid-even">
+          <div>
+            <p class="prose" style="font-size: 0.95rem;">
+              Taylor desagregó la destreza física en movimientos y tiempos; Echeverría desagrega el poder de la palabra en <strong>competencias conversacionales</strong> observables dentro de tres dimensiones del trabajo organizacional:
+            </p>
+            <div style="display: grid; gap: var(--space-sm);" role="group" aria-label="Dimensiones del trabajo y subdominios">
+              <button type="button" class="node-btn" aria-pressed="true" onclick="selectWorkDim('tarea', this)">
+                <span class="index-num">Dimensión 01</span>
+                <strong>La tarea individual (competencias genéricas)</strong>
+              </button>
+              <button type="button" class="node-btn" aria-pressed="false" onclick="selectWorkDim('coordinacion', this)">
+                <span class="index-num">Dimensión 02</span>
+                <strong>Actividades de coordinación («zonas de contacto»)</strong>
+              </button>
+              <button type="button" class="node-btn" aria-pressed="false" onclick="selectWorkDim('aprendizaje', this)">
+                <span class="index-num">Dimensión 03</span>
+                <strong>Trabajo reflexivo de aprendizaje</strong>
+              </button>
+              <button type="button" class="node-btn" aria-pressed="false" onclick="selectWorkDim('subdominios', this)">
+                <span class="index-num">Componentes</span>
+                <strong>Lenguaje, emocionalidad y corporalidad</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="aside-box" id="work-dim-detail" aria-live="polite">
+            <span class="aside-title" id="work-dim-tag">Dimensión 01 · Tarea individual</span>
+            <h4 class="subhead-title" id="work-dim-title">Competencias genéricas frente a procedimientos rígidos</h4>
+            <p class="prose" id="work-dim-desc" style="font-size: 0.95rem;"></p>
+            <p class="prose" id="work-dim-extra" style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-sm);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 03 ==================== -->
+    <section id="sec-observador" class="reveal-block" aria-labelledby="h-observador">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Módulo 03</span>
+          <span class="dossier-meta">Perspectiva ontológica · Heidegger, Schön y Senge</span>
+        </div>
+        <span class="dossier-meta">El observador, la acción y la reflexión</span>
+      </div>
+
+      <h2 id="h-observador" class="section-title">El modelo del observador, la acción y el aprendizaje reflexivo</h2>
+      <p class="standfirst">
+        No solo reaccionamos a los hechos: respondemos según el tipo de observador que somos, nuestras inquietudes y la emocionalidad desde la cual actuamos.
+      </p>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div>
+          <p class="prose">
+            Para fundamentar cómo aprenden y confían las personas, Echeverría recurre a la ontología de <strong>Martin Heidegger</strong>: el ser humano es el único ser que se pregunta por su propio ser. Arrojado a un mundo que no eligió, vive desde la <strong>incertidumbre y la vulnerabilidad</strong>, obligado a «hacerse cargo» de sí mismo en permanente estado de elección y búsqueda de sentido (su vida como <em>obra de arte</em>). Como afirma Heidegger, «el lenguaje es la morada del ser».
+          </p>
+          <p class="prose">
+            De aquí surge una clave operativa para las empresas: cada integrante actúa de acuerdo con el <strong>observador</strong> que es y las inquietudes que guían su mirada. Cuando los resultados no satisfacen, no basta con repetir instrucciones; es necesario un <strong>trabajo reflexivo de aprendizaje</strong> —un trabajo sobre la manera en que trabajamos— que integre acción y pensamiento.
+          </p>
+          <p class="prose">
+            Echeverría converge así con <strong>Donald A. Schön</strong> (el <em>practicante reflexivo</em> que ejerce una <em>reflexión-en-la-acción</em>), con el enfoque <em>market-in</em> de <strong>Shoji Shiba, Alan Graham y David Walden</strong> (cada trabajador ejecuta el proceso diario y participa en su mejora) y con <strong>Peter Senge</strong> (<em>aprendizaje organizacional</em>, donde «aprender a aprender» es la madre de todas las competencias).
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <h3 class="aside-title">Principios del trabajo reflexivo</h3>
+          <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-sm); font-size: 0.9375rem;">
+            <li><strong>Superar la complacencia:</strong> hacer obsoleta la propia forma de operar antes de que lo haga la competencia.</li>
+            <li><strong>El futuro orienta al presente:</strong> aprender ya no es corregir un fallo puntual, sino una disposición permanente incluso antes de saber qué habrá que aprender.</li>
+            <li><strong>Pensar es conversar:</strong> la reflexión descansa en prácticas conversacionales concretas que pueden entrenarse.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVO 2: Diagrama SVG del Circuito Observador-Acción-Aprendizaje + Simulador de escenarios -->
+      <div class="interactive-panel" style="margin-top: var(--space-xl);" aria-labelledby="h-obs-sim">
+        <div class="panel-header">
+          <div>
+            <span class="tag-chip">Modelo interactivo</span>
+            <h3 id="h-obs-sim" class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Circuito del Observador, la Acción y el Aprendizaje</h3>
+          </div>
+          <span class="dossier-meta">Explora el diagrama y contrasta escenarios reales</span>
+        </div>
+
+        <div class="split-grid-even">
+          <div class="svg-frame">
+            <svg viewBox="0 0 540 340" role="img" aria-label="Diagrama del modelo Observador, Acción, Resultados y Aprendizaje Reflexivo">
+              <defs>
+                <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                </marker>
+                <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+                </marker>
+              </defs>
+
+              <!-- Connecting arcs -->
+              <path d="M 185 88 L 325 88" stroke="var(--secondary)" stroke-width="2" fill="none" marker-end="url(#arrow-slate)" />
+              <path d="M 420 132 L 420 198" stroke="var(--secondary)" stroke-width="2" fill="none" marker-end="url(#arrow-slate)" />
+              <path d="M 335 248 L 195 248" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-gold)" />
+              <path d="M 105 202 L 105 138" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-gold)" />
+
+              <!-- Node 1: Observador -->
+              <g>
+                <rect x="25" y="42" width="160" height="90" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="40" y="67" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">01 · OBSERVADOR</text>
+                <text x="40" y="88" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Inquietudes, juicios</text>
+                <text x="40" y="106" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">y emocionalidad</text>
+              </g>
+
+              <!-- Node 2: Acción -->
+              <g>
+                <rect x="335" y="42" width="175" height="90" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+                <text x="350" y="67" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">02 · ACCIÓN</text>
+                <text x="350" y="88" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Conversaciones, tareas</text>
+                <text x="350" y="106" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">y coordinación</text>
+              </g>
+
+              <!-- Node 3: Resultados -->
+              <g>
+                <rect x="335" y="205" width="175" height="90" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="350" y="230" font-family="var(--font-label)" font-size="11" fill="var(--positive)" font-weight="600">03 · RESULTADOS</text>
+                <text x="350" y="251" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Posibilidades abiertas</text>
+                <text x="350" y="269" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">o quiebres operativos</text>
+              </g>
+
+              <!-- Node 4: Aprendizaje Reflexivo -->
+              <g>
+                <rect x="25" y="205" width="170" height="90" rx="6" fill="var(--tag-bg)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <text x="40" y="230" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" font-weight="600">04 · APRENDIZAJE</text>
+                <text x="40" y="251" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Reflexión-en-la-acción</text>
+                <text x="40" y="269" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">y rol del coach</text>
+              </g>
+
+              <!-- Center caption -->
+              <text x="270" y="168" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">ESPIRAL REFLEXIVO</text>
+              <text x="270" y="184" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">«Aprender a aprender»</text>
+            </svg>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="scenario-select">Simulador de escenarios organizacionales</label>
+              <select id="scenario-select" class="select-input" onchange="updateScenario()">
+                <option value="0">Caso 1: Tarea ejecutada con excelencia, pero innecesaria (Drucker / Ackoff)</option>
+                <option value="1">Caso 2: Experimento innovador que fracasa en su primer intento</option>
+                <option value="2">Caso 3: Especialistas brillantes con procesos lentos entre áreas</option>
+              </select>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Modo de respuesta organizacional">
+              <button type="button" class="btn btn-secondary chip-btn" aria-pressed="false" id="btn-mode-trad" onclick="setScenarioMode('trad')">Modelo tradicional (Capataz)</button>
+              <button type="button" class="btn btn-secondary chip-btn" aria-pressed="true" id="btn-mode-emerg" onclick="setScenarioMode('emerg')">Modelo emergente (Observador y Coach)</button>
+            </div>
+
+            <div class="aside-box" id="scenario-output" aria-live="polite">
+              <span class="aside-title" id="scenario-mode-label">Respuesta de la empresa emergente</span>
+              <p id="scenario-text" class="prose" style="font-size: 0.95rem;"></p>
+              <p id="scenario-lesson" class="prose" style="font-size: 0.875rem; color: var(--secondary); font-weight: 600; margin-top: var(--space-sm);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 04 ==================== -->
+    <section id="sec-liderazgo" class="reveal-block" aria-labelledby="h-liderazgo">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Módulo 04</span>
+          <span class="dossier-meta">Autoridad y estructura · Del capataz al coach</span>
+        </div>
+        <span class="dossier-meta">Autonomía responsable, redes y sentido</span>
+      </div>
+
+      <h2 id="h-liderazgo" class="section-title">De la pirámide del capataz al gerente <em>coach</em> y la organización en red</h2>
+      <p class="standfirst">
+        El jefe deja de mandar y controlar sobre una pirámide para servir al equipo, disolver obstáculos de aprendizaje y sostener un «piso» de desempeño con autonomía responsable.
+      </p>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div>
+          <p class="prose">
+            En la empresa tradicional, el <strong>capataz</strong> impartía órdenes, supervisaba su cumplimiento y castigaba el desvío desde una fuerte asimetría de poder; el gerente general era, en esencia, el «gran capataz». Ese esquema fija un <strong>«techo»</strong> (nadie supera lo instruido) y depende del miedo, emoción que inhibe la innovación y el aprendizaje.
+          </p>
+          <p class="prose">
+            La empresa emergente reemplaza el mando y control por la <strong>autonomía responsable</strong>: establece un <strong>«piso»</strong> mínimo garantizado y orienta la gestión hacia resultados y procesos (Michael Hammer). El directivo asume el rol de <strong><em>coach</em></strong> —inspirado en casos deportivos como Phil Jackson con Michael Jordan, y desarrollado de modo autónomo como <em>coaching empresarial</em> en programas como <em>The Art of Business Coaching</em> de Newfield Consulting—. Su misión no es hacer el trabajo del especialista, sino observar puntos ciegos, disolver obstáculos que frenan la acción discontinua y facilitar el aprendizaje.
+          </p>
+          <p class="prose">
+            <strong>Ken Blanchard</strong> describe este giro como «poner la pirámide al revés» (los líderes apoyan y eliminan barreras para su gente), mientras <strong>Warren Bennis</strong> exige un «líder de líderes» que expanda la capacidad de decisión de todos. Con ello, la corporación abandona el molde único de General Motors para articularse como una <strong>red horizontal flexible</strong>, cultivando la mirada sistémica mediante capacitación y movilidad horizontal (como en Royal Dutch/Shell).
+          </p>
+          <p class="prose">
+            Este cambio transforma incluso el sentido existencial del trabajo: se transita del <strong>«trabajo como sacrificio»</strong> (Adam Smith, compensado fuera del trabajo mediante el «sueño americano») al <strong>«trabajo como juego»</strong> y construcción de futuro, un sentido trascendente que, como observó <strong>Víctor Frankl</strong> en los campos de concentración y hoy se percibe en polos como Silicon Valley, multiplica la fortaleza y la confianza.
+          </p>
+        </div>
+
+        <div class="svg-frame" style="display: grid; gap: var(--space-md);">
+          <span class="aside-title" style="margin: 0;">Comparación topológica · Flujos de autoridad y comunicación</span>
+          <svg viewBox="0 0 460 320" role="img" aria-label="Comparación visual entre la pirámide jerárquica tradicional y la red horizontal emergente">
+            <!-- Left: Pirámide tradicional -->
+            <text x="110" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--error)" font-weight="600">EMPRESA TRADICIONAL</text>
+            <polygon points="110,45 25,240 195,240" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="82" y1="110" x2="138" y2="110" stroke="var(--outline-variant)" stroke-width="1.2" />
+            <line x1="55" y1="175" x2="165" y2="175" stroke="var(--outline-variant)" stroke-width="1.2" />
+            <!-- Zigzag path -->
+            <polyline points="60,220 88,145 110,68 132,145 160,220" fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3" />
+            <circle cx="110" cy="68" r="5" fill="var(--outline)" />
+            <text x="110" y="264" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Capataz y mando vertical</text>
+            <text x="110" y="281" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">«Techo» + miedo + zigzag</text>
+
+            <!-- Divider -->
+            <line x1="225" y1="20" x2="225" y2="295" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+            <!-- Right: Red horizontal emergente -->
+            <text x="345" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">EMPRESA EMERGENTE</text>
+            <!-- Network links -->
+            <line x1="275" y1="110" x2="415" y2="110" stroke="var(--secondary)" stroke-width="2" />
+            <line x1="275" y1="110" x2="345" y2="205" stroke="var(--secondary)" stroke-width="1.8" />
+            <line x1="415" y1="110" x2="345" y2="205" stroke="var(--secondary)" stroke-width="1.8" />
+            <line x1="275" y1="110" x2="345" y2="65" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <line x1="415" y1="110" x2="345" y2="65" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <line x1="345" y1="205" x2="345" y2="110" stroke="var(--data-2)" stroke-width="2" />
+
+            <!-- Nodes -->
+            <circle cx="345" cy="65" r="16" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="345" y="69" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Red</text>
+
+            <circle cx="275" cy="110" r="20" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="275" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Equipo A</text>
+
+            <circle cx="415" cy="110" r="20" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="415" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Equipo B</text>
+
+            <rect x="295" y="192" width="100" height="34" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="345" y="213" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-surface)">Gerente Coach</text>
+
+            <text x="345" y="264" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Pirámide invertida en red</text>
+            <text x="345" y="281" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">«Piso» + confianza + contacto directo</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Sección expandible: Evidencia y casos citados en la obra -->
+      <div style="margin-top: var(--space-lg); display: grid; gap: var(--space-sm);">
+        <details class="accordion-item">
+          <summary>
+            <span>Casos empíricos y referentes históricos documentados en la obra</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="accordion-body">
+            <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-sm); font-size: 0.95rem;">
+              <li><strong>Lagomar (PDVSA, Venezuela):</strong> intervención de Newfield Consulting que combinó rediseño de procesos, tecnologías <em>workflow</em> y formación en competencias conversacionales, generando un impacto notable en la productividad.</li>
+              <li><strong>ITESM Zona Centro (México):</strong> alianza de diez años con Newfield Consulting para formar a profesores y directivos en competencias genéricas y replantear la práctica pedagógica como proceso conversacional.</li>
+              <li><strong>Royal Dutch/Shell:</strong> ejemplo de movilidad horizontal sistemática para que los líderes desarrollen una visión de totalidad sin depender de la cúspide piramidal.</li>
+              <li><strong>General Motors vs. empresas emergentes:</strong> GM pasa de paradigma organizativo del siglo XX a ejemplo de la crisis tradicional, frente a firmas tecnológicas organizadas como redes horizontales flexibles.</li>
+              <li><strong>Estados Unidos en la Segunda Guerra Mundial:</strong> aplicación de principios taylorianos para formar en dos o tres meses a trabajadores no calificados en fundidores y constructores navales; Drucker afirma que quien ganó esa guerra fue Taylor.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 05 ==================== -->
+    <section id="sec-confianza" class="reveal-block" aria-labelledby="h-confianza">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Módulo 05</span>
+          <span class="dossier-meta">Confianza y compromisos · Niklas Luhmann y actos lingüísticos</span>
+        </div>
+        <span class="dossier-meta">Sistema organizacional y comportamiento</span>
+      </div>
+
+      <h2 id="h-confianza" class="section-title">La confianza como viga maestra y su construcción en la gestión de compromisos</h2>
+      <p class="standfirst">
+        La confianza disuelve el miedo, reduce la complejidad e impulsa acciones de transformación; no surge de buenas intenciones, sino de la estructura del sistema y del rigor en las acciones del lenguaje.
+      </p>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div>
+          <p class="prose">
+            Toda relación social no basada en la fuerza se sustenta en la confianza. Incluso en relaciones asimétricas, la <strong>autoridad</strong> es un poder conferido —y revocable— gracias a la confianza. Como mostró el sociólogo <strong>Niklas Luhmann</strong>, sin una dosis mínima de confianza no podríamos siquiera levantarnos cada mañana: la confianza reduce la incertidumbre y la complejidad, habilitando el futuro.
+          </p>
+          <p class="prose">
+            Echeverría distingue entre las acciones de <strong>conservación</strong> (hijas de la desconfianza: protegerse, esconder recursos, evitar delegar) y las acciones de <strong>transformación</strong> (hijas de la confianza: innovar, emprender, aceptar el riesgo). Confiar implica siempre una <strong>apuesta</strong>, que exige <em>prudencia</em> para evitar tanto la ingenuidad como la desconfianza permanente.
+          </p>
+        </div>
+        <aside class="aside-box">
+          <h3 class="aside-title">Doble vía de intervención</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Para diseñar organizaciones basadas en la confianza se debe intervenir en dos frentes inseparables: <strong>(1) el sistema</strong> (su estructura, normas de evaluación y cultura) y <strong>(2) el comportamiento</strong> de sus miembros (sus competencias conversacionales genéricas y su ética relacional).
+          </p>
+        </aside>
+      </div>
+
+      <!-- Los 6 mecanismos sistémicos -->
+      <div style="margin-top: var(--space-lg);">
+        <h3 class="subhead-title">Los 6 pilares de la confianza como atributo de los sistemas sociales</h3>
+        <div class="card-grid">
+          <article class="figure-card">
+            <span class="index-num">01</span>
+            <h4 class="subhead-title" style="margin-top: var(--space-xs);">Normas y evaluación</h4>
+            <p class="prose" style="font-size: 0.92rem;">Reglas claras, legítimas y sin arbitrariedad. Los sistemas de evaluación y compensación seleccionan conductas: pueden fomentar la cooperación o la competencia interna que corroe la confianza.</p>
+          </article>
+          <article class="figure-card">
+            <span class="index-num">02</span>
+            <h4 class="subhead-title" style="margin-top: var(--space-xs);">Propiedad y dinero</h4>
+            <p class="prose" style="font-size: 0.92rem;">Resguardo ante contingencias, políticas de remuneración y distribución de utilidades, flujo de efectivo y estabilidad financiera que reducen la vulnerabilidad futura.</p>
+          </article>
+          <article class="figure-card">
+            <span class="index-num">03</span>
+            <h4 class="subhead-title" style="margin-top: var(--space-xs);">Información y conocimiento</h4>
+            <p class="prose" style="font-size: 0.92rem;">Datos vinculados a las inquietudes del observador y reservas de <em>know-how</em> alojadas tanto en las personas como en la estructura de procesos y tecnologías.</p>
+          </article>
+          <article class="figure-card">
+            <span class="index-num">04</span>
+            <h4 class="subhead-title" style="margin-top: var(--space-xs);">Solidaridad interna</h4>
+            <p class="prose" style="font-size: 0.92rem;">Expresión organizacional del amor: hacerse cargo de los problemas de otros miembros del sistema, generando cohesión y sentido de pertenencia frente al individualismo extremo.</p>
+          </article>
+          <article class="figure-card">
+            <span class="index-num">05</span>
+            <h4 class="subhead-title" style="margin-top: var(--space-xs);">Valores compartidos</h4>
+            <p class="prose" style="font-size: 0.92rem;">Metajuicios éticos interiorizados que acotan comportamientos posibles. Importan sobre todo los valores «en uso» en las prácticas cotidianas más que los declarados.</p>
+          </article>
+          <article class="figure-card">
+            <span class="index-num">06</span>
+            <h4 class="subhead-title" style="margin-top: var(--space-xs);">Sentido trascendente del futuro</h4>
+            <p class="prose" style="font-size: 0.92rem;">Fe o propósito compartido de «hacer historia» participando en la construcción del futuro, lo que convierte al trabajo en fuente de realización y confianza.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 3A: Analizador de quiebres de confianza y compromisos lingüísticos -->
+      <div class="interactive-panel" style="margin-top: var(--space-xl);" aria-labelledby="h-diag-confianza">
+        <div class="panel-header">
+          <div>
+            <span class="tag-chip">Herramienta de diagnóstico</span>
+            <h3 id="h-diag-confianza" class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Gestión de compromisos y actos lingüísticos: ¿por qué se rompe la confianza?</h3>
+          </div>
+          <span class="dossier-meta">Selecciona un síntoma en el equipo para diagnosticar el dominio</span>
+        </div>
+
+        <div class="split-grid">
+          <div style="display: grid; gap: var(--space-sm);" role="group" aria-label="Síntomas de quiebre de confianza">
+            <button type="button" class="node-btn" aria-pressed="true" onclick="selectTrustCase(0, this)">
+              <span class="index-num">Síntoma A</span>
+              <strong>Acepta la tarea en la reunión, pero en privado decide que no la hará o oculta lo que piensa.</strong>
+            </button>
+            <button type="button" class="node-btn" aria-pressed="false" onclick="selectTrustCase(1, this)">
+              <span class="index-num">Síntoma B</span>
+              <strong>Promete con sinceridad y sabe ejecutar la tarea, pero se distrae y reitera incumplimientos.</strong>
+            </button>
+            <button type="button" class="node-btn" aria-pressed="false" onclick="selectTrustCase(2, this)">
+              <span class="index-num">Síntoma C</span>
+              <strong>Entrega datos sin verificar que inducen a malas decisiones, o no escucha lo pedido.</strong>
+            </button>
+            <button type="button" class="node-btn" aria-pressed="false" onclick="selectTrustCase(3, this)">
+              <span class="index-num">Síntoma D</span>
+              <strong>Emite opiniones o críticas sin respaldo ni evidencias, o reacciona mal ante el feedback.</strong>
+            </button>
+            <button type="button" class="node-btn" aria-pressed="false" onclick="selectTrustCase(4, this)">
+              <span class="index-num">Síntoma E</span>
+              <strong>Toma decisiones para las que no tiene autoridad conferida o cambia de criterio incongruentemente.</strong>
+            </button>
+          </div>
+
+          <div class="aside-box" id="trust-case-detail" aria-live="polite">
+            <span class="tag-chip" id="trust-domain-badge">Dominio de la sinceridad</span>
+            <h4 id="trust-case-title" class="subhead-title" style="margin-top: var(--space-sm);"></h4>
+            <p id="trust-case-analysis" class="prose" style="font-size: 0.95rem;"></p>
+            <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm); margin-top: var(--space-md);">
+              <span class="aside-title">Vía de intervención y reconstrucción</span>
+              <p id="trust-case-action" class="prose" style="font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 3B: Simulador Sistema + Comportamiento -->
+      <div class="interactive-panel" style="margin-top: var(--space-xl);" aria-labelledby="h-sim-clima">
+        <div class="panel-header">
+          <div>
+            <span class="tag-chip tag-chip-positive">Simulador organizacional</span>
+            <h3 id="h-sim-clima" class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Balance sistémico: del miedo y la conservación a la confianza transformadora</h3>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetTrustSim()">Restablecer valores base</button>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="slider-row">
+              <div class="field-group">
+                <label class="field-label" for="sl-normas">Claridad de normas y evaluación cooperativa (Sistema)</label>
+                <input id="sl-normas" class="slider-input" type="range" min="0" max="100" value="55" oninput="updateTrustSim()">
+              </div>
+              <span class="index-num" id="val-normas">55 %</span>
+            </div>
+            <div class="slider-row">
+              <div class="field-group">
+                <label class="field-label" for="sl-solidaridad">Solidaridad interna, valores en uso y propósito (Sistema)</label>
+                <input id="sl-solidaridad" class="slider-input" type="range" min="0" max="100" value="50" oninput="updateTrustSim()">
+              </div>
+              <span class="index-num" id="val-solidaridad">50 %</span>
+            </div>
+            <div class="slider-row">
+              <div class="field-group">
+                <label class="field-label" for="sl-sinceridad">Coherencia conversación pública / privada y promesas (Comportamiento)</label>
+                <input id="sl-sinceridad" class="slider-input" type="range" min="0" max="100" value="60" oninput="updateTrustSim()">
+              </div>
+              <span class="index-num" id="val-sinceridad">60 %</span>
+            </div>
+            <div class="slider-row">
+              <div class="field-group">
+                <label class="field-label" for="sl-competencias">Escucha efectiva, juicios fundados y rol coach (Comportamiento)</label>
+                <input id="sl-competencias" class="slider-input" type="range" min="0" max="100" value="55" oninput="updateTrustSim()">
+              </div>
+              <span class="index-num" id="val-competencias">55 %</span>
+            </div>
+          </div>
+
+          <div class="figure-card" style="display: grid; gap: var(--space-md);" aria-live="polite">
+            <div>
+              <span class="kpi-label">Índice resultante de confianza organizacional</span>
+              <span class="value" id="sim-score-display">55 / 100</span>
+              <div class="meter-track">
+                <div class="meter-fill" id="sim-meter-fill" style="width: 55%;"></div>
+              </div>
+            </div>
+            <div>
+              <span class="tag-chip" id="sim-regime-badge">Zona de transición</span>
+              <h4 class="subhead-title" id="sim-regime-title" style="margin-top: var(--space-sm);"></h4>
+              <p class="prose" id="sim-regime-desc" style="font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 06: BUSCADOR, FAQ Y CUESTIONARIO ==================== -->
+    <section id="sec-practica" class="reveal-block" aria-labelledby="h-practica">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Módulo 06</span>
+          <span class="dossier-meta">Referencia rápida · Glosario, FAQ y comprobación</span>
+        </div>
+        <span class="dossier-meta">Base de conocimientos interactiva</span>
+      </div>
+
+      <h2 id="h-practica" class="section-title">Explorador de conceptos, preguntas frecuentes y autoevaluación</h2>
+      <p class="standfirst">
+        Busca términos clave de la obra, despliega respuestas a las dudas más frecuentes y pon a prueba tu comprensión con el cuestionario interactivo.
+      </p>
+
+      <!-- Buscador de base de conocimientos -->
+      <div class="interactive-panel" style="margin-top: var(--space-lg);" aria-labelledby="h-glosario">
+        <div class="panel-header">
+          <div>
+            <span class="tag-chip">Base de conocimientos buscable</span>
+            <h3 id="h-glosario" class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Glosario estructurado de conceptos clave</h3>
+          </div>
+          <span class="dossier-meta" id="glossary-count">Mostrando 12 conceptos</span>
+        </div>
+
+        <div class="split-grid" style="align-items: end;">
+          <div class="field-group">
+            <label class="field-label" for="glossary-search">Buscar concepto o autor en la base</label>
+            <input id="glossary-search" class="text-input" type="search" placeholder="Ej. capataz, promesa, Austin, Luhmann, techo..." oninput="filterGlossary()">
+          </div>
+          <div class="btn-row" role="group" aria-label="Filtrar conceptos por módulo">
+            <button type="button" class="btn btn-secondary chip-btn" aria-pressed="true" onclick="setGlossaryCat('all', this)">Todos</button>
+            <button type="button" class="btn btn-secondary chip-btn" aria-pressed="false" onclick="setGlossaryCat('crisis', this)">Tradicional vs. Emergente</button>
+            <button type="button" class="btn btn-secondary chip-btn" aria-pressed="false" onclick="setGlossaryCat('lenguaje', this)">Lenguaje y Observador</button>
+            <button type="button" class="btn btn-secondary chip-btn" aria-pressed="false" onclick="setGlossaryCat('confianza', this)">Confianza y Liderazgo</button>
+          </div>
+        </div>
+
+        <div class="card-grid" id="glossary-grid"></div>
+        <div id="glossary-empty" class="aside-box" style="display: none;">
+          <p class="prose"><strong>Sin coincidencias exactas.</strong> Ningún concepto coincide con tu búsqueda actual. Prueba con términos como «palabra», «confianza», «Taylor» o restablece el filtro.</p>
+          <button type="button" class="btn btn-secondary" onclick="resetGlossary()">Mostrar todos los conceptos</button>
+        </div>
+      </div>
+
+      <!-- Preguntas Frecuentes (FAQ) -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="subhead-title">Preguntas frecuentes sobre <em>La empresa emergente</em></h3>
+        <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-md);">
+          <details class="accordion-item">
+            <summary>
+              <span>1. ¿Por qué afirma Rafael Echeverría que «la empresa tradicional ha muerto»?</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p class="prose">Porque respondió eficazmente a las condiciones de comienzos del siglo XX —trabajo manual homogéneo, mercados estables y comunicación vertical—, pero esas condiciones desaparecieron. Hoy su estructura piramidal distorsiona los procesos horizontales, desaprovecha cerca del 80 % del potencial intelectual de los trabajadores no manuales y opera con un mecanismo («mando y control» basado en el miedo) que paraliza la innovación y el aprendizaje.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>
+              <span>2. ¿En qué corrige Echeverría la propuesta de Peter Drucker sobre el «trabajador de conocimiento»?</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p class="prose">Echeverría celebra que Drucker pusiera la productividad del trabajo no manual en el centro del debate, pero señala que todo trabajo requiere cierto grado de conocimiento (saber cómo actuar eficazmente) y cierta manualidad. Por ello sustituye la oposición «manual / no manual» por la distinción entre trabajo sustentado en la fuerza física y trabajo sustentado en el <strong>poder transformador de la palabra</strong>, abriendo paso a las competencias conversacionales.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>
+              <span>3. ¿Por qué el taylorismo terminó asfixiando a los países socialistas?</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p class="prose">Lenin adoptó explícitamente el sistema de Taylor en 1918, concentrando el diseño y la reflexión en la cúspide del Estado y del partido, mientras la base ejecutaba órdenes sin discutir. Ese modelo funcionó mientras el trabajo manual fue la fuente principal de valor; cuando el trabajo no manual ganó peso, el sistema mostró una rigidez incapaz de generar creatividad desde la sociedad civil y colapsó.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>
+              <span>4. ¿En qué falla la reingeniería tradicional de procesos frente al enfoque conversacional?</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p class="prose">Además de recortar a veces funciones cuyo valor oculto no percibía, la reingeniería clásica se enfoca en los diagramas de tareas individuales (las «cajas») y descuida las flechas o «zonas de contacto» entre ellas (las actividades de coordinación). Como demostró Fernando Flores con las tecnologías <em>workflow</em>, intervenir conversacionalmente en esas zonas de contacto multiplica la productividad del proceso completo.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>
+              <span>5. ¿Un gerente <em>coach</em> actúa como terapeuta de su equipo?</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p class="prose">No. Echeverría precisa que el <em>coaching</em> empresarial no es terapia. El <em>coach</em> es un facilitador del aprendizaje que, gracias a distinciones específicas, observa lo que un individuo o equipo no logra ver por sí mismo para identificar y disolver los obstáculos que limitan su capacidad discontinua de acción y desempeño.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>
+              <span>6. ¿Ser sincero significa decir absolutamente todo lo que se piensa?</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p class="prose">No. Toda persona tiene derecho a la privacidad en su conversación interna. La sinceridad consiste en la <strong>coherencia</strong> entre lo que se dice públicamente y lo que se piensa en privado: se puede optar por callar ciertos juicios por pertinencia, pero distorsionar lo que se piensa o prometer sabiendo en privado que no se cumplirá destruye la credibilidad y la confianza.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>
+              <span>7. ¿Qué diferencia la confianza prudente de la ingenuidad?</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p class="prose">La confianza es siempre una apuesta porque nada elimina todas las contingencias. La <strong>prudencia</strong> es la competencia que permite discernir cuándo conviene confiar y cuándo es preferible resguardarse: la ingenuidad expone a daños evitables, mientras que la desconfianza permanente cierra posibilidades y restringe nuestras relaciones.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>
+              <span>8. ¿Cómo se restaura la confianza cuando se ha producido una ruptura sistémica con uso de la fuerza?</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p class="prose">Echeverría advierte que recurrir a la fuerza suele ser consecuencia de un deterioro previo de los mecanismos de confianza en el que participan múltiples sectores, incluso antagónicos. Restablecer bases sólidas exige que todas las partes asuman solidariamente su cuota de responsabilidad tanto en el socavamiento previo como en la reconstrucción de los seis pilares sistémicos.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Cuestionario interactivo de autoevaluación -->
+      <div class="interactive-panel" style="margin-top: var(--space-xl);" aria-labelledby="h-quiz">
+        <div class="panel-header">
+          <div>
+            <span class="tag-chip">Comprobación de aprendizaje</span>
+            <h3 id="h-quiz" class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Cuestionario interactivo sobre <em>La empresa emergente</em></h3>
+          </div>
+          <div class="btn-row">
+            <span class="index-num" id="quiz-score-badge">Puntaje: 0 / 6</span>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display: grid; gap: var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PIE EDITORIAL Y FUENTES ==================== -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-lg); display: grid; gap: var(--space-sm);">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Fuentes de referencia</span>
+        <span class="dossier-meta">Contenido fundamentado íntegramente en el texto fuente</span>
+      </div>
+      <p class="prose" style="font-size: 0.9rem; color: var(--on-surface-variant); max-width: 78ch;">
+        Base de conocimiento elaborada a partir de Rafael Echeverría, <em>La empresa emergente. La confianza y los desafíos de la transformación</em> (2000), incluyendo el prólogo institucional de Eduardo de la Garma T. y Luis Caraza T. (ITESM) y las referencias conceptuales citadas en la obra: Frederick W. Taylor, Henry Ford, Peter F. Drucker, Russell L. Ackoff, Karl Marx, J. L. Austin, Martin Heidegger, Niklas Luhmann, Chris Argyris, Fernando Flores, Donald A. Schön, Peter Senge, Michael Hammer, Ken Blanchard, Warren Bennis, Robert B. Reich, Shoji Shiba et al., Rummler &amp; Brache, Víctor E. Frankl y Marguerite Yourcenar.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ==================== DATOS GROUNDED EN LA FUENTE ====================
+    const PARAMS_DATA = [
+      {
+        cat: `trabajo`,
+        criterio: `Trabajo preponderante`,
+        trad: `Trabajo manual`,
+        emerg: `Trabajo no manual`,
+        detalle: `En los orígenes de la empresa tradicional, el trabajo manual era el más numeroso y el que más valor aportaba. Hoy predomina cuantitativa y cualitativamente el trabajo no manual, lo que vuelve obsoletas las estructuras diseñadas para el obrero industrial.`
+      },
+      {
+        cat: `trabajo`,
+        criterio: `Fundamento del trabajo`,
+        trad: `Destreza física`,
+        emerg: `La palabra`,
+        detalle: `Echeverría corrige la dicotomía de Drucker señalando que todo trabajo involucra cierta manualidad y conocimiento. Lo que distingue al trabajador tradicional del emergente es si su poder transformador reside en la fuerza física o en el poder generativo de la palabra.`
+      },
+      {
+        cat: `trabajo`,
+        criterio: `Clave de la productividad`,
+        trad: `Movimientos y tiempos`,
+        emerg: `Competencias conversacionales`,
+        detalle: `Así como Taylor desagregó la destreza física en movimientos y tiempos para intervenir en ellos, Echeverría desagrega el poder de la palabra en competencias conversacionales concretas (escuchar, hablar, actos lingüísticos, emocionalidad y corporalidad).`
+      },
+      {
+        cat: `trabajo`,
+        criterio: `Mecanismo de coordinación`,
+        trad: `Línea de ensamblaje`,
+        emerg: `Rediseño de procesos (workflow)`,
+        detalle: `Henry Ford resolvió la coordinación de tareas manuales en 1914 con la línea de ensamblaje. En la empresa emergente, la coordinación en las «zonas de contacto» se potencia articulando rediseño de procesos, tecnologías workflow (Fernando Flores) y formación conversacional.`
+      },
+      {
+        cat: `trabajo`,
+        criterio: `Locus reflexivo`,
+        trad: `Localizado: el ingeniero`,
+        emerg: `Difuso: practicante reflexivo`,
+        detalle: `Taylor separó músculo y mente concentrando la reflexión en el ingeniero. Hoy nadie sabe mejor que el profesional calificado qué mejorar; siguiendo a Donald Schön y el enfoque market-in, cada trabajador integra acción y reflexión-en-la-acción.`
+      },
+      {
+        cat: `poder`,
+        criterio: `Mecanismo de regulación`,
+        trad: `«Mando y control»`,
+        emerg: `Autonomía responsable`,
+        detalle: `Ordenar exactamente qué hacer y vigilar su cumplimiento fracasa con trabajadores que saben más de su especialidad que su jefe. La empresa emergente fija objetivos en diálogo permanente y otorga autonomía responsable con gestión de procesos y resultados.`
+      },
+      {
+        cat: `poder`,
+        criterio: `Carácter de la regulación`,
+        trad: `«Techo»`,
+        emerg: `«Piso»`,
+        detalle: `El mando y control impone un límite superior: lo máximo esperado es cumplir estrictamente la orden recibida. La autonomía responsable garantiza un desempeño mínimo («piso») mientras abre espacio para experimentar, errar, aprender e innovar hacia arriba.`
+      },
+      {
+        cat: `poder`,
+        criterio: `Emocionalidad de base`,
+        trad: `Miedo`,
+        emerg: `Confianza`,
+        detalle: `El miedo al castigo o al despido impulsaba al obrero manual a obedecer, pero contrae y paraliza al trabajador creativo. La confianza disuelve el temor a la vulnerabilidad, habilita el riesgo y sostiene acciones transformadoras.`
+      },
+      {
+        cat: `poder`,
+        criterio: `Perfil de autoridad`,
+        trad: `Capataz`,
+        emerg: `Coach`,
+        detalle: `El capataz ejerce poder asimétrico para mandar y sancionar. El gerente coach sirve a su gente, invierte la pirámide (Ken Blanchard), observa obstáculos ciegos que limitan el desempeño discontinuo y facilita el aprendizaje.`
+      },
+      {
+        cat: `poder`,
+        criterio: `Tipos de organización`,
+        trad: `Piramidal y jerárquica`,
+        emerg: `Horizontal y flexible`,
+        detalle: `La pirámide de hasta 20 niveles jerárquicos distorsiona los procesos horizontales y obliga a comunicaciones en zigzag. La empresa emergente adopta formas diversas de red de redes con gran movilidad horizontal.`
+      },
+      {
+        cat: `trabajo`,
+        criterio: `Criterio guía`,
+        trad: `Estandarización`,
+        emerg: `Aprendizaje organizacional`,
+        detalle: `No basta con estandarizar las mejores prácticas de hoy porque mañana serán obsoletas. El criterio guía pasa a ser la disposición permanente a «aprender a aprender» (Peter Senge) y a superar las propias prácticas presentes.`
+      }
+    ];
+
+    const WORK_DIMS = {
+      tarea: {
+        tag: `Dimensión 01 · Tarea individual`,
+        title: `Competencias genéricas frente a procedimientos rígidos`,
+        desc: `En el trabajo sustentado en la palabra, la tarea suele involucrar a otras personas autónomas y dinámicas (como un vendedor, un jefe de proyecto o una secretaria). Como no se puede predecir qué responderá el interlocutor, fracasan los manuales rígidos tipo Taylor y se requieren competencias genéricas flexibles (saber escuchar, pedir, ofrecer, fundar juicios y prometer).`,
+        extra: `A diferencia de las habilidades técnicas específicas —que quedan obsoletas rápidamente—, las competencias conversacionales genéricas conservan su vigencia histórica y sirven de base a todas las demás.`
+      },
+      coordinacion: {
+        tag: `Dimensión 02 · Coordinación de procesos`,
+        title: `De las «cajas» a las «zonas de contacto» (workflow)`,
+        desc: `La unidad básica en la empresa no es el individuo aislado sino el proceso de trabajo. Personas muy eficaces en sus tareas individuales pueden producir procesos ineficaces si coordinan mal entre sí. Mientras la reingeniería clásica se centraba en las tareas («cajas»), Rummler & Brache señalan que las mayores oportunidades residen en las flechas o «zonas de contacto».`,
+        extra: `Las tareas se coordinan mediante peticiones, ofertas y promesas. Combinar rediseño de procesos, tecnologías workflow (Fernando Flores) y capacitación conversacional produjo resultados sobresalientes en casos como Lagomar (PDVSA).`
+      },
+      aprendizaje: {
+        tag: `Dimensión 03 · Trabajo reflexivo`,
+        title: `El trabajo sobre el trabajo presente para asegurar el futuro`,
+        desc: `Las tareas y su coordinación garantizan la productividad actual, pero en un entorno cambiante los éxitos presentes no aseguran éxitos futuros. El trabajo reflexivo revisa qué se hace bien para conservarlo, qué se hace mal para corregirlo y qué aún no se hace para inventarlo, volviéndose en espiral sobre la propia forma de trabajar.`,
+        extra: `Pensar y reflexionar no son misterios innatos: descansan en prácticas conversacionales específicas (como los modelos de calidad PDCA o WV y la reflexión-en-la-acción de Donald Schön).`
+      },
+      subdominios: {
+        tag: `Componentes de toda conversación`,
+        title: `Lenguaje, emocionalidad y corporalidad`,
+        desc: `Toda palabra en acción ocurre en una conversación con otros o con uno mismo (incluyendo lo que escribimos). En cada conversación operan tres subdominios inseparables: el lenguaje (el escuchar y las modalidades del habla o actos lingüísticos), la emocionalidad (que predispone o cierra acciones) y la corporalidad.`,
+        extra: `Cambiar las acciones conversacionales modifica los espacios emocionales de un equipo, abriendo posibilidades que antes permanecían cerradas.`
+      }
+    };
+
+    const SCENARIOS = [
+      {
+        trad: `El sistema de evaluación mide únicamente si el empleado cumplió con eficiencia («doing things right») los procedimientos prescritos por la jerarquía. Se premia la obediencia puntual y nadie cuestiona si la tarea sigue aportando valor; la empresa sigue consumiendo valor en actividades innecesarias.`,
+        emerg: `Desde el trabajo reflexivo y el diálogo continuo sobre efectividad («doing the right thing»), el practicante reflexivo cuestiona el sentido de la tarea en relación con las inquietudes actuales del cliente y del proceso, eliminando o rediseñando la actividad antes de perfeccionar lo inútil.`,
+        lesson: `Lección del texto (Drucker / Ackoff): «Es preferible hacer mal lo necesario, a hacer bien lo innecesario».`
+      },
+      {
+        trad: `Bajo el «mando y control» y la emocionalidad del miedo, experimentar es visto como falta de criterio y el error se sanciona. El trabajador se repliega a cumplir estrictamente el mínimo exigido para evitar el despido, congelando la innovación al «techo» de la norma.`,
+        emerg: `La autonomía responsable garantiza un «piso» de desempeño mientras protege el ensayo y error como condición indispensable de la innovación. El gerente coach observa qué obstáculo frenó el experimento y acompaña al equipo en el aprendizaje sin castigar la iniciativa.`,
+        lesson: `Lección del texto: «Para aprender debo aceptar que cometeré errores; para innovar necesito de la experimentación y de fracasos iniciales».`
+      },
+      {
+        trad: `Los departamentos operan como silos dentro de la pirámide. Para resolver un desacuerdo entre dos divisiones, la información y las decisiones deben subir por la cadena de capataces hasta el cruce jerárquico superior y volver a bajar en zigzag, volviendo lento y costoso todo el proceso.`,
+        emerg: `La empresa observa el proceso completo como una red de conversaciones. Interviene directamente en las «zonas de contacto» entre áreas mediante peticiones y promesas claras, apoyadas en flujo horizontal directo y herramientas workflow.`,
+        lesson: `Lección del texto: «La unidad básica de trabajo no es el individuo, sino el proceso articulado por actividades de coordinación conversacional».`
+      }
+    ];
+
+    const TRUST_CASES = [
+      {
+        badge: `Dominio de la sinceridad`,
+        badgeClass: `tag-chip-error`,
+        title: `Incongruencia entre conversación pública y privada`,
+        analysis: `Chris Argyris investigó la brecha entre lo que decimos al otro (conversación pública) y lo que nos decimos internamente (conversación privada). Si alguien promete hacer algo mientras en privado sabe que no lo hará, el problema no es falta de capacidad técnica: pertenece al dominio ético de la sinceridad.`,
+        action: `No se resuelve con capacitación técnica. Exige transparentar las inquietudes reales en el espacio relacional, recordar que el silencio pertinente es legítimo pero la distorsión destruye la credibilidad («el cuento de Juanito y el lobo»), y revisar los fundamentos éticos de la relación.`
+      },
+      {
+        badge: `Dominio de la responsabilidad`,
+        badgeClass: `tag-chip`,
+        title: `Incumplimiento reiterado en el ciclo de la promesa`,
+        analysis: `Una persona puede ser competente para ejecutar una tarea y sincera al prometerla, pero si entre el momento de prometer y el de cumplir cambia sus prioridades, asume otros compromisos o se distrae, acumula una historia de incumplimientos. Echeverría denomina a esto incompetencia en el dominio de la responsabilidad.`,
+        action: `Exige intervenir en el «ciclo de la promesa»: renegociar oportunamente antes de que venza el plazo, limitar la cantidad de compromisos asumidos y evaluar la confiabilidad no solo por las buenas intenciones al hablar, sino por el cumplimiento sostenido en el tiempo.`
+      },
+      {
+        badge: `Competencia · Escucha y Afirmaciones`,
+        badgeClass: `tag-chip-slate`,
+        title: `Deficiencia en la escucha o en la veracidad de la información`,
+        analysis: `Las afirmaciones describen el estado del mundo y asumen el compromiso de ser verdaderas (verificables con testigos o evidencias). Cuando alguien entrega información sin verificar —aunque crea en ella— o escucha sin confirmar lo entendido, induce decisiones erróneas e incrementa la vulnerabilidad del equipo.`,
+        action: `Es un problema del dominio de la competencia conversacional: requiere entrenar la escucha efectiva (verificar interpretación) y establecer hábitos rigurosos de verificación de datos antes de usarlos para decidir.`
+      },
+      {
+        badge: `Competencia · Juicios y Retroalimentación`,
+        badgeClass: `tag-chip-slate`,
+        title: `Juicios infundados e incapacidad para el feedback`,
+        analysis: `La función principal de los juicios es reducir la incertidumbre futura apoyándose en experiencias pasadas. Quien emite juicios sin fundamentarlos o no sabe entregar ni recibir juicios críticos bloquea la corrección temprana y deteriora la emocionalidad del equipo.`,
+        action: `Entrenar el procedimiento de fundamentación de juicios (vincular el juicio con inquietudes, estándares y acciones observables del pasado) y desarrollar el arte de la retroalimentación constructiva.`
+      },
+      {
+        badge: `Competencia · Declaraciones y Autoridad`,
+        badgeClass: `tag-chip-slate`,
+        title: `Falta de atribuciones o inconsistencia decisional`,
+        analysis: `Tomar una decisión es una declaración: un acto lingüístico que transforma el mundo y requiere autoridad conferida para ser válido. Quien decide sin atribuciones o cambia de postura de manera incongruente destruye la previsibilidad del sistema.`,
+        action: `Clarificar explícitamente los ámbitos de autoridad conferida en las normas del sistema y sostener coherencia entre las declaraciones emitidas y las acciones posteriores.`
+      }
+    ];
+
+    const GLOSSARY_DATA = [
+      { term: `Doble carácter de la transformación`, cat: `crisis`, def: `Distinción entre el cambio lineal/acumulativo dentro de un mismo modelo y el cambio con ruptura que exige rediseñar el modo mismo de hacer empresa.` },
+      { term: `Separación músculo y mente (Taylor)`, cat: `crisis`, def: `Operación tayloriana que divide la ejecución física (obrero) del diseño reflexivo (ingeniero), desagregando la destreza física en movimientos y tiempos.` },
+      { term: `«Techo» vs. «Piso» de regulación`, cat: `crisis`, def: `El mando y control impone un techo al desempeño (cumplir lo ordenado); la autonomía responsable asegura un piso mínimo para impulsar aprendizaje e innovación.` },
+      { term: `Poder transformador de la palabra`, cat: `lenguaje`, def: `Carácter activo y generativo del lenguaje (J. L. Austin): al hablar actuamos, modificamos el mundo, creamos posibilidades y construimos identidades.` },
+      { term: `Trabajo contingente e innovador`, cat: `lenguaje`, def: `Modalidades del trabajo creativo basado en la palabra: el contingente resuelve lo imprevisto dentro de parámetros dados; el innovador diseña nuevas oportunidades de negocio.` },
+      { term: `Zonas de contacto (workflow)`, cat: `lenguaje`, def: `Espacios de coordinación conversacional entre tareas individuales donde reside el mayor potencial de mejora de un proceso (Rummler & Brache; Fernando Flores).` },
+      { term: `El observador (Heidegger)`, cat: `lenguaje`, def: `El ser humano interpreta y responde al mundo según sus inquietudes, distinciones y emocionalidad, haciéndose cargo de su existencia en permanente elección.` },
+      { term: `Practicante reflexivo (Schön)`, cat: `lenguaje`, def: `Profesional capaz de integrar acción y pensamiento mediante la reflexión-en-la-acción, superando la brecha entre trabajo cotidiano y mejora.` },
+      { term: `Gerente coach`, cat: `confianza`, def: `Nuevo perfil de autoridad al servicio de su gente: observa obstáculos que limitan el desempeño discontinuo, los disuelve y facilita el aprendizaje.` },
+      { term: `Confianza como apuesta (Luhmann)`, cat: `confianza`, def: `Disolvente del miedo que reduce la incertidumbre y la complejidad social; se contrapone a la fuerza y habilita acciones transformadoras.` },
+      { term: `Conversación pública vs. privada`, cat: `confianza`, def: `Doble diálogo simultáneo descrito por Chris Argyris. La incoherencia entre ambos lesiona el dominio ético de la sinceridad.` },
+      { term: `Ciclo de la promesa`, cat: `confianza`, def: `Proceso conversacional de coordinación que pone en juego tres dominios de la confianza: competencia, sinceridad y responsabilidad en el cumplimiento.` }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: `Según Rafael Echeverría, ¿por qué fracasan muchos programas sucesivos de transformación empresarial (como reingeniería o gestión de calidad)?`,
+        options: [
+          `Porque la tecnología informática es demasiado cara para las pymes.`,
+          `Porque confunden la transformación lineal y acumulativa con una transformación con ruptura que exige cambiar el modo mismo de hacer empresa.`,
+          `Porque los trabajadores manuales se niegan a recibir salarios más altos.`
+        ],
+        correct: 1,
+        explain: `Correcto. La mayoría de los programas buscan mejoras acumulativas dentro de un modelo tradicional ya agotado, en lugar de transformar las bases del modo de hacer empresa.`
+      },
+      {
+        q: `¿Cuál es la revisión fundamental que Echeverría realiza al planteamiento de Peter Drucker sobre el «trabajo no manual»?`,
+        options: [
+          `Sostiene que el conocimiento no sirve para nada en las organizaciones modernas.`,
+          `Propone reemplazar la distinción manual/no manual por trabajo sustentado en la fuerza física versus trabajo sustentado en el poder transformador de la palabra.`,
+          `Regresa a la teoría de Karl Marx sobre la homogeneidad del trabajo simple.`
+        ],
+        correct: 1,
+        explain: `Correcto. Todo trabajo requiere algo de manualidad y de conocimiento; lo decisivo en el trabajo emergente es que su capacidad transformadora descansa en la palabra y las conversaciones.`
+      },
+      {
+        q: `En la concepción tridimensional del trabajo, ¿qué papel cumple el «trabajo reflexivo de aprendizaje»?`,
+        options: [
+          `Trabajar sobre la manera en que trabajamos hoy para asegurar que seguiremos siendo efectivos en el futuro.`,
+          `Sustituir la coordinación entre departamentos por controles horarios más estrictos.`,
+          `Limitar la reflexión exclusivamente al ingeniero en su mesa de diseño.`
+        ],
+        correct: 0,
+        explain: `Correcto. Junto a la tarea individual y la coordinación, el trabajo reflexivo vuelve sobre nuestras prácticas presentes para innovar y evitar la obsolescencia futura.`
+      },
+      {
+        q: `¿En qué se diferencia fundamentalmente un gerente coach de un capataz tradicional?`,
+        options: [
+          `El coach hace las tareas técnicas de sus subordinados porque sabe más que ellos.`,
+          `El coach ejerce terapia psicológica para eliminar las metas de productividad.`,
+          `El coach sirve a su equipo facilitando el aprendizaje y disolviendo los obstáculos que frenan una capacidad de acción que es discontinua.`
+        ],
+        correct: 2,
+        explain: `Correcto. Como señalan Hammer y Blanchard, el coach invierte la pirámide para amplificar el trabajo del equipo y disolver obstáculos ciegos de desempeño.`
+      },
+      {
+        q: `Si un colaborador es competente para realizar una tarea y sincero al aceptarla, pero luego se distrae con otras prioridades e incumple reiteradamente los plazos, ¿qué dominio de la confianza está lesionado?`,
+        options: [
+          `El dominio de la responsabilidad.`,
+          `El dominio de la destreza física.`,
+          `El dominio de las afirmaciones descriptivas.`
+        ],
+        correct: 0,
+        explain: `Correcto. En el ciclo de la promesa, tener capacidad y sinceridad inicial no basta si falta cumplimiento sostenido en el tiempo: ahí opera el dominio de la responsabilidad.`
+      },
+      {
+        q: `Según el análisis de Niklas Luhmann retomado por Echeverría, ¿qué efecto produce la confianza frente al miedo en la acción humana?`,
+        options: [
+          `Elimina por completo cualquier contingencia o riesgo del entorno.`,
+          `Impulsa acciones de conservación para esconder recursos y evitar delegar.`,
+          `Reduce la incertidumbre y la complejidad, disolviendo el miedo y habilitando acciones transformadoras.`
+        ],
+        correct: 2,
+        explain: `Correcto. La desconfianza genera acciones defensivas de conservación; la confianza, aunque siempre es una apuesta, disuelve el miedo y alimenta la innovación y el emprendimiento.`
+      }
+    ];
+
+    // ==================== ESTADO Y PERSISTENCIA ====================
+    let currentParamFilter = 'all';
+    let selectedParamIndex = 0;
+    let currentScenarioMode = 'emerg';
+    let currentGlossaryCat = 'all';
+    let quizAnswers = {}; // { qIndex: optionIndex }
+    let simState = { normas: 55, solidaridad: 50, sinceridad: 60, competencias: 55 };
+
+    function saveAppStateSafe() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        window.notebookAppApi.setAppState({
+          quizAnswers: quizAnswers,
+          simState: simState,
+          selectedParamIndex: selectedParamIndex
+        });
+      } catch (e) {
+        // Ignorar errores en entorno local sin shim
+      }
+    }
+
+    // ==================== RENDERIZADO MODULO 01 ====================
+    function renderParamsTable() {
+      const tbody = document.getElementById('params-tbody');
+      if (!tbody) return;
+      const filtered = PARAMS_DATA.map(function(item, idx) {
+        return { item: item, idx: idx };
+      }).filter(function(entry) {
+        return currentParamFilter === 'all' || entry.item.cat === currentParamFilter;
+      });
+
+      tbody.innerHTML = filtered.map(function(entry) {
+        const isSel = entry.idx === selectedParamIndex;
+        return `<tr class="${isSel ? 'row-selected' : ''}" onclick="selectParamRow(${entry.idx})" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectParamRow(${entry.idx});}">
+          <td><strong>${entry.item.criterio}</strong></td>
+          <td style="color: var(--on-surface-variant);">${entry.item.trad}</td>
+          <td style="color: var(--secondary); font-weight: 600;">${entry.item.emerg}</td>
+        </tr>`;
+      }).join('');
+
+      updateParamDetail();
+    }
+
+    function selectParamRow(idx) {
+      if (idx < 0 || idx >= PARAMS_DATA.length) return;
+      selectedParamIndex = idx;
+      renderParamsTable();
+      saveAppStateSafe();
+    }
+
+    function updateParamDetail() {
+      const titleEl = document.getElementById('param-detail-title');
+      const bodyEl = document.getElementById('param-detail-body');
+      const item = PARAMS_DATA[selectedParamIndex];
+      if (!titleEl || !bodyEl || !item) return;
+      titleEl.textContent = `${item.criterio}: de «${item.trad}» a «${item.emerg}»`;
+      bodyEl.textContent = item.detalle;
+    }
+
+    function filterParams(cat, btn) {
+      currentParamFilter = cat;
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        const buttons = group.querySelectorAll('button');
+        buttons.forEach(function(b) { b.setAttribute('aria-pressed', 'false'); });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+      const firstMatch = PARAMS_DATA.findIndex(function(p) {
+        return cat === 'all' || p.cat === cat;
+      });
+      if (firstMatch !== -1) selectedParamIndex = firstMatch;
+      renderParamsTable();
+    }
+
+    // ==================== RENDERIZADO MODULO 02 ====================
+    function selectWorkDim(key, btn) {
+      const data = WORK_DIMS[key];
+      if (!data) return;
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('button').forEach(function(b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+
+      const tagEl = document.getElementById('work-dim-tag');
+      const titleEl = document.getElementById('work-dim-title');
+      const descEl = document.getElementById('work-dim-desc');
+      const extraEl = document.getElementById('work-dim-extra');
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (extraEl) extraEl.textContent = data.extra;
+    }
+
+    // ==================== RENDERIZADO MODULO 03 ====================
+    function setScenarioMode(mode) {
+      currentScenarioMode = mode;
+      const btnTrad = document.getElementById('btn-mode-trad');
+      const btnEmerg = document.getElementById('btn-mode-emerg');
+      if (btnTrad) btnTrad.setAttribute('aria-pressed', mode === 'trad' ? 'true' : 'false');
+      if (btnEmerg) btnEmerg.setAttribute('aria-pressed', mode === 'emerg' ? 'true' : 'false');
+      updateScenario();
+    }
+
+    function updateScenario() {
+      const sel = document.getElementById('scenario-select');
+      const labelEl = document.getElementById('scenario-mode-label');
+      const textEl = document.getElementById('scenario-text');
+      const lessonEl = document.getElementById('scenario-lesson');
+      if (!sel || !labelEl || !textEl || !lessonEl) return;
+
+      const idx = parseInt(sel.value, 10) || 0;
+      const item = SCENARIOS[idx];
+      if (!item) return;
+
+      if (currentScenarioMode === 'trad') {
+        labelEl.textContent = `Respuesta del modelo tradicional (Capataz)`;
+        textEl.textContent = item.trad;
+      } else {
+        labelEl.textContent = `Respuesta de la empresa emergente (Observador y Coach)`;
+        textEl.textContent = item.emerg;
+      }
+      lessonEl.textContent = item.lesson;
+    }
+
+    // ==================== RENDERIZADO MODULO 05 ====================
+    function selectTrustCase(idx, btn) {
+      const data = TRUST_CASES[idx];
+      if (!data) return;
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('button').forEach(function(b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+
+      const badgeEl = document.getElementById('trust-domain-badge');
+      const titleEl = document.getElementById('trust-case-title');
+      const analysisEl = document.getElementById('trust-case-analysis');
+      const actionEl = document.getElementById('trust-case-action');
+      if (badgeEl) {
+        badgeEl.className = `tag-chip ${data.badgeClass}`;
+        badgeEl.textContent = data.badge;
+      }
+      if (titleEl) titleEl.textContent = data.title;
+      if (analysisEl) analysisEl.textContent = data.analysis;
+      if (actionEl) actionEl.textContent = data.action;
+    }
+
+    function updateTrustSim(skipSave) {
+      const sNormas = document.getElementById('sl-normas');
+      const sSol = document.getElementById('sl-solidaridad');
+      const sSinc = document.getElementById('sl-sinceridad');
+      const sComp = document.getElementById('sl-competencias');
+      if (!sNormas || !sSol || !sSinc || !sComp) return;
+
+      simState = {
+        normas: parseInt(sNormas.value, 10),
+        solidaridad: parseInt(sSol.value, 10),
+        sinceridad: parseInt(sSinc.value, 10),
+        competencias: parseInt(sComp.value, 10)
+      };
+
+      const vNormas = document.getElementById('val-normas');
+      const vSol = document.getElementById('val-solidaridad');
+      const vSinc = document.getElementById('val-sinceridad');
+      const vComp = document.getElementById('val-competencias');
+      if (vNormas) vNormas.textContent = `${simState.normas} %`;
+      if (vSol) vSol.textContent = `${simState.solidaridad} %`;
+      if (vSinc) vSinc.textContent = `${simState.sinceridad} %`;
+      if (vComp) vComp.textContent = `${simState.competencias} %`;
+
+      const score = Math.round((simState.normas + simState.solidaridad + simState.sinceridad + simState.competencias) / 4);
+      const scoreEl = document.getElementById('sim-score-display');
+      const fillEl = document.getElementById('sim-meter-fill');
+      const badgeEl = document.getElementById('sim-regime-badge');
+      const titleEl = document.getElementById('sim-regime-title');
+      const descEl = document.getElementById('sim-regime-desc');
+
+      if (scoreEl) scoreEl.textContent = `${score} / 100`;
+      if (fillEl) fillEl.style.width = `${score}%`;
+
+      if (score < 40) {
+        if (fillEl) fillEl.style.backgroundColor = 'var(--error)';
+        if (badgeEl) { badgeEl.className = 'tag-chip tag-chip-error'; badgeEl.textContent = `Predominio del miedo`; }
+        if (titleEl) titleEl.textContent = `Clima de conservación y desconfianza`;
+        if (descEl) descEl.textContent = `Las personas sienten alta vulnerabilidad: evitan delegar, ocultan errores, rinden bajo el «techo» del cumplimiento mínimo y el trabajo se vive como sacrificio.`;
+      } else if (score < 72) {
+        if (fillEl) fillEl.style.backgroundColor = 'var(--data-2)';
+        if (badgeEl) { badgeEl.className = 'tag-chip'; badgeEl.textContent = `Zona de transición`; }
+        if (titleEl) titleEl.textContent = `Confianza parcial con fricciones`;
+        if (descEl) descEl.textContent = `Existen avances en competencias o normas, pero persisten brechas entre lo declarado y las prácticas en uso. El aprendizaje ocurre de modo intermitente.`;
+      } else {
+        if (fillEl) fillEl.style.backgroundColor = 'var(--positive)';
+        if (badgeEl) { badgeEl.className = 'tag-chip tag-chip-positive'; badgeEl.textContent = `Empresa emergente consolidada`; }
+        if (titleEl) titleEl.textContent = `Confianza transformadora y alto desempeño`;
+        if (descEl) descEl.textContent = `El sistema y las competencias conversacionales se refuerzan mutuamente: el miedo se disuelve, la autonomía responsable sostiene el «piso» y el equipo innova con sentido trascendente.`;
+      }
+
+      if (!skipSave) saveAppStateSafe();
+    }
+
+    function resetTrustSim() {
+      const sNormas = document.getElementById('sl-normas');
+      const sSol = document.getElementById('sl-solidaridad');
+      const sSinc = document.getElementById('sl-sinceridad');
+      const sComp = document.getElementById('sl-competencias');
+      if (sNormas) sNormas.value = 55;
+      if (sSol) sSol.value = 50;
+      if (sSinc) sSinc.value = 60;
+      if (sComp) sComp.value = 55;
+      updateTrustSim();
+    }
+
+    // ==================== GLOSARIO BUSCABLE ====================
+    function setGlossaryCat(cat, btn) {
+      currentGlossaryCat = cat;
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('button').forEach(function(b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+      filterGlossary();
+    }
+
+    function filterGlossary() {
+      const input = document.getElementById('glossary-search');
+      const grid = document.getElementById('glossary-grid');
+      const empty = document.getElementById('glossary-empty');
+      const countEl = document.getElementById('glossary-count');
+      if (!grid || !empty || !countEl) return;
+
+      const query = input ? input.value.trim().toLowerCase() : '';
+      const list = GLOSSARY_DATA.filter(function(item) {
+        const matchCat = currentGlossaryCat === 'all' || item.cat === currentGlossaryCat;
+        const matchText = !query || item.term.toLowerCase().includes(query) || item.def.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      countEl.textContent = `Mostrando ${list.length} de ${GLOSSARY_DATA.length} conceptos`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      grid.innerHTML = list.map(function(item) {
+        const catLabel = item.cat === 'crisis' ? `Tradicional vs. Emergente` : item.cat === 'lenguaje' ? `Lenguaje y Observador` : `Confianza y Liderazgo`;
+        return `<article class="figure-card">
+          <span class="tag-chip tag-chip-slate">${catLabel}</span>
+          <h4 class="subhead-title" style="margin-top: var(--space-sm); font-size: 1.08rem;">${item.term}</h4>
+          <p class="prose" style="font-size: 0.92rem; color: var(--on-surface-variant);">${item.def}</p>
+        </article>`;
+      }).join('');
+    }
+
+    function resetGlossary() {
+      const input = document.getElementById('glossary-search');
+      if (input) input.value = '';
+      currentGlossaryCat = 'all';
+      const firstBtn = document.querySelector('[aria-label="Filtrar conceptos por módulo"] button');
+      setGlossaryCat('all', firstBtn);
+    }
+
+    // ==================== CUESTIONARIO ====================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      if (!container || !scoreBadge) return;
+
+      let correctCount = 0;
+      QUIZ_DATA.forEach(function(q, qIdx) {
+        if (quizAnswers[qIdx] === q.correct) correctCount += 1;
+      });
+      scoreBadge.textContent = `Puntaje: ${correctCount} / ${QUIZ_DATA.length}`;
+
+      container.innerHTML = QUIZ_DATA.map(function(q, qIdx) {
+        const chosen = quizAnswers[qIdx];
+        const answered = typeof chosen === 'number';
+        const optionsHtml = q.options.map(function(opt, oIdx) {
+          let cls = 'quiz-option';
+          if (answered) {
+            if (oIdx === q.correct) cls += ' opt-correct';
+            else if (oIdx === chosen) cls += ' opt-wrong';
+          }
+          return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})">
+            <span class="index-num">${String.fromCharCode(65 + oIdx)}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join('');
+
+        const feedbackHtml = answered ? `<div class="aside-box" style="margin-top: var(--space-sm); border-top-color: ${chosen === q.correct ? 'var(--positive)' : 'var(--error)'};">
+          <p class="prose" style="font-size: 0.92rem;"><strong>${chosen === q.correct ? 'Respuesta acertada.' : 'Revisa la idea clave.'}</strong> ${q.explain}</p>
+        </div>` : '';
+
+        return `<article class="figure-card" style="display: grid; gap: var(--space-sm);">
+          <span class="index-num">Pregunta 0${qIdx + 1}</span>
+          <h4 class="subhead-title" style="font-size: 1.08rem; margin-bottom: var(--space-xs);">${q.q}</h4>
+          <div style="display: grid; gap: var(--space-xs);">${optionsHtml}</div>
+          ${feedbackHtml}
+        </article>`;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      saveAppStateSafe();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reiniciar cuestionario`;
+      }
+      quizAnswers = {};
+      renderQuiz();
+      saveAppStateSafe();
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              quizAnswers = saved.quizAnswers;
+            }
+            if (typeof saved.selectedParamIndex === 'number') {
+              selectedParamIndex = saved.selectedParamIndex;
+            }
+            if (saved.simState && typeof saved.simState === 'object') {
+              simState = saved.simState;
+              const sNormas = document.getElementById('sl-normas');
+              const sSol = document.getElementById('sl-solidaridad');
+              const sSinc = document.getElementById('sl-sinceridad');
+              const sComp = document.getElementById('sl-competencias');
+              if (sNormas && typeof simState.normas === 'number') sNormas.value = simState.normas;
+              if (sSol && typeof simState.solidaridad === 'number') sSol.value = simState.solidaridad;
+              if (sSinc && typeof simState.sinceridad === 'number') sSinc.value = simState.sinceridad;
+              if (sComp && typeof simState.competencias === 'number') sComp.value = simState.competencias;
+            }
+          }
+        } catch (e) {
+          // Continuar con estado inicial
+        }
+      }
+
+      renderParamsTable();
+      selectWorkDim('tarea', document.querySelector('[aria-label="Dimensiones del trabajo y subdominios"] button'));
+      updateScenario();
+      selectTrustCase(0, document.querySelector('[aria-label="Síntomas de quiebre de confianza"] button'));
+      updateTrustSim(true);
+      filterGlossary();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
