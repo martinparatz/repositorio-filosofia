@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>El mito del votante racional — Dossier interactivo sobre la obra de Bryan Caplan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--border-muted);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f2ec;
+      --warning: #785008;
+      --error-bg: #fdeceb;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3.card-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    /* Navigation index strip */
+    .index-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Figure cards & grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 1.4rem + 1.2vw, 2.4rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .quote-attr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.88; }
+    .btn-primary:active:not(:disabled) { transform: translateY(1px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Form Controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--outline);
+    }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 24px;
+    }
+
+    /* Tags & badges */
+    .tag-warm {
+      display: inline-block;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-slate {
+      display: inline-block;
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-positive {
+      display: inline-block;
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-error {
+      display: inline-block;
+      background: var(--error-bg);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Interactive Split Panels */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 380px;
+      margin-top: var(--space-md);
+    }
+
+    /* Expandable Details */
+    details.editorial-details {
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    details.editorial-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.editorial-details summary::-webkit-details-marker { display: none; }
+    details.editorial-details summary::after {
+      content: '+';
+      font-family: var(--font-label);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    details.editorial-details[open] summary::after {
+      content: '−';
+    }
+    .details-body {
+      padding: var(--space-sm) 0 var(--space-xs);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Searchable Glossary / Bias Cards */
+    .search-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .search-field {
+      flex: 1 1 260px;
+    }
+    .bias-card[hidden] {
+      display: none;
+    }
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-cell .m-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-cell .m-lbl {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    /* Formula & Equation display */
+    .formula-band {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .formula-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .formula-code {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    /* Paradigm Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.briefing-table tbody tr.is-highlighted {
+      background: var(--tag-warm-bg);
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Quiz Module */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-option {
+      min-height: 48px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .quiz-feedback.is-correct { border-left-color: var(--positive); }
+    .quiz-feedback.is-wrong { border-left-color: var(--error); }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .faq-item details {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+    .faq-item summary {
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      padding: var(--space-sm) 0;
+    }
+
+    /* Call to Action Grid */
+    .cta-band {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-xl);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    .footer-note {
+      border-top: var(--card-border);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .split-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .metric-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cta-band {
+        padding: var(--space-lg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD / HERO -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier Analítico</span>
+          <span class="dossier-meta">Bryan Caplan · Economía Política · Capítulos 1–8</span>
+        </div>
+        <span class="dossier-meta" id="saved-status-badge">Progreso guardado localmente en sesión</span>
+      </div>
+      <h1 class="title">El mito del votante racional</h1>
+      <p class="standfirst">Por qué las democracias prefieren las malas políticas: una guía interactiva sobre los sesgos económicos del electorado, el colapso del Milagro de la Agregación y el coste cero del error en las urnas.</p>
+
+      <nav class="index-nav" aria-label="Índice del dossier">
+        <a class="index-link" href="#paradoja"><span class="index-num">01</span> La paradoja</a>
+        <a class="index-link" href="#milagro"><span class="index-num">02</span> El milagro roto</a>
+        <a class="index-link" href="#prejuicios"><span class="index-num">03</span> Los 4 sesgos y la SAEE</a>
+        <a class="index-link" href="#irracionalidad"><span class="index-num">04</span> Ignorancia vs. Irracionalidad</a>
+        <a class="index-link" href="#paradigmas"><span class="index-num">05</span> Oferta política y paradigmas</a>
+        <a class="index-link" href="#autoevaluacion"><span class="index-num">06</span> Autoevaluación</a>
+        <a class="index-link" href="#faq"><span class="index-num">07</span> Preguntas y acción</a>
+      </nav>
+    </header>
+
+    <!-- SECCIÓN 01: LA PARADOJA DE LA DEMOCRACIA -->
+    <section id="paradoja" class="reveal-section" aria-labelledby="h-paradoja">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Tesis central</span>
+          <span class="dossier-meta">Introducción · La paradoja de la democracia</span>
+        </div>
+      </div>
+
+      <h2 id="h-paradoja" class="section-heading">La democracia falla precisamente porque hace aquello que los votantes desean</h2>
+      <p class="prose">Según la visión ingenua del interés público, la democracia funciona porque traduce la voluntad popular en políticas públicas. Según la mayoría de los críticos escépticos, fracasa porque los políticos traicionan esa voluntad y se venden a grupos de presión. Bryan Caplan da un giro radical a ambas posturas: el problema central no es que los representantes ignoren al electorado, sino que lo obedecen cuando el electorado sostiene convicciones económicas sistemáticamente erróneas.</p>
+      <p class="prose">Como en la programación informática —«si metes basura, obtienes basura»—, la opinión pública sensata es un bien público. Cuando un consumidor se equivoca al elegir en el mercado, asume personalmente la factura; cuando un votante se equivoca frente a la urna, el coste recae sobre toda la sociedad.</p>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="index-num">01 · EXTERNALIDAD</span>
+          <h3 class="card-heading">Comprar no es votar</h3>
+          <p class="prose">En el mercado el error tiene un precio directo. En democracia, la probabilidad de que un voto decida el resultado es casi nula, por lo que el votante traslada el coste de su insensatez al resto de ciudadanos.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02 · PSICOLOGÍA</span>
+          <h3 class="card-heading">Creencias preferidas</h3>
+          <p class="prose">Las personas no buscan solo hechos fríos: valoran ciertas visiones del mundo que les generan orgullo, consuelo o identidad moral, actuando como fieles devotos de una religión secular.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03 · LA MEZCLA</span>
+          <h3 class="card-heading">Tres ingredientes críticos</h3>
+          <p class="prose">Irracionalidad del votante, motivación altruista (no egoísta) y escaso margen de maniobra de los políticos se combinan para acelerar la aprobación de medidas populares pero dañinas.</p>
+        </article>
+      </div>
+
+      <aside class="aside-box" aria-label="Cita destacada de Ronald Coase">
+        <p class="quote-text">«No es probable que el empleado de una empresa que compra algo por diez y lo vende por ocho vaya a poder seguir actuando así mucho tiempo. […] Un político que despilfarre a lo grande los recursos de su país puede disfrutar de una carrera de éxitos.»</p>
+        <p class="quote-attr">— Ronald Coase, citado en los epígrafes de El mito del votante racional</p>
+      </aside>
+    </section>
+
+    <!-- SECCIÓN 02: MÁS ALLÁ DEL MILAGRO DE LA AGREGACIÓN -->
+    <section id="milagro" class="reveal-section" aria-labelledby="h-milagro">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · El milagro roto</span>
+          <span class="dossier-meta">Capítulo 1 · Ley de los Grandes Números vs. Sesgo Sistemático</span>
+        </div>
+      </div>
+
+      <h2 id="h-milagro" class="section-heading">La ignorancia individual puede cancelarse al votar; los prejuicios compartidos, jamás</h2>
+      <p class="prose">Décadas de sondeos prueban la profunda desinformación política: cerca de la mitad de los estadounidenses ignora que cada estado tiene dos senadores, tres cuartas partes desconocen la duración de su mandato y más de la mitad no sabe el nombre de su diputado. Sin embargo, defensores de la democracia como Page y Shapiro, o James Surowiecki, invocan el <strong>Milagro de la Agregación</strong>: si los errores individuales son aleatorios e independientes, la Ley de los Grandes Números hace que se cancelen entre sí y que la minoría informada decida el resultado óptimo.</p>
+      <p class="prose">Ese milagro funciona al estimar el peso de un buey (donde 787 estimaciones promediaron a medio kilo del valor real) o en el público de <em>¿Quién quiere ser millonario?</em> (91% de acierto). Pero fracasa por completo cuando los votantes cometen <strong>errores sistemáticos</strong> en una misma dirección.</p>
+
+      <div class="split-panel">
+        <div class="svg-stage">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="tag-slate" id="miracle-mode-tag">Modo A · Error aleatorio (Fig. 1.1)</span>
+            </div>
+            <span class="dossier-meta">Simulación interactiva · Votante mediano</span>
+          </div>
+          <svg id="miracle-svg" viewBox="0 0 640 310" role="img" aria-label="Gráfico de distribución de preferencias del votante mediano comparando error aleatorio frente a sesgo sistemático"></svg>
+          <p class="figure-label" style="margin-top: var(--space-sm);">Eje horizontal: postura económica (de proteccionismo / intervencionismo a política óptima informada). La línea sólida marca el voto mediano resultante.</p>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-heading">Experimenta con el modelo del votante mediano</h3>
+          <p class="prose" id="miracle-explainer">Cuando la ignorancia es puramente aleatoria, los votos equivocados a izquierda y derecha se neutralizan. El votante mediano coincide con el óptimo informado.</p>
+
+          <div class="btn-row" role="group" aria-label="Modo de error electoral">
+            <button type="button" class="btn-chip" id="btn-mode-random" aria-pressed="true" onclick="setMiracleMode('random')">Error aleatorio (Milagro)</button>
+            <button type="button" class="btn-chip" id="btn-mode-biased" aria-pressed="false" onclick="setMiracleMode('biased')">Sesgo sistemático (Caplan)</button>
+          </div>
+
+          <div class="field" style="margin-top: var(--space-sm);">
+            <label for="bias-shift-slider">Intensidad del sesgo compartido (<span id="bias-shift-val">0</span> puntos)</label>
+            <div class="range-wrap">
+              <input type="range" id="bias-shift-slider" min="0" max="45" step="1" value="0" oninput="onMiracleSlider(this.value)">
+            </div>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="m-lbl">Óptimo informado</span>
+              <span class="m-num">50</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-lbl">Votante mediano</span>
+              <span class="m-num" id="miracle-median-out">50</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-lbl">Resultado</span>
+              <span class="m-num" id="miracle-status-out">Óptimo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: LOS CUATRO PREJUICIOS SISTEMÁTICOS Y LA SAEE -->
+    <section id="prejuicios" class="reveal-section" aria-labelledby="h-prejuicios">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Evidencia empírica</span>
+          <span class="dossier-meta">Capítulos 2 y 3 · Encuesta SAEE y Público Ilustrado</span>
+        </div>
+      </div>
+
+      <h2 id="h-prejuicios" class="section-heading">Cuatro prejuicios sistemáticos explican el divorcio entre el público y los economistas</h2>
+      <p class="prose">Para comprobar si la sociedad comete errores sistemáticos, Caplan analiza la <strong>Encuesta a Expertos y Profanos acerca de la Economía (SAEE)</strong> de la Kaiser Family Foundation y aplica el método de «preferencias ilustradas» de Scott Althaus: estimar estadísticamente qué opinaría el público si poseyera un alto conocimiento económico, manteniendo constantes sus ingresos, edad, sexo o raza.</p>
+      <p class="prose">El hallazgo demuele la hipótesis del sesgo egoísta de los economistas: cuando el público adquiere formación económica —el <strong>Público Ilustrado</strong>—, sus respuestas abandonan los cuatro prejuicios y convergen hacia el consenso experto. En los datos de Althaus, la preferencia por un gobierno intervencionista frente al libre mercado pasa del <strong>62% / 38%</strong> real al <strong>47% / 53%</strong> ilustrado (+15 puntos promercado), y el apoyo a reducir el déficit sube del <strong>31%</strong> al <strong>52%</strong>.</p>
+
+      <!-- Gráfico interactivo SAEE -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="tag-warm">Escala SAEE 0–2</span>
+            <h3 class="card-heading" style="margin: 0;">Público general vs. Público Ilustrado vs. Economistas</h3>
+          </div>
+          <span class="dossier-meta">0 = No es motivo / Menor · 2 = Motivo determinante / Mayor</span>
+        </div>
+        <p class="prose">Selecciona un sesgo en los filtros inferiores o explora las siete preguntas clave de la SAEE documentadas en el libro:</p>
+        <div class="chart-box">
+          <canvas id="saeeChart" aria-label="Gráfico de barras comparando las respuestas promedio en la encuesta SAEE entre público general, público ilustrado y economistas"></canvas>
+        </div>
+        <p class="figure-label">Fuente: Encuesta a Expertos y Profanos acerca de la Economía (SAEE), tablas del Capítulo 3 de El mito del votante racional.</p>
+      </div>
+
+      <!-- Buscador y filtros de sesgos -->
+      <div class="search-toolbar" role="region" aria-label="Buscador y filtros de los cuatro sesgos económicos">
+        <div class="field search-field">
+          <label for="bias-search-input">Buscar concepto, autor o variable SAEE</label>
+          <input type="search" id="bias-search-input" class="field-input" placeholder="Ej.: Bastiat, gasolina, PROFHIGH, inmigración, Smith…" oninput="filterBiases()">
+        </div>
+        <div class="btn-row" role="group" aria-label="Filtrar por tipo de sesgo">
+          <button type="button" class="btn-chip" data-bias-filter="all" aria-pressed="true" onclick="setBiasFilter('all')">Todos (4)</button>
+          <button type="button" class="btn-chip" data-bias-filter="antimercado" aria-pressed="false" onclick="setBiasFilter('antimercado')">Antimercado</button>
+          <button type="button" class="btn-chip" data-bias-filter="antiextranjero" aria-pressed="false" onclick="setBiasFilter('antiextranjero')">Antiextranjero</button>
+          <button type="button" class="btn-chip" data-bias-filter="empleo" aria-pressed="false" onclick="setBiasFilter('empleo')">Creación de empleo</button>
+          <button type="button" class="btn-chip" data-bias-filter="pesimista" aria-pressed="false" onclick="setBiasFilter('pesimista')">Pesimista</button>
+        </div>
+      </div>
+
+      <p id="bias-search-empty" class="aside-box" hidden>Ningún sesgo coincide con tu búsqueda actual. Borra el texto del buscador o pulsa «Todos (4)» para ver los cuatro prejuicios.</p>
+
+      <div class="card-grid-2" id="bias-cards-container">
+        <!-- Sesgo 1 -->
+        <article class="figure-card bias-card" data-bias="antimercado" data-keywords="antimercado schumpeter mises schultze gasolina 1996 profhigh execpay beneficios monopolio mano invisible precios">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="index-num">01</span>
+              <span class="tag-warm">Sesgo antimercado</span>
+            </div>
+            <span class="dossier-meta">PROFHIGH · EXECPAY</span>
+          </div>
+          <h3 class="card-heading">Desconfianza hacia el ánimo de lucro y la mano invisible</h3>
+          <p class="prose">Tendencia a subestimar cómo el mercado armoniza el interés privado con el bien común y a percibir los beneficios empresariales como una mera transferencia o explotación.</p>
+          <div class="metric-strip">
+            <div class="metric-cell"><span class="m-lbl">Público (PROFHIGH)</span><span class="m-num">1,27</span></div>
+            <div class="metric-cell"><span class="m-lbl">P. Ilustrado</span><span class="m-num">0,41</span></div>
+            <div class="metric-cell"><span class="m-lbl">Economistas</span><span class="m-num">0,18</span></div>
+          </div>
+          <details class="editorial-details">
+            <summary>Ejemplos y cifras del libro</summary>
+            <div class="details-body">
+              <p><strong>Sobreestimación de beneficios:</strong> La opinión pública exagera la tasa de beneficio empresarial en un promedio del <strong>50%</strong> al alza. En <code>EXECPAY</code> («salarios de altos cargos excesivos»), el público puntúa <strong>1,59</strong> frente a <strong>0,69</strong> de economistas y <strong>0,83</strong> del Público Ilustrado.</p>
+              <p><strong>Gasolina de 1996:</strong> Casi todos los economistas atribuyeron el alza a oferta y demanda; apenas <strong>una cuarta parte</strong> del público estuvo de acuerdo (el resto vio monopolios o conspiraciones).</p>
+              <p><strong>Joseph Schumpeter:</strong> «El capitalismo plantea su litigio ante jueces que tienen ya la sentencia de muerte en sus bolsillos».</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Sesgo 2 -->
+        <article class="figure-card bias-card" data-bias="antiextranjero" data-keywords="antiextranjero antiforasteros proteccionismo aranceles ventaja comparativa smith krugman overseas inmigracion nineras mexico japon corte ingles amazon">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="index-num">02</span>
+              <span class="tag-warm">Sesgo antiextranjero</span>
+            </div>
+            <span class="dossier-meta">OVERSEAS · Comercio</span>
+          </div>
+          <h3 class="card-heading">Subestimar las ganancias de comerciar o trabajar con forasteros</h3>
+          <p class="prose">Propensión a ver el comercio internacional y la inmigración como juegos de suma cero en los que lo que ganan otros países o trabajadores extranjeros se le resta al país propio.</p>
+          <div class="metric-strip">
+            <div class="metric-cell"><span class="m-lbl">Apoyo quitar aranceles (1977)</span><span class="m-num">18%</span></div>
+            <div class="metric-cell"><span class="m-lbl">Brecha SAEE</span><span class="m-num">2.ª mayor</span></div>
+            <div class="metric-cell"><span class="m-lbl">Motor teórico</span><span class="m-num">Ventaja comp.</span></div>
+          </div>
+          <details class="editorial-details">
+            <summary>Ejemplos y cifras del libro</summary>
+            <div class="details-body">
+              <p><strong>La falacia fronteriza:</strong> Nadie se preocupa por el déficit comercial entre California y Nevada, ni por su propio «déficit» con Amazon o El Corte Inglés; el prejuicio aparece solo al cruzar fronteras. Caplan cita a un empresario exitoso en eBay que proponía un bloqueo naval a Japón y un muro en la frontera con México.</p>
+              <p><strong>Inmigración y especialización:</strong> Contratar niñeras mexicanas permite a madres estadounidenses cualificadas reincorporarse al empleo: comerciar con trabajo amplía la tarta económica igual que comerciar con bienes.</p>
+              <p><strong>SAEE:</strong> La deslocalización de empleos (<code>OVERSEAS</code>) y la ayuda exterior registran las dos mayores distancias entre público y economistas.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Sesgo 3 -->
+        <article class="figure-card bias-card" data-bias="empleo" data-keywords="creacion de empleo creacionismo bastiat tecnologia tech busprod productividad recortes blinder electrodomestico">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="index-num">03</span>
+              <span class="tag-warm">Sesgo de la creación de empleo</span>
+            </div>
+            <span class="dossier-meta">TECH · BUSPROD</span>
+          </div>
+          <h3 class="card-heading">Confundir prosperidad con horas de trabajo en vez de producción</h3>
+          <p class="prose">Tendencia a valorar el consumo de mano de obra por encima de su ahorro. Donde el público ve destrucción de empleos por tecnología o recortes, los economistas ven producir más con menos.</p>
+          <div class="metric-strip">
+            <div class="metric-cell"><span class="m-lbl">Público (TECH)</span><span class="m-num">1,26</span></div>
+            <div class="metric-cell"><span class="m-lbl">P. Ilustrado</span><span class="m-num">0,43</span></div>
+            <div class="metric-cell"><span class="m-lbl">Economistas</span><span class="m-num">0,27</span></div>
+          </div>
+          <details class="editorial-details">
+            <summary>Ejemplos y cifras del libro</summary>
+            <div class="details-body">
+              <p><strong>Sátira de Frédéric Bastiat:</strong> Si crear trabajo fuese el fin último, deberíamos desear suelos estériles y extinguir la inteligencia humana para requerir más esfuerzo por cada grano de trigo.</p>
+              <p><strong>Contradicción cotidiana:</strong> Casi nadie deja de comprar un electrodoméstico por ahorrar trabajo doméstico, pero en las urnas el público exige frenar los avances que ahorran trabajo. En <code>BUSPROD</code> (productividad demasiado lenta), economistas (<strong>1,43</strong>) y Público Ilustrado (<strong>1,49</strong>) superan al público (<strong>1,18</strong>).</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Sesgo 4 -->
+        <article class="figure-card bias-card" data-bias="pesimista" data-keywords="pesimista pesimismo smith hume spencer tocqueville income20 wage20 gap20 ingresos salarios nivel de vida ruinas">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="index-num">04</span>
+              <span class="tag-warm">Sesgo pesimista</span>
+            </div>
+            <span class="dossier-meta">INCOME20 · WAGE20</span>
+          </div>
+          <h3 class="card-heading">Exagerar la crisis presente e idealizar un pasado remoto</h3>
+          <p class="prose">Inclinación persistente a sobrestimar la gravedad de los problemas económicos y subestimar el avance del nivel de vida, los salarios y la economía pasada, presente y futura.</p>
+          <div class="metric-strip">
+            <div class="metric-cell"><span class="m-lbl">Público (INCOME20)</span><span class="m-num">0,39</span></div>
+            <div class="metric-cell"><span class="m-lbl">P. Ilustrado</span><span class="m-num">0,99</span></div>
+            <div class="metric-cell"><span class="m-lbl">Economistas</span><span class="m-num">1,14</span></div>
+          </div>
+          <details class="editorial-details">
+            <summary>Ejemplos y cifras del libro</summary>
+            <div class="details-body">
+              <p><strong>Ingresos y salarios en 20 años:</strong> En <code>INCOME20</code> (crecimiento de ingresos familiares frente al coste de la vida) y <code>WAGE20</code> (<strong>0,34</strong> público vs. <strong>0,76</strong> economistas), la ciudadanía cree mayoritariamente que quedó atrás. Solo en <code>GAP20</code> (desigualdad: <strong>1,70</strong> vs. <strong>1,85</strong>) ambos grupos coinciden en que la brecha creció.</p>
+              <p><strong>Clásicos contra el catastrofismo:</strong> Adam Smith recordó que «en un país caben muchas ruinas»; Herbert Spencer observó que «cuanto más mejora todo, más estruendosas se vuelven las exclamaciones de lo mal que van las cosas».</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: IGNORANCIA RACIONAL VS. IRRACIONALIDAD RACIONAL -->
+    <section id="irracionalidad" class="reveal-section" aria-labelledby="h-irracionalidad">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Economía del error político</span>
+          <span class="dossier-meta">Capítulos 4 y 5 · Curva de demanda de irracionalidad</span>
+        </div>
+      </div>
+
+      <h2 id="h-irracionalidad" class="section-heading">De la ignorancia racional a la irracionalidad racional: el bufet libre del voto</h2>
+      <p class="prose">La escuela clásica de la Elección Pública explicó la apatía política mediante la <strong>ignorancia racional</strong>: como un voto individual no cambia la elección, informarse no compensa (en 1992, el 89% conocía el choque entre Quayle y el personaje Murphy Brown, y el 86% sabía que la perra de los Bush se llamaba Millie, frente a solo un 19% que conocía la postura ambiental de Clinton). Pero la ignorancia por sí sola produce errores aleatorios, no sesgos dogmáticos.</p>
+      <p class="prose">Caplan propone un paso más: la <strong>irracionalidad racional</strong>. Mientras que el ignorante racional se cansa de buscar la verdad, el irracional racional <em>evita activamente buscarla</em> cuando la verdad amenaza una creencia que le resulta reconfortante. Y el precio privado de esa lealtad ideológica depende directamente de la probabilidad <em>p</em> de que su voto rompa un empate.</p>
+
+      <div class="formula-band">
+        <div class="formula-box">
+          <span class="figure-label">Regla privada del votante</span>
+          <span class="formula-code">Beneficio psicológico − (p × Coste material) &gt; 0</span>
+        </div>
+        <div class="formula-box">
+          <span class="figure-label">Regla de eficiencia social</span>
+          <span class="formula-code">Beneficio psicológico − Coste material &gt; 0</span>
+        </div>
+      </div>
+
+      <!-- Simulador de la Curva de Demanda de Irracionalidad -->
+      <div class="split-panel">
+        <div class="svg-stage">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="tag-warm">Curva de demanda cuasineoclásica (Fig. 5.2 / 5.5)</span>
+            </div>
+            <span class="dossier-meta">Precio implícito (P) vs. Irracionalidad (Q)</span>
+          </div>
+          <svg id="demand-svg" viewBox="0 0 640 330" role="img" aria-label="Curva de demanda de irracionalidad mostrando cómo cae el consumo de sesgos cuando sube el coste privado p por D"></svg>
+          <p class="figure-label" style="margin-top: var(--space-sm);">En el mercado (P alto), el consumidor exige precisión y Q ≈ 0. En elecciones masivas (p ≈ 0), el precio cae a casi cero y el votante consume irracionalidad hasta el punto de saciedad.</p>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-heading">Calculadora del precio de la irracionalidad</h3>
+
+          <div class="btn-row" role="group" aria-label="Escenarios del libro">
+            <button type="button" class="btn-chip" onclick="loadIrrationalPreset('market')">Mercado (p = 1)</button>
+            <button type="button" class="btn-chip" onclick="loadIrrationalPreset('island')">Isla Crusoe (2 hab.)</button>
+            <button type="button" class="btn-chip" onclick="loadIrrationalPreset('committee')">1.000 Crusoes (p = 0,1%)</button>
+            <button type="button" class="btn-chip" onclick="loadIrrationalPreset('election')">Elección nacional</button>
+          </div>
+
+          <div class="control-grid" style="margin-top: var(--space-sm);">
+            <div class="field">
+              <label for="calc-p-select">Probabilidad voto decisivo (p)</label>
+              <select id="calc-p-select" class="field-select" onchange="updateIrrationalCalc()">
+                <option value="1">100% (1 de 1 · Mercado)</option>
+                <option value="0.5">50% (Isla de 2 habitantes)</option>
+                <option value="0.001" selected>0,1% (Comité de 1.000)</option>
+                <option value="0.00001">0,001% (100.000 votantes)</option>
+                <option value="0.0000001">≈ 0% (Elección masiva)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calc-d-num">Coste material per cápita D (USD)</label>
+              <input type="number" id="calc-d-num" class="field-input" min="100" max="10000" step="100" value="1000" oninput="syncDFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="calc-d-slider">Ajustar coste D (100 – 10.000 USD)</label>
+            <div class="range-wrap">
+              <input type="range" id="calc-d-slider" min="100" max="10000" step="100" value="1000" oninput="syncDFromSlider(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="calc-b-slider">Beneficio psicológico individual B: <strong id="calc-b-label">1,00 USD</strong></label>
+            <div class="range-wrap">
+              <input type="range" id="calc-b-slider" min="0.5" max="20" step="0.5" value="1" oninput="updateIrrationalCalc()">
+            </div>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="m-lbl">Precio privado (p × D)</span>
+              <span class="m-num" id="out-private-cost">1,00 USD</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-lbl">Decisión del votante</span>
+              <span class="m-num" id="out-voter-choice">Irracional</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-lbl">Balance social / pers.</span>
+              <span class="m-num" id="out-social-net">−999 USD</span>
+            </div>
+          </div>
+          <p class="prose" id="out-scenario-note" style="font-size: 0.92rem; color: var(--on-surface-variant);"></p>
+        </div>
+      </div>
+
+      <!-- Casos históricos de racionalidad reactiva al coste -->
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="index-num">EJEMPLO 01 · CAPÍTULO 5</span>
+          <h3 class="card-heading">Robinson Crusoe y Viernes</h3>
+          <p class="prose">Si Crusoe margina a Viernes de la agricultura en una isla de dos habitantes, paga directamente el empobrecimiento. Con 1.000 Crusoes votando (<em>p</em> = 0,1%), un coste de 1.000 dólares le cuesta privadamente 1 dólar: 501 votos sacrifican 1.000.000 de dólares comunes por 501 dólares de orgullo.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">EJEMPLO 02 · GAETANO MOSCA</span>
+          <h3 class="card-heading">Cuando el error cuesta la vida</h3>
+          <p class="prose">En paz o ventaja militar, creer ciegamente que morir en batalla garantiza el paraíso brinda consuelo gratuito. Ante la derrota inminente y la muerte real, el coste privado sube al máximo y la mayoría opta por huir: la racionalidad latente retoma el mando.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">EJEMPLO 03 · URSS</span>
+          <h3 class="card-heading">Stalin y la bomba atómica</h3>
+          <p class="prose">Stalin toleró el dogma pseudocientífico de Lysenko en la agricultura porque las hambrunas no amenazaban su poder. Pero frenó la persecución ideológica contra la relatividad y la mecánica cuántica cuando Kurchatov advirtió que sin ellas no habría arma nuclear.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: HVE, OFERTA POLÍTICA Y PARADIGMAS -->
+    <section id="paradigmas" class="reveal-section" aria-labelledby="h-paradigmas">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Oferta política y paradigmas</span>
+          <span class="dossier-meta">Capítulos 6, 7 y 8 · Comparación de modelos democráticos</span>
+        </div>
+      </div>
+
+      <h2 id="h-paradigmas" class="section-heading">Altruismo en la urna, incentivos de los políticos y choque de paradigmas</h2>
+      <p class="prose">Contra el tópico popular y académico, la <strong>Hipótesis del Votante Egoísta (HVE)</strong> es empíricamente falsa: la renta apenas predice el voto (un millonario negro tiene más probabilidades de votar demócrata que un conserje blanco, y los mayores no apoyan más la Seguridad Social que los jóvenes). Precisamente porque votar cuesta casi cero, el votante «compra» altruismo y probidad moral en la urna: un millonario que vota subirse impuestos 1.000 dólares con <em>p</em> = 1 entre 100.000 paga un coste esperado de 1 centavo. Paradoja central: <strong>votantes irracionales y altruistas alcanzan consenso en el error mucho más rápido que votantes egoístas</strong>.</p>
+      <p class="prose">¿Y los políticos, burócratas y medios? Como los ciudadanos rechazan a los candidatos que los contradicen con cuentas frías, suele ser más rentable <strong>exacerbar los sesgos</strong> y amplificar anécdotas llamativas («disponibilidad en cascada», descrita por Kuran y Sunstein) que enmendar al electorado.</p>
+
+      <div class="btn-row" style="margin-top: var(--space-md);" role="group" aria-label="Resaltar paradigma en la tabla">
+        <button type="button" class="btn-chip" data-paradigm="all" aria-pressed="true" onclick="highlightParadigm('all')">Ver todos</button>
+        <button type="button" class="btn-chip" data-paradigm="naive" aria-pressed="false" onclick="highlightParadigm('naive')">Visión ingenua</button>
+        <button type="button" class="btn-chip" data-paradigm="public-choice" aria-pressed="false" onclick="highlightParadigm('public-choice')">Elección Pública</button>
+        <button type="button" class="btn-chip" data-paradigm="miracle" aria-pressed="false" onclick="highlightParadigm('miracle')">Milagro Agregación</button>
+        <button type="button" class="btn-chip" data-paradigm="caplan" aria-pressed="false" onclick="highlightParadigm('caplan')">Irracionalidad Racional</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Paradigma</th>
+              <th>Supuesto sobre el votante</th>
+              <th>Mecanismo principal</th>
+              <th>Rol de políticos y élites</th>
+              <th>Conclusión institucional</th>
+            </tr>
+          </thead>
+          <tbody id="paradigm-tbody">
+            <tr data-row-paradigm="naive">
+              <td><strong>Visión ingenua del interés público</strong></td>
+              <td>Informado, racional y orientado al bien común.</td>
+              <td>El voto agrega deseos sensatos y produce políticas óptimas.</td>
+              <td>Ejecutan fielmente la voluntad popular.</td>
+              <td>Más democracia directa mejora siempre el resultado.</td>
+            </tr>
+            <tr data-row-paradigm="public-choice">
+              <td><strong>Elección Pública Clásica</strong></td>
+              <td>Racional pero desinformado (<em>ignorancia racional</em>) y egoísta.</td>
+              <td>La ignorancia abre paso a grupos de presión y captura regulatoria.</td>
+              <td>Se escaquean y benefician a intereses concentrados.</td>
+              <td>La democracia falla cuando los políticos se apartan del votante.</td>
+            </tr>
+            <tr data-row-paradigm="miracle">
+              <td><strong>Milagro de la Agregación</strong></td>
+              <td>Ignorante pero sin sesgo sistemático (expectativas racionales).</td>
+              <td>Los errores aleatorios se cancelan por la Ley de los Grandes Números.</td>
+              <td>Compiten por el votante mediano, que coincide con el informado.</td>
+              <td>La ignorancia individual no impide políticas eficientes.</td>
+            </tr>
+            <tr data-row-paradigm="caplan" class="is-highlighted">
+              <td><strong>Irracionalidad Racional (Caplan)</strong></td>
+              <td>Altruista pero sistemáticamente sesgado al coste privado <em>p</em> ≈ 0.</td>
+              <td>Consume creencias preferidas (4 sesgos) hasta la saciedad; el milagro falla.</td>
+              <td>Obedecen encuestas y explotan sesgos; solo la fe ciega da cierto margen.</td>
+              <td>Confiar menos en decisiones mayoritarias y más en mercados e instituciones independientes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: CUESTIONARIO INTERACTIVO DE AUTOEVALUACIÓN -->
+    <section id="autoevaluacion" class="reveal-section" aria-labelledby="h-quiz">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Autoevaluación</span>
+          <span class="dossier-meta">Basado en ítems reales de la SAEE y la tesis de Caplan</span>
+        </div>
+      </div>
+
+      <h2 id="h-quiz" class="section-heading">Pon a prueba tus intuiciones económicas frente a la SAEE</h2>
+      <p class="prose">Responde estas seis preguntas extraídas de los datos y distinciones del libro. Tras cada respuesta verás cómo se sitúa tu intuición frente al promedio del público general, el Público Ilustrado y el consenso de los economistas.</p>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="tag-slate" id="quiz-step-badge">Pregunta 1 de 6</span>
+            <span class="dossier-meta" id="quiz-score-meta">Aciertos con evidencia económica: 0 / 6</span>
+          </div>
+          <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="handleQuizReset(this)">Reiniciar cuestionario</button>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div id="quiz-body"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 07: PREGUNTAS FRECUENTES Y LLAMADAS A LA ACCIÓN -->
+    <section id="faq" class="reveal-section" aria-labelledby="h-faq">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">07 · Críticas, FAQ y acción</span>
+          <span class="dossier-meta">Prefacio, Capítulos 7–8 y Conclusión</span>
+        </div>
+      </div>
+
+      <h2 id="h-faq" class="section-heading">Preguntas frecuentes y objeciones principales al libro</h2>
+      <p class="prose">En el prefacio y los capítulos finales, Bryan Caplan responde directamente a las críticas académicas y periodísticas recibidas tras la publicación de la obra.</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <details>
+            <summary>¿No opinan así los economistas simplemente por sesgo ideológico o altos salarios?</summary>
+            <div class="details-body">
+              <p>Caplan somete esa hipótesis a prueba mediante el concepto de <strong>Público Ilustrado</strong> en la SAEE. Al controlar estadísticamente por ingresos, riqueza, raza, sexo y afiliación política, un ciudadano con formación económica piensa casi igual que los economistas, independientemente de su bolsillo. Es la educación económica, y no el sueldo de los profesores, la que explica la brecha.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>¿No es contradictorio confiar en el consenso de los economistas y rechazar su consenso sobre la racionalidad del votante? (Crítica de Christopher Hayes)</summary>
+            <div class="details-body">
+              <p>No porque la premisa de Caplan no sea que los economistas sean infalibles, sino que merecen el beneficio de la duda y que la carga de la prueba recae en quien cuestiona su consenso. Al negar la racionalidad del votante, Caplan asume esa carga de la prueba aportando evidencia empírica directa (SAEE) y una reconciliación teórica compatible con la microeconomía.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>¿No es la tolerancia hacia opiniones erróneas un precio pequeño por la estabilidad democrática? (Crítica de Louis Menand)</summary>
+            <div class="details-body">
+              <p>Caplan responde que esa objeción confunde grados distintos de democracia con un todo o nada. Estados Unidos ha mantenido una enorme estabilidad institucional combinando el voto con mayorías cualificadas, el Tribunal Supremo y organismos independientes como la Reserva Federal. Se puede limitar el alcance de la democracia sin provocar descontento social.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>Si Reagan firmó tratados de libre comercio pese al proteccionismo popular, ¿realmente importa el sesgo del votante? (Crítica de Daniel Casse)</summary>
+            <div class="details-body">
+              <p>Caplan concede que las democracias adoptan políticas mejores de lo que la opinión pública sugeriría, pero eso no vuelve irrelevante el sesgo: los aranceles iniciales se aprobaron para ganar votos, y durante décadas los políticos temieron liberalizar para no perderlos. Además, importa el estado general de la política vigente, no solo los cambios marginales recientes.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>¿Significa este diagnóstico que la democracia debe abolirse? ¿Qué alternativas existen?</summary>
+            <div class="details-body">
+              <p>El libro no aboga por dictaduras, sino por reequilibrar la mezcla entre Estado y mercado: cuando aumenta el pesimismo fundado sobre las decisiones colectivas, tiene sentido confiar relativamente más en los mercados, reforzar el estudio riguroso de la economía y ampliar ámbitos despolitizados (como ya ocurrió con la separación histórica entre Iglesia y Estado).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Llamadas a la acción -->
+      <div class="cta-band" aria-labelledby="h-cta">
+        <span class="tag-warm">Conclusiones prácticas · Llamadas a la acción</span>
+        <h3 id="h-cta" class="section-heading" style="margin-top: var(--space-sm);">Tres pasos para no caer en la trampa del votante racional</h3>
+        <div class="card-grid" style="margin-top: var(--space-md);">
+          <article class="figure-card">
+            <span class="index-num">ACCIÓN 01</span>
+            <h4 class="card-heading">Audita tus «creencias gratuitas»</h4>
+            <p class="prose">Antes de defender una medida porque te hace sentir virtuoso o solidario, pregúntate qué evidencia empírica la respalda y si la aplicarías en tu economía personal.</p>
+            <div class="btn-row" style="margin-top: auto;">
+              <a class="btn-secondary" href="#autoevaluacion" style="text-decoration: none; display: inline-flex; align-items: center;">Repetir autoevaluación</a>
+            </div>
+          </article>
+          <article class="figure-card">
+            <span class="index-num">ACCIÓN 02</span>
+            <h4 class="card-heading">Detecta los cuatro sesgos en el debate público</h4>
+            <p class="prose">Entrena el ojo crítico frente a titulares sobre beneficios empresariales, aranceles, automatización laboral o catastrofismo salarial usando los datos de la SAEE.</p>
+            <div class="btn-row" style="margin-top: auto;">
+              <a class="btn-secondary" href="#prejuicios" style="text-decoration: none; display: inline-flex; align-items: center;">Explorar datos SAEE</a>
+            </div>
+          </article>
+          <article class="figure-card">
+            <span class="index-num">ACCIÓN 03</span>
+            <h4 class="card-heading">Compara costes privados frente a sociales</h4>
+            <p class="prose">Utiliza el simulador de irracionalidad racional para comprender por qué las decisiones de mercado disciplinan el error y por qué las urnas lo abaratan.</p>
+            <div class="btn-row" style="margin-top: auto;">
+              <a class="btn-secondary" href="#irracionalidad" style="text-decoration: none; display: inline-flex; align-items: center;">Abrir simulador</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="footer-note">
+        <p><strong>Fuentes y trazabilidad:</strong> Todo el contenido, citas, ejemplos y cifras de este dossier proceden exclusivamente de los extractos de <em>El mito del votante racional: Por qué las democracias prefieren las malas políticas</em> de Bryan Caplan, incluyendo los datos de la Encuesta a Expertos y Profanos acerca de la Economía (SAEE, Kaiser Family Foundation) y las referencias a Adam Smith, David Hume, Frédéric Bastiat, Joseph Schumpeter, Gaetano Mosca, Ronald Coase, Scott Althaus, James Surowiecki, Paul Krugman, Timur Kuran y Cass Sunstein.</p>
+      </footer>
+    </section>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. HELPER TOKENS & STATE MANAGEMENT
+    // =========================================================================
+    function getToken(name, fallback) {
+      try {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return val || fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    const appState = {
+      miracleMode: `random`,
+      miracleBias: 0,
+      biasFilter: `all`,
+      biasQuery: ``,
+      calcP: `0.001`,
+      calcD: 1000,
+      calcB: 1,
+      quizIndex: 0,
+      quizAnswers: {},
+      quizCompleted: false
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            miracleMode: appState.miracleMode,
+            miracleBias: appState.miracleBias,
+            biasFilter: appState.biasFilter,
+            biasQuery: appState.biasQuery,
+            calcP: appState.calcP,
+            calcD: appState.calcD,
+            calcB: appState.calcB,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers,
+            quizCompleted: appState.quizCompleted
+          });
+        }
+      } catch (e) {
+        // Ignore storage unavailability outside sandbox
+      }
+    }
+
+    // =========================================================================
+    // 2. SECCIÓN 02: SIMULADOR DEL MILAGRO DE LA AGREGACIÓN (SVG)
+    // =========================================================================
+    function renderMiracleSvg() {
+      const svg = document.getElementById(`miracle-svg`);
+      if (!svg) return;
+
+      const cPrimary = getToken(`--on-surface`, `#17181a`);
+      const cMuted = getToken(`--on-surface-variant`, `#56585c`);
+      const cGrid = getToken(`--outline-variant`, `#dedad0`);
+      const cData1 = getToken(`--data-1`, `#1f4e5f`);
+      const cData2 = getToken(`--data-2`, `#d99000`);
+      const cData4 = getToken(`--data-4`, `#b84a39`);
+      const cPos = getToken(`--positive`, `#2b6e52`);
+
+      const w = 640;
+      const h = 310;
+      const padL = 44;
+      const padR = 30;
+      const padT = 36;
+      const baseY = 250;
+      const plotW = w - padL - padR;
+
+      const isBiased = appState.miracleMode === `biased`;
+      const shift = isBiased ? appState.miracleBias : 0;
+      const medianVal = Math.max(5, 50 - shift);
+      const meanMu = medianVal;
+      const sigma = isBiased ? 14 : 18;
+
+      function xScale(v) {
+        return padL + (v / 100) * plotW;
+      }
+
+      // Gaussian curve points
+      const pts = [];
+      let maxPdf = 0;
+      for (let v = 0; v <= 100; v += 1) {
+        const z = (v - meanMu) / sigma;
+        const pdf = Math.exp(-0.5 * z * z);
+        if (pdf > maxPdf) maxPdf = pdf;
+        pts.push({ v: v, pdf: pdf });
+      }
+      const peakH = 165;
+      const pathD = pts.map(function(pt, idx) {
+        const x = xScale(pt.v).toFixed(1);
+        const y = (baseY - (pt.pdf / maxPdf) * peakH).toFixed(1);
+        return (idx === 0 ? `M ` : ` L `) + x + ` ` + y;
+      }).join(``);
+
+      const areaD = pathD + ` L ` + xScale(100).toFixed(1) + ` ` + baseY + ` L ` + xScale(0).toFixed(1) + ` ` + baseY + ` Z`;
+      const optX = xScale(50).toFixed(1);
+      const medX = xScale(medianVal).toFixed(1);
+      const activeColor = isBiased && shift > 0 ? cData4 : cData1;
+
+      const labelMedianY = isBiased && shift > 4 ? padT + 14 : padT + 32;
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${baseY}" x2="${w - padR}" y2="${baseY}" stroke="${cPrimary}" stroke-width="1.5" />
+        <line x1="${padL}" y1="140" x2="${w - padR}" y2="140" stroke="${cGrid}" stroke-dasharray="3 4" stroke-width="1" />
+        <line x1="${padL}" y1="85" x2="${w - padR}" y2="85" stroke="${cGrid}" stroke-dasharray="3 4" stroke-width="1" />
+
+        <path d="${areaD}" fill="${activeColor}" fill-opacity="0.14" />
+        <path d="${pathD}" fill="none" stroke="${activeColor}" stroke-width="3" />
+
+        <!-- Óptimo informado (50) -->
+        <line x1="${optX}" y1="${padT}" x2="${optX}" y2="${baseY}" stroke="${cPos}" stroke-width="2" stroke-dasharray="5 4" />
+        <circle cx="${optX}" cy="${baseY}" r="4.5" fill="${cPos}" />
+        <text x="${optX}" y="${padT - 8}" text-anchor="middle" fill="${cPos}" font-family="Geist Mono, monospace" font-size="11" font-weight="600">ÓPTIMO INFORMADO (50)</text>
+
+        <!-- Votante mediano -->
+        <line x1="${medX}" y1="${padT + 16}" x2="${medX}" y2="${baseY}" stroke="${activeColor}" stroke-width="2.5" />
+        <circle cx="${medX}" cy="${baseY}" r="5" fill="${activeColor}" />
+        ${isBiased && shift > 0 ? `<text x="${medX}" y="${labelMedianY}" text-anchor="middle" fill="${cData4}" font-family="Geist Mono, monospace" font-size="11" font-weight="600">VOTO MEDIANO (${medianVal})</text>` : ``}
+
+        ${isBiased && shift > 0 ? `
+          <line x1="${optX}" y1="115" x2="${medX}" y2="115" stroke="${cData2}" stroke-width="2.5" />
+          <text x="${((Number(optX) + Number(medX)) / 2).toFixed(1)}" y="108" text-anchor="middle" fill="${cPrimary}" font-family="Geist Mono, monospace" font-size="11" font-weight="600">SESGO −${shift}</text>
+        ` : ``}
+
+        <!-- Eje X labels -->
+        <text x="${xScale(10)}" y="${baseY + 22}" text-anchor="start" fill="${cMuted}" font-family="Geist Mono, monospace" font-size="11">MALA POLÍTICA (SESGO)</text>
+        <text x="${xScale(50)}" y="${baseY + 22}" text-anchor="middle" fill="${cPrimary}" font-family="Geist Mono, monospace" font-size="11">EQUILIBRIO</text>
+        <text x="${xScale(92)}" y="${baseY + 22}" text-anchor="end" fill="${cMuted}" font-family="Geist Mono, monospace" font-size="11">EXTREMO OPUESTO</text>
+      `;
+
+      const medOut = document.getElementById(`miracle-median-out`);
+      const statusOut = document.getElementById(`miracle-status-out`);
+      const modeTag = document.getElementById(`miracle-mode-tag`);
+      const explainer = document.getElementById(`miracle-explainer`);
+
+      if (medOut) medOut.textContent = `${medianVal}`;
+      if (statusOut) {
+        statusOut.textContent = shift === 0 ? `Óptimo` : `Desviado (−${shift})`;
+        statusOut.style.color = shift === 0 ? cPos : cData4;
+      }
+      if (modeTag) {
+        modeTag.textContent = isBiased ? `Modo B · Sesgo sistemático (Cap. 6)` : `Modo A · Error aleatorio (Fig. 1.1)`;
+      }
+      if (explainer) {
+        explainer.textContent = isBiased
+          ? `Al compartir un sesgo sistemático (por ejemplo, proteccionismo o rechazo al mercado), los errores ya no se cancelan: se acumulan en la misma dirección y arrastran al votante mediano hacia una mala política.`
+          : `Cuando la ignorancia es puramente aleatoria, los votos equivocados a izquierda y derecha se neutralizan. El votante mediano coincide con el óptimo informado.`;
+      }
+    }
+
+    function setMiracleMode(mode) {
+      appState.miracleMode = mode;
+      const btnR = document.getElementById(`btn-mode-random`);
+      const btnB = document.getElementById(`btn-mode-biased`);
+      const slider = document.getElementById(`bias-shift-slider`);
+      const valLbl = document.getElementById(`bias-shift-val`);
+
+      if (btnR) btnR.setAttribute(`aria-pressed`, mode === `random` ? `true` : `false`);
+      if (btnB) btnB.setAttribute(`aria-pressed`, mode === `biased` ? `true` : `false`);
+
+      if (mode === `random`) {
+        appState.miracleBias = 0;
+        if (slider) slider.value = `0`;
+      } else if (appState.miracleBias === 0) {
+        appState.miracleBias = 22;
+        if (slider) slider.value = `22`;
+      }
+      if (valLbl) valLbl.textContent = `${appState.miracleBias}`;
+
+      renderMiracleSvg();
+      persistState();
+    }
+
+    function onMiracleSlider(val) {
+      const num = Number(val);
+      appState.miracleBias = num;
+      appState.miracleMode = num > 0 ? `biased` : `random`;
+      const btnR = document.getElementById(`btn-mode-random`);
+      const btnB = document.getElementById(`btn-mode-biased`);
+      const valLbl = document.getElementById(`bias-shift-val`);
+
+      if (btnR) btnR.setAttribute(`aria-pressed`, appState.miracleMode === `random` ? `true` : `false`);
+      if (btnB) btnB.setAttribute(`aria-pressed`, appState.miracleMode === `biased` ? `true` : `false`);
+      if (valLbl) valLbl.textContent = `${num}`;
+
+      renderMiracleSvg();
+      persistState();
+    }
+
+    // =========================================================================
+    // 3. SECCIÓN 03: GRÁFICO SAEE (CHART.JS) Y BUSCADOR DE SESGOS
+    // =========================================================================
+    const saeeDataset = [
+      { code: `PROFHIGH`, label: `Beneficios excesivos (PROFHIGH)`, bias: `antimercado`, pub: 1.27, enl: 0.41, eco: 0.18 },
+      { code: `EXECPAY`, label: `Salarios directivos excesivos (EXECPAY)`, bias: `antimercado`, pub: 1.59, enl: 0.83, eco: 0.69 },
+      { code: `TECH`, label: `Tecnología suprime empleo (TECH)`, bias: `empleo`, pub: 1.26, enl: 0.43, eco: 0.27 },
+      { code: `BUSPROD`, label: `Productividad lenta (BUSPROD)`, bias: `empleo`, pub: 1.18, enl: 1.49, eco: 1.43 },
+      { code: `INCOME20`, label: `Ingresos familiares 20 años (INCOME20)`, bias: `pesimista`, pub: 0.39, enl: 0.99, eco: 1.14 },
+      { code: `WAGE20`, label: `Salarios medios 20 años (WAGE20)`, bias: `pesimista`, pub: 0.34, enl: 0.52, eco: 0.76 },
+      { code: `GAP20`, label: `Brecha de ingresos (GAP20)`, bias: `pesimista`, pub: 1.70, enl: 1.86, eco: 1.85 }
+    ];
+
+    let saeeChartInstance = null;
+
+    function renderSaeeChart() {
+      const canvas = document.getElementById(`saeeChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const filtered = appState.biasFilter === `all` || appState.biasFilter === `antiextranjero`
+        ? saeeDataset
+        : saeeDataset.filter(function(d) { return d.bias === appState.biasFilter; });
+
+      const labels = filtered.map(function(d) { return d.label; });
+      const pubData = filtered.map(function(d) { return d.pub; });
+      const enlData = filtered.map(function(d) { return d.enl; });
+      const ecoData = filtered.map(function(d) { return d.eco; });
+
+      const cData1 = getToken(`--data-1`, `#1f4e5f`);
+      const cData2 = getToken(`--data-2`, `#d99000`);
+      const cData4 = getToken(`--data-4`, `#b84a39`);
+      const cInk = getToken(`--on-surface`, `#17181a`);
+      const cGrid = getToken(`--outline-variant`, `#dedad0`);
+
+      if (saeeChartInstance) {
+        saeeChartInstance.data.labels = labels;
+        saeeChartInstance.data.datasets[0].data = pubData;
+        saeeChartInstance.data.datasets[1].data = enlData;
+        saeeChartInstance.data.datasets[2].data = ecoData;
+        saeeChartInstance.update();
+        return;
+      }
+
+      saeeChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Público general`,
+              data: pubData,
+              backgroundColor: cData4,
+              borderRadius: 2
+            },
+            {
+              label: `Público Ilustrado`,
+              data: enlData,
+              backgroundColor: cData2,
+              borderRadius: 2
+            },
+            {
+              label: `Economistas`,
+              data: ecoData,
+              backgroundColor: cData1,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: `y`,
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: {
+                color: cInk,
+                font: { family: `Plus Jakarta Sans, sans-serif`, size: 12, weight: `600` }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `${ctx.dataset.label}: ${ctx.parsed.x.toFixed(2)} / 2,00`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 2,
+              grid: { color: cGrid },
+              ticks: {
+                color: cInk,
+                font: { family: `Geist Mono, monospace`, size: 11 }
+              },
+              title: {
+                display: true,
+                text: `Promedio en escala SAEE (0 a 2)`,
+                color: cInk,
+                font: { family: `Geist Mono, monospace`, size: 11 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { family: `Plus Jakarta Sans, sans-serif`, size: 12, weight: `500` }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function applyBiasFiltersToDom() {
+      const cards = document.querySelectorAll(`.bias-card`);
+      const q = appState.biasQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach(function(card) {
+        const bias = card.getAttribute(`data-bias`) || ``;
+        const keywords = (card.getAttribute(`data-keywords`) || ``).toLowerCase();
+        const text = (card.textContent || ``).toLowerCase();
+
+        const matchesFilter = appState.biasFilter === `all` || bias === appState.biasFilter;
+        const matchesQuery = q === `` || keywords.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+
+        if (matchesFilter && matchesQuery) {
+          card.removeAttribute(`hidden`);
+          visibleCount += 1;
+        } else {
+          card.setAttribute(`hidden`, `hidden`);
+        }
+      });
+
+      const emptyMsg = document.getElementById(`bias-search-empty`);
+      if (emptyMsg) {
+        if (visibleCount === 0) emptyMsg.removeAttribute(`hidden`);
+        else emptyMsg.setAttribute(`hidden`, `hidden`);
+      }
+
+      const btns = document.querySelectorAll(`[data-bias-filter]`);
+      btns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-bias-filter`) === appState.biasFilter ? `true` : `false`);
+      });
+
+      renderSaeeChart();
+    }
+
+    function setBiasFilter(filter) {
+      appState.biasFilter = filter;
+      applyBiasFiltersToDom();
+      persistState();
+    }
+
+    function filterBiases() {
+      const inp = document.getElementById(`bias-search-input`);
+      appState.biasQuery = inp ? inp.value : ``;
+      applyBiasFiltersToDom();
+      persistState();
+    }
+
+    // =========================================================================
+    // 4. SECCIÓN 04: CALCULADORA Y CURVA DE DEMANDA DE IRRACIONALIDAD (SVG)
+    // =========================================================================
+    function formatUsd(n) {
+      if (n < 0.01 && n > 0) return `menos de 0,01 USD`;
+      return n.toLocaleString(`es-ES`, { minimumFractionDigits: n < 10 ? 2 : 0, maximumFractionDigits: 2 }) + ` USD`;
+    }
+
+    function renderDemandSvg(pCost, bVal) {
+      const svg = document.getElementById(`demand-svg`);
+      if (!svg) return;
+
+      const cPrimary = getToken(`--on-surface`, `#17181a`);
+      const cMuted = getToken(`--on-surface-variant`, `#56585c`);
+      const cGrid = getToken(`--outline-variant`, `#dedad0`);
+      const cData1 = getToken(`--data-1`, `#1f4e5f`);
+      const cData2 = getToken(`--data-2`, `#d99000`);
+      const cData4 = getToken(`--data-4`, `#b84a39`);
+      const cPos = getToken(`--positive`, `#2b6e52`);
+
+      const w = 640;
+      const h = 330;
+      const padL = 62;
+      const padR = 36;
+      const padT = 34;
+      const baseY = 272;
+      const plotW = w - padL - padR;
+      const plotH = baseY - padT;
+
+      // Quasi-neoclassical demand curve: P(Q) = B * (1 - Q/100)^1.4
+      const maxPriceDisplay = Math.max(20, bVal * 1.25);
+      function xQ(q) { return padL + (q / 100) * plotW; }
+      function yP(p) {
+        const clamped = Math.min(maxPriceDisplay, Math.max(0, p));
+        return baseY - (clamped / maxPriceDisplay) * plotH;
+      }
+
+      const curvePts = [];
+      for (let q = 0; q <= 100; q += 2) {
+        const pCurve = bVal * Math.pow(1 - q / 100, 1.35);
+        curvePts.push(`${q === 0 ? `M` : `L`} ${xQ(q).toFixed(1)} ${yP(pCurve).toFixed(1)}`);
+      }
+      const curvePath = curvePts.join(` `);
+
+      // Equilibrium Q* where P_curve(Q*) = pCost
+      let qEq = 0;
+      if (pCost <= 0.0001) {
+        qEq = 100;
+      } else if (pCost < bVal) {
+        qEq = 100 * (1 - Math.pow(pCost / bVal, 1 / 1.35));
+      } else {
+        qEq = 0;
+      }
+
+      const eqX = xQ(qEq);
+      const eqY = yP(Math.min(pCost, bVal));
+      const eqColor = qEq > 50 ? cData4 : (qEq > 0 ? cData2 : cPos);
+
+      const priceLineY = yP(Math.min(pCost, maxPriceDisplay));
+      const showPriceLine = pCost <= maxPriceDisplay;
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${baseY}" stroke="${cPrimary}" stroke-width="1.5" />
+        <line x1="${padL}" y1="${baseY}" x2="${w - padR}" y2="${baseY}" stroke="${cPrimary}" stroke-width="1.5" />
+
+        <line x1="${padL}" y1="${yP(bVal).toFixed(1)}" x2="${w - padR}" y2="${yP(bVal).toFixed(1)}" stroke="${cGrid}" stroke-dasharray="3 4" />
+        <line x1="${padL}" y1="${(padT + plotH * 0.5).toFixed(1)}" x2="${w - padR}" y2="${(padT + plotH * 0.5).toFixed(1)}" stroke="${cGrid}" stroke-dasharray="3 4" />
+
+        <!-- Curva de Demanda de Irracionalidad -->
+        <path d="${curvePath}" fill="none" stroke="${cData1}" stroke-width="3" />
+        <text x="${xQ(26).toFixed(1)}" y="${(yP(bVal * 0.68) - 10).toFixed(1)}" fill="${cData1}" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Curva de demanda de irracionalidad</text>
+
+        ${showPriceLine ? `
+          <line x1="${padL}" y1="${priceLineY.toFixed(1)}" x2="${w - padR}" y2="${priceLineY.toFixed(1)}" stroke="${eqColor}" stroke-width="1.8" stroke-dasharray="5 4" />
+          <text x="${w - padR}" y="${(priceLineY - 6).toFixed(1)}" text-anchor="end" fill="${eqColor}" font-family="Geist Mono, monospace" font-size="11" font-weight="600">PRECIO PRIVADO = ${formatUsd(pCost)}</text>
+        ` : `
+          <text x="${padL + 10}" y="${padT + 14}" fill="${cPos}" font-family="Geist Mono, monospace" font-size="11" font-weight="600">PRECIO PRIVADO MUY ALTO (${formatUsd(pCost)}) → Q = 0%</text>
+        `}
+
+        <!-- Punto de equilibrio -->
+        <line x1="${eqX.toFixed(1)}" y1="${eqY.toFixed(1)}" x2="${eqX.toFixed(1)}" y2="${baseY}" stroke="${eqColor}" stroke-width="1.5" stroke-dasharray="3 3" />
+        <circle cx="${eqX.toFixed(1)}" cy="${eqY.toFixed(1)}" r="6" fill="${eqColor}" />
+        <text x="${Math.min(w - padR - 60, Math.max(padL + 70, eqX)).toFixed(1)}" y="${(baseY + 20).toFixed(1)}" text-anchor="middle" fill="${eqColor}" font-family="Geist Mono, monospace" font-size="11" font-weight="700">CONSUMO Q* = ${qEq.toFixed(0)}%</text>
+
+        <!-- Etiquetas ejes -->
+        <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="${cMuted}" font-family="Geist Mono, monospace" font-size="10">PRECIO P</text>
+        <text x="${padL - 8}" y="${yP(bVal).toFixed(1)}" text-anchor="end" fill="${cPrimary}" font-family="Geist Mono, monospace" font-size="10">B=${bVal.toFixed(1)}</text>
+        <text x="${padL}" y="${baseY + 38}" text-anchor="start" fill="${cPos}" font-family="Geist Mono, monospace" font-size="11">0% (RACIONALIDAD TOTAL)</text>
+        <text x="${w - padR}" y="${baseY + 38}" text-anchor="end" fill="${cData4}" font-family="Geist Mono, monospace" font-size="11">100% (PUNTO DE SACIEDAD)</text>
+      `;
+    }
+
+    function updateIrrationalCalc() {
+      const pEl = document.getElementById(`calc-p-select`);
+      const dEl = document.getElementById(`calc-d-num`);
+      const bEl = document.getElementById(`calc-b-slider`);
+      const bLbl = document.getElementById(`calc-b-label`);
+
+      const p = pEl ? Number(pEl.value) : Number(appState.calcP);
+      const d = dEl ? Number(dEl.value) : Number(appState.calcD);
+      const b = bEl ? Number(bEl.value) : Number(appState.calcB);
+
+      appState.calcP = String(p);
+      appState.calcD = d;
+      appState.calcB = b;
+
+      if (bLbl) bLbl.textContent = `${b.toFixed(1).replace(`.`, `,`)} USD`;
+
+      const privateCost = p * d;
+      const isIrrational = b > privateCost;
+      const socialNet = b - d;
+
+      const outPriv = document.getElementById(`out-private-cost`);
+      const outChoice = document.getElementById(`out-voter-choice`);
+      const outSocial = document.getElementById(`out-social-net`);
+      const outNote = document.getElementById(`out-scenario-note`);
+
+      if (outPriv) outPriv.textContent = formatUsd(privateCost);
+      if (outChoice) {
+        outChoice.textContent = isIrrational ? `Consume sesgo` : `Racional (Q=0)`;
+        outChoice.style.color = isIrrational ? getToken(`--data-4`, `#b84a39`) : getToken(`--positive`, `#2b6e52`);
+      }
+      if (outSocial) {
+        const prefix = socialNet >= 0 ? `+` : `−`;
+        outSocial.textContent = `${prefix}${Math.abs(socialNet).toLocaleString(`es-ES`, { maximumFractionDigits: 1 })} USD`;
+        outSocial.style.color = socialNet >= 0 ? getToken(`--positive`, `#2b6e52`) : getToken(`--data-4`, `#b84a39`);
+      }
+      if (outNote) {
+        if (!isIrrational) {
+          outNote.textContent = `Como el coste privado esperado (${formatUsd(privateCost)}) supera tu beneficio psicológico (${b.toFixed(1)} USD), la disciplina del precio te mantiene racional.`;
+        } else if (socialNet < 0) {
+          outNote.textContent = `Trampa colectiva: pagas privadamente ${formatUsd(privateCost)} por disfrutar de un sesgo valorado en ${b.toFixed(1)} USD, pero si la mayoría hace lo mismo la sociedad pierde ${Math.abs(socialNet).toLocaleString(`es-ES`)} USD por persona.`;
+        } else {
+          outNote.textContent = `Beneficio psicológico superior incluso al coste total D.`;
+        }
+      }
+
+      renderDemandSvg(privateCost, b);
+      persistState();
+    }
+
+    function syncDFromSlider(val) {
+      const numEl = document.getElementById(`calc-d-num`);
+      if (numEl) numEl.value = val;
+      updateIrrationalCalc();
+    }
+
+    function syncDFromNumber(val) {
+      const clamped = Math.min(10000, Math.max(100, Number(val) || 100));
+      const sliderEl = document.getElementById(`calc-d-slider`);
+      if (sliderEl) sliderEl.value = String(clamped);
+      updateIrrationalCalc();
+    }
+
+    function loadIrrationalPreset(preset) {
+      const pEl = document.getElementById(`calc-p-select`);
+      const dNum = document.getElementById(`calc-d-num`);
+      const dSld = document.getElementById(`calc-d-slider`);
+      const bSld = document.getElementById(`calc-b-slider`);
+
+      if (preset === `market`) {
+        if (pEl) pEl.value = `1`;
+        if (dNum) dNum.value = `1000`;
+        if (dSld) dSld.value = `1000`;
+        if (bSld) bSld.value = `1`;
+      } else if (preset === `island`) {
+        if (pEl) pEl.value = `0.5`;
+        if (dNum) dNum.value = `1000`;
+        if (dSld) dSld.value = `1000`;
+        if (bSld) bSld.value = `1`;
+      } else if (preset === `committee`) {
+        if (pEl) pEl.value = `0.001`;
+        if (dNum) dNum.value = `1000`;
+        if (dSld) dSld.value = `1000`;
+        if (bSld) bSld.value = `1`;
+      } else if (preset === `election`) {
+        if (pEl) pEl.value = `0.0000001`;
+        if (dNum) dNum.value = `10000`;
+        if (dSld) dSld.value = `10000`;
+        if (bSld) bSld.value = `1`;
+      }
+      updateIrrationalCalc();
+    }
+
+    // =========================================================================
+    // 5. SECCIÓN 05: PARADIGMAS TABLE HIGHLIGHTER
+    // =========================================================================
+    function highlightParadigm(key) {
+      const rows = document.querySelectorAll(`#paradigm-tbody tr`);
+      rows.forEach(function(r) {
+        const rKey = r.getAttribute(`data-row-paradigm`);
+        if (key === `all`) {
+          if (rKey === `caplan`) r.classList.add(`is-highlighted`);
+          else r.classList.remove(`is-highlighted`);
+        } else {
+          if (rKey === key) r.classList.add(`is-highlighted`);
+          else r.classList.remove(`is-highlighted`);
+        }
+      });
+
+      const btns = document.querySelectorAll(`[data-paradigm]`);
+      btns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-paradigm`) === key ? `true` : `false`);
+      });
+    }
+
+    // =========================================================================
+    // 6. SECCIÓN 06: CUESTIONARIO DE AUTOEVALUACIÓN (ESTILO SAEE)
+    // =========================================================================
+    const quizQuestions = [
+      {
+        id: `q1`,
+        tag: `Sesgo antimercado · PROFHIGH`,
+        prompt: `En la encuesta SAEE, cuando se pregunta si los beneficios excesivos de las empresas son un problema económico grave (0 = no es motivo; 2 = motivo determinante), ¿qué diferencia existe entre el público general y los economistas?`,
+        options: [
+          `Ambos grupos coinciden en torno a 1,20 porque el ánimo de lucro suele dañar al consumidor.`,
+          `El público promedia 1,27 frente a solo 0,18 de los economistas (y 0,41 del Público Ilustrado); además, el público sobrestima los márgenes empresariales un 50% al alza.`,
+          `Los economistas consideran los beneficios mucho más dañinos (1,60) que el público general (0,50).`
+        ],
+        correct: 1,
+        explanation: `El sesgo antimercado hace que la sociedad perciba los beneficios como una transferencia injusta (1,27), mientras que los economistas (0,18) y el Público Ilustrado (0,41) los entienden como motor de asignación eficiente e innovación.`
+      },
+      {
+        id: `q2`,
+        tag: `Sesgo de la creación de empleo · TECH`,
+        prompt: `¿Cómo valoran los economistas y el Público Ilustrado la afirmación de que el avance tecnológico suprime puestos de trabajo y perjudica a la economía?`,
+        options: [
+          `Admiten que ahorrar trabajo destruye la prosperidad, igual que el público general (1,26).`,
+          `Los economistas (0,27) y el Público Ilustrado (0,43) rechazan ampliamente esa alarma frente al público (1,26): ahorrar mano de obra permite producir más con menos.`,
+          `Los economistas creen que la tecnología destruye más empleo que lo que teme el público.`
+        ],
+        correct: 1,
+        explanation: `Como satirizó Frédéric Bastiat, el objetivo económico no es consumir trabajo sino generar bienes y servicios. Producir más con menos horas de labor es la esencia misma del crecimiento.`
+      },
+      {
+        id: `q3`,
+        tag: `Sesgo antiextranjero · OVERSEAS`,
+        prompt: `¿Por qué tanto economistas como el Público Ilustrado discrepan radicalmente del público general respecto a la deslocalización de empleos y los acuerdos comerciales?`,
+        options: [
+          `Porque la Ley de la Ventaja Comparativa muestra que comerciar bienes o mano de obra con el exterior permite reasignar el trabajo local a usos más productivos.`,
+          `Porque los economistas no sufren nunca las consecuencias del desempleo ni consideran relevante el bienestar nacional.`,
+          `Porque en 1977 el 82% del público estadounidense apoyaba eliminar todos los aranceles.`
+        ],
+        correct: 0,
+        explanation: `En 1977 solo un 18% apoyaba suprimir aranceles. La deslocalización (OVERSEAS) es la segunda mayor brecha de la SAEE porque el público combina el sesgo antiextranjero con el sesgo de la creación de empleo.`
+      },
+      {
+        id: `q4`,
+        tag: `Sesgo pesimista · INCOME20`,
+        prompt: `Respecto a si los ingresos familiares en EE. UU. crecieron más o menos que el coste de la vida en los últimos veinte años (0 = quedaron atrás; 2 = más rápido), ¿qué revela la SAEE?`,
+        options: [
+          `El público puntúa 0,39 (pesimismo agudo), frente a 1,14 de los economistas y 0,99 del Público Ilustrado.`,
+          `El público es mucho más optimista (1,40) que los economistas (0,40).`,
+          `El Público Ilustrado coincide con el pesimismo general (0,35) al controlar por renta.`
+        ],
+        correct: 0,
+        explanation: `El sesgo pesimista lleva a la población a percibir un declive continuo (0,39) incluso cuando los datos y la formación económica (0,99 y 1,14) muestran progreso material a largo plazo.`
+      },
+      {
+        id: `q5`,
+        tag: `Gasolina 1996 · Mecanismo de precios`,
+        prompt: `Cuando subió el precio de la gasolina en 1996, ¿qué explicó el fenómeno según los economistas frente a la opinión pública?`,
+        options: [
+          `Más del 80% del público señaló la oferta y demanda, mientras los economistas culparon a conspiraciones.`,
+          `Los economistas atribuyeron abrumadoramente la subida a la oferta y la demanda, pero apenas una cuarta parte del público estuvo de acuerdo.`,
+          `Ambos grupos coincidieron en que los monopolios fijaban el precio al margen de la escasez.`
+        ],
+        correct: 1,
+        explanation: `Una forma elemental del sesgo antimercado consiste en negar el papel de la competencia y de la oferta y demanda, sustituyéndolo por relatos de monopolios o conspiraciones.`
+      },
+      {
+        id: `q6`,
+        tag: `Teoría · Ignorancia vs. Irracionalidad`,
+        prompt: `¿Cuál es la diferencia fundamental entre «ignorancia racional» e «irracionalidad racional» en el modelo de Bryan Caplan?`,
+        options: [
+          `No hay diferencia: ambas sostienen que los errores aleatorios se cancelan por el Milagro de la Agregación.`,
+          `La ignorancia racional afirma que el votante se cansa de buscar la verdad; la irracionalidad racional afirma que evita activamente buscarla porque equivocarse en la urna tiene coste privado casi nulo.`,
+          `La irracionalidad racional sostiene que los votantes actúan siempre por egoísmo económico estricto (HVE).`
+        ],
+        correct: 1,
+        explanation: `Mientras la ignorancia racional deja errores simétricos que podrían cancelarse, la irracionalidad racional explica por qué los votantes se aferran con fervor casi religioso a sesgos sistemáticos cuando p ≈ 0.`
+      }
+    ];
+
+    function renderQuiz() {
+      const body = document.getElementById(`quiz-body`);
+      const stepBadge = document.getElementById(`quiz-step-badge`);
+      const scoreMeta = document.getElementById(`quiz-score-meta`);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      if (!body) return;
+
+      const total = quizQuestions.length;
+      let correctCount = 0;
+      let answeredCount = 0;
+      quizQuestions.forEach(function(q) {
+        if (typeof appState.quizAnswers[q.id] === `number`) {
+          answeredCount += 1;
+          if (appState.quizAnswers[q.id] === q.correct) correctCount += 1;
+        }
+      });
+
+      if (scoreMeta) scoreMeta.textContent = `Aciertos con evidencia económica: ${correctCount} / ${total}`;
+      if (progressFill) progressFill.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      if (appState.quizCompleted) {
+        if (stepBadge) stepBadge.textContent = `Resultado final · ${total} de ${total}`;
+        let profileTitle = `Votante cercano al Público Ilustrado`;
+        let profileDesc = `Tus respuestas coinciden mayoritariamente con el consenso empírico de la SAEE y distinguen con claridad la ignorancia aleatoria de la irracionalidad racional.`;
+        if (correctCount <= 2) {
+          profileTitle = `Intuición expuesta a los cuatro sesgos`;
+          profileDesc = `Tus respuestas reflejan intuiciones muy comunes en el público general de la SAEE. Revisar la Sección 03 te permitirá contrastar cada intuición con los datos de los economistas.`;
+        } else if (correctCount <= 4) {
+          profileTitle = `Criterio mixto en transición`;
+          profileDesc = `Identificas varios mecanismos económicos clave, aunque aún persisten áreas donde las intuiciones populares compiten con el análisis de incentivos.`;
+        }
+
+        body.innerHTML = `
+          <div class="aside-box" style="margin-top: 0;">
+            <span class="tag-warm">Diagnóstico del cuestionario</span>
+            <h3 class="card-heading" style="margin-top: var(--space-sm);">${profileTitle} (${correctCount} / ${total})</h3>
+            <p class="prose">${profileDesc}</p>
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn-primary" onclick="reviewQuizFromStart()">Revisar preguntas y explicaciones</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const idx = Math.min(total - 1, Math.max(0, appState.quizIndex));
+      const q = quizQuestions[idx];
+      const chosen = appState.quizAnswers[q.id];
+      const hasAnswered = typeof chosen === `number`;
+
+      if (stepBadge) stepBadge.textContent = `Pregunta ${idx + 1} de ${total}`;
+
+      const optionsHtml = q.options.map(function(optText, optIdx) {
+        let cls = `quiz-option`;
+        if (hasAnswered) {
+          if (optIdx === q.correct) cls += ` is-selected-correct`;
+          else if (optIdx === chosen) cls += ` is-selected-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="selectQuizOption('${q.id}', ${optIdx})">
+            <span class="index-num">${String.fromCharCode(65 + optIdx)}.</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        const isRight = chosen === q.correct;
+        feedbackHtml = `
+          <div class="quiz-feedback ${isRight ? `is-correct` : `is-wrong`}">
+            <span class="${isRight ? `tag-positive` : `tag-error`}">${isRight ? `Coincide con la evidencia de la SAEE` : `Sesgo detectado frente a la SAEE`}</span>
+            <p class="prose" style="margin-top: var(--space-xs);">${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div>
+          <span class="tag-warm">${q.tag}</span>
+          <h3 class="card-heading" style="margin-top: var(--space-sm);">${q.prompt}</h3>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${feedbackHtml}
+          <div class="btn-row" style="margin-top: var(--space-lg); justify-content: space-between;">
+            <button type="button" class="btn-secondary" ${idx === 0 ? `disabled` : ``} onclick="moveQuiz(-1)">Anterior</button>
+            <button type="button" class="btn-primary" ${!hasAnswered ? `disabled` : ``} onclick="moveQuiz(1)">${idx === total - 1 ? `Ver diagnóstico final` : `Siguiente pregunta`}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function moveQuiz(delta) {
+      if (delta > 0 && appState.quizIndex >= quizQuestions.length - 1) {
+        appState.quizCompleted = true;
+      } else {
+        appState.quizCompleted = false;
+        appState.quizIndex = Math.min(quizQuestions.length - 1, Math.max(0, appState.quizIndex + delta));
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function reviewQuizFromStart() {
+      appState.quizCompleted = false;
+      appState.quizIndex = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleQuizReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para confirmar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      appState.quizCompleted = false;
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // 7. REVEAL OBSERVER & INITIALIZATION
+    // =========================================================================
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) return;
+      els.forEach(function(el) { el.classList.add(`will-animate`); });
+      const io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function(el) { io.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.miracleMode) appState.miracleMode = saved.miracleMode;
+            if (typeof saved.miracleBias === `number`) appState.miracleBias = saved.miracleBias;
+            if (saved.biasFilter) appState.biasFilter = saved.biasFilter;
+            if (typeof saved.biasQuery === `string`) appState.biasQuery = saved.biasQuery;
+            if (saved.calcP) appState.calcP = saved.calcP;
+            if (typeof saved.calcD === `number`) appState.calcD = saved.calcD;
+            if (typeof saved.calcB === `number`) appState.calcB = saved.calcB;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizCompleted === `boolean`) appState.quizCompleted = saved.quizCompleted;
+
+            const statusBadge = document.getElementById(`saved-status-badge`);
+            if (statusBadge) statusBadge.textContent = `Estado restaurado`;
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+
+      // Sync restored controls
+      const sliderM = document.getElementById(`bias-shift-slider`);
+      const lblM = document.getElementById(`bias-shift-val`);
+      const btnMR = document.getElementById(`btn-mode-random`);
+      const btnMB = document.getElementById(`btn-mode-biased`);
+      if (sliderM) sliderM.value = String(appState.miracleBias);
+      if (lblM) lblM.textContent = `${appState.miracleBias}`;
+      if (btnMR) btnMR.setAttribute(`aria-pressed`, appState.miracleMode === `random` ? `true` : `false`);
+      if (btnMB) btnMB.setAttribute(`aria-pressed`, appState.miracleMode === `biased` ? `true` : `false`);
+
+      const searchEl = document.getElementById(`bias-search-input`);
+      if (searchEl) searchEl.value = appState.biasQuery;
+
+      const pEl = document.getElementById(`calc-p-select`);
+      const dNum = document.getElementById(`calc-d-num`);
+      const dSld = document.getElementById(`calc-d-slider`);
+      const bSld = document.getElementById(`calc-b-slider`);
+      if (pEl) pEl.value = appState.calcP;
+      if (dNum) dNum.value = String(appState.calcD);
+      if (dSld) dSld.value = String(appState.calcD);
+      if (bSld) bSld.value = String(appState.calcB);
+
+      renderMiracleSvg();
+      applyBiasFiltersToDom();
+      updateIrrationalCalc();
+      renderQuiz();
+      initScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore outside host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

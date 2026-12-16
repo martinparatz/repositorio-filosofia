@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>El choque de civilizaciones — Guía interactiva sobre la obra de Samuel P. Huntington</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fceae8;
+      --secondary-bg: #e4eef2;
+      --btn-secondary-border: #c8c4b8;
+      --focus: #1f4e5f;
+
+      /* Civilization palette tokens (harmonized with Briefing) */
+      --civ-occidental: #1f4e5f;
+      --civ-sinica: #b84a39;
+      --civ-islamica: #2b6e52;
+      --civ-ortodoxa: #534770;
+      --civ-hindu: #d99000;
+      --civ-japonesa: #2f758a;
+      --civ-latinoamericana: #8a6220;
+      --civ-africana: #6b5b4b;
+      --map-ocean: #eef2f3;
+      --map-land-muted: #e5e1d6;
+      --map-border: #faf9f5;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.45rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+      max-width: 65ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Navigation strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+    }
+    .toc-idx {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Cards & Grids */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-tight {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: inline-block;
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Section 01 split */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Language bar chart */
+    .bar-chart-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .bar-row-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .bar-row-nums {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bar-line {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .bar-year {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      width: 3rem;
+      flex-shrink: 0;
+    }
+    .bar-fill-wrap {
+      flex: 1;
+      height: 12px;
+      background-color: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .bar-fill-1958 {
+      height: 100%;
+      background-color: var(--data-context);
+    }
+    .bar-fill-1992 {
+      height: 100%;
+      background-color: var(--data-1);
+    }
+
+    /* Section 02: Atlas & Matrix */
+    .civ-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .civ-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .civ-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .civ-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .civ-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .swatch-occidental { background-color: var(--civ-occidental); }
+    .swatch-sinica { background-color: var(--civ-sinica); }
+    .swatch-islamica { background-color: var(--civ-islamica); }
+    .swatch-ortodoxa { background-color: var(--civ-ortodoxa); }
+    .swatch-hindu { background-color: var(--civ-hindu); }
+    .swatch-japonesa { background-color: var(--civ-japonesa); }
+    .swatch-latinoamericana { background-color: var(--civ-latinoamericana); }
+    .swatch-africana { background-color: var(--civ-africana); }
+
+    .atlas-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .map-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .map-viewport {
+      width: 100%;
+      min-height: 360px;
+      background-color: var(--map-ocean);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-viewport svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .map-country {
+      fill: var(--map-land-muted);
+      stroke: var(--map-border);
+      stroke-width: 0.6;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), fill var(--dur-micro) var(--ease-out);
+    }
+    .map-country:hover { opacity: 0.85; }
+    .map-country.dimmed { opacity: 0.24; }
+    .map-country.civ-occidental { fill: var(--civ-occidental); }
+    .map-country.civ-sinica { fill: var(--civ-sinica); }
+    .map-country.civ-islamica { fill: var(--civ-islamica); }
+    .map-country.civ-ortodoxa { fill: var(--civ-ortodoxa); }
+    .map-country.civ-hindu { fill: var(--civ-hindu); }
+    .map-country.civ-japonesa { fill: var(--civ-japonesa); }
+    .map-country.civ-latinoamericana { fill: var(--civ-latinoamericana); }
+    .map-country.civ-africana { fill: var(--civ-africana); }
+
+    .map-status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .map-fallback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      width: 100%;
+    }
+    .map-fallback-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background-color: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .tag-chip-secondary {
+      background-color: var(--secondary-bg);
+      color: var(--secondary);
+    }
+    .tag-chip-positive {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Matrix table & State anatomy tabs */
+    .matrix-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-xl) 0 var(--space-md) 0;
+      align-items: end;
+      justify-content: space-between;
+    }
+    .segmented-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    table.briefing-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr:last-child td { border-bottom: 0; }
+    table.briefing-table tbody tr:hover { background-color: var(--background); }
+
+    /* Section 03: Comparator */
+    .comp-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .comp-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .comp-panel-accent {
+      border-top: 3px solid var(--secondary);
+    }
+    .comp-panel-warn {
+      border-top: 3px solid var(--data-4);
+    }
+
+    .paradigm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .paradigm-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .paradigm-btn[aria-pressed="true"] {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+
+    /* Alignment selector */
+    .alignment-box {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 420px;
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .select-control {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Section 04: Fault-line accordions & 3-level diagram */
+    .accordion-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .accordion-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+      color: var(--secondary);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+    .accordion-panel[hidden] { display: none; }
+
+    /* 3-level strategy interactive schematic */
+    .tier-diagram {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-xl);
+    }
+    .tier-svg-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .tier-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .tier-node:hover { opacity: 0.9; }
+    .tier-rect {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .tier-node.active .tier-rect {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+    .tier-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+      font-weight: 600;
+    }
+    .tier-sub {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--on-surface);
+      font-weight: 600;
+    }
+    .tier-line {
+      stroke: var(--secondary);
+      stroke-width: 1.75;
+      stroke-dasharray: 4 3;
+    }
+    .tier-line-solid {
+      stroke: var(--data-4);
+      stroke-width: 2;
+    }
+
+    /* Section 05: Quiz */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-q-card {
+      padding: var(--space-lg) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-q-card:last-of-type { border-bottom: 0; }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.opt-correct {
+      background: var(--positive-bg);
+      box-shadow: inset 0 0 0 1.5px var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error-bg);
+      box-shadow: inset 0 0 0 1.5px var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .quiz-feedback.fb-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .quiz-feedback.fb-wrong {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 440px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .two-col-asymmetric,
+      .atlas-layout,
+      .comp-grid,
+      .tier-diagram {
+        grid-template-columns: 1fr;
+      }
+      .quiz-shell, .figure-card {
+        padding: var(--space-md);
+      }
+      .map-viewport {
+        min-height: 260px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+    .inline-feedback-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      margin-left: var(--space-sm);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER / MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Briefing · Política Global</span>
+          <span class="dossier-meta">Obra de Samuel P. Huntington · Guía pedagógica interactiva</span>
+        </div>
+        <span class="dossier-meta" id="saved-status-badge">Progreso listo para guardar</span>
+      </div>
+
+      <h1 class="title">El choque de civilizaciones y la reconfiguración del orden mundial</h1>
+      <p class="standfirst">
+        Tras el desplome del bloque comunista, la política global dejó de estructurarse por ideología o economía para organizarse en torno a la cultura, la identidad y las líneas divisorias entre siete u ocho grandes civilizaciones.
+      </p>
+
+      <div class="cta-row">
+        <a href="#atlas-civilizaciones" class="btn btn-primary">
+          <span>Explorar mapa y Estados centrales</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#comparador-paradigmas" class="btn btn-secondary">Comparador conceptual</a>
+        <a href="#cuestionario-tesis" class="btn btn-secondary">Evaluar comprensión</a>
+      </div>
+
+      <nav class="toc-nav" aria-label="Navegación del dossier">
+        <a class="toc-link" href="#tesis-central"><span class="toc-idx">01</span> Tesis central</a>
+        <a class="toc-link" href="#atlas-civilizaciones"><span class="toc-idx">02</span> Atlas y matriz</a>
+        <a class="toc-link" href="#comparador-paradigmas"><span class="toc-idx">03</span> Universalismo vs. Multipolaridad</a>
+        <a class="toc-link" href="#lineas-de-fractura"><span class="toc-idx">04</span> Líneas de fractura</a>
+        <a class="toc-link" href="#cuestionario-tesis"><span class="toc-idx">05</span> Autoevaluación</a>
+        <a class="toc-link" href="#preguntas-frecuentes"><span class="toc-idx">06</span> Preguntas frecuentes</a>
+      </nav>
+
+      <!-- KPI ROW -->
+      <div class="kpi-grid" aria-label="Indicadores clave de la obra">
+        <div class="figure-card figure-card-tight">
+          <div class="kpi-label">Configuración global</div>
+          <div class="kpi-value">7 u 8</div>
+          <p class="kpi-note">Grandes civilizaciones que reemplazan a los tres bloques ideológicos de la guerra fría.</p>
+        </div>
+        <div class="figure-card figure-card-tight">
+          <div class="kpi-label">Actores estatales</div>
+          <div class="kpi-value">~184</div>
+          <p class="kpi-note">Estados-nación que siguen siendo actores principales, pero definen alianzas según afinidad cultural.</p>
+        </div>
+        <div class="figure-card figure-card-tight">
+          <div class="kpi-label">Conflictividad (1993)</div>
+          <div class="kpi-value">~50%</div>
+          <p class="kpi-note">Casi la mitad de los 48 conflictos étnicos en curso enfrentaban a grupos de civilizaciones distintas.</p>
+        </div>
+        <div class="figure-card figure-card-tight">
+          <div class="kpi-label">Fronteras del islam</div>
+          <div class="kpi-value">19 / 28</div>
+          <p class="kpi-note">De 28 conflictos de fractura con participación musulmana a mediados de los 90, 19 fueron con cristianos.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 01: TESIS CENTRAL -->
+    <section id="tesis-central" aria-labelledby="h-tesis">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Tesis central</span>
+          <span class="dossier-meta">Identidad, poder e indigenización</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="h-tesis">La cultura sustituye a la ideología como eje de cohesión y conflicto</h2>
+
+      <div class="two-col-asymmetric">
+        <div>
+          <p class="prose">
+            Durante más de cuatrocientos años desde el inicio de la era moderna (~1500 d. C.), las naciones occidentales se expandieron, conquistaron o influyeron en el resto del planeta. Luego, la guerra fría dividió al mundo en tres bloques ideológicos. Al caer el comunismo a finales de los años ochenta, la pregunta decisiva para pueblos y naciones dejó de ser «¿de qué lado estás?» para convertirse en <strong>«¿quiénes somos?»</strong>.
+          </p>
+          <p class="prose">
+            Huntington sostiene que los pueblos responden a esa pregunta mediante su genealogía, religión, lengua, historia, valores e instituciones. En este orden <strong>multipolar y multicivilizacional</strong>, la política local es política de etnicidad y la política global es política de civilizaciones: los países con afinidad cultural cooperan, mientras los choques más peligrosos emergen en las fronteras culturales entre civilizaciones.
+          </p>
+
+          <div class="card-grid" style="margin-top: var(--space-lg);">
+            <article class="figure-card figure-card-tight">
+              <span class="index-num">01</span>
+              <h3 class="subhead">Modernización sin occidentalización</h3>
+              <p class="prose-muted">El crecimiento económico y la urbanización no producen una cultura universal. Al contrario, generan <em>indigenización</em>: las sociedades no occidentales adoptan tecnología moderna mientras rechazan los valores occidentales.</p>
+            </article>
+            <article class="figure-card figure-card-tight">
+              <span class="index-num">02</span>
+              <h3 class="subhead">El declive relativo de Occidente</h3>
+              <p class="prose-muted">Aunque Occidente sigue siendo la civilización más poderosa, su peso relativo retrocede frente al dinamismo económico asiático (encabezado por China) y la explosión demográfica en el mundo islámico.</p>
+            </article>
+            <article class="figure-card figure-card-tight">
+              <span class="index-num">03</span>
+              <h3 class="subhead">La paradoja de la democracia</h3>
+              <p class="prose-muted">Al adoptar elecciones democráticas, los políticos de sociedades no occidentales no ganan demostrando cercanía a Occidente, sino apelando a lealtades étnicas, nacionalistas y religiosas locales.</p>
+            </article>
+            <article class="figure-card figure-card-tight">
+              <span class="index-num">04</span>
+              <h3 class="subhead">La «revancha de Dios»</h3>
+              <p class="prose-muted">El resurgimiento religioso —como el Resurgimiento islámico («El islam es la solución»)— no rechaza la modernidad técnica, sino la «occidentoxicación» laica y relativista.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="aside-box" aria-label="Evidencia lingüística y cultura Davos">
+          <div class="kpi-label">Evidencia empírica · Cap. 3</div>
+          <h3 class="subhead">¿Por qué no surge una lengua universal?</h3>
+          <p class="prose-muted">
+            Entre 1958 y 1992, la proporción de población mundial que habla lenguas occidentales retrocedió mientras crecieron el hindi, árabe, bengalí y malayo-indonesio. El inglés opera como <em>lingua franca</em> «desetnizada» para la comunicación técnica, lo que permite a cada pueblo preservar su propia identidad cultural.
+          </p>
+
+          <div class="bar-chart-list" role="img" aria-label="Comparación de proporción mundial de hablantes en 1958 frente a 1992: inglés baja de 9,8% a 7,6%; cinco principales lenguas occidentales bajan de 24,1% a 20,8%.">
+            <div>
+              <div class="bar-row-head">
+                <span class="bar-row-title">Hablantes de inglés (mundo)</span>
+                <span class="bar-row-nums">9,8% → 7,6%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-line">
+                  <span class="bar-year">1958</span>
+                  <div class="bar-fill-wrap"><div class="bar-fill-1958" style="width: 39.2%;"></div></div>
+                </div>
+                <div class="bar-line">
+                  <span class="bar-year">1992</span>
+                  <div class="bar-fill-wrap"><div class="bar-fill-1992" style="width: 30.4%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="bar-row-head">
+                <span class="bar-row-title">5 lenguas occidentales principales</span>
+                <span class="bar-row-nums">24,1% → 20,8%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-line">
+                  <span class="bar-year">1958</span>
+                  <div class="bar-fill-wrap"><div class="bar-fill-1958" style="width: 96.4%;"></div></div>
+                </div>
+                <div class="bar-line">
+                  <span class="bar-year">1992</span>
+                  <div class="bar-fill-wrap"><div class="bar-fill-1992" style="width: 83.2%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+            <div class="kpi-label">El mito de la «cultura Davos»</div>
+            <p class="prose-muted">
+              Aproximadamente mil líderes globales comparten valores de mercado y democracia en Davos. Fuera de Occidente, menos de <strong>50 millones</strong> de personas (menos del <strong>1%</strong> mundial, quizá 0,1%) participan de esa élite. Como resume Huntington: <em>«La esencia de Occidente es la Carta Magna y no el Big Mac»</em>.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: ATLAS Y MATRIZ INTERACTIVA -->
+    <section id="atlas-civilizaciones" aria-labelledby="h-atlas">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Atlas y Matriz</span>
+          <span class="dossier-meta">Las grandes civilizaciones y su estructura política</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="h-atlas">Mapa y matriz interactiva de civilizaciones y Estados centrales</h2>
+      <p class="prose">
+        Selecciona una civilización en los botones o haz clic directamente sobre un país del mapa vectorial para inspeccionar su Estado central, su cohesión interna y los casos históricos clave analizados en el libro.
+      </p>
+
+      <div class="civ-filter-row" id="civ-filter-bar" role="group" aria-label="Filtrar por civilización">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="atlas-layout">
+        <div class="map-card">
+          <div class="map-viewport" id="map-viewport" aria-label="Mapa vectorial mundial de civilizaciones">
+            <span class="dossier-meta" id="map-loading-label">Cargando cartografía vectorial Natural Earth…</span>
+          </div>
+          <div class="map-status-note">
+            <span id="map-hover-readout">Haz clic en cualquier región coloreada para explorar su clasificación.</span>
+            <span>Límites: Natural Earth (dominio público)</span>
+          </div>
+        </div>
+
+        <aside class="figure-card card-wrapper" id="civ-detail-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </aside>
+      </div>
+
+      <!-- Matrix controls & table -->
+      <div class="matrix-controls">
+        <div>
+          <h3 class="subhead">Anatomía política de los países en la posguerra fría</h3>
+          <p class="prose-muted">A diferencia de la guerra fría (aliados, satélites, no alineados), los países se relacionan con las civilizaciones según cinco categorías.</p>
+        </div>
+        <div class="segmented-group" role="group" aria-label="Filtrar categoría estatal">
+          <button type="button" class="seg-btn" data-cat="todos" aria-pressed="true" onclick="filterStateMatrix('todos')">Todas</button>
+          <button type="button" class="seg-btn" data-cat="central" aria-pressed="false" onclick="filterStateMatrix('central')">Estados centrales</button>
+          <button type="button" class="seg-btn" data-cat="escindido" aria-pressed="false" onclick="filterStateMatrix('escindido')">Países escindidos</button>
+          <button type="button" class="seg-btn" data-cat="desgarrado" aria-pressed="false" onclick="filterStateMatrix('desgarrado')">Países desgarrados</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Definición según Huntington</th>
+              <th>Ejemplos clave en la obra</th>
+              <th>Dinámica política</th>
+            </tr>
+          </thead>
+          <tbody id="state-matrix-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Torn-Country 3-Requirement Evaluator -->
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+          <span class="tag-chip">Estudio de caso · Países desgarrados</span>
+          <span class="dossier-meta">¿Por qué fracasa el cambio de civilización?</span>
+        </div>
+        <p class="prose-muted" style="margin-bottom: var(--space-md);">
+          Para que un país desgarrado cambie de identidad civilizacional debe cumplir <strong>tres requisitos simultáneos</strong>. Compara los casos analizados en el Capítulo 6:
+        </p>
+        <div class="segmented-group" id="torn-country-tabs" role="group" aria-label="Casos de países desgarrados">
+          <button type="button" class="seg-btn" data-torn="turquia" aria-pressed="true" onclick="selectTornCountry('turquia')">Turquía (Kemalismo)</button>
+          <button type="button" class="seg-btn" data-torn="rusia" aria-pressed="false" onclick="selectTornCountry('rusia')">Rusia (Pedro el Grande / Pos-URSS)</button>
+          <button type="button" class="seg-btn" data-torn="mexico" aria-pressed="false" onclick="selectTornCountry('mexico')">México (NAFTA / Norteamérica)</button>
+          <button type="button" class="seg-btn" data-torn="australia" aria-pressed="false" onclick="selectTornCountry('australia')">Australia (Giro hacia Asia)</button>
+        </div>
+        <div id="torn-country-detail" style="margin-top: var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: COMPARADOR CONCEPTUAL -->
+    <section id="comparador-paradigmas" aria-labelledby="h-comparador">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Comparador conceptual</span>
+          <span class="dossier-meta">Modelos del orden global y ejes de tensión</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="h-comparador">Universalismo occidental frente a un mundo multipolar</h2>
+      <p class="prose">
+        Explora primero por qué Huntington descarta otros mapas teóricos de la posguerra fría y compara luego los argumentos del universalismo occidental frente a la realidad multicivilizacional.
+      </p>
+
+      <!-- Part A: 5 Paradigms -->
+      <h3 class="subhead" style="margin-top: var(--space-lg);">A. Comparador de mapas teóricos (Capítulo 2)</h3>
+      <div class="paradigm-grid" id="paradigm-selector" role="group" aria-label="Seleccionar paradigma de relaciones internacionales">
+        <!-- Populated by JS -->
+      </div>
+      <div class="figure-card" id="paradigm-detail" aria-live="polite" style="margin-bottom: var(--space-xl);">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Part B: Universalismo vs Multipolaridad -->
+      <h3 class="subhead">B. Comparador eje por eje: Universalismo vs. Multipolaridad</h3>
+      <div class="comp-tabs" id="comp-axis-tabs" role="group" aria-label="Dimensiones comparativas">
+        <!-- Populated by JS -->
+      </div>
+      <div class="comp-grid" id="comp-display" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Part C: Emerging Alignments Simulator -->
+      <div class="alignment-box">
+        <div class="two-col-asymmetric" style="align-items: center;">
+          <div>
+            <div class="kpi-label">Alineamientos emergentes · Cap. 9 (Fig. 9.1)</div>
+            <h3 class="subhead">Simulador de relaciones entre civilizaciones</h3>
+            <p class="prose-muted" style="margin-bottom: var(--space-md);">
+              En el mundo multipolar emergen tres dinámicas: choque con <em>civilizaciones rivales</em> (islam y China), menor conflicto con civilizaciones dependientes (Latinoamérica y África) y relación ambivalente con <em>civilizaciones oscilantes</em> (Rusia, Japón e India).
+            </p>
+            <div class="input-group">
+              <label class="input-label" for="alignment-select">Selecciona un eje de relación intercivilizatoria</label>
+              <select class="select-control" id="alignment-select" onchange="selectAlignment(this.value)">
+                <option value="occidente-islam">Occidente ↔ Mundo islámico</option>
+                <option value="occidente-china">Occidente ↔ Civilización sínica (China)</option>
+                <option value="china-islam">Civilización sínica (China) ↔ Mundo islámico</option>
+                <option value="occidente-oscilantes">Occidente ↔ Civilizaciones oscilantes (Rusia, Japón, India)</option>
+                <option value="occidente-sur">Occidente ↔ Latinoamérica y África</option>
+              </select>
+            </div>
+          </div>
+          <div class="figure-card figure-card-tight" id="alignment-result" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: GUERRAS DE LÍNEA DE FRACTURA -->
+    <section id="lineas-de-fractura" aria-labelledby="h-fractura">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Guerras de línea de fractura</span>
+          <span class="dossier-meta">Dinámica, escalada y contención (Caps. 10–11)</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="h-fractura">Anatomía de los conflictos de línea de fractura</h2>
+      <p class="prose">
+        En el plano micro, los conflictos entre Estados o grupos vecinos de civilizaciones distintas no se resuelven con compromisos materiales simples porque están enraizados en la identidad y la religión. Despliega cada módulo para analizar cómo estallan, se internacionalizan y se detienen.
+      </p>
+
+      <div class="accordion-stack" id="faultline-accordions">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Interactive 3-level peace diagram -->
+      <div class="tier-diagram">
+        <div class="tier-svg-wrap">
+          <div class="kpi-label" style="margin-bottom: var(--space-sm);">Modelo interactivo · Estrategia a tres niveles (Cap. 11)</div>
+          <svg viewBox="0 0 540 280" width="100%" role="img" aria-label="Diagrama de estrategia de negociación a tres niveles con seis grupos y siete contactos entre dos civilizaciones">
+            <text x="135" y="22" text-anchor="middle" class="tier-label">CIVILIZACIÓN A (ej. Serbia / Ortodoxa)</text>
+            <text x="405" y="22" text-anchor="middle" class="tier-label">CIVILIZACIÓN B (ej. Bosnia / Islámica u Occidente)</text>
+            <line x1="270" y1="30" x2="270" y2="265" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="270" y="276" text-anchor="middle" class="tier-label">LÍNEA DE FRACTURA</text>
+
+            <!-- Level 3: Tertiary / Core States -->
+            <line x1="210" y1="62" x2="330" y2="62" class="tier-line"/>
+            <g class="tier-node active" id="tier-node-3" tabindex="0" role="button" aria-label="Nivel terciario: Estados centrales" onclick="selectTier(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTier(3);}">
+              <rect x="45" y="38" width="165" height="46" rx="4" class="tier-rect"/>
+              <text x="127" y="57" text-anchor="middle" class="tier-label">NIVEL 3 · TERCIARIO</text>
+              <text x="127" y="74" text-anchor="middle" class="tier-sub">Estado central A3</text>
+
+              <rect x="330" y="38" width="165" height="46" rx="4" class="tier-rect"/>
+              <text x="412" y="57" text-anchor="middle" class="tier-label">NIVEL 3 · TERCIARIO</text>
+              <text x="412" y="74" text-anchor="middle" class="tier-sub">Estado central B3</text>
+            </g>
+
+            <!-- Vertical connectors 3 <-> 2 -->
+            <line x1="127" y1="84" x2="127" y2="118" class="tier-line"/>
+            <line x1="412" y1="84" x2="412" y2="118" class="tier-line"/>
+
+            <!-- Level 2: Secondary kin states / diasporas -->
+            <line x1="210" y1="141" x2="330" y2="141" class="tier-line"/>
+            <g class="tier-node" id="tier-node-2" tabindex="0" role="button" aria-label="Nivel secundario: Países afines y diásporas" onclick="selectTier(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTier(2);}">
+              <rect x="45" y="118" width="165" height="46" rx="4" class="tier-rect"/>
+              <text x="127" y="137" text-anchor="middle" class="tier-label">NIVEL 2 · SECUNDARIO</text>
+              <text x="127" y="154" text-anchor="middle" class="tier-sub">Países afines A2</text>
+
+              <rect x="330" y="118" width="165" height="46" rx="4" class="tier-rect"/>
+              <text x="412" y="137" text-anchor="middle" class="tier-label">NIVEL 2 · SECUNDARIO</text>
+              <text x="412" y="154" text-anchor="middle" class="tier-sub">Países afines B2</text>
+            </g>
+
+            <!-- Vertical connectors 2 <-> 1 -->
+            <line x1="127" y1="164" x2="127" y2="198" class="tier-line"/>
+            <line x1="412" y1="164" x2="412" y2="198" class="tier-line"/>
+
+            <!-- Level 1: Primary combatants -->
+            <line x1="210" y1="221" x2="330" y2="221" class="tier-line-solid"/>
+            <g class="tier-node" id="tier-node-1" tabindex="0" role="button" aria-label="Nivel primario: Combatientes locales" onclick="selectTier(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTier(1);}">
+              <rect x="45" y="198" width="165" height="46" rx="4" class="tier-rect"/>
+              <text x="127" y="217" text-anchor="middle" class="tier-label">NIVEL 1 · PRIMARIO</text>
+              <text x="127" y="234" text-anchor="middle" class="tier-sub">Combatientes A1</text>
+
+              <rect x="330" y="198" width="165" height="46" rx="4" class="tier-rect"/>
+              <text x="412" y="217" text-anchor="middle" class="tier-label">NIVEL 1 · PRIMARIO</text>
+              <text x="412" y="234" text-anchor="middle" class="tier-sub">Combatientes B1</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="figure-card" id="tier-detail-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: CUESTIONARIO DE AUTOEVALUACIÓN -->
+    <section id="cuestionario-tesis" aria-labelledby="h-quiz">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Autoevaluación</span>
+          <span class="dossier-meta">Comprueba tu dominio de las tesis principales</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="h-quiz">Cuestionario interactivo sobre el orden multicivilizacional</h2>
+      <p class="prose">
+        Responde las seis preguntas basadas directamente en los capítulos del libro. Tus respuestas se guardan automáticamente durante la sesión.
+      </p>
+
+      <div class="quiz-shell">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span class="dossier-meta" id="quiz-score-label">Progreso: 0 de 6 respondidas · 0 aciertos</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+        </div>
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div id="quiz-questions-container">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="quiz-footer" id="quiz-summary-footer">
+          <span class="prose-muted" id="quiz-summary-text">Responde todas las preguntas para obtener tu diagnóstico final.</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportStudySummary()">
+            <span>Descargar guía de estudio (.txt)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: PREGUNTAS FRECUENTES Y CTA -->
+    <section id="preguntas-frecuentes" aria-labelledby="h-faq">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Preguntas frecuentes</span>
+          <span class="dossier-meta">Aclaraciones conceptuales y cierre</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="h-faq">Preguntas frecuentes sobre la obra</h2>
+      <div class="accordion-stack" id="faq-accordions">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-xl); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-lg);">
+        <div style="max-width: 60ch;">
+          <div class="kpi-label">Conclusión normativa · Cap. 12</div>
+          <h3 class="subhead">¿Cómo evitar una guerra mundial entre civilizaciones?</h3>
+          <p class="prose-muted">
+            «Los choques de civilizaciones son la mayor amenaza para la paz mundial; un orden internacional basado en las civilizaciones es la garantía más segura contra una guerra mundial». Ello exige tres reglas: <strong>abstención</strong> de los Estados centrales en conflictos de otras civilizaciones, <strong>mediación conjunta</strong> en las guerras de fractura y búsqueda de <strong>atributos morales comunes</strong>.
+          </p>
+        </div>
+        <div class="cta-row" style="margin-top: 0;">
+          <button type="button" class="btn btn-primary" onclick="exportStudySummary()">Descargar guía (.txt)</button>
+          <a href="#atlas-civilizaciones" class="btn btn-secondary">Volver al atlas</a>
+        </div>
+      </div>
+    </section>
+
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); padding-bottom: var(--space-xl); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+      <span class="dossier-meta">Basado íntegramente en fragmentos de <em>El choque de civilizaciones y la reconfiguración del orden mundial</em>, Samuel P. Huntington.</span>
+      <span class="dossier-meta" id="export-feedback"></span>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       DATOS FUNDAMENTADOS EN LA FUENTE (Sin información externa)
+       ===================================================================== */
+
+    const CIVILIZATIONS = [
+      {
+        id: `occidental`,
+        name: `Occidental`,
+        swatchClass: `swatch-occidental`,
+        coreStates: `Estados Unidos, Alemania, Francia y Gran Bretaña`,
+        status: `Potencia dominante en declive relativo`,
+        keyTraits: `Separación entre Dios y el César, Carta Magna, individualismo, democracia política y derechos del individuo. A finales del siglo XX pasa de fase de «Estados en guerra» hacia un conglomerado de federaciones y alianzas (UE y OTAN).`,
+        cases: `Delimitación posguerra fría: integración de Austria, Suecia, Finlandia, Polonia, Hungría, República Checa y las repúblicas bálticas (cristianas occidentales) frente a la exclusión de Turquía o la ambigüedad ante Grecia. Tensión interna en EE. UU. entre defensores de la identidad occidental y multiculturalismo.`,
+        countries: [`United States of America`, `Canada`, `United Kingdom`, `France`, `Germany`, `Spain`, `Italy`, `Portugal`, `Ireland`, `Netherlands`, `Belgium`, `Luxembourg`, `Switzerland`, `Austria`, `Denmark`, `Norway`, `Sweden`, `Finland`, `Iceland`, `Poland`, `Hungary`, `Czechia`, `Slovakia`, `Estonia`, `Latvia`, `Lithuania`, `Slovenia`, `Croatia`, `Australia`, `New Zealand`]
+      },
+      {
+        id: `sinica`,
+        name: `Sínica (China / Confuciana)`,
+        swatchClass: `swatch-sinica`,
+        coreStates: `China (Estado central hegemónico potencial en Asia)`,
+        status: `Ascenso económico, militar y autoafirmación`,
+        keyTraits: `Ética confuciana: autoridad, jerarquía, frugalidad, familia, disciplina y primacía de la colectividad y el Estado sobre el individuo. Cosmovisión histórica sinocéntrica y jerárquica («No hay dos soles en el cielo»).`,
+        cases: `Conflictos con EE. UU. sobre comercio, derechos humanos (Conferencia de Viena 1993), Tíbet, Taiwán, mar de China meridional y proliferación armamentística. País escindido internamente entre chinos han, budistas tibetanos y musulmanes uigures.`,
+        countries: [`China`, `Taiwan`, `South Korea`, `North Korea`, `Vietnam`]
+      },
+      {
+        id: `islamica`,
+        name: `Islámica`,
+        swatchClass: `swatch-islamica`,
+        coreStates: `Sin Estado central (6 aspirantes: Indonesia, Egipto, Arabia Saudí, Irán, Paquistán, Turquía)`,
+        status: `Conciencia sin cohesión · Explosión demográfica`,
+        keyTraits: `Concepción del islam como modo de vida integral que une religión y política (Dar al-islam frente a Dar al-harb). El Resurgimiento islámico («El islam es la solución») rechaza la occidentalización manteniendo la modernización técnica.`,
+        cases: `Protagonista de 28 conflictos de línea de fractura a mediados de los 90. Solidaridad panislámica en Afganistán (1979–1989), Guerra del Golfo (1990–1991) y Bosnia (apoyo financiero y militar de la OCI, Irán, Turquía y Arabia Saudí).`,
+        countries: [`Saudi Arabia`, `Iran`, `Turkey`, `Egypt`, `Indonesia`, `Pakistan`, `Iraq`, `Syria`, `Jordan`, `Lebanon`, `Yemen`, `Oman`, `United Arab Emirates`, `Qatar`, `Kuwait`, `Morocco`, `Algeria`, `Tunisia`, `Libya`, `Sudan`, `Mauritania`, `Mali`, `Niger`, `Chad`, `Somalia`, `Afghanistan`, `Bangladesh`, `Malaysia`, `Kazakhstan`, `Uzbekistan`, `Turkmenistan`, `Kyrgyzstan`, `Tajikistan`, `Azerbaijan`, `Bosnia and Herz.`, `Albania`, `Senegal`]
+      },
+      {
+        id: `ortodoxa`,
+        name: `Ortodoxa`,
+        swatchClass: `swatch-ortodoxa`,
+        coreStates: `Rusia`,
+        status: `Estado central desgarrado y civilización «oscilante»`,
+        keyTraits: `Cristianismo oriental y herencia bizantina/euroasiática distinta del Occidente católico y protestante. Tensión secular entre occidentalizadores («atlanticistas») y nacionalistas o euroasianistas (derzhavniki).`,
+        cases: `Desintegración de la URSS y Yugoslavia en líneas culturales. Rusia respaldó diplomáticamente a los serbios, actuó en el Cáucaso, Asia Central y Tadzjikistán, y presionó a Serbia en el marco de la estrategia a tres niveles.`,
+        countries: [`Russia`, `Ukraine`, `Belarus`, `Serbia`, `Romania`, `Bulgaria`, `Greece`, `Moldova`, `Georgia`, `Armenia`, `North Macedonia`, `Montenegro`]
+      },
+      {
+        id: `hindu`,
+        name: `Hindú`,
+        swatchClass: `swatch-hindu`,
+        coreStates: `India`,
+        status: `Potencia oscilante · Despegue económico`,
+        keyTraits: `Tradición cultural hindú propia en el subcontinente asiático. En política global se comporta como civilización oscilante entre Occidente y el bloque sínico-islámico, y podría remodelar el orden asiático si otras potencias se desgastan en una gran guerra.`,
+        cases: `País escindido internamente entre mayoría hinduista y minoría musulmana: disputa simbólica de suma nula en Ayodhya (templo vs. mezquita) y conflicto de línea de fractura en Cachemira frente a Paquistán.`,
+        countries: [`India`, `Nepal`]
+      },
+      {
+        id: `japonesa`,
+        name: `Japonesa`,
+        swatchClass: `swatch-japonesa`,
+        coreStates: `Japón (Estado central y civilización única)`,
+        status: `Potencia económica · Debate entre Occidente y Asia`,
+        keyTraits: `Civilización diferenciada tanto de Occidente como de la civilización sínica china. Tras el fin de la guerra fría y la desaparición de la amenaza soviética común con EE. UU., emergen fricciones comerciales y culturales.`,
+        cases: `Debate interno entre abandonar la histórica «desasiatización y prooccidentalización» para impulsar una «reasiatización» y el «universalismo del Pacífico». Disputa territorial con Rusia por las islas del norte.`,
+        countries: [`Japan`]
+      },
+      {
+        id: `latinoamericana`,
+        name: `Latinoamericana`,
+        swatchClass: `swatch-latinoamericana`,
+        coreStates: `Sin Estado central único (Brasil, México y bloques regionales)`,
+        status: `Cultura afín a Occidente, pero diferenciada`,
+        keyTraits: `Raíces católicas e ibéricas mezcladas con herencias indígenas y corporativismo histórico. Menor conflictividad con Occidente que Asia o el islam; integración económica regional en Mercosur y Pacto Andino.`,
+        cases: `México como país desgarrado desde los años ochenta al intentar redefinirse como sociedad norteamericana mediante el NAFTA, enfrentando dudas sobre migración y resistencia interna como la rebelión de Chiapas.`,
+        countries: [`Mexico`, `Brazil`, `Argentina`, `Chile`, `Colombia`, `Peru`, `Venezuela`, `Ecuador`, `Bolivia`, `Paraguay`, `Uruguay`, `Cuba`, `Dominican Rep.`, `Guatemala`, `Honduras`, `El Salvador`, `Nicaragua`, `Costa Rica`, `Panama`]
+      },
+      {
+        id: `africana`,
+        name: `Africana (posiblemente)`,
+        swatchClass: `swatch-africana`,
+        coreStates: `Sudáfrica (potencial líder) · Nigeria (limitada por división interna)`,
+        status: `Identidad continental emergente sobre lealtades tribales`,
+        keyTraits: `Pocas investigaciones clásicas la reconocían (salvo Braudel). El norte y costa este pertenecen al islam, y el imperialismo llevó cristianismo al sur del Sáhara. Persisten identidades tribales profundas junto a un sentido africano común.`,
+        cases: `Países escindidos en la línea cristiano-musulmana: Sudán (guerra civil norte-sur), Nigeria (secesión y golpes), Tanzania (Zanzíbar), Kenia y separación de Etiopía y Eritrea (1993). Choques locales en Somalia y Ruanda.`,
+        countries: [`South Africa`, `Nigeria`, `Kenya`, `Tanzania`, `Ethiopia`, `Eritrea`, `Uganda`, `Rwanda`, `Burundi`, `Dem. Rep. Congo`, `Congo`, `Cameroon`, `Ghana`, `Côte d'Ivoire`, `Angola`, `Namibia`, `Botswana`, `Zimbabwe`, `Zambia`, `Mozambique`, `Madagascar`, `Central African Rep.`, `Gabon`, `South Sudan`]
+      }
+    ];
+
+    const STATE_MATRIX = [
+      {
+        cat: `central`,
+        catLabel: `Estado central`,
+        badgeClass: `tag-chip-secondary`,
+        definition: `El Estado o Estados más poderosos y culturalmente fundamentales de una civilización; actúan como fuente de orden interno y negociadores entre civilizaciones.`,
+        examples: `EE. UU., Alemania y Francia (Occidente); China (Sínica); Rusia (Ortodoxa); India (Hindú); Japón (Japonesa); Sudáfrica potencialmente (Africana).`,
+        dynamics: `Su poder atrae a los países afines («subirse al carro») y repele a los culturalmente distintos («contrapeso»). El islam carece de un Estado central reconocido.`
+      },
+      {
+        cat: `miembro`,
+        catLabel: `Estado miembro`,
+        badgeClass: `tag-chip-positive`,
+        definition: `País plenamente identificado desde el punto de vista cultural con una civilización específica y alineado con su núcleo.`,
+        examples: `Egipto (civilización árabe islámica); Italia (civilización europea-occidental); Polonia, Hungría y Rep. Checa integrándose a instituciones occidentales.`,
+        dynamics: `Coopera económica y militarmente con Estados de cultura semejante, generando bloques más estables que las organizaciones multicivilizacionales.`
+      },
+      {
+        cat: `aislado`,
+        catLabel: `País aislado`,
+        badgeClass: `tag-chip`,
+        definition: `Estado que posee una identidad cultural peculiar sin compartir parentesco civilizacional con otros Estados importantes (ej. caso único japonés o Etiopía histórica).`,
+        examples: `Japón (civilización propia distinta de China y Occidente); históricamente Etiopía en el Cuerno de África.`,
+        dynamics: `Carece de una familia amplia de países afines que acudan automáticamente en su apoyo, dependiendo de alianzas tácticas o de su propio poder.`
+      },
+      {
+        cat: `escindido`,
+        catLabel: `País escindido`,
+        badgeClass: `tag-chip`,
+        definition: `Estado donde coexisten grandes grupos pertenecientes a civilizaciones diferentes («Somos pueblos diferentes y pertenecemos a lugares diferentes»).`,
+        examples: `Antigua URSS y Yugoslavia; Ucrania (oeste uniata vs. este ortodoxo); Sudán; Nigeria; India; Sri Lanka; Malaisia; Filipinas; China (han, tibetanos, uigures).`,
+        dynamics: `Fuerzas centrífugas de repulsión los tensan hacia polos externos; si un grupo mayoritario impone sus símbolos estatales, estallan guerras de secesión o fractura.`
+      },
+      {
+        cat: `desgarrado`,
+        catLabel: `País desgarrado`,
+        badgeClass: `tag-chip`,
+        definition: `País con una única cultura predominante, pero cuyas élites intentan desplazarlo hacia otra civilización («Somos un solo pueblo, pero queremos cambiar de lugar»).`,
+        examples: `Turquía (desde Atatürk), Rusia (desde Pedro el Grande), México (años 80–90 con el NAFTA) y Australia (intento de giro hacia Asia en los 90).`,
+        dynamics: `Genera crisis de identidad («Janos bifrontes» o «país puente»). Según la experiencia histórica analizada por Huntington, este cambio tiende a fracasar.`
+      }
+    ];
+
+    const TORN_COUNTRIES = {
+      turquia: {
+        title: `Turquía: el clásico país desgarrado`,
+        reqs: [
+          { label: `1. Apoyo de la élite`, status: `Parcial / erosionado`, ok: true, detail: `Desde Mustafá Kemal Atatürk (años veinte), la élite laica impulsó la occidentalización y modernización.` },
+          { label: `2. Consentimiento social`, status: `En retroceso`, ok: false, detail: `El resurgimiento islámico en los años 80 y 90 quintuplicó las escuelas islámicas (~15% de secundaria) y obligó al gobierno a permitir el velo y financiar mezquitas.` },
+          { label: `3. Aceptación de la civilización receptora`, status: `Rechazada`, ok: false, detail: `Las potencias europeas dejaron claro su rechazo al ingreso de un Estado musulmán en la Unión Europea, agravado por el temor a la inmigración.` }
+        ],
+        verdict: `Conclusión del autor: los obstáculos europeos, los límites de su influencia en Asia Central y la erosión de la herencia laica aseguran que Turquía siga siendo un país desgarrado.`
+      },
+      rusia: {
+        title: `Rusia: un país desgarrado que además es Estado central`,
+        reqs: [
+          { label: `1. Apoyo de la élite`, status: `Dividida`, ok: false, detail: `Pugna constante entre «atlanticistas» u occidentalizadores (Gorbachov, consejeros iniciales de Yeltsin) y nacionalistas o euroasianistas (derzhavniki).` },
+          { label: `2. Consentimiento social`, status: `En contra`, ok: false, detail: `Críticas crecientes a subordinar intereses rusos a Occidente, descuidar a serbios y rusos en el exterior, o aplicar reformas económicas perjudiciales.` },
+          { label: `3. Aceptación de la civilización receptora`, status: `Incierta / limitada`, ok: false, detail: `Si Rusia se hiciera occidental, la civilización ortodoxa dejaría de existir; Occidente mantiene recelos y delimita fuera a sus aliados bálticos.` }
+        ],
+        verdict: `Conclusión del autor: Rusia ha oscilado durante siglos desde Pedro el Grande; tras la URSS, reafirma su papel como núcleo de una civilización ortodoxa euroasiática.`
+      },
+      mexico: {
+        title: `México: de oposición nacionalista al giro norteamericano`,
+        reqs: [
+          { label: `1. Apoyo de la élite`, status: `Favorable (años 80–90)`, ok: true, detail: `El gobierno de Salinas priorizó la reforma económica y el NAFTA para redefinir a México como sociedad norteamericana.` },
+          { label: `2. Consentimiento social`, status: `Sin probar en democracia`, ok: false, detail: `La rebelión de Chiapas y la solidaridad que suscitó mostraron resistencia creciente; Huntington pregunta si la norteamericanización sobrevivirá a la democratización plena.` },
+          { label: `3. Aceptación de la civilización receptora`, status: `Favorable con fricciones`, ok: true, detail: `Menor distancia cultural que entre Europa y Turquía (catolicismo, lengua española, élites formadas en EE. UU.), aunque tras el NAFTA surgieron quejas sobre inmigración y leyes.` }
+        ],
+        verdict: `Conclusión del autor: aunque el acoplamiento con EE. UU. es más factible que el de Turquía con Europa, la democratización podría estimular una desoccidentalización.`
+      },
+      australia: {
+        title: `Australia: un país desgarrado a la inversa`,
+        reqs: [
+          { label: `1. Apoyo de la élite`, status: `Liderazgo político (años 90)`, ok: true, detail: `Líderes australianos de los años noventa intentaron desvincular al país de Occidente para convertirlo en parte de Asia.` },
+          { label: `2. Consentimiento social`, status: `Lealtades divididas`, ok: false, detail: `Debate público sobre la identidad nacional y el peso de su herencia británica y occidental.` },
+          { label: `3. Aceptación de la civilización receptora`, status: `Improbable`, ok: false, detail: `Las sociedades asiáticas rechazan la pretensión australiana por las profundas diferencias culturales, históricas e institucionales.` }
+        ],
+        verdict: `Conclusión del autor: los vínculos económicos con Asia no bastan para borrar las raíces culturales occidentales; «la cultura sigue al poder».`
+      }
+    };
+
+    const PARADIGMS = [
+      {
+        id: `uno`,
+        short: `1. Un solo mundo`,
+        subtitle: `Euforia y convergencia`,
+        claim: `Sostiene que el fin de la guerra fría trajo el triunfo global de la democracia liberal, el libre mercado y una «civilización universal» impulsada por el consumo y la comunicación planetaria.`,
+        critique: `Confunde el consumo superficial (el Big Mac o la cultura Davos del <1%) con valores profundos (la Carta Magna). Ignora el renacimiento religioso y los conflictos étnicos en aumento.`
+      },
+      {
+        id: `dos`,
+        short: `2. Dos mundos`,
+        subtitle: `Nosotros vs. Ellos / Norte vs. Sur`,
+        claim: `Divide el planeta de forma binaria entre países ricos y pobres, Oriente y Occidente, o zonas de paz y zonas de turbulencia.`,
+        critique: `Tiene parte de verdad al distinguir Occidente del resto, pero agrupa erróneamente a sociedades no occidentales (China, islam, India, Rusia, África) que tienen poco en común entre sí.`
+      },
+      {
+        id: `estados`,
+        short: `3. ~184 Estados`,
+        subtitle: `Realismo clásico`,
+        claim: `Considera a los Estados-nación como los únicos actores relevantes en un sistema anárquico donde todos maximizan poder del mismo modo.`,
+        critique: `Explica la seguridad estatal, pero no por qué Estados democráticos como Canadá y EE. UU. no luchan entre sí ni por qué la cultura define quién es percibido como amenaza o aliado.`
+      },
+      {
+        id: `caos`,
+        short: `4. Puro caos`,
+        subtitle: `Fragmentación tribal`,
+        claim: `Sostiene que el Estado nacional se desmorona bajo una anarquía interminable de clanes, tribus, nacionalidades y Estados fallidos.`,
+        critique: `Sacrifica la claridad analítica: no distingue entre un choque local de clanes en Somalia y una guerra intercivilizacional en Bosnia capaz de escalar a potencias nucleares.`
+      },
+      {
+        id: `civilizaciones`,
+        short: `5. 7–8 Civilizaciones`,
+        subtitle: `El mapa de Huntington`,
+        claim: `Integra los aciertos de los cuatro modelos sin perder parsimonia: los Estados siguen siendo clave, pero agrupan sus intereses y amenazas en 7 u 8 entidades culturales amplias.`,
+        critique: `Como todo paradigma (Kuhn), simplifica la realidad, pero permite distinguir conflictos triviales de guerras de línea de fractura con potencial de escalada global.`
+      }
+    ];
+
+    const COMP_AXES = [
+      {
+        id: `cultura`,
+        label: `Cultura y modernidad`,
+        univTitle: `Tesis del Universalismo Occidental`,
+        univBody: `Asume que la modernización económica y las comunicaciones globales difunden una «civilización universal» angloparlante, secular y liberal. Cree que la cultura occidental es el estadio más avanzado e ilustrado de la humanidad.`,
+        multiTitle: `Realidad del Mundo Multipolar`,
+        multiBody: `La modernización produce indigenización, no occidentalización. El inglés es solo una herramienta de comunicación (lingua franca) mientras retrocede como lengua materna (9,8% a 7,6%). Lo que Occidente llama universalismo, el resto del mundo lo percibe como imperialismo.`
+      },
+      {
+        id: `poder`,
+        label: `Poder y armas nucleares`,
+        univTitle: `Tesis del Universalismo Occidental`,
+        univBody: `Tras la caída soviética, EE. UU. y Europa dominan la tecnología espacial, aérea y militar, buscando restringir la proliferación nuclear en el resto del mundo (82% de apoyo ciudadano estadounidense en 1994).`,
+        multiTitle: `Realidad del Mundo Multipolar`,
+        multiBody: `La carrera armamentística cambia de «acumulación vs. acumulación» a «acumulación vs. restricción». Adversarios potenciales buscan armas de destrucción masiva para compensar la superioridad convencional occidental, y la restricción solo frena, no detiene, esa tendencia.`
+      },
+      {
+        id: `derechos`,
+        label: `Derechos humanos y democracia`,
+        univTitle: `Tesis del Universalismo Occidental`,
+        univBody: `Postula que todas las sociedades deben adoptar democracia liberal, derechos individuales e imperio de la ley, condenando el «relativismo cultural» (como EE. UU. en la Conferencia de Viena de 1993).`,
+        multiTitle: `Realidad del Mundo Multipolar`,
+        multiBody: `Coalición de Estados islámicos y confucianos rechaza las normas occidentales. Además, la «paradoja de la democracia» hace que elecciones libres en países no occidentales lleven al poder a movimientos nativistas y antioccidentales.`
+      },
+      {
+        id: `demografia`,
+        label: `Demografía e inmigración`,
+        univTitle: `Tesis del Universalismo Occidental`,
+        univBody: `Confía en la asimilación progresiva de migrantes hacia valores cívicos occidentales mientras compensa el bajo crecimiento vegetativo europeo y norteamericano.`,
+        multiTitle: `Realidad del Mundo Multipolar`,
+        multiBody: `En los años 90 viven hasta 13 millones de musulmanes en Europa Occidental (dos tercios de los inmigrantes) con escasa integración cultural, alimentando miedos identitarios. En EE. UU., el 45% de los inmigrantes de los años 80 procede de Latinoamérica y el 35% de Asia.`
+      },
+      {
+        id: `regionalismo`,
+        label: `Integración económica`,
+        univTitle: `Tesis del Universalismo Occidental`,
+        univBody: `Proyecta un mercado global homogéneo regido por instituciones multilaterales nacidas tras la II Guerra Mundial (FMI, Banco Mundial, ONU).`,
+        multiTitle: `Realidad del Mundo Multipolar`,
+        multiBody: `La eficacia de los bloques regionales varía en proporción inversa a su diversidad cultural: la UE, Mercosur o CARICOM avanzan porque comparten cultura y confianza; organizaciones multicivilizacionales como la OSCE o la SAARC se estancan.`
+      },
+      {
+        id: `paz`,
+        label: `Camino hacia la paz`,
+        univTitle: `Tesis del Universalismo Occidental`,
+        univBody: `Presupone que la estabilidad mundial exige expandir el modelo occidental y actuar con criterio misionero ante crisis en otras regiones.`,
+        multiTitle: `Realidad del Mundo Multipolar`,
+        multiBody: `El universalismo occidental es falso, inmoral y peligroso porque puede desencadenar guerras entre Estados centrales. La paz exige: 1) norma de abstención, 2) mediación conjunta de Estados centrales y 3) búsqueda de atributos morales comunes (como el proyecto de Singapur).`
+      }
+    ];
+
+    const ALIGNMENTS = {
+      'occidente-islam': {
+        badge: `Muy conflictiva · «Guerra fría civilizatoria»`,
+        badgeClass: `tag-chip`,
+        title: `Occidente ↔ Mundo islámico`,
+        summary: `Relación marcada por choques sobre proliferación armamentística, derechos humanos, inmigración, terrorismo y acceso al petróleo. Huntington advierte que el problema de fondo no es solo el fundamentalismo, sino dos civilizaciones universalistas y misioneras (cruzada y yihad) con visiones opuestas sobre religión y política.`
+      },
+      'occidente-china': {
+        badge: `Potencial de gran guerra hegemónica`,
+        badgeClass: `tag-chip`,
+        title: `Occidente ↔ Civilización sínica (China)`,
+        summary: `Tras desaparecer la amenaza soviética común, emergen disputas en comercio, propiedad intelectual, derechos humanos, Taiwán, Tíbet y mar de China meridional. EE. UU. busca impedir una potencia hegemónica en Asia Oriental; China no acepta la hegemonía estadounidense y carece del parentesco cultural que evitó una guerra entre Gran Bretaña y EE. UU.`
+      },
+      'china-islam': {
+        badge: `Conexión pragmática y transferencia de armas`,
+        badgeClass: `tag-chip-secondary`,
+        title: `Civilización sínica ↔ Mundo islámico`,
+        summary: `Aunque tienen culturas muy distintas, el rechazo común al universalismo y al poderío militar occidental impulsa una cooperación táctica: coalición en la Conferencia de Viena sobre Derechos Humanos (1993) y transferencias de armas y tecnología militar desde China hacia Estados islámicos.`
+      },
+      'occidente-oscilantes': {
+        badge: `Oscilante · Cooperación y conflicto`,
+        badgeClass: `tag-chip-secondary`,
+        title: `Occidente ↔ Rusia, Japón e India`,
+        summary: `Estos tres Estados centrales ocupan una posición intermedia: a veces cooperan con Occidente y otras se alinean con las civilizaciones rivales. Rusia oscila entre «paz fría» y cooperación nuclear/diplomática; Japón debate su «reasiatización»; India emerge como posible polo equilibrador.`
+      },
+      'occidente-sur': {
+        badge: `Menor intensidad de conflicto`,
+        badgeClass: `tag-chip-positive`,
+        title: `Occidente ↔ Latinoamérica y África`,
+        summary: `Civilizaciones más débiles y históricamente más dependientes de Occidente, con niveles de conflicto mucho menores que los registrados frente al islam o China, especialmente en Latinoamérica por su afinidad religiosa (catolicismo) e histórica.`
+      }
+    };
+
+    const FAULTLINE_MODULES = [
+      {
+        title: `01 · Características y escalada de las «guerras identitarias»`,
+        badge: `Dinámica interna`,
+        body: `Las guerras de línea de fractura enfrentan a grupos de civilizaciones distintas, casi siempre de religiones diferentes (en contra de la idea freudiana del «narcisismo de las pequeñas diferencias»). Al intensificarse, generan una «dinámica de odio» de suma nula sobre territorios sagrados (Cisjordania, Cachemira, Nagorno-Karabaj, valle del Drina, Kosovo). Se recurre a la «limpieza étnica» y a la destrucción del patrimonio cultural rival: fuerzas cingalesas quemaron la biblioteca pública de Jaffna; artilleros serbios destruyeron el Museo Nacional de Sarajevo y limpiaron Zvornik de 40.000 musulmanes.`
+      },
+      {
+        title: `02 · Guerras de transición: Afganistán (1979–1989) y el Golfo (1990–1991)`,
+        badge: `De interés estatal a choque cultural`,
+        body: `Ambas comenzaron como invasiones interestatales convencionales, pero se transformaron en guerras civilizacionales. Durante la guerra del Golfo, líderes religiosos y gobiernos árabes redefinieron la intervención liderada por EE. UU. como «Occidente contra el islam». Eso suspendió temporalmente rivalidades internas (acercando a Irán e Irak, o a la OLP y Hamas) y dejó una profunda fractura de percepción respecto a Occidente, mientras en Japón el 53% de los encuestados en enero de 1991 se oponía a la guerra.`
+      },
+      {
+        title: `03 · El «síndrome de país afín» y la internacionalización`,
+        badge: `Flujo de abajo arriba`,
+        body: `En la guerra fría los conflictos bajaban desde las superpotencias; en las guerras de fractura «bullen de abajo arriba». Los combatientes locales movilizan dinero, armas, diplomacia y voluntarios de sus parientes civilizatorios y diásporas. En Bosnia, Rusia dio respaldo diplomático a los serbios, mientras la Organización de la Conferencia Islámica (52 miembros), Irán, Turquía, Arabia Saudí, Libia y Malaisia presionaron a la ONU, enviaron fondos, rompieron el embargo de armas en 1995 y aportaron miles de cascos azules.`
+      },
+      {
+        title: `04 · Las «sangrientas fronteras del islam» y sus causas`,
+        badge: `19 de 28 conflictos con cristianos`,
+        body: `Aunque los musulmanes representaban en los 90 cerca de un quinto de la población mundial, participaron en la inmensa mayoría de los conflictos de línea de fractura (19 con cristianos: 11 ortodoxos, 7 occidentales y 1 croata-bosnio). Huntington señala tres raíces: 1) legado histórico de choque (entre 1757 y 1919 hubo 92 adquisiciones no musulmanas de territorio islámico; en 1995, 69 habían vuelto a dominio musulmán), 2) explosión demográfica y 3) ausencia de un Estado central islámico capaz de mediar o imponer disciplina.`
+      }
+    ];
+
+    const TIERS_INFO = {
+      1: {
+        label: `Nivel 1 · Actores primarios`,
+        title: `Combatientes locales (A1 ↔ B1)`,
+        body: `Son las facciones sobre el terreno (por ejemplo, serbo-bosnios, croatas y musulmanes bosnios). Por sí solos casi nunca logran detener la guerra mediante negociación directa: las heridas de la violencia recíproca, la limpieza étnica y las disputas territoriales simbólicas bloquean cualquier acuerdo estable.`
+      },
+      2: {
+        label: `Nivel 2 · Actores secundarios`,
+        title: `Países emparentados y diásporas (A2 ↔ B2)`,
+        body: `Estados y redes afines directamente vinculados al conflicto que suministran apoyo financiero, militar o diplomático (por ejemplo, Serbia y Croacia respecto a las facciones de Bosnia, o Estados islámicos miembros de la OCI). Pueden prolongar la guerra o moderar a sus parientes si reciben presión externa.`
+      },
+      3: {
+        label: `Nivel 3 · Actores terciarios`,
+        title: `Estados centrales y potencias mayores (A3 ↔ B3)`,
+        body: `Solo cuando los Estados centrales de las civilizaciones implicadas intervienen y negocian entre sí se logra una pausa duradera (tregua o alto el fuego). Mediadores «desinteresados» como la ONU o líderes religiosos ajenos fracasan por falta de legitimidad o fuerza. En los Balcanes, la paz exigió que EE. UU. presionara a los bosnios, Alemania a los croatas (condicionando su acceso a Europa) y Rusia a los serbios.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `1. Según Huntington, tras el final de la guerra fría, ¿qué factor define principalmente los alineamientos y conflictos internacionales?`,
+        options: [
+          `La lucha de clases entre países ricos del Norte y pobres del Sur.`,
+          `La cultura y las identidades civilizacionales compartidas o divergentes.`,
+          `La expansión irreversible de una civilización universal basada en el libre mercado.`,
+          `La anarquía pura donde los Estados ignoran sus valores e instituciones.`
+        ],
+        correct: 1,
+        explanation: `En la posguerra fría las distinciones más importantes dejan de ser ideológicas, políticas o económicas para volverse culturales; los países cooperan por afinidad civilizacional y chocan a lo largo de sus líneas divisorias.`
+      },
+      {
+        id: `q2`,
+        prompt: `2. ¿Qué demuestra la evidencia sobre lenguas (1958–1992) y bienes de consumo occidentales en el Capítulo 3?`,
+        options: [
+          `Que el inglés se ha convertido en lengua materna de la mayoría del planeta.`,
+          `Que el consumo de productos occidentales convierte culturalmente a Asia y Oriente Medio.`,
+          `Que la proporción de hablantes de lenguas occidentales descendió y la modernización coexiste con la indigenización cultural.`,
+          `Que la «cultura Davos» abarca ya a más de la mitad de la población mundial.`
+        ],
+        correct: 2,
+        explanation: `Los hablantes de inglés pasaron del 9,8% al 7,6% y las cinco principales lenguas occidentales bajaron del 24,1% al 20,8%. El inglés sirve como lingua franca para preservar la propia identidad, y la «cultura Davos» abarca a menos del 1% fuera de Occidente.`
+      },
+      {
+        id: `q3`,
+        prompt: `3. ¿Qué diferencia a un «país escindido» de un «país desgarrado»?`,
+        options: [
+          `El país escindido alberga grupos de civilizaciones distintas; el desgarrado tiene una cultura predominante pero sus élites buscan integrarlo en otra civilización.`,
+          `El país escindido es siempre una isla aislada; el desgarrado es un Estado central.`,
+          `El país escindido está en guerra fría; el desgarrado ya completó su occidentalización.`,
+          `No hay diferencia: ambos términos describen únicamente a las antiguas repúblicas soviéticas.`
+        ],
+        correct: 0,
+        explanation: `En un país escindido (Sudán, Ucrania, India, antigua Yugoslavia) coexisten pueblos de distintas civilizaciones. En un país desgarrado (Turquía, Rusia, México) hay una cultura predominante cuyas élites intentan cambiar de civilización.`
+      },
+      {
+        id: `q4`,
+        prompt: `4. ¿Qué ocurre con la eficacia de las organizaciones regionales según la afinidad cultural de sus miembros?`,
+        options: [
+          `Las organizaciones multicivilizacionales son más eficaces porque evitan el etnocentrismo.`,
+          `La eficacia varía en proporción inversa a la diversidad civilizacional: las de una sola civilización (como la UE o CARICOM) logran mayor integración.`,
+          `La geografía por sí sola garantiza la confianza económica sin importar la cultura.`,
+          `Solo la ONU puede sustituir el liderazgo regional de los Estados centrales.`
+        ],
+        correct: 1,
+        explanation: `La cooperación depende de la confianza y esta brota de valores compartidos. Por eso la UE, Mercosur o CARICOM avanzan mucho más que organizaciones multicivilizacionales como la OSCE o la SAARC.`
+      },
+      {
+        id: `q5`,
+        prompt: `5. En una guerra de línea de fractura, ¿por qué resulta indispensable la estrategia a tres niveles?`,
+        options: [
+          `Porque permite excluir por completo a los Estados centrales y dejar negociar solo a los combatientes locales.`,
+          `Porque la ONU envía siempre fuerzas mayoritarias sin consultar a las potencias regionales.`,
+          `Porque no existen mediadores culturalmente desinteresados y se requiere presión simultánea entre combatientes, países afines y Estados centrales.`,
+          `Porque garantiza tratados de paz definitivos en menos de un año.`
+        ],
+        correct: 2,
+        explanation: `Las guerras de línea de fractura son intermitentes y carecen de mediadores neutrales aceptados por ambos bandos; requieren 6 grupos y al menos 7 contactos horizontales y verticales, con los Estados centrales conteniendo a sus parientes.`
+      },
+      {
+        id: `q6`,
+        prompt: `6. ¿Qué postura recomienda Huntington a Occidente en el Capítulo 12 para evitar una gran guerra entre civilizaciones?`,
+        options: [
+          `Acelerar el universalismo occidental para imponer sus valores antes de perder poder relativo.`,
+          `Abandonar la identidad occidental propia en favor del multiculturalismo interno.`,
+          `Renunciar al universalismo imperialista, renovar su propia cultura, abstenerse de intervenir en otras civilizaciones y buscar atributos morales comunes.`,
+          `Disolver la OTAN y ceder el Consejo de Seguridad únicamente a las potencias nucleares.`
+        ],
+        correct: 2,
+        explanation: `Huntington califica el universalismo occidental de falso, inmoral y peligroso. Propone reafirmar la identidad occidental internamente y aplicar tres normas globales: abstención, mediación conjunta y búsqueda de atributos comunes.`
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: `¿Sostiene Huntington que la globalización económica y los medios occidentales crearán una cultura única?`,
+        a: `No. Argumenta que «diversión no equivale a conversión cultural». Las mismas imágenes televisivas provocan reacciones opuestas según los valores previos del espectador, y el consumo de bienes occidentales no implica aceptar las instituciones políticas de Occidente («la Carta Magna, no el Big Mac»).`
+      },
+      {
+        q: `¿Por qué el autor describe al islam como una civilización con «conciencia sin cohesión»?`,
+        a: `Porque los musulmanes comparten una fuerte identidad religiosa transnacional (la ummah) que se moviliza ante conflictos externos, pero carecen de un Estado central único con recursos económicos, poder militar y legitimidad religiosa suficiente para liderar y arbitrar disputas internas. Seis Estados aspiran a ese papel (Indonesia, Egipto, Arabia Saudí, Irán, Paquistán y Turquía), pero ninguno reúne todas las condiciones.`
+      },
+      {
+        q: `¿Qué es la «paradoja de la democracia» en las sociedades no occidentales?`,
+        a: `Mientras los gobiernos autoritarios prooccidentales eran antes derrocados por golpes de Estado, la adopción de elecciones competitivas obliga a los candidatos a buscar apoyo popular apelando a símbolos étnicos, nacionalistas y religiosos locales. Así, la democratización fomenta la indigenización y frecuentemente debilita a las élites occidentalizadas.`
+      },
+      {
+        q: `¿Qué cambios propone el libro para que instituciones como la ONU reflejen el mundo multicivilizacional?`,
+        a: `Huntington señala que el Consejo de Seguridad de la ONU refleja el reparto de 1945 y no la realidad multicivilizacional. Propone que cada gran civilización cuente con al menos un asiento permanente: sumar a Japón e India, otorgar puestos permanentes rotatorios a África, Latinoamérica y el mundo musulmán (designados por sus organizaciones regionales), y unificar los asientos británico y francés en uno solo de la Unión Europea.`
+      },
+      {
+        q: `¿Significa la tesis del «choque de civilizaciones» que el relativismo moral absoluto es inevitable?`,
+        a: `No. Apoyándose en Michael Walzer, Huntington distingue entre culturas particulares «densas» y una moralidad mínima «tenue» compartida por casi toda la humanidad (normas contra el asesinato, el engaño, la tortura o la tiranía). Cita el esfuerzo de Singapur en los años noventa por formular valores comunes entre chinos, malayos e indios como modelo constructivo de convivencia.`
+      }
+    ];
+
+    /* =====================================================================
+       ESTADO DE LA APLICACIÓN Y PERSISTENCIA
+       ===================================================================== */
+
+    let appState = {
+      activeCiv: `occidental`,
+      matrixFilter: `todos`,
+      activeTorn: `turquia`,
+      activeParadigm: `civilizaciones`,
+      activeCompAxis: `cultura`,
+      activeAlignment: `occidente-islam`,
+      activeTier: 3,
+      quizAnswers: {}
+    };
+
+    function saveState() {
+      const badge = document.getElementById(`saved-status-badge`);
+      if (badge) badge.textContent = `Progreso guardado`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function getCssToken(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    /* =====================================================================
+       RENDERIZADO SECCIÓN 02: ATLAS, MATRIZ Y PAÍSES DESGARRADOS
+       ===================================================================== */
+
+    let countryToCiv = {};
+    CIVILIZATIONS.forEach(function(civ) {
+      civ.countries.forEach(function(cName) {
+        countryToCiv[cName] = civ.id;
+      });
+    });
+
+    function renderCivFilterBar() {
+      const container = document.getElementById(`civ-filter-bar`);
+      if (!container) return;
+      let html = `<button type="button" class="civ-btn" aria-pressed="${appState.activeCiv === `todas`}" onclick="selectCivilization(\`todas\`)">Todas (8)</button>`;
+      CIVILIZATIONS.forEach(function(civ) {
+        const pressed = appState.activeCiv === civ.id;
+        html += `<button type="button" class="civ-btn" aria-pressed="${pressed}" onclick="selectCivilization(\`${civ.id}\`)">` +
+          `<span class="civ-swatch ${civ.swatchClass}" aria-hidden="true"></span>` +
+          `<span>${civ.name}</span></button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderCivDetail() {
+      const panel = document.getElementById(`civ-detail-panel`);
+      if (!panel) return;
+      if (appState.activeCiv === `todas`) {
+        panel.innerHTML = `<div class="kpi-label">Vista panorámica · Cap. 2 y 7</div>` +
+          `<h3 class="subhead">Sistema de siete u ocho civilizaciones</h3>` +
+          `<p class="prose-muted" style="margin-bottom: var(--space-md);">El mundo de posguerra fría sustituye los tres bloques de la guerra fría por grandes agrupamientos culturales definidos por religión, lengua, historia e instituciones.</p>` +
+          `<div class="split-inner">` +
+          `<div><div class="kpi-label">Con Estado central claro</div><p class="prose-muted">Occidental, Sínica (China), Ortodoxa (Rusia), Hindú (India), Japonesa (Japón).</p></div>` +
+          `<div><div class="kpi-label">Sin Estado central único</div><p class="prose-muted">Islámica (6 aspirantes), Latinoamericana y Africana (potencial liderazgo sudafricano).</p></div>` +
+          `</div>`;
+        return;
+      }
+
+      const civ = CIVILIZATIONS.find(function(c) { return c.id === appState.activeCiv; }) || CIVILIZATIONS[0];
+      panel.innerHTML = `<div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">` +
+        `<span class="civ-swatch ${civ.swatchClass}" aria-hidden="true"></span>` +
+        `<span class="tag-chip tag-chip-secondary">${civ.status}</span>` +
+        `</div>` +
+        `<h3 class="subhead" style="margin-bottom: var(--space-xs);">Civilización ${civ.name}</h3>` +
+        `<div class="kpi-label" style="margin-top: var(--space-md);">Estado(s) central(es)</div>` +
+        `<p class="prose-muted" style="margin-bottom: var(--space-md); color: var(--on-surface); font-weight: 600;">${civ.coreStates}</p>` +
+        `<div class="kpi-label">Rasgos definitorios</div>` +
+        `<p class="prose-muted" style="margin-bottom: var(--space-md);">${civ.keyTraits}</p>` +
+        `<div class="kpi-label">Casos y tensiones en la obra</div>` +
+        `<p class="prose-muted">${civ.cases}</p>`;
+    }
+
+    function updateMapHighlight() {
+      const paths = document.querySelectorAll(`.map-country`);
+      paths.forEach(function(p) {
+        const civId = p.getAttribute(`data-civ`);
+        if (appState.activeCiv === `todas` || !civId) {
+          p.classList.remove(`dimmed`);
+        } else if (civId === appState.activeCiv) {
+          p.classList.remove(`dimmed`);
+        } else {
+          p.classList.add(`dimmed`);
+        }
+      });
+    }
+
+    function selectCivilization(civId) {
+      appState.activeCiv = civId;
+      renderCivFilterBar();
+      renderCivDetail();
+      updateMapHighlight();
+      saveState();
+    }
+
+    function initWorldMap() {
+      const viewport = document.getElementById(`map-viewport`);
+      if (!viewport) return;
+
+      if (typeof d3 === `undefined` || typeof topojson === `undefined`) {
+        renderMapFallback(viewport);
+        return;
+      }
+
+      fetch(`https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json`)
+        .then(function(res) {
+          if (!res.ok) throw new Error(`HTTP ` + res.status);
+          return res.json();
+        })
+        .then(function(topo) {
+          viewport.innerHTML = ``;
+          const width = 760;
+          const height = 400;
+          const countries = topojson.feature(topo, topo.objects.countries);
+          const projection = d3.geoNaturalEarth1()
+            .scale(142)
+            .translate([width / 2, height / 2 + 12]);
+          const path = d3.geoPath(projection);
+
+          const svg = d3.select(viewport)
+            .append(`svg`)
+            .attr(`viewBox`, `0 0 ` + width + ` ` + height)
+            .attr(`role`, `img`)
+            .attr(`aria-label`, `Mapa interactivo de las grandes civilizaciones según Huntington`);
+
+          svg.append(`g`)
+            .selectAll(`path`)
+            .data(countries.features)
+            .join(`path`)
+            .attr(`d`, path)
+            .attr(`data-name`, function(d) { return d.properties.name || `Región`; })
+            .attr(`data-civ`, function(d) { return countryToCiv[d.properties.name] || ``; })
+            .attr(`class`, function(d) {
+              const cId = countryToCiv[d.properties.name];
+              return cId ? `map-country civ-` + cId : `map-country`;
+            })
+            .attr(`tabindex`, function(d) { return countryToCiv[d.properties.name] ? `0` : null; })
+            .on(`mouseenter`, function(event, d) {
+              const readout = document.getElementById(`map-hover-readout`);
+              const cId = countryToCiv[d.properties.name];
+              const civObj = CIVILIZATIONS.find(function(c) { return c.id === cId; });
+              if (readout) {
+                readout.textContent = civObj
+                  ? d.properties.name + ` — Civilización ` + civObj.name
+                  : d.properties.name + ` — Zona mixta o no asignada`;
+              }
+            })
+            .on(`click`, function(event, d) {
+              const cId = countryToCiv[d.properties.name];
+              if (cId) selectCivilization(cId);
+            })
+            .on(`keydown`, function(event, d) {
+              if (event.key === `Enter` || event.key === ` `) {
+                const cId = countryToCiv[d.properties.name];
+                if (cId) {
+                  event.preventDefault();
+                  selectCivilization(cId);
+                }
+              }
+            });
+
+          updateMapHighlight();
+        })
+        .catch(function() {
+          renderMapFallback(viewport);
+        });
+    }
+
+    function renderMapFallback(viewport) {
+      let html = `<div class="map-fallback-grid">`;
+      CIVILIZATIONS.forEach(function(civ) {
+        html += `<button type="button" class="map-fallback-tile" onclick="selectCivilization(\`${civ.id}\`)">` +
+          `<div style="display:flex;align-items:center;gap:var(--space-xs);margin-bottom:var(--space-xs);">` +
+          `<span class="civ-swatch ${civ.swatchClass}" aria-hidden="true"></span>` +
+          `<strong style="font-size:0.85rem;">${civ.name}</strong>` +
+          `</div>` +
+          `<div style="font-size:0.78rem;color:var(--on-surface-variant);">${civ.coreStates}</div>` +
+          `</button>`;
+      });
+      html += `</div>`;
+      viewport.innerHTML = html;
+      const readout = document.getElementById(`map-hover-readout`);
+      if (readout) readout.textContent = `Vista esquemática de civilizaciones (modo sin conexión externa).`;
+    }
+
+    function filterStateMatrix(cat) {
+      appState.matrixFilter = cat;
+      const btns = document.querySelectorAll(`.matrix-controls .seg-btn`);
+      btns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-cat`) === cat ? `true` : `false`);
+      });
+      renderStateMatrix();
+      saveState();
+    }
+
+    function renderStateMatrix() {
+      const tbody = document.getElementById(`state-matrix-body`);
+      if (!tbody) return;
+      const rows = appState.matrixFilter === `todos`
+        ? STATE_MATRIX
+        : STATE_MATRIX.filter(function(r) { return r.cat === appState.matrixFilter; });
+      tbody.innerHTML = rows.map(function(r) {
+        return `<tr>` +
+          `<td><span class="tag-chip ${r.badgeClass}">${r.catLabel}</span></td>` +
+          `<td>${r.definition}</td>` +
+          `<td>${r.examples}</td>` +
+          `<td>${r.dynamics}</td>` +
+          `</tr>`;
+      }).join(``);
+    }
+
+    function selectTornCountry(key) {
+      appState.activeTorn = key;
+      const btns = document.querySelectorAll(`#torn-country-tabs .seg-btn`);
+      btns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-torn`) === key ? `true` : `false`);
+      });
+      renderTornCountry();
+      saveState();
+    }
+
+    function renderTornCountry() {
+      const el = document.getElementById(`torn-country-detail`);
+      if (!el) return;
+      const item = TORN_COUNTRIES[appState.activeTorn] || TORN_COUNTRIES.turquia;
+      let html = `<h4 class="subhead">${item.title}</h4><div class="card-grid" style="margin-top: var(--space-sm);">`;
+      item.reqs.forEach(function(req) {
+        const chipCls = req.ok ? `tag-chip-positive` : `tag-chip`;
+        html += `<div class="figure-card figure-card-tight">` +
+          `<div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);margin-bottom:var(--space-xs);">` +
+          `<strong style="font-size:0.88rem;">${req.label}</strong>` +
+          `<span class="tag-chip ${chipCls}">${req.status}</span>` +
+          `</div>` +
+          `<p class="prose-muted">${req.detail}</p>` +
+          `</div>`;
+      });
+      html += `</div><p class="prose-muted" style="margin-top:var(--space-md); color:var(--on-surface); font-weight:600;">${item.verdict}</p>`;
+      el.innerHTML = html;
+    }
+
+    /* =====================================================================
+       RENDERIZADO SECCIÓN 03: COMPARADOR CONCEPTUAL
+       ===================================================================== */
+
+    function selectParadigm(id) {
+      appState.activeParadigm = id;
+      renderParadigms();
+      saveState();
+    }
+
+    function renderParadigms() {
+      const selector = document.getElementById(`paradigm-selector`);
+      const detail = document.getElementById(`paradigm-detail`);
+      if (!selector || !detail) return;
+
+      selector.innerHTML = PARADIGMS.map(function(p) {
+        const pressed = appState.activeParadigm === p.id;
+        return `<button type="button" class="paradigm-btn" aria-pressed="${pressed}" onclick="selectParadigm(\`${p.id}\`)">` +
+          `<strong style="font-size:0.95rem;color:var(--on-surface);">${p.short}</strong>` +
+          `<span style="font-size:0.8rem;color:var(--on-surface-variant);">${p.subtitle}</span>` +
+          `</button>`;
+      }).join(``);
+
+      const cur = PARADIGMS.find(function(p) { return p.id === appState.activeParadigm; }) || PARADIGMS[4];
+      detail.innerHTML = `<div class="kpi-label">${cur.short} · ${cur.subtitle}</div>` +
+        `<div class="card-wrapper"><div class="split-inner">` +
+        `<div><h4 class="subhead" style="font-size:1.05rem;">Premisa del modelo</h4><p class="prose-muted">${cur.claim}</p></div>` +
+        `<div><h4 class="subhead" style="font-size:1.05rem;">Evaluación de Huntington</h4><p class="prose-muted">${cur.critique}</p></div>` +
+        `</div></div>`;
+    }
+
+    function selectCompAxis(id) {
+      appState.activeCompAxis = id;
+      renderComparator();
+      saveState();
+    }
+
+    function renderComparator() {
+      const tabs = document.getElementById(`comp-axis-tabs`);
+      const display = document.getElementById(`comp-display`);
+      if (!tabs || !display) return;
+
+      tabs.innerHTML = COMP_AXES.map(function(ax) {
+        const pressed = appState.activeCompAxis === ax.id;
+        return `<button type="button" class="seg-btn" aria-pressed="${pressed}" onclick="selectCompAxis(\`${ax.id}\`)">${ax.label}</button>`;
+      }).join(``);
+
+      const cur = COMP_AXES.find(function(ax) { return ax.id === appState.activeCompAxis; }) || COMP_AXES[0];
+      display.innerHTML = `<article class="comp-panel comp-panel-warn">` +
+        `<div class="kpi-label">Postura 01</div>` +
+        `<h4 class="subhead">${cur.univTitle}</h4>` +
+        `<p class="prose-muted">${cur.univBody}</p>` +
+        `</article>` +
+        `<article class="comp-panel comp-panel-accent">` +
+        `<div class="kpi-label">Postura 02 · Tesis de Huntington</div>` +
+        `<h4 class="subhead">${cur.multiTitle}</h4>` +
+        `<p class="prose-muted">${cur.multiBody}</p>` +
+        `</article>`;
+    }
+
+    function selectAlignment(val) {
+      appState.activeAlignment = val;
+      renderAlignment();
+      saveState();
+    }
+
+    function renderAlignment() {
+      const select = document.getElementById(`alignment-select`);
+      const box = document.getElementById(`alignment-result`);
+      if (select) select.value = appState.activeAlignment;
+      if (!box) return;
+      const item = ALIGNMENTS[appState.activeAlignment] || ALIGNMENTS['occidente-islam'];
+      box.innerHTML = `<span class="tag-chip ${item.badgeClass}" style="margin-bottom:var(--space-sm);">${item.badge}</span>` +
+        `<h4 class="subhead">${item.title}</h4>` +
+        `<p class="prose-muted">${item.summary}</p>`;
+    }
+
+    /* =====================================================================
+       RENDERIZADO SECCIÓN 04: LÍNEAS DE FRACTURA Y ESTRATEGIA 3 NIVELES
+       ===================================================================== */
+
+    function toggleAccordion(btnId, panelId) {
+      const btn = document.getElementById(btnId);
+      const panel = document.getElementById(panelId);
+      if (!btn || !panel) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      if (expanded) {
+        panel.setAttribute(`hidden`, ``);
+      } else {
+        panel.removeAttribute(`hidden`);
+      }
+    }
+
+    function renderFaultlineAccordions() {
+      const container = document.getElementById(`faultline-accordions`);
+      if (!container) return;
+      container.innerHTML = FAULTLINE_MODULES.map(function(m, idx) {
+        const isFirst = idx === 0;
+        const btnId = `fl-btn-` + idx;
+        const panelId = `fl-panel-` + idx;
+        return `<div class="accordion-item">` +
+          `<button type="button" class="accordion-trigger" id="${btnId}" aria-expanded="${isFirst}" aria-controls="${panelId}" onclick="toggleAccordion(\`${btnId}\`, \`${panelId}\`)">` +
+          `<span class="accordion-left"><span class="tag-chip tag-chip-secondary">${m.badge}</span><span>${m.title}</span></span>` +
+          `<svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>` +
+          `</button>` +
+          `<div class="accordion-panel" id="${panelId}" ${isFirst ? `` : `hidden`}>` +
+          `<p class="prose" style="margin-bottom:0;">${m.body}</p>` +
+          `</div>` +
+          `</div>`;
+      }).join(``);
+    }
+
+    function selectTier(level) {
+      appState.activeTier = Number(level);
+      [1, 2, 3].forEach(function(n) {
+        const node = document.getElementById(`tier-node-` + n);
+        if (node) {
+          if (n === appState.activeTier) {
+            node.classList.add(`active`);
+          } else {
+            node.classList.remove(`active`);
+          }
+        }
+      });
+      renderTierDetail();
+      saveState();
+    }
+
+    function renderTierDetail() {
+      const panel = document.getElementById(`tier-detail-panel`);
+      if (!panel) return;
+      const info = TIERS_INFO[appState.activeTier] || TIERS_INFO[3];
+      panel.innerHTML = `<div class="kpi-label">${info.label}</div>` +
+        `<h3 class="subhead">${info.title}</h3>` +
+        `<p class="prose-muted" style="margin-bottom: var(--space-md);">${info.body}</p>` +
+        `<div class="segmented-group" role="group" aria-label="Cambiar nivel de análisis">` +
+        `<button type="button" class="seg-btn" aria-pressed="${appState.activeTier === 1}" onclick="selectTier(1)">Nivel 1</button>` +
+        `<button type="button" class="seg-btn" aria-pressed="${appState.activeTier === 2}" onclick="selectTier(2)">Nivel 2</button>` +
+        `<button type="button" class="seg-btn" aria-pressed="${appState.activeTier === 3}" onclick="selectTier(3)">Nivel 3</button>` +
+        `</div>`;
+    }
+
+    /* =====================================================================
+       RENDERIZADO SECCIÓN 05: CUESTIONARIO DE AUTOEVALUACIÓN
+       ===================================================================== */
+
+    function answerQuiz(qId, optionIdx) {
+      appState.quizAnswers[qId] = optionIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar cuestionario`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-questions-container`);
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      const summaryText = document.getElementById(`quiz-summary-text`);
+      if (!container) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function(q) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswer = chosen !== undefined;
+        if (hasAnswer) {
+          answeredCount += 1;
+          if (chosen === q.correct) correctCount += 1;
+        }
+
+        const optionsHtml = q.options.map(function(optText, idx) {
+          let cls = `quiz-opt-btn`;
+          if (hasAnswer) {
+            if (idx === q.correct) cls += ` opt-correct`;
+            else if (idx === chosen) cls += ` opt-wrong`;
+          }
+          const letter = [`A`, `B`, `C`, `D`][idx];
+          return `<button type="button" class="${cls}" ${hasAnswer ? `disabled` : ``} onclick="answerQuiz(\`${q.id}\`, ${idx})">` +
+            `<strong style="font-family:var(--font-label);color:var(--secondary);">${letter}.</strong>` +
+            `<span>${optText}</span>` +
+            `</button>`;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (hasAnswer) {
+          const isRight = chosen === q.correct;
+          feedbackHtml = `<div class="quiz-feedback ${isRight ? `fb-correct` : `fb-wrong`}">` +
+            `<strong>${isRight ? `Correcto.` : `Revisa esta tesis.`}</strong> ${q.explanation}` +
+            `</div>`;
+        }
+
+        return `<div class="quiz-q-card">` +
+          `<h3 class="subhead" style="font-size:1.08rem;">${q.prompt}</h3>` +
+          `<div class="quiz-options">${optionsHtml}</div>` +
+          feedbackHtml +
+          `</div>`;
+      }).join(``);
+
+      if (scoreLabel) {
+        scoreLabel.textContent = `Progreso: ` + answeredCount + ` de ` + QUIZ_QUESTIONS.length + ` respondidas · ` + correctCount + ` aciertos`;
+      }
+      if (progressFill) {
+        progressFill.style.width = ((answeredCount / QUIZ_QUESTIONS.length) * 100) + `%`;
+      }
+      if (summaryText) {
+        if (answeredCount === 0) {
+          summaryText.textContent = `Responde todas las preguntas para obtener tu diagnóstico final.`;
+        } else if (answeredCount < QUIZ_QUESTIONS.length) {
+          summaryText.textContent = `Te faltan ` + (QUIZ_QUESTIONS.length - answeredCount) + ` preguntas por completar.`;
+        } else {
+          summaryText.textContent = `Diagnóstico completado: ` + correctCount + ` de ` + QUIZ_QUESTIONS.length + ` aciertos. Puedes descargar tu guía de estudio personalizada.`;
+        }
+      }
+    }
+
+    /* =====================================================================
+       RENDERIZADO SECCIÓN 06: FAQ Y EXPORTACIÓN
+       ===================================================================== */
+
+    function renderFaq() {
+      const container = document.getElementById(`faq-accordions`);
+      if (!container) return;
+      container.innerHTML = FAQ_ITEMS.map(function(item, idx) {
+        const btnId = `faq-btn-` + idx;
+        const panelId = `faq-panel-` + idx;
+        return `<div class="accordion-item">` +
+          `<button type="button" class="accordion-trigger" id="${btnId}" aria-expanded="false" aria-controls="${panelId}" onclick="toggleAccordion(\`${btnId}\`, \`${panelId}\`)">` +
+          `<span>${item.q}</span>` +
+          `<svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>` +
+          `</button>` +
+          `<div class="accordion-panel" id="${panelId}" hidden>` +
+          `<p class="prose" style="margin-bottom:0;">${item.a}</p>` +
+          `</div>` +
+          `</div>`;
+      }).join(``);
+    }
+
+    function exportStudySummary() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        if (appState.quizAnswers[q.id] !== undefined) {
+          answeredCount += 1;
+          if (appState.quizAnswers[q.id] === q.correct) correctCount += 1;
+        }
+      });
+
+      const lines = [
+        `GUÍA DE ESTUDIO — EL CHOQUE DE CIVILIZACIONES (SAMUEL P. HUNTINGTON)`,
+        `====================================================================`,
+        ``,
+        `1. TESIS CENTRAL`,
+        `- En la posguerra fría la política global es multipolar y multicivilizacional.`,
+        `- Las distinciones clave entre pueblos ya no son ideológicas o económicas, sino culturales.`,
+        `- La modernización económica y social no produce occidentalización, sino indigenización cultural.`,
+        ``,
+        `2. LAS GRANDES CIVILIZACIONES Y SUS ESTADOS CENTRALES`,
+        `- Occidental: EE. UU., Alemania, Francia, Gran Bretaña.`,
+        `- Sínica (Confuciana): China.`,
+        `- Islámica: sin Estado central único (6 aspirantes: Indonesia, Egipto, Arabia Saudí, Irán, Paquistán, Turquía).`,
+        `- Ortodoxa: Rusia.`,
+        `- Hindú: India.`,
+        `- Japonesa: Japón.`,
+        `- Latinoamericana: sin Estado central único.`,
+        `- Africana (posiblemente): Sudáfrica como potencial Estado central.`,
+        ``,
+        `3. GUERRAS DE LÍNEA DE FRACTURA Y PAZ`,
+        `- Impulsadas por religión, historia, demografía y el «síndrome de país afín».`,
+        `- Contención mediante estrategia a 3 niveles (primarios, secundarios, Estados centrales).`,
+        `- Tres normas de paz: abstención, mediación conjunta y atributos morales comunes.`,
+        ``,
+        `4. TU RESULTADO EN LA AUTOEVALUACIÓN`,
+        `- Preguntas respondidas: ` + answeredCount + ` / ` + QUIZ_QUESTIONS.length,
+        `- Aciertos: ` + correctCount + ` / ` + QUIZ_QUESTIONS.length
+      ];
+
+      const content = lines.join(`\n`);
+      const feedbackEl = document.getElementById(`export-feedback`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `guia-choque-de-civilizaciones.txt`
+        });
+        if (feedbackEl) feedbackEl.textContent = `Guía descargada (guia-choque-de-civilizaciones.txt).`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `guia-choque-de-civilizaciones.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (feedbackEl) feedbackEl.textContent = `Guía descargada.`;
+      }
+    }
+
+    /* =====================================================================
+       INICIALIZACIÓN
+       ===================================================================== */
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            const badge = document.getElementById(`saved-status-badge`);
+            if (badge) badge.textContent = `Sesión restaurada`;
+          }
+        }
+      } catch (e) {}
+
+      renderCivFilterBar();
+      renderCivDetail();
+      renderStateMatrix();
+      selectTornCountry(appState.activeTorn || `turquia`);
+      renderParadigms();
+      renderComparator();
+      renderAlignment();
+      renderFaultlineAccordions();
+      selectTier(appState.activeTier || 3);
+      renderQuiz();
+      renderFaq();
+      initWorldMap();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

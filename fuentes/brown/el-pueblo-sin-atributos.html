@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>El pueblo sin atributos — Dossier interactivo sobre la obra de Wendy Brown</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-secondary-border: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e3edf0;
+      --on-secondary-container: #163a47;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic containers */
+      --positive: #2b6e52;
+      --positive-container: #e4f0ea;
+      --on-positive-container: #1b4b36;
+      --warning: #785008;
+      --warning-container: #f5e6c4;
+      --on-warning-container: #5c3d04;
+      --error-container: #fbeae8;
+      --on-error-container: #7a1710;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.24;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 62ch;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .tag-amber {
+      display: inline-block;
+      background: var(--warning-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Header & Quick Nav */
+    .hero-block {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-sm);
+    }
+    .hero-summary {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .toc-link:active {
+      background: var(--surface-container-high);
+    }
+
+    /* KPI / Concept Snapshot Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Section layouts */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout-even {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Adaptive Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Container queries for interactive comparator */
+    .comparator-wrapper {
+      container-type: inline-size;
+    }
+    .comparator-panels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    @container (max-width: 640px) {
+      .comparator-panels {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-primary, .btn-secondary, .pill-tab, .accordion-trigger, .quiz-option {
+      font-family: var(--font-body);
+      cursor: pointer;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-lg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--button-secondary-border);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-lg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary:active {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[data-armed="true"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-tab {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--button-secondary-border);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .pill-tab:hover {
+      background: var(--surface-container);
+    }
+    .pill-tab[aria-pressed="true"], .pill-tab.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Comparator side cards */
+    .compare-card {
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .compare-card-demos {
+      background: var(--secondary-container);
+      border-left: 4px solid var(--secondary);
+    }
+    .compare-card-market {
+      background: var(--warning-container);
+      border-left: 4px solid var(--tertiary);
+    }
+    .compare-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .compare-card-demos .compare-badge { color: var(--on-secondary-container); }
+    .compare-card-market .compare-badge { color: var(--on-warning-container); }
+
+    /* Pull quote */
+    .quote-callout {
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .quote-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Timeline */
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .timeline-step-btn {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .timeline-step-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--secondary);
+      border-top-color: var(--primary-container);
+      box-shadow: 0 0 0 1px var(--secondary);
+    }
+    .timeline-era {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+    .timeline-short {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    /* Expandable Accordions */
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--secondary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Education SVG Diagnostic Container */
+    .edu-diagram-box {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .metric-bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .metric-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .metric-fill-public { background: var(--data-1); }
+    .metric-fill-roi { background: var(--data-4); }
+
+    /* Quiz styles */
+    .quiz-progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-secondary-border);
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .quiz-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-banner.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-left: 4px solid var(--positive);
+    }
+    .feedback-banner.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Form inputs with visible labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+    }
+    .text-input:focus, .text-area:focus {
+      border-color: var(--secondary);
+    }
+    .text-area {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .row-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .row-controls > .field-group {
+      flex: 1 1 260px;
+    }
+
+    /* Status inline message */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid,
+      .split-layout,
+      .split-layout-even {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .aside-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER / DOSSIER HERO -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier Teórico</span>
+          <span class="dossier-meta">Teoría Política · Wendy Brown (2015)</span>
+        </div>
+        <span class="dossier-meta" id="progress-readout">Progreso de autoevaluación: 0 / 6</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-summary">
+          <h1>El pueblo sin atributos: la secreta revolución del neoliberalismo</h1>
+          <p class="standfirst">
+            Cómo una racionalidad de mercado silenciosa vacía la democracia desde dentro, convierte al ciudadano soberano en capital humano financiarizado y sustituye la política por la gobernanza técnica.
+          </p>
+          <p>
+            En <em>Undoing the Demos</em> (publicado en español como <em>El pueblo sin atributos</em>), Wendy Brown sostiene que el neoliberalismo no es solo una serie de políticas de desregulación, privatización o austeridad. Es un orden normativo de la razón que proyecta los principios de la empresa y del capital financiero sobre cada esfera de la existencia humana —el Estado, el derecho, la universidad, el trabajo y la vida íntima— hasta volver irreconocible la idea misma de un <em>demos</em> que se autogobierna.
+          </p>
+        </div>
+
+        <aside class="aside-box" aria-label="Tesis central de la obra">
+          <span class="tag-amber">Tesis Central</span>
+          <h3 style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">Más parecido a una termita que a un león</h3>
+          <p style="font-size: 0.95rem;">
+            Mientras las políticas neoliberales de los años setenta y ochenta solían imponerse por decreto o por la fuerza, la neoliberalización contemporánea avanza de modo capilar mediante consenso, métricas, «mejores prácticas» y jurisprudencia. No destruye las instituciones democráticas desde fuera: perfora su lenguaje y cambia su propósito desde dentro.
+          </p>
+        </aside>
+      </div>
+
+      <!-- KPI / CONCEPT SNAPSHOT -->
+      <div class="kpi-grid" aria-label="Tres ejes de transformación">
+        <article class="figure-card kpi-card">
+          <span class="index-num">01 · ECONOMIZACIÓN</span>
+          <div class="value">Ciudad y alma como empresa</div>
+          <p class="kpi-desc">Toda esfera no monetizada se mide según posicionamiento competitivo, calificación crediticia y valor de portafolio.</p>
+        </article>
+        <article class="figure-card kpi-card">
+          <span class="index-num">02 · SUBJETIVIDAD</span>
+          <div class="value">Derrota del <em>homo politicus</em></div>
+          <p class="kpi-desc">El ciudadano orientado al bien común cede su lugar al <em>homo oeconomicus</em> como capital humano de autoinversión.</p>
+        </article>
+        <article class="figure-card kpi-card">
+          <span class="index-num">03 · ADMINISTRACIÓN</span>
+          <div class="value">Gobernanza y sacrificio</div>
+          <p class="kpi-desc">La ley y el conflicto político se reemplazan por consenso técnico y austeridad legitimada como «sacrificio compartido».</p>
+        </article>
+      </div>
+
+      <!-- INTERNAL NAVIGATION -->
+      <nav class="toc-nav" aria-label="Índice interactivo del dossier">
+        <a class="toc-link" href="#economizacion">01 Economización</a>
+        <a class="toc-link" href="#comparador">02 Comparador conceptual</a>
+        <a class="toc-link" href="#linea-tiempo">03 Línea de tiempo</a>
+        <a class="toc-link" href="#gobernanza-ley">04 Gobernanza y ley</a>
+        <a class="toc-link" href="#educacion">05 Educación superior</a>
+        <a class="toc-link" href="#sacrificio">06 Sacrificio y epílogo</a>
+        <a class="toc-link" href="#autoevaluacion">07 Autoevaluación</a>
+        <a class="toc-link" href="#faq">08 Preguntas frecuentes</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: ECONOMIZACION DE LA DEMOCRACIA -->
+    <section id="economizacion" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 01</span>
+          <span class="dossier-meta">Capítulo 1 · Estado y sujeto</span>
+        </div>
+        <span class="dossier-meta">Economización de lo político</span>
+      </div>
+
+      <div class="section-header">
+        <h2>Cuando el crecimiento económico se convierte en la única legitimidad del Estado</h2>
+        <p class="standfirst">
+          El neoliberalismo no se limita a dejar que el dinero corrompa la política: reescribe el significado de la justicia, la libertad y la igualdad en un diccionario económico.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-stack">
+          <p>
+            Retomando la famosa homología de Platón en <em>La república</em> entre la estructura de la ciudad y la del alma, Wendy Brown advierte que la razón neoliberal ha restaurado ese espejo bajo coordenadas exclusivamente económicas. Tanto los Estados como las personas deben comportarse como empresas contemporáneas que maximizan su valor presente y atraen inversionistas futuros.
+          </p>
+          <p>
+            El resultado es una paradoja profunda: se supone que el mercado debe operar libre de interferencias, pero el Estado neoliberal queda completamente subordinado a servirlo, rescatarlo y legitimarse a través de él. Los compromisos democráticos con la igualdad, la inclusión o los derechos ya no valen por sí mismos; sobreviven únicamente si demuestran impulsar la competitividad nacional o el Producto Interno Bruto.
+          </p>
+          <div class="quote-callout">
+            <span class="quote-text">«El reemplazo de la ciudadanía definida como una preocupación con el bien público por la ciudadanía reducida al ciudadano como homo oeconomicus elimina la idea misma de un pueblo, un demos que afirma su soberanía política colectiva.»</span>
+            <span class="quote-source">Wendy Brown · El pueblo sin atributos, Cap. 1</span>
+          </div>
+        </div>
+
+        <div class="figure-card prose-stack">
+          <span class="index-num">EJEMPLO DE LA OBRA · 2013</span>
+          <h3>El discurso sobre el Estado de la Unión de Barack Obama</h3>
+          <p style="font-size: 0.95rem;">
+            En enero de 2013, Obama pareció retomar una agenda progresista: energía limpia, reforma migratoria, aumento al salario mínimo, educación preescolar e igualdad para las mujeres. Sin embargo, Brown muestra que <strong>cada valor social se justificó por su retorno económico</strong>:
+          </p>
+          <ul style="font-size: 0.9375rem;">
+            <li><strong>Energía limpia:</strong> necesaria para seguir siendo competitivos frente a China.</li>
+            <li><strong>Educación:</strong> orientada a disciplinas STEM porque son «las habilidades que las empresas buscan».</li>
+            <li><strong>Lucha contra la discriminación y violencia de género:</strong> valiosa porque impulsa el crecimiento económico cuando las mujeres trabajan sin temor.</li>
+            <li><strong>Infraestructura y vivienda:</strong> defendidas para demostrar que «no hay un lugar mejor para hacer negocios».</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Expandable depth box -->
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-mera-vida" id="btn-mera-vida" onclick="toggleAccordion('btn-mera-vida', 'acc-mera-vida')">
+          <span>Profundización: La extinción del «vivir bien» y la reducción a la «mera vida»</span>
+          <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div id="acc-mera-vida" class="accordion-panel" hidden>
+          <p>
+            Brown recupera una distinción filosófica trazada por Aristóteles, Hannah Arendt, Karl Marx y John Stuart Mill: la diferencia entre la <strong>«mera vida»</strong> (confinada a la supervivencia, la necesidad y la acumulación de riqueza) y el <strong>«vivir bien»</strong> o «verdadero reino de la libertad» (el cultivo de las capacidades éticas, políticas, creativas y de deliberación colectiva).
+          </p>
+          <p>
+            Al convertir los parámetros del mercado en la única medida de toda conducta, la racionalidad neoliberal clausura ese «más allá» de la necesidad material. No deja espacio para aspiraciones humanas que no sean el rendimiento competitivo. De este modo, no solo vacía la democracia liberal, sino que extingue la plataforma desde la cual podrían imaginarse democracias más radicales y sustantivas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: COMPARADOR CONCEPTUAL DINÁMICO -->
+    <section id="comparador" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 02 · Interactivo</span>
+          <span class="dossier-meta">Capítulos 1 y 3 · Mutación semántica</span>
+        </div>
+        <span class="dossier-meta">Comparador dinámico</span>
+      </div>
+
+      <div class="section-header">
+        <h2>La derrota del <em>homo politicus</em> a manos del <em>homo oeconomicus</em></h2>
+        <p class="standfirst">
+          Cuando el sujeto se redefine como capital humano en competencia, los principios fundamentales de la democracia cambian de significado sin alterar sus palabras. Selecciona un concepto para comparar su desplazamiento.
+        </p>
+      </div>
+
+      <div class="figure-card comparator-wrapper">
+        <div class="tab-strip" role="tablist" aria-label="Ejes conceptuales para comparar">
+          <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" id="cmp-tab-sujeto" onclick="selectComparison('sujeto')">Sujeto y agencia</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" id="cmp-tab-libertad" onclick="selectComparison('libertad')">Libertad</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" id="cmp-tab-igualdad" onclick="selectComparison('igualdad')">Igualdad e inclusión</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" id="cmp-tab-trabajo" onclick="selectComparison('trabajo')">Trabajo y clase</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" id="cmp-tab-estado" onclick="selectComparison('estado')">Estado y soberanía</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" id="cmp-tab-discurso" onclick="selectComparison('discurso')">Discurso político</button>
+        </div>
+
+        <div id="comparator-output" style="margin-top: var(--space-lg);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-genero" id="btn-genero" onclick="toggleAccordion('btn-genero', 'acc-genero')">
+          <span>¿Tiene género el <em>homo oeconomicus</em>? La paradoja de la <em>femina domestica</em></span>
+          <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div id="acc-genero" class="accordion-panel" hidden>
+          <p>
+            Aunque el sujeto neoliberal se presenta como un individuo neutro y autosuficiente que invierte en sí mismo, Brown demuestra que su ontología es profundamente masculinista. El mundo competitivo de capitales humanos sigue dependiendo de una infraestructura invisible de cuidados —crianza, atención a enfermos y ancianos, sostén doméstico y comunitario— que recae de manera desproporcionada sobre las mujeres (la <em>femina domestica</em>).
+          </p>
+          <p>
+            Cuando el Estado desmantela los apoyos públicos y privatiza los servicios sociales, las mujeres enfrentan una trampa doble: o alinean su conducta con el modelo competitivo volviendo inhabitable el tejido de cuidados, o cargan con el trabajo de cuidado no remunerado que la teoría económica naturaliza como «preferencias sexuales» en lugar de reconocerlo como un efecto del poder.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: LINEA DE TIEMPO DE LA RACIONALIDAD NEOLIBERAL -->
+    <section id="linea-tiempo" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 03 · Interactivo</span>
+          <span class="dossier-meta">Capítulos 2 y 3 · Correcciones a Foucault</span>
+        </div>
+        <span class="dossier-meta">Genealogía del sujeto económico</span>
+      </div>
+
+      <div class="section-header">
+        <h2>De animal político a portafolio de inversión: evolución del <em>homo oeconomicus</em></h2>
+        <p class="standfirst">
+          El «hombre económico» no es una figura atemporal. Brown reconstruye su morfología histórica y señala en qué punto el análisis de Michel Foucault en 1978–1979 quedó rebasado por la financiarización actual.
+        </p>
+      </div>
+
+      <div class="timeline-rail" role="tablist" aria-label="Etapas históricas del sujeto económico">
+        <button type="button" class="timeline-step-btn" role="tab" aria-selected="true" id="tl-btn-0" onclick="selectTimeline(0)">
+          <span class="timeline-era">Antigüedad</span>
+          <span class="timeline-short">Aristóteles y el <em>homo politicus</em></span>
+        </button>
+        <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" id="tl-btn-1" onclick="selectTimeline(1)">
+          <span class="timeline-era">Siglo XVIII (1776)</span>
+          <span class="timeline-short">Adam Smith y el intercambio</span>
+        </button>
+        <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" id="tl-btn-2" onclick="selectTimeline(2)">
+          <span class="timeline-era">Siglo XIX</span>
+          <span class="timeline-short">Bentham y el cálculo de interés</span>
+        </button>
+        <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" id="tl-btn-3" onclick="selectTimeline(3)">
+          <span class="timeline-era">1978–1979</span>
+          <span class="timeline-short">Foucault y la empresa</span>
+        </button>
+        <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" id="tl-btn-4" onclick="selectTimeline(4)">
+          <span class="timeline-era">1990–Presente</span>
+          <span class="timeline-short">Capital humano financiarizado</span>
+        </button>
+      </div>
+
+      <div id="timeline-detail" class="figure-card" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 04: GOBERNANZA, METRICAS Y LEY -->
+    <section id="gobernanza-ley" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 04</span>
+          <span class="dossier-meta">Capítulos 4 y 5 · Administración y derecho</span>
+        </div>
+        <span class="dossier-meta">Despolitización y jurisprudencia</span>
+      </div>
+
+      <div class="section-header">
+        <h2>Gobernanza, «mejores prácticas» y la economización de la ley</h2>
+        <p class="standfirst">
+          La gobernanza funciona como la modalidad administrativa del neoliberalismo: reemplaza la autoridad política y la disputa normativa por soluciones técnicas aparentemente neutrales.
+        </p>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Basándose en estudios de Lester Salamon y William Walters, Brown explica que la <strong>gobernanza</strong> sustituye las jerarquías de mando, las leyes y el conflicto entre grupos de interés por redes horizontales, «consenso de depositarios» (<em>stakeholders</em>), trabajo en equipo, <em>benchmarking</em> (comparadores de desempeño) y «mejores prácticas». A través de la <strong>responsabilización</strong>, los individuos y unidades locales reciben autonomía operativa pero cargan en solitario con el riesgo moral y material del éxito o el fracaso, sin cuestionar las estructuras de poder que los condicionan.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensión institucional</th>
+              <th>Política y gobierno democrático</th>
+              <th>Gobernanza neoliberal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Actores sociales</strong></td>
+              <td>Ciudadanos, clases sociales y grupos de interés en disputa.</td>
+              <td>«Depositarios» (<em>stakeholders</em>) integrados en equipos de cooperación.</td>
+            </tr>
+            <tr>
+              <td><strong>Instrumento normativo</strong></td>
+              <td>Leyes generales, regulación estatal y derechos constitucionales.</td>
+              <td>Directrices, <em>benchmarks</em>, códigos de conducta y «mejores prácticas».</td>
+            </tr>
+            <tr>
+              <td><strong>Resolución de problemas</strong></td>
+              <td>Deliberación pública, disenso y negociación partidista.</td>
+              <td>Consenso pragmático, eficiencia técnica y «lo que funciona».</td>
+            </tr>
+            <tr>
+              <td><strong>Responsabilidad</strong></td>
+              <td>Protección mutua y rendición de cuentas del poder público.</td>
+              <td>Responsabilización individual del sujeto (<em>omnes et singulatim</em>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid">
+        <article class="figure-card prose-stack">
+          <span class="index-num">CASO 01 · CAPÍTULO 4</span>
+          <h3>Las «mejores prácticas» en la agricultura iraquí (2003–2004)</h3>
+          <p style="font-size: 0.95rem;">
+            Tras la invasión de Irak, Paul Bremer promulgó cien decretos para abrir el país a la inversión extranjera antes de construir instituciones democráticas. El <strong>Decreto 81</strong> prohibió a los agricultores guardar semillas tradicionales, vinculándolos de forma permanente a semillas patentadas, agroquímicos y financiamiento por deuda. Todo ello se presentó bajo el lenguaje consensuado y apolítico de las «mejores prácticas» para modernizar la economía y crear un clima favorable para los negocios.
+          </p>
+        </article>
+
+        <article class="figure-card prose-stack">
+          <span class="index-num">CASO 02 · CAPÍTULO 5</span>
+          <h3>Jurisprudencia neoliberal: <em>Citizens United</em> (2010) y <em>Wal-Mart vs. Dukes</em> (2011)</h3>
+          <p style="font-size: 0.95rem;">
+            En <em>Citizens United vs. FEC</em>, la Suprema Corte de Estados Unidos eliminó límites al gasto electoral corporativo. Más allá de favorecer a las empresas, el fallo del juez Kennedy equiparó el discurso político con el capital y la democracia con un mercado de ideas que no debe ser regulado. Al año siguiente, en <em>Wal-Mart vs. Dukes</em>, la misma corte rechazó la demanda colectiva de 1.5 millones de trabajadoras, negándose a reconocerlas como una clase con agravios estructurales compartidos.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 05: EDUCACION SUPERIOR -->
+    <section id="educacion" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 05 · Modelo visual</span>
+          <span class="dossier-meta">Capítulo 6 · Capital humano y conocimiento</span>
+        </div>
+        <span class="dossier-meta">La academia neoliberal</span>
+      </div>
+
+      <div class="section-header">
+        <h2>La degradación de la educación superior y la crisis del público educado</h2>
+        <p class="standfirst">
+          Una democracia no puede sostener el autogobierno sin ciudadanos formados en las humanidades y capaces de comprender los poderes que rigen su vida común.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-stack">
+          <p>
+            Durante la segunda mitad del siglo XX, la universidad pública prometió movilidad social y formación de una ciudadanía reflexiva mediante el acceso amplio a las artes liberales y humanidades. Bajo la racionalidad neoliberal, la educación superior se reconfigura como una inversión privada medida por su <strong>ROI (rendimiento sobre la inversión)</strong> y por el incremento salarial individual.
+          </p>
+          <p>
+            Mientras las universidades privadas de élite conservan sus planes humanistas como sello de prestigio y acceso a redes plutocráticas, las universidades públicas sufren recortes estatales, precarización docente (sustitución de profesores investigadores por mano de obra adjunta mal pagada), compresión curricular y «zonas de emprendimiento» corporativas. Incluso los académicos quedan atrapados en la apreciación de su propio portafolio mediante citas e índices de impacto que alejan la investigación de la docencia y del bien público.
+          </p>
+          <div class="aside-box">
+            <span class="index-num">LA PARADOJA DE ROUSSEAU</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              Para proteger la educación humanista que nutre la cultura democrática se necesita una ciudadanía educada; pero una democracia vaciada por la razón neoliberal pierde tanto el deseo como el lenguaje para defender esa educación.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Educational Shift Diagnostic -->
+        <div class="figure-card edu-diagram-box">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="index-num">SIMULADOR DE ORIENTACIÓN UNIVERSITARIA</span>
+            <div class="tab-strip" role="group" aria-label="Modo de universidad">
+              <button type="button" class="pill-tab" id="edu-btn-public" aria-pressed="false" onclick="setEduMode('public')">Misión Pública Humanista</button>
+              <button type="button" class="pill-tab is-active" id="edu-btn-roi" aria-pressed="true" onclick="setEduMode('roi')">Academia Neoliberal (ROI)</button>
+            </div>
+          </div>
+
+          <div id="edu-metrics-container" class="prose-stack" style="margin-top: var(--space-sm);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: SACRIFICIO Y EPILOGO -->
+    <section id="sacrificio" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 06</span>
+          <span class="dossier-meta">Epílogo · Nuda democracia y austeridad</span>
+        </div>
+        <span class="dossier-meta">Conversión de la libertad en sacrificio</span>
+      </div>
+
+      <div class="section-header">
+        <h2>De la promesa de libertad al imperativo del «sacrificio compartido»</h2>
+        <p class="standfirst">
+          Al integrarse al proyecto económico de la nación-empresa, el ciudadano responsabilizado puede ser legítimamente descartado para salvar la estabilidad macroeconómica.
+        </p>
+      </div>
+
+      <div class="split-layout-even">
+        <div class="figure-card prose-stack">
+          <span class="index-num">GIRO DE LA AUSTERIDAD</span>
+          <h3>Del «chorreo» al ciudadano sacrificial</h3>
+          <p style="font-size: 0.95rem;">
+            En la década de 1980, Reagan y Thatcher prometían que la riqueza generada arriba terminaría beneficiando a todos por «chorreo». En la era neoliberal posterior a la crisis de 2008, esa promesa desaparece. Bajo el llamado al <strong>«sacrificio compartido»</strong>, el patriotismo pasa del registro político-militar al económico: se exige a la población aceptar recortes de pensiones, desempleo y deterioro de servicios públicos para proteger las calificaciones crediticias y el crecimiento.
+          </p>
+        </div>
+
+        <div class="figure-card prose-stack">
+          <span class="index-num">CONCLUSIÓN DE LA OBRA</span>
+          <h3>¿Por qué no basta con cambiar políticas aisladas?</h3>
+          <p style="font-size: 0.95rem;">
+            Brown advierte que incluso si se regularan los bancos, se reinvirtiera en escuelas o se redistribuyera la riqueza, los efectos desdemocratizadores persistirían mientras no se desplace a la <strong>racionalidad rectora</strong> neoliberal. Aunque la democracia no es una panacea ni garantiza por sí sola la justicia, sin su lenguaje y marco institucional perdemos el derecho colectivo a imaginar y disputar nuestro propio futuro frente al «no hay alternativa».
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: CUESTIONARIO DE AUTOEVALUACION -->
+    <section id="autoevaluacion" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 07 · Autoevaluación</span>
+          <span class="dossier-meta">6 preguntas de comprensión crítica</span>
+        </div>
+        <span class="dossier-meta">Retroalimentación inmediata</span>
+      </div>
+
+      <div class="section-header">
+        <h2>Comprueba tu comprensión de <em>El pueblo sin atributos</em></h2>
+        <p class="standfirst">
+          Responde las seis cuestiones basadas en el análisis de Wendy Brown. Tu progreso y puntaje se guardan automáticamente durante tu sesión.
+        </p>
+      </div>
+
+      <div class="figure-card prose-stack" id="quiz-card">
+        <div class="quiz-progress-row">
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="index-num" id="quiz-counter">PREGUNTA 1 DE 6</span>
+            <span class="tag-amber" id="quiz-score-badge">Puntaje: 0 / 6</span>
+          </div>
+          <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar cuestionario</button>
+        </div>
+
+        <h3 id="quiz-question-text" style="margin-top: var(--space-xs);">Cargando pregunta…</h3>
+
+        <div id="quiz-options" class="quiz-options-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="quiz-feedback" aria-live="polite"></div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); padding-top: var(--space-sm); border-top: var(--card-border);">
+          <button type="button" class="btn-secondary" id="quiz-prev-btn" onclick="prevQuestion()">Anterior</button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuestion()">Siguiente pregunta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: BUSCADOR Y PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 08 · Consulta rápida</span>
+          <span class="dossier-meta">Glosario analítico y FAQ</span>
+        </div>
+        <span class="dossier-meta">Sección buscable</span>
+      </div>
+
+      <div class="section-header">
+        <h2>Preguntas frecuentes sobre la obra</h2>
+        <p class="standfirst">
+          Filtra por palabra clave (por ejemplo: <em>Foucault</em>, <em>gobernanza</em>, <em>sacrificio</em>, <em>universidad</em>, <em>capital humano</em>) para localizar explicaciones rápidas.
+        </p>
+      </div>
+
+      <div class="row-controls">
+        <div class="field-group">
+          <label class="field-label" for="faq-search">Buscar en preguntas frecuentes y conceptos</label>
+          <input type="search" id="faq-search" class="text-input" oninput="filterFaq(this.value)" placeholder="Escribe un término, autor o concepto…">
+        </div>
+        <button type="button" class="btn-secondary" onclick="clearFaqSearch()">Limpiar filtro</button>
+      </div>
+
+      <div id="faq-list" class="prose-stack">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 09: LLAMADAS A LA ACCION Y REFLEXION -->
+    <section id="cta" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sección 09 · Llamadas a la acción</span>
+          <span class="dossier-meta">Transferencia crítica y debate</span>
+        </div>
+        <span class="dossier-meta">Cuaderno de trabajo</span>
+      </div>
+
+      <div class="section-header">
+        <h2>Lleva este análisis fuera del texto</h2>
+        <p class="standfirst">
+          El objetivo de Wendy Brown es devolver inteligibilidad política a procesos que el «sentido común» presenta como meramente técnicos. Registra tus propias observaciones o descarga la ficha de estudio.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="figure-card prose-stack">
+          <span class="index-num">EJERCICIO DE OBSERVACIÓN CRÍTICA</span>
+          <h3>Registra un ejemplo de economización en tu entorno</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            ¿Dónde notas el lenguaje de «capital humano», «mejores prácticas», «ROI» o «responsabilización» en tu trabajo, universidad o ciudad? Tu nota queda guardada en el estado del cuaderno.
+          </p>
+          <div class="field-group">
+            <label class="field-label" for="reflection-input">Tu observación crítica</label>
+            <textarea id="reflection-input" class="text-area" oninput="handleReflectionInput(this.value)" placeholder="Ejemplo: En mi centro de estudios se eliminaron cursos de humanidades para priorizar métricas de empleabilidad inmediata…"></textarea>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);">
+            <button type="button" class="btn-primary" onclick="saveReflectionNow()">Guardar observación</button>
+            <span id="reflection-status" class="inline-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="aside-box prose-stack">
+          <span class="tag-amber">Acciones recomendadas</span>
+          <h3>Profundiza y comparte el debate</h3>
+          <ul style="font-size: 0.95rem;">
+            <li><strong>Descarga la ficha de síntesis:</strong> Exporta un resumen estructurado con los conceptos clave, las citas de referencia y tu nota personal para usarla en clases o grupos de lectura.</li>
+            <li><strong>Audita el lenguaje público:</strong> Observa en discursos políticos recientes cómo se justifican derechos sociales —¿por igualdad y justicia o como motor de competitividad económica?</li>
+            <li><strong>Lecturas complementarias citadas en la obra:</strong> Revisa <em>Nacimiento de la biopolítica</em> de Michel Foucault, <em>La condición humana</em> de Hannah Arendt y los trabajos de Michel Feher sobre capital humano financiarizado.</li>
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <button type="button" class="btn-primary" onclick="downloadStudyGuide()">Descargar guía de estudio (.txt)</button>
+            <button type="button" class="btn-secondary" onclick="scrollToSection('autoevaluacion')">Repasar cuestionario</button>
+          </div>
+          <span id="download-status" class="inline-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p><strong>Fuente base:</strong> Wendy Brown, <em>El pueblo sin atributos. La secreta revolución del neoliberalismo</em> (título original: <em>Undoing the Demos: Neoliberalism’s Stealth Revolution</em>, 2015; traducción al español de Víctor Altamirano).</p>
+      <p>Dossier educativo interactivo diseñado para el estudio riguroso de la teoría política contemporánea. Todo el análisis y los ejemplos proceden directamente de los capítulos de la obra.</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const COMPARISON_DATA = {
+      sujeto: {
+        title: `Sujeto político frente a capital humano`,
+        demosLabel: `Registro del Homo politicus`,
+        demosHeadline: `Ciudadano soberano y fin en sí mismo`,
+        demosText: `Criatura moralmente autónoma, capaz de deliberación ética y autogobierno individual y colectivo. En la tradición democrática liberal (de Locke a Mill) y en la democracia radical, las personas poseen dignidad intrínseca y derechos políticos inalienables.`,
+        marketLabel: `Registro del Homo oeconomicus neoliberal`,
+        marketHeadline: `Portafolio de capital humano financiarizado`,
+        marketText: `El ser humano se concibe como un fragmento de capital para sí mismo y para la empresa o el Estado. Su tarea constante es autoinvertir, atraer inversionistas mediante redes y calificaciones, y mejorar su posicionamiento competitivo. Si se vuelve redundante, puede ser descartado.`
+      },
+      libertad: {
+        title: `Transformación del sentido de la libertad`,
+        demosLabel: `Registro del Homo politicus`,
+        demosHeadline: `Autodeterminación y participación en el demos`,
+        demosText: `La libertad implica elegir los propios fines vitales y participar junto con iguales en la definición de las condiciones que gobiernan la existencia común. Supone un espacio más allá de la pura necesidad material.`,
+        marketLabel: `Registro del Homo oeconomicus neoliberal`,
+        marketHeadline: `Conducta de mercado sujeta a la competencia`,
+        marketText: `La libertad se reduce a operar en mercados desregulados. Paradójicamente, ningún capital humano es libre de elegir fines ajenos a la competencia sin arriesgarse a la ruina o la insolvencia: la racionalidad instrumental de mercado restringe cada decisión.`
+      },
+      igualdad: {
+        title: `De la igualdad jurídica a la desigualdad normativa`,
+        demosLabel: `Registro del Homo politicus`,
+        demosHeadline: `Principio a priori y protección igualitaria`,
+        demosText: `La igualdad ante la ley y en la soberanía popular funciona como supuesto básico de la democracia y como plataforma desde la cual los movimientos sociales exigen justicia sustantiva.`,
+        marketLabel: `Registro del Homo oeconomicus neoliberal`,
+        marketHeadline: `Ganadores y perdedores como norma`,
+        marketText: `Cuando todos los actores son capitales en competencia, la igualdad deja de ser natural o deseable: la desigualdad se convierte en el medio y el resultado normativo del sistema. El contrato social se vuelca sobre sí mismo.`
+      },
+      trabajo: {
+        title: `Desaparición del trabajo y la clase social`,
+        demosLabel: `Registro político-social clásico`,
+        demosHeadline: `Fuerza laboral, solidaridad y sindicatos`,
+        demosText: `Al distinguirse el trabajo del capital, existen bases analíticas para identificar la explotación o la enajenación y para articular sindicatos, leyes laborales y solidaridades colectivas.`,
+        marketLabel: `Registro del Homo oeconomicus neoliberal`,
+        marketHeadline: `Todo actor es un pequeño capital`,
+        marketText: `Cuando el «capital humano» reemplaza a la «mano de obra», desaparece la categoría de clase. Las protestas laborales, pensiones o prestaciones se vuelven ilegibles y pasan a verse como privilegios de corporaciones egoístas que obstaculizan el mercado.`
+      },
+      estado: {
+        title: `Reconfiguración del Estado y la soberanía`,
+        demosLabel: `Registro del Estado democrático`,
+        demosHeadline: `Garante del bien público y árbitro de justicia`,
+        demosText: `El Estado responde ante la soberanía popular, sostiene bienes públicos compartidos y equilibra intereses diversos bajo la primacía de la Constitución y el bien común.`,
+        marketLabel: `Registro del Estado-empresa neoliberal`,
+        marketHeadline: `Gerente al servicio del PIB y la calificación crediticia`,
+        marketText: `El Estado se administra como una empresa cuyo fin primordial es el crecimiento macroeconómico y el clima de inversión. Privatiza servicios, traslada costos al individuo y sacrifica el bienestar ciudadano si las finanzas lo exigen.`
+      },
+      discurso: {
+        title: `El discurso político y la esfera electoral`,
+        demosLabel: `Registro deliberativo democrático`,
+        demosHeadline: `Persuasión pública protegida del poder del dinero`,
+        demosText: `El debate político requiere condiciones equitativas de acceso, conciencia ciudadana y límites al peso desproporcionado de la riqueza corporativa para evitar la captura plutocrática.`,
+        marketLabel: `Jurisprudencia neoliberal (Citizens United)`,
+        marketHeadline: `El discurso como flujo libre de capital`,
+        marketText: `En el fallo Citizens United (2010), la esfera electoral se concibe como un mercado donde las corporaciones compiten libremente. El discurso político adquiere atributos de capital y toda regulación estatal se tacha de censura.`
+      }
+    };
+
+    const TIMELINE_DATA = [
+      {
+        era: `Antigüedad clásica · Aristóteles`,
+        title: `El zoon politikon frente a la crematística`,
+        summary: `En el libro primero de la Política, Aristóteles define al ser humano como animal político destinado a gobernar y ser gobernado entre iguales para alcanzar el «vivir bien». Condena la crematística (la generación de riqueza del hogar como fin en sí misma) calificándola de antinatural y perversa frente a la vida política y moral.`,
+        keyShift: `El homo politicus domina; la búsqueda económica pura está subordinada y contenida.`
+      },
+      {
+        era: `Siglo XVIII (1776) · Adam Smith`,
+        title: `El comerciante guiado por el habla y la razón`,
+        summary: `En La riqueza de las naciones, Smith vincula lo humano con la propensión a «permutar, trocar e intercambiar». Sin embargo, Brown destaca que el sujeto de Smith aún depende del lenguaje, la deliberación y la interdependencia social, y coexiste con un Estado que conserva soberanía política sobre lo económico.`,
+        keyShift: `Asciende el homo oeconomicus comercial, pero el homo politicus sigue vivo en la modernidad.`
+      },
+      {
+        era: `Siglo XIX · Jeremy Bentham`,
+        title: `El calculador utilitarista de placer y dolor`,
+        summary: `Bentham reformula al sujeto económico como una máquina de cálculos infinitos de costo y beneficio orientada a maximizar el placer y evitar el dolor. Aunque amplía el cálculo económico, sigue tratándose de un sujeto de interés individual y no todavía de un capital humano universal.`,
+        keyShift: `El interés calculado organiza la conducta individual sin colonizar aún todas las esferas.`
+      },
+      {
+        era: `1978–1979 · Curso de Michel Foucault`,
+        title: `Nacimiento de la biopolítica y la forma empresa`,
+        summary: `Foucault identifica el giro decisivo del ordoliberalismo alemán y la Escuela de Chicago: el neoliberalismo no es mero laissez-faire, sino una «reprogramación de la gubernamentalidad» que proyecta la competencia normativa y la forma «empresa» sobre todo el tejido social, convirtiendo al trabajador en empresario de sí mismo.`,
+        keyShift: `La competencia reemplaza al intercambio; el Estado debe construir y sostener activamente el mercado.`
+      },
+      {
+        era: `1990–Presente · Corrección de Wendy Brown`,
+        title: `Capital humano financiarizado y derrota del homo politicus`,
+        summary: `Brown corrige a Foucault en dos puntos cruciales: primero, Foucault pasó por alto al homo politicus y subestimó la demolición de la soberanía democrática. Segundo, el sujeto actual ya no es un simple «empresario guiado por el interés», sino capital humano financiarizado: busca elevar su valor de portafolio, atraer inversionistas (likes, redes, credenciales) y puede ser sacrificado mediante austeridad si el crecimiento macroeconómico lo exige.`,
+        keyShift: `La financiarización y la gobernanza completan la extinción normativa del sujeto político.`
+      }
+    ];
+
+    const EDU_MODES = {
+      public: {
+        summary: `La educación superior se concibe como un bien público indispensable para la movilidad social, la preservación cultural y la formación de un demos informado capaz de ejercer su soberanía.`,
+        metrics: [
+          { label: `Acceso como bien público y movilidad social`, level: `Prioridad central`, width: `90%`, detail: `Financiamiento estatal robusto y colegiaturas accesibles para las mayorías.` },
+          { label: `Centralidad de las humanidades y pensamiento crítico`, level: `Eje formativo`, width: `90%`, detail: `Plan de estudios amplio orientado a interpretar el mundo y ejercer la ciudadanía.` },
+          { label: `Autonomía docente y equilibrio docencia–investigación`, level: `Resguardado`, width: `85%`, detail: `Plazas estables y libertad académica sin subordinación a patrocinadores.` },
+          { label: `Subordinación al ROI y entrenamiento laboral estrecho`, level: `Secundario`, width: `20%`, detail: `La empleabilidad acompaña la formación integral, pero no define todo su sentido.` }
+        ],
+        fillClass: `metric-fill-public`
+      },
+      roi: {
+        summary: `La universidad pública se transforma en fábrica de capital humano: cada título se evalúa por su retorno financiero individual (ROI), mientras los recortes estatales aceleran la precarización docente y la captura corporativa.`,
+        metrics: [
+          { label: `Acceso como bien público y movilidad social`, level: `Desmantelado`, width: `22%`, detail: `Altas colegiaturas y deuda estudiantil individual; las élites privadas conservan prestigio y redes.` },
+          { label: `Centralidad de las humanidades y pensamiento crítico`, level: `Marginalizado`, width: `22%`, detail: `Reducción de requisitos generales; las artes liberales se consideran anacrónicas o indulgentes.` },
+          { label: `Autonomía docente y equilibrio docencia–investigación`, level: `Precarizado`, width: `25%`, detail: `Sustitución de profesores investigadores por adjuntos precarios; gobernanza gerencial y métricas de impacto.` },
+          { label: `Subordinación al ROI y entrenamiento laboral estrecho`, level: `Norma rectora`, width: `92%`, detail: `Zonas de emprendimiento, cursos en línea de bajo costo y enfoque técnico para las demandas del mercado.` }
+        ],
+        fillClass: `metric-fill-roi`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `¿Por qué afirma Wendy Brown que el neoliberalismo actúa «más como una termita que como un león»?`,
+        options: [
+          `Porque únicamente afecta a sectores agrícolas y ecológicos de países en desarrollo.`,
+          `Porque avanza de forma capilar a través del «poder blando», la gobernanza, las métricas y el sentido común, vaciando las instituciones desde dentro sin necesidad de golpes dictatoriales.`,
+          `Porque destruye por completo las elecciones formales mediante la violencia militar directa.`,
+          `Porque es una teoría económica pasajera que desaparece tras la crisis financiera de 2008.`
+        ],
+        correct: 1,
+        explanation: `Correcto según el Capítulo 1: a diferencia de imposiciones violentas de los años setenta, la racionalidad neoliberal actual perfora capilarmente escuelas, lugares de trabajo, tribunales y subjetividades mediante consenso, incentivos y sentido común.`
+      },
+      {
+        question: `¿Cuál es una de las correcciones centrales que Wendy Brown realiza al análisis de Michel Foucault en Nacimiento de la biopolítica?`,
+        options: [
+          `Foucault ignoró que el neoliberalismo nació en la Alemania de posguerra.`,
+          `Foucault sostuvo erróneamente que el neoliberalismo promovía la competencia.`,
+          `Foucault omitió la figura del homo politicus y siguió pensando al homo oeconomicus como un sujeto de interés, sin ver su transformación en capital humano financiarizado y sacrificable.`,
+          `Foucault defendió que las universidades públicas debían privatizarse para mejorar la eficiencia.`
+        ],
+        correct: 2,
+        explanation: `Exacto (Capítulos 2 y 3): Brown valora el marco de Foucault sobre la gubernamentalidad, pero señala que ignoró al homo politicus y que hoy el sujeto no opera simplemente por interés propio, sino como capital humano financiarizado al servicio del valor de portafolio y de la economía nacional.`
+      },
+      {
+        question: `Según el Capítulo 3, ¿qué ocurre cuando la figura del «capital humano» reemplaza a la de «mano de obra»?`,
+        options: [
+          `Los trabajadores adquieren mayor capacidad de negociación sindical colectiva.`,
+          `Desaparecen analíticamente las categorías de clase, explotación y enajenación, debilitando la legitimidad de los sindicatos y la solidaridad laboral.`,
+          `La igualdad económica se convierte en el principio normativo automático del mercado.`,
+          `El Estado asume la responsabilidad total de garantizar pensiones vitalicias y empleo estable.`
+        ],
+        correct: 1,
+        explanation: `Correcto: cuando todos los actores son tratados como pequeños capitales en competencia, la fuerza laboral y la clase dejan de ser inteligibles, volviendo injustificables ante la opinión pública las protecciones laborales y las huelgas.`
+      },
+      {
+        question: `¿Qué ilustra el caso del Decreto 81 de Paul Bremer en Irak (2004) en el Capítulo 4?`,
+        options: [
+          `Cómo la reconstrucción democrática precedió a cualquier reforma económica en Irak.`,
+          `Cómo las «mejores prácticas» y un «retoque legal» aparentemente técnico y consensuado prohibieron guardar semillas tradicionales para integrar la agricultura iraquí a corporaciones globales y deuda.`,
+          `Cómo las organizaciones agrícolas iraquíes diseñaron de modo soberano sus propias leyes de propiedad intelectual.`,
+          `Cómo la gobernanza neoliberal prioriza la soberanía alimentaria local por encima de la inversión extranjera.`
+        ],
+        correct: 1,
+        explanation: `Correcto: Brown muestra que la gobernanza y las «mejores prácticas» despolitizan intereses en conflicto. Bajo la retórica de modernización y clima de inversión, el Decreto 81 subordinó la agricultura sostenible a intereses corporativos antes de instaurar instituciones democráticas.`
+      },
+      {
+        question: `En el análisis de Brown sobre el fallo Citizens United vs. FEC (2010), ¿qué transformación profunda realiza la Suprema Corte de Estados Unidos?`,
+        options: [
+          `Prohíbe que las corporaciones financien campañas políticas para proteger a los ciudadanos.`,
+          `Reconstruye la esfera política como un mercado y convierte el discurso político en un flujo de capital irrestricto, borrando la distinción entre orden económico y orden político.`,
+          `Reconoce a los sindicatos como los únicos portadores legítimos de la Primera Enmienda.`,
+          `Establece la educación humanista como requisito constitucional para votar.`
+        ],
+        correct: 1,
+        explanation: `Correcto (Capítulo 5): el problema más hondo de Citizens United no es solo dar derechos humanos a las empresas, sino convertir el discurso en capital y los derechos políticos en derechos del capital sin trabas contra el Estado regulador.`
+      },
+      {
+        question: `¿En qué se diferencia el «sacrificio compartido» contemporáneo de la economía del «chorreo» de los años ochenta (Epílogo)?`,
+        options: [
+          `El «sacrificio compartido» garantiza que la riqueza corporativa se redistribuirá automáticamente entre la clase trabajadora.`,
+          `Mientras Reagan y Thatcher prometían beneficios futuros para los de abajo, el ciudadano sacrificial actual debe aceptar austeridad, recortes y precariedad sin promesa de bienestar, solo para sostener el crecimiento y la calificación crediticia.`,
+          `El «sacrificio compartido» obliga únicamente a los bancos rescatados a reducir sus utilidades.`,
+          `Exige el regreso inmediato al Estado de bienestar keynesiano.`
+        ],
+        correct: 1,
+        explanation: `Exacto: al quedar el ciudadano integrado al proyecto macroeconómico del país-empresa, la austeridad se presenta como un deber patriótico de registro económico en el que el sujeto responsabilizado puede ser sacrificado legítimamente.`
+      }
+    ];
+
+    const FAQ_DATA = [
+      {
+        q: `¿Qué significa el título «El pueblo sin atributos» (Undoing the Demos)?`,
+        keywords: `titulo demos pueblo atributos significado undoing`,
+        a: `El título alude tanto al desmantelamiento del <em>demos</em> —el sujeto político colectivo que se autogobierna en una democracia— como a la pérdida de los atributos cívicos, morales y deliberativos que distinguían al ciudadano. Al quedar reducido a <em>homo oeconomicus</em>, el pueblo pierde su carácter político.`
+      },
+      {
+        q: `¿Por qué el neoliberalismo es más que un conjunto de políticas económicas?`,
+        keywords: `politicas economicas racionalidad rectora sentido comun`,
+        a: `Porque funciona como una racionalidad rectora normativa (en el sentido foucaultiano). Aunque se reviertan ciertas políticas económicas puntuales —como nacionalizar bancos o aumentar el gasto educativo—, la destrucción democrática continúa si el Estado, el derecho, las escuelas y los ciudadanos siguen evaluándose bajo métricas de mercado, ROI y competitividad.`
+      },
+      {
+        q: `¿Cómo cambia la relación entre libertad e igualdad bajo la razón neoliberal?`,
+        keywords: `libertad igualdad desigualdad competencia`,
+        a: `En la democracia política, la igualdad ante la ley y la libertad de autogobierno se sostienen mutuamente. En la razón neoliberal, la libertad se confina a la conducta en mercados no regulados y la competencia convierte la desigualdad en el principio normal y normativo: hay ganadores y perdedores, no ciudadanos iguales.`
+      },
+      {
+        q: `¿Qué es exactamente la «responsabilización» en la gobernanza?`,
+        keywords: `responsabilizacion gobernanza omnes et singulatim`,
+        a: `Mientras ser responsable suponía una capacidad moral autónoma del individuo, la «responsabilización» es un proceso administrativo externo que asigna al sujeto (o a un departamento o escuela) la obligación de gestionarse y sobrevivir por cuenta propia frente al mercado, sin contar con redes de seguridad ni poder cuestionar las reglas impuestas.`
+      },
+      {
+        q: `¿Por qué las humanidades son vitales para la democracia según Brown?`,
+        keywords: `humanidades educacion universidad roi artes liberales`,
+        a: `Porque ofrecen los lenguajes, marcos históricos, teorías y capacidades críticas necesarios para entender los poderes que nos gobiernan y deliberar sobre nuestro futuro común. Sin una educación humanista accesible para la mayoría, la ciudadanía se reduce a capital humano técnico y pierde la capacidad de imaginar alternativas políticas.`
+      },
+      {
+        q: `¿A qué se refiere Brown con el rol invisible de la femina domestica?`,
+        keywords: `genero mujeres femina domestica cuidado familia`,
+        a: `La teoría neoliberal asume individuos autónomos que compiten libremente, pero ese mundo depende de labores esenciales de cuidado en el hogar, la escuela y la comunidad ejercidas mayoritariamente por mujeres. Al privatizar servicios públicos y ocultar esa dependencia, el neoliberalismo intensifica la carga invisible de género.`
+      }
+    ];
+
+    /* Application State */
+    let appState = {
+      comparisonKey: 'sujeto',
+      timelineIndex: 0,
+      eduMode: 'roi',
+      quizIndex: 0,
+      quizAnswers: {},
+      faqQuery: '',
+      reflectionNote: ''
+    };
+
+    /* Persistence helpers */
+    async function loadPersistedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') {
+        return null;
+      }
+      try {
+        return await window.notebookAppApi.getAppState();
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function savePersistedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') {
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (err) {
+        // Ignore storage errors silently in fallback environments
+      }
+    }
+
+    /* Accordion handler */
+    function toggleAccordion(btnId, panelId) {
+      const btn = document.getElementById(btnId);
+      const panel = document.getElementById(panelId);
+      if (!btn || !panel) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.hidden = expanded;
+    }
+
+    /* Comparator */
+    function selectComparison(key) {
+      if (!COMPARISON_DATA[key]) return;
+      appState.comparisonKey = key;
+      renderComparison();
+      savePersistedState();
+    }
+
+    function renderComparison() {
+      const keys = Object.keys(COMPARISON_DATA);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const tab = document.getElementById('cmp-tab-' + k);
+        if (tab) {
+          const active = k === appState.comparisonKey;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+      const data = COMPARISON_DATA[appState.comparisonKey];
+      const out = document.getElementById('comparator-output');
+      if (!out || !data) return;
+
+      out.innerHTML = `
+        <h3 style="margin-bottom: var(--space-md);">${data.title}</h3>
+        <div class="comparator-panels">
+          <div class="compare-card compare-card-demos">
+            <span class="compare-badge">${data.demosLabel}</span>
+            <h4 style="font-size: 1.15rem;">${data.demosHeadline}</h4>
+            <p style="font-size: 0.95rem;">${data.demosText}</p>
+          </div>
+          <div class="compare-card compare-card-market">
+            <span class="compare-badge">${data.marketLabel}</span>
+            <h4 style="font-size: 1.15rem;">${data.marketHeadline}</h4>
+            <p style="font-size: 0.95rem;">${data.marketText}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Timeline */
+    function selectTimeline(idx) {
+      if (idx < 0 || idx >= TIMELINE_DATA.length) return;
+      appState.timelineIndex = idx;
+      renderTimeline();
+      savePersistedState();
+    }
+
+    function renderTimeline() {
+      for (let i = 0; i < TIMELINE_DATA.length; i++) {
+        const btn = document.getElementById('tl-btn-' + i);
+        if (btn) {
+          btn.setAttribute('aria-selected', i === appState.timelineIndex ? 'true' : 'false');
+        }
+      }
+      const detail = document.getElementById('timeline-detail');
+      const item = TIMELINE_DATA[appState.timelineIndex];
+      if (!detail || !item) return;
+
+      detail.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <span class="index-num">${item.era}</span>
+          <h3>${item.title}</h3>
+          <p>${item.summary}</p>
+          <div class="aside-box" style="margin-top: var(--space-xs); padding: var(--space-md);">
+            <span class="tag-amber">Desplazamiento clave</span>
+            <p style="margin-top: var(--space-xs); font-weight: 600; font-size: 0.95rem;">${item.keyShift}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Education simulator */
+    function setEduMode(mode) {
+      if (!EDU_MODES[mode]) return;
+      appState.eduMode = mode;
+      renderEduMode();
+      savePersistedState();
+    }
+
+    function renderEduMode() {
+      const btnPublic = document.getElementById('edu-btn-public');
+      const btnRoi = document.getElementById('edu-btn-roi');
+      if (btnPublic) {
+        const isPub = appState.eduMode === 'public';
+        btnPublic.classList.toggle('is-active', isPub);
+        btnPublic.setAttribute('aria-pressed', isPub ? 'true' : 'false');
+      }
+      if (btnRoi) {
+        const isRoi = appState.eduMode === 'roi';
+        btnRoi.classList.toggle('is-active', isRoi);
+        btnRoi.setAttribute('aria-pressed', isRoi ? 'true' : 'false');
+      }
+
+      const container = document.getElementById('edu-metrics-container');
+      const data = EDU_MODES[appState.eduMode];
+      if (!container || !data) return;
+
+      let rowsHtml = `<p style="font-size: 0.95rem; color: var(--on-surface-variant);">${data.summary}</p>`;
+      for (let i = 0; i < data.metrics.length; i++) {
+        const m = data.metrics[i];
+        rowsHtml += `
+          <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+              <strong style="font-size: 0.92rem;">${m.label}</strong>
+              <span class="index-num">${m.level}</span>
+            </div>
+            <div class="metric-bar-track" aria-hidden="true">
+              <div class="metric-bar-fill ${data.fillClass}" style="width: ${m.width};"></div>
+            </div>
+            <span style="font-size: 0.85rem; color: var(--on-surface-variant);">${m.detail}</span>
+          </div>
+        `;
+      }
+      container.innerHTML = rowsHtml;
+    }
+
+    /* Quiz */
+    function selectQuizAnswer(optionIdx) {
+      const qIdx = appState.quizIndex;
+      if (typeof appState.quizAnswers[qIdx] === 'number') return;
+      appState.quizAnswers[qIdx] = optionIdx;
+      renderQuiz();
+      savePersistedState();
+    }
+
+    function prevQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex--;
+        renderQuiz();
+        savePersistedState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex++;
+        renderQuiz();
+        savePersistedState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmar reinicio';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reiniciar cuestionario';
+      }
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      savePersistedState();
+    }
+
+    function computeQuizStats() {
+      let answered = 0;
+      let score = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof appState.quizAnswers[i] === 'number') {
+          answered++;
+          if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+            score++;
+          }
+        }
+      }
+      return { answered, score };
+    }
+
+    function renderQuiz() {
+      const qIdx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[qIdx];
+      const stats = computeQuizStats();
+
+      const readout = document.getElementById('progress-readout');
+      if (readout) {
+        readout.textContent = `Progreso de autoevaluación: ${stats.answered} / ${QUIZ_QUESTIONS.length}`;
+      }
+
+      const counterEl = document.getElementById('quiz-counter');
+      if (counterEl) {
+        counterEl.textContent = `PREGUNTA ${qIdx + 1} DE ${QUIZ_QUESTIONS.length}`;
+      }
+
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      if (scoreBadge) {
+        scoreBadge.textContent = `Puntaje: ${stats.score} / ${QUIZ_QUESTIONS.length}`;
+      }
+
+      const qText = document.getElementById('quiz-question-text');
+      if (qText && q) {
+        qText.textContent = q.question;
+      }
+
+      const optionsEl = document.getElementById('quiz-options');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const userChoice = appState.quizAnswers[qIdx];
+      const hasAnswered = typeof userChoice === 'number';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (optionsEl && q) {
+        let html = '';
+        for (let i = 0; i < q.options.length; i++) {
+          let cls = 'quiz-option';
+          if (hasAnswered) {
+            if (i === q.correct) cls += ' is-correct';
+            else if (i === userChoice) cls += ' is-wrong';
+          }
+          html += `
+            <button type="button" class="${cls}" ${hasAnswered ? 'disabled' : ''} onclick="selectQuizAnswer(${i})">
+              <span class="quiz-letter">${letters[i]}</span>
+              <span>${q.options[i]}</span>
+            </button>
+          `;
+        }
+        optionsEl.innerHTML = html;
+      }
+
+      if (feedbackEl && q) {
+        if (!hasAnswered) {
+          feedbackEl.innerHTML = '';
+        } else {
+          const isCorrect = userChoice === q.correct;
+          const statusTitle = isCorrect ? `Respuesta correcta` : `Revisa este matiz de Wendy Brown`;
+          const extra = stats.answered === QUIZ_QUESTIONS.length
+            ? `<p style="margin-top: var(--space-xs); font-weight: 600;">Cuestionario completado: obtuviste ${stats.score} de ${QUIZ_QUESTIONS.length} respuestas correctas.</p>`
+            : ``;
+          feedbackEl.innerHTML = `
+            <div class="feedback-banner ${isCorrect ? 'is-correct' : 'is-wrong'}">
+              <strong>${statusTitle}</strong>
+              <p style="font-size: 0.94rem;">${q.explanation}</p>
+              ${extra}
+            </div>
+          `;
+        }
+      }
+
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = qIdx === QUIZ_QUESTIONS.length - 1;
+        nextBtn.textContent = qIdx === QUIZ_QUESTIONS.length - 1 ? `Última pregunta` : `Siguiente pregunta`;
+      }
+    }
+
+    /* FAQ Filter */
+    function filterFaq(val) {
+      appState.faqQuery = val || '';
+      renderFaq();
+    }
+
+    function clearFaqSearch() {
+      appState.faqQuery = '';
+      const input = document.getElementById('faq-search');
+      if (input) input.value = '';
+      renderFaq();
+    }
+
+    function renderFaq() {
+      const container = document.getElementById('faq-list');
+      if (!container) return;
+      const query = (appState.faqQuery || '').trim().toLowerCase();
+
+      const matches = [];
+      for (let i = 0; i < FAQ_DATA.length; i++) {
+        const item = FAQ_DATA[i];
+        const haystack = (item.q + ' ' + item.a + ' ' + item.keywords).toLowerCase();
+        if (!query || haystack.indexOf(query) !== -1) {
+          matches.push({ idx: i, item: item });
+        }
+      }
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="aside-box">
+            <strong>Sin resultados para «${query}»</strong>
+            <p style="margin-top: var(--space-xs); font-size: 0.94rem;">No se encontraron preguntas frecuentes con ese término. Prueba con «demos», «gobernanza», «Foucault» o limpia el filtro.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      for (let j = 0; j < matches.length; j++) {
+        const m = matches[j];
+        const openByDefault = query.length > 0 || j === 0;
+        html += `
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="${openByDefault ? 'true' : 'false'}" aria-controls="faq-panel-${m.idx}" id="faq-btn-${m.idx}" onclick="toggleAccordion('faq-btn-${m.idx}', 'faq-panel-${m.idx}')">
+              <span>${m.item.q}</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-panel-${m.idx}" class="accordion-panel" ${openByDefault ? '' : 'hidden'}>
+              <p style="font-size: 0.95rem;">${m.item.a}</p>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    /* Reflection & CTA */
+    function handleReflectionInput(val) {
+      appState.reflectionNote = val;
+      const st = document.getElementById('reflection-status');
+      if (st) st.textContent = '';
+    }
+
+    function saveReflectionNow() {
+      const textarea = document.getElementById('reflection-input');
+      const st = document.getElementById('reflection-status');
+      if (textarea) {
+        appState.reflectionNote = textarea.value;
+      }
+      savePersistedState();
+      if (st) {
+        st.textContent = appState.reflectionNote.trim()
+          ? `Observación guardada en la sesión.`
+          : `Nota vacía guardada (escribe tu reflexión cuando desees).`;
+      }
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function downloadStudyGuide() {
+      const stats = computeQuizStats();
+      const note = appState.reflectionNote && appState.reflectionNote.trim()
+        ? appState.reflectionNote.trim()
+        : `(Sin observación registrada aún)`;
+
+      const content = [
+        `GUÍA DE ESTUDIO — EL PUEBLO SIN ATRIBUTOS (WENDY BROWN)`,
+        `Título original: Undoing the Demos: Neoliberalism's Stealth Revolution (2015)`,
+        `====================================================================`,
+        ``,
+        `1. TESIS CENTRAL`,
+        `El neoliberalismo es un orden normativo de la razón que proyecta las métricas de mercado`,
+        `y la forma empresa sobre todas las esferas de la vida (Estado, derecho, educación, sujeto).`,
+        ``,
+        `2. CONCEPTOS CLAVE`,
+        `- Economización de lo político: Justicia, libertad e igualdad pasan de un registro político a uno económico.`,
+        `- Homo oeconomicus actual: Capital humano financiarizado que busca valor de portafolio y crédito.`,
+        `- Derrota del homo politicus: Desaparece la idea de un demos que ejerce soberanía colectiva.`,
+        `- Gobernanza: Consenso técnico, depositarios, benchmarks y mejores prácticas que despolitizan.`,
+        `- Educación superior: Paso de bien público humanista a inversión medida por ROI.`,
+        `- Sacrificio compartido: El ciudadano responsabilizado puede ser descartado por exigencias de austeridad.`,
+        ``,
+        `3. TU PROGRESO EN ESTE DOSSIER`,
+        `Autoevaluación: ${stats.score} correctas de ${stats.answered} respondidas (sobre ${QUIZ_QUESTIONS.length} preguntas).`,
+        ``,
+        `4. TU OBSERVACIÓN CRÍTICA`,
+        note
+      ].join('\n');
+
+      const dlStatus = document.getElementById('download-status');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'guia_el_pueblo_sin_atributos.txt'
+        });
+        if (dlStatus) dlStatus.textContent = `Guía de estudio descargada.`;
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'guia_el_pueblo_sin_atributos.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (dlStatus) dlStatus.textContent = `Guía de estudio generada para descarga.`;
+      }
+    }
+
+    /* Scroll reveal observer */
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        for (let i = 0; i < items.length; i++) {
+          items[i].classList.add('is-visible');
+        }
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries, obs) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (let j = 0; j < items.length; j++) {
+        observer.observe(items[j]);
+      }
+    }
+
+    /* Initialization */
+    async function initApp() {
+      const saved = await loadPersistedState();
+      if (saved && typeof saved === 'object') {
+        if (saved.comparisonKey && COMPARISON_DATA[saved.comparisonKey]) {
+          appState.comparisonKey = saved.comparisonKey;
+        }
+        if (typeof saved.timelineIndex === 'number' && saved.timelineIndex >= 0 && saved.timelineIndex < TIMELINE_DATA.length) {
+          appState.timelineIndex = saved.timelineIndex;
+        }
+        if (saved.eduMode && EDU_MODES[saved.eduMode]) {
+          appState.eduMode = saved.eduMode;
+        }
+        if (typeof saved.quizIndex === 'number' && saved.quizIndex >= 0 && saved.quizIndex < QUIZ_QUESTIONS.length) {
+          appState.quizIndex = saved.quizIndex;
+        }
+        if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+          appState.quizAnswers = saved.quizAnswers;
+        }
+        if (typeof saved.reflectionNote === 'string') {
+          appState.reflectionNote = saved.reflectionNote;
+          const textarea = document.getElementById('reflection-input');
+          if (textarea) textarea.value = saved.reflectionNote;
+        }
+      }
+
+      renderComparison();
+      renderTimeline();
+      renderEduMode();
+      renderQuiz();
+      renderFaq();
+      initRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

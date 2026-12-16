@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>La civilización de la memoria de pez — Bruno Patino | Dossier interactivo</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --secondary-border: 1px solid var(--border-muted);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03125rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+    }
+
+    /* Layout container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Reading progress strip */
+    .progress-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 50;
+      pointer-events: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary-container);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Dossier bars & typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Quick navigation strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Cards & figure blocks */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .stat-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.45;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-accent {
+      border-top: 3px solid var(--secondary);
+    }
+    .kpi-gold {
+      border-top: 3px solid var(--primary-container);
+    }
+
+    /* Aside / Callout boxes */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .quote-block {
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-lg);
+      margin: var(--space-md) 0;
+      background: var(--surface-container-low);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .quote-attr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Two-column asymmetric splits */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    /* Tags / chips */
+    .tag {
+      display: inline-block;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Key points list */
+    .keypoint-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .keypoint-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .keypoint-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .index-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* 9-second simulator */
+    .sim-meter-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+    .sim-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--data-1);
+      transition: width var(--dur-micro) linear, background-color var(--dur-short) var(--ease-out);
+    }
+    .sim-meter-fill.warning {
+      background: var(--data-2);
+    }
+    .sim-meter-fill.reset {
+      background: var(--data-4);
+    }
+    .sim-feed-log {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    /* Charts */
+    .chart-wrap {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+    }
+
+    /* Accordion / Expandable explanations */
+    .accordion-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      color: var(--secondary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--card-border);
+      background: var(--surface-container-low);
+    }
+    .accordion-panel[hidden] {
+      display: none;
+    }
+    .accordion-panel p {
+      margin: var(--space-md) 0 0;
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Timeline */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .timeline-node {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-node:hover {
+      background: var(--surface-container);
+    }
+    .timeline-node[aria-pressed="true"] {
+      background: var(--surface-container);
+      box-shadow: inset 0 3px 0 var(--primary-container);
+    }
+    .timeline-year {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+    }
+    .timeline-short {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Comparison table */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Bias & Misinformation Explorer */
+    .bias-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dk-svg-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--secondary-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 500;
+      min-height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.selected-correct {
+      background: var(--positive-soft);
+      box-shadow: inset 4px 0 0 var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.selected-wrong {
+      background: var(--error-soft);
+      box-shadow: inset 4px 0 0 var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-option.reveal-correct {
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+    }
+
+    /* Action Checklist */
+    .action-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .action-check-item:hover {
+      background: var(--surface-container);
+    }
+    .action-check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: var(--space-xs);
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Searchable Glossary */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .input-text, .input-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+    .input-select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Scroll reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive adjustments */
+    @container (min-width: 460px) {
+      .card-inner-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 459px) {
+      .card-inner-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .split-asymmetric, .split-balanced {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <main id="contenido-principal" class="page-grid">
+
+    <!-- HERO / PORTADA DOSSIER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Dossier de análisis</span>
+          <span class="dossier-meta">Bruno Patino · Pequeño tratado sobre el mercado de la atención</span>
+        </div>
+        <span class="dossier-meta">Edición en español · 2020</span>
+      </div>
+
+      <h1 class="title">La civilización de la memoria de pez</h1>
+      <p class="standfirst">
+        Cómo la economía de la atención comprimió nuestra concentración a nueve segundos, convirtió las pantallas en máquinas tragaperras emocionales y nos ofrece, aun así, un camino para sanar y combatir.
+      </p>
+
+      <nav class="toc-nav" aria-label="Navegación por secciones del dossier">
+        <a class="toc-link" href="#diagnostico"><span class="index-num">01</span> 9 segundos</a>
+        <a class="toc-link" href="#adicciones"><span class="index-num">02</span> Adicciones</a>
+        <a class="toc-link" href="#utopia-matriz"><span class="index-num">03</span> De la utopía a la matriz</a>
+        <a class="toc-link" href="#dia-sin-fin"><span class="index-num">04</span> Día sin fin y posverdad</a>
+        <a class="toc-link" href="#autoevaluacion"><span class="index-num">05</span> Autoevaluación</a>
+        <a class="toc-link" href="#faq"><span class="index-num">06</span> Preguntas frecuentes</a>
+        <a class="toc-link" href="#accion"><span class="index-num">07</span> Combates y recetas</a>
+        <a class="toc-link" href="#recursos"><span class="index-num">08</span> Glosario y fuentes</a>
+      </nav>
+
+      <section aria-label="Cifras clave del libro" class="kpi-grid">
+        <article class="figure-card kpi-accent">
+          <div class="stat-label">Pez rojo en pecera</div>
+          <div class="value">8 seg.</div>
+          <p class="stat-note">Tiempo máximo antes de que su atención se reinicie, según las mediciones presentadas por Google.</p>
+        </article>
+        <article class="figure-card kpi-gold">
+          <div class="stat-label">Generación millennial</div>
+          <div class="value">9 seg.</div>
+          <p class="stat-note">Capacidad de concentración medida por Google; en el segundo 10 el cerebro exige un nuevo estímulo.</p>
+        </article>
+        <article class="figure-card kpi-accent">
+          <div class="stat-label">Umbral de salud mental</div>
+          <div class="value">30 min</div>
+          <p class="stat-note">Exposición diaria máxima a redes sociales antes de elevar el riesgo psicológico (Univ. de Pensilvania).</p>
+        </article>
+        <article class="figure-card">
+          <div class="stat-label">Reflejo hiperconectado</div>
+          <div class="value">542×/día</div>
+          <p class="stat-note">Consultas al teléfono móvil de un usuario dependiente: cada 2 minutos despierto (198.000 veces al año).</p>
+        </article>
+      </section>
+    </header>
+
+    <!-- SECCIÓN 01: DIAGNÓSTICO Y SIMULADOR -->
+    <section id="diagnostico" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Sección 01</span>
+          <span class="dossier-meta">El origen del problema · Capítulos 1 y Adenda</span>
+        </div>
+        <span class="dossier-meta">Lectura · 3 min</span>
+      </div>
+
+      <h2 class="section-title">No es tecnología inevitable: es un proyecto económico que explota nuestro tiempo</h2>
+
+      <div class="split-asymmetric">
+        <div>
+          <p class="prose">
+            En una conferencia ante profesionales europeos de los medios, un joven empleado de Google proyecta la imagen saturada de un pez rojo en su pecera y revela el cálculo de su empresa: el animal solo fija su atención <strong>8 segundos</strong>. Acto seguido anuncia que la generación nacida con pantallas táctiles resiste apenas <strong>9 segundos</strong>. A partir del décimo segundo, desconectamos.
+          </p>
+          <p class="prose">
+            Bruno Patino sostiene que este deterioro de la atención y el colapso informativo no obedecen a un «determinismo tecnológico», sino a una mutación del capitalismo digital: <strong>la economía de la atención</strong>. Como el espacio publicitario en línea es infinito y su precio tiende a caer, las plataformas compiten por el único recurso verdaderamente escaso: el tiempo humano.
+          </p>
+
+          <ul class="keypoint-list">
+            <li class="keypoint-item">
+              <span class="index-badge">01</span>
+              <div>
+                <strong>La paradoja de la pecera (Adenda):</strong> según la <em>Association Française du Poisson Rouge</em>, los peces de colores nacen para vivir en grupo entre 20 y 30 años y medir hasta 20 centímetros. Es el encierro en la pecera lo que atrofia su memoria, acelera su muerte y destruye su sociabilidad.
+              </div>
+            </li>
+            <li class="keypoint-item">
+              <span class="index-badge">02</span>
+              <div>
+                <strong>Evidencia clínica (Univ. de Pensilvania):</strong> un estudio publicado en el <em>Journal of Social and Clinical Psychology</em> con 143 estudiantes (18–22 años) durante dos semestres fijó en <strong>30 minutos diarios</strong> el límite máximo de redes sociales antes de comprometer el bienestar mental.
+              </div>
+            </li>
+            <li class="keypoint-item">
+              <span class="index-badge">03</span>
+              <div>
+                <strong>Del hábito a la servidumbre:</strong> las interfaces convierten la repetición en falsa novedad. Saltamos de tuits a vídeos, de <em>snaps</em> a correos y alertas <em>push</em>, creyendo descubrir un universo nuevo cada diez segundos.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Simulador interactivo de los 9 segundos -->
+        <aside class="figure-card" aria-labelledby="sim-title">
+          <div class="dossier-left" style="margin-bottom: var(--space-sm);">
+            <span class="tag">Experimento interactivo</span>
+          </div>
+          <h3 id="sim-title" class="card-title">Simulador del ciclo de 9 segundos</h3>
+          <p class="prose-muted" style="margin: 0 0 var(--space-md);">
+            Pulsa «Iniciar ciclo» para observar en tiempo real el umbral que describe Patino entre el enfoque inicial, el desenganche en el segundo 10 y la inyección de un nuevo estímulo algorítmico.
+          </p>
+
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="stat-label">Cronómetro de atención</span>
+            <span id="sim-clock" style="font-family: var(--font-label); font-size: 1.5rem; font-weight: 600; color: var(--secondary);">0.0 s</span>
+          </div>
+
+          <div class="sim-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="sim-progressbar">
+            <div class="sim-meter-fill" id="sim-fill"></div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: 0.72rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            <span>0 s · Inicio</span>
+            <span>8 s · Pez rojo</span>
+            <span>9 s · Límite humano</span>
+            <span>10 s · Reinicio</span>
+          </div>
+
+          <div class="sim-feed-log" id="sim-log" aria-live="polite">
+            <span class="stat-label">Estado actual</span>
+            <strong id="sim-status">Listo para observar un ciclo de atención estroboscópica.</strong>
+            <span id="sim-detail" class="prose-muted" style="margin: 0; font-size: 0.88rem;">Compara la duración de una lectura pausada frente al ritmo de notificaciones.</span>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" id="btn-sim-start" onclick="toggleNineSecSim()">
+              <i data-lucide="play" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              <span>Iniciar ciclo (9 s)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetNineSecSim()">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              <span>Reiniciar</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Gráfico interactivo: Consumo móvil por país & Un minuto en Internet -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="stat-label">Datos empíricos citados en el Capítulo 2</span>
+            <h3 class="card-title" id="chart-world-title">Uso diario medio del teléfono móvil por país (2016)</h3>
+            <p class="prose-muted" id="chart-world-sub" style="margin: 0;">El tiempo dedicado al móvil se duplicó entre 2012 y 2016 en la mayoría de los países.</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Cambiar conjunto de datos">
+            <button type="button" class="btn btn-secondary" id="btn-view-countries" aria-pressed="true" onclick="switchWorldChart('countries')">Horas por país</button>
+            <button type="button" class="btn btn-secondary" id="btn-view-minute" aria-pressed="false" onclick="switchWorldChart('minute')">60 segundos en la red</button>
+          </div>
+        </div>
+        <div class="chart-wrap" style="min-height: 310px;">
+          <canvas id="worldChart" aria-label="Gráfico estadístico sobre uso de pantallas e Internet"></canvas>
+        </div>
+        <p class="prose-muted" style="font-family: var(--font-label); font-size: var(--label-size); margin: var(--space-sm) 0 0;">
+          Fuentes citadas en el libro: Statista (Smartphone Addiction, 2017), Visual Capitalist (What happens in an Internet Minute?, 2018), IFOP y Kaiser Family Foundation.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: ADICCIONES Y MECANISMOS CONDUCTUALES -->
+    <section id="adicciones" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Sección 02</span>
+          <span class="dossier-meta">Neurobiología, ingeniería conductual y patologías · Capítulos 2 y 5</span>
+        </div>
+        <span class="dossier-meta">Explicaciones expandibles</span>
+      </div>
+
+      <h2 class="section-title">De la luz azul a la caja de Skinner: así se fabrica la dependencia digital</h2>
+      <p class="prose">
+        La adicción a las pantallas no es un accidente ni un efecto secundario de nuestros hábitos. Silicon Valley aplicó de forma deliberada hallazgos de la psicología conductual nacidos en 1931 para las máquinas tragaperras, combinándolos con el rastreo individual de miles de millones de datos.
+      </p>
+
+      <!-- Ejemplos reales -->
+      <div class="split-balanced" style="margin-bottom: var(--space-lg);">
+        <article class="aside-box">
+          <span class="tag" style="margin-bottom: var(--space-sm);">Ejemplo real · Nueva Jersey, 2013</span>
+          <h3 class="card-title">El testimonio de Casey (14 años)</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            Documentado por el <em>Huffington Post</em>, el caso retrata la servidumbre consciente adolescente: «Me despierto por la mañana y me abalanzo sobre Facebook, solo porque… debo hacerlo, es como si me forzaran».
+          </p>
+          <p class="prose-muted" style="margin: 0;">
+            Casey dedicaba su vida a alimentar a sus <strong>580 seguidores</strong> en Instagram y <strong>1.100 amigos</strong> en Facebook, angustiada por superar al menos los <strong>100 «me gusta»</strong> por publicación.
+          </p>
+        </article>
+
+        <article class="aside-box">
+          <span class="tag tag-secondary" style="margin-bottom: var(--space-sm);">Espejo de época · @capow, 2014</span>
+          <h3 class="card-title">El hombre que miraba el mundo</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            Una fotografía viral tomada en un andén de estación muestra a una veintena de pasajeros de todas las edades con la cabeza inclinada hacia el móvil, en «sumisión universal».
+          </p>
+          <p class="prose-muted" style="margin: 0;">
+            Al fondo, un único hombre mantiene la cabeza erguida mirando al frente. El comentario que acompañaba la imagen resume la perplejidad colectiva: <em>«¿Qué le pasa a este tipo? ¿Qué está mirando? ¿El mundo?»</em>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Biología y tres criterios clínicos -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="card-inner-grid">
+          <div>
+            <span class="stat-label">Mecanismo biológico nocturno</span>
+            <h3 class="card-title">Hemos perdido las noches</h3>
+            <p class="prose-muted" style="margin-bottom: 0;">
+              Incluso con el brillo al mínimo, la luz azul de los LED estimula las <strong>células ganglionares sobre la melanopsina</strong> de la retina. Estas envían a los núcleos supraquiasmáticos del hipotálamo la orden de despertar, al confundir la pantalla con la luz diurna. Así nacen los <strong>«durmientes centinelas»</strong>, que evitan el sueño profundo por miedo a perder una señal.
+            </p>
+          </div>
+          <div>
+            <span class="stat-label">Diagnóstico clínico</span>
+            <h3 class="card-title">Los 3 criterios de la adicción</h3>
+            <ul class="prose-muted" style="margin: var(--space-xs) 0 0; padding-left: 1.2rem;">
+              <li><strong>Tolerancia:</strong> necesidad de aumentar la dosis de estímulos para obtener la misma satisfacción.</li>
+              <li><strong>Compulsión:</strong> imposibilidad de resistir el impulso de mirar el móvil (p. ej. el <em>phnubbing</em> inconsciente).</li>
+              <li><strong>Adicción:</strong> servidumbre en pensamiento o acto que acaba ocupando todo el espacio vital (<em>nomofobia</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acordeones interactivos -->
+      <div class="split-balanced">
+        <div>
+          <h3 class="card-title" style="margin-bottom: var(--space-sm);">4 resortes psicológicos de captura</h3>
+          <div class="accordion-group" id="acc-mechanisms">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-skinner" onclick="toggleAccordion(this)">
+                <span class="accordion-trigger-left">
+                  <span class="index-num">01</span>
+                  <span>Caja de Skinner y recompensas aleatorias</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="accordion-panel" id="panel-skinner" hidden>
+                <p>
+                  En Harvard (1931), B. F. Skinner demostró que un ratón con recompensa fija solo pulsaba la palanca al tener hambre; pero cuando la recompensa se volvía <strong>aleatoria</strong> (a veces mucho, a veces nada), el animal pulsaba compulsivamente sin detenerse. Es el principio de las tragaperras y de los muros de Twitter, Facebook o los perfiles alternos de Tinder.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-dopamina" onclick="toggleAccordion(this)">
+                <span class="accordion-trigger-left">
+                  <span class="index-num">02</span>
+                  <span>Neurobiología juvenil y dopamina</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="accordion-panel" id="panel-dopamina" hidden>
+                <p>
+                  En niños y adolescentes, el <strong>córtex orbitofrontal</strong> (encargado del cálculo a largo plazo) aún no está maduro frente al <strong>núcleo accumbens</strong> y el cuerpo estriado (placer inmediato). Cada notificación libera <strong>dopamina</strong>; ante el exceso de estímulos surge fatiga decisional y el cerebro abandona la resistencia.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-zeigarnik" onclick="toggleAccordion(this)">
+                <span class="accordion-trigger-left">
+                  <span class="index-num">03</span>
+                  <span>Efecto Zeigarnik y reproducción automática</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="accordion-panel" id="panel-zeigarnik" hidden>
+                <p>
+                  Descrito por la psicóloga rusa Bluma Zeigarnik en 1929: el cerebro siente frustración ante tareas incompletas. Plataformas como Netflix explotan esta necesidad de completud con guiones diseñados desde el 4.º episodio y la función <em>autoplay</em>, que elimina el esfuerzo de decidir y prolonga la pasividad.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-flow" onclick="toggleAccordion(this)">
+                <span class="accordion-trigger-left">
+                  <span class="index-num">04</span>
+                  <span>Experiencia óptima y «diseño oscuro»</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="accordion-panel" id="panel-flow" hidden>
+                <p>
+                  Basada en Mihaly Csikszentmihalyi, la industria ajusta la dificultad de juegos como <em>Candy Crush</em> para mantener al jugador en una burbuja protectora ni muy fácil ni muy difícil. Sumado al <em>dark design</em> y el <em>FoMO</em> (miedo a perderse algo), produce lo que Bill Davidow llamó <em>brain hacking</em>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="card-title" style="margin-bottom: var(--space-sm);">4 nuevas fragilidades (Near Future Laboratory)</h3>
+          <div class="accordion-group" id="acc-pathologies">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-ansiedad" onclick="toggleAccordion(this)">
+                <span class="accordion-trigger-left">
+                  <span class="index-num">A</span>
+                  <span>Síndrome de ansiedad por visibilidad</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="accordion-panel" id="panel-ansiedad" hidden>
+                <p>
+                  Necesidad permanente de difundir cada instante por temor a desaparecer sin la mirada y aprobación electrónica de los demás. En su extremo, explica los accidentes mortales por conseguir un selfi asombroso; el alivio de los <em>likes</em> es efímero y da paso inmediato a la angustia de la siguiente publicación.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-esquizo" onclick="toggleAccordion(this)">
+                <span class="accordion-trigger-left">
+                  <span class="index-num">B</span>
+                  <span>Esquizofrenia de perfil</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="accordion-panel" id="panel-esquizo" hidden>
+                <p>
+                  Afecta a quienes multiplican identidades distintas en redes sociales y aplicaciones de citas. Atrapados entre sus diferentes máscaras editadas, terminan sin saber a qué identidad recurrir al enfrentarse a la vida real.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-atazagora" onclick="toggleAccordion(this)">
+                <span class="accordion-trigger-left">
+                  <span class="index-num">C</span>
+                  <span>Atazagorafobia (miedo al olvido)</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="accordion-panel" id="panel-atazagora" hidden>
+                <p>
+                  Angustia de ser olvidado o ignorado por los pares al recibir resultados cuantificados en tiempo real. El sujeto consulta compulsivamente su teléfono esperando un corazón, un retuit o una mención que desmienta su temor a ser irrelevante.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-atenuacion" onclick="toggleAccordion(this)">
+                <span class="accordion-trigger-left">
+                  <span class="index-num">D</span>
+                  <span>Atenuación y «ensombrecimiento»</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="accordion-panel" id="panel-atenuacion" hidden>
+                <p>
+                  Rastreo obsesivo de las huellas digitales de otra persona convertida en «presa». Cuantas más fotos o enlaces idealizados encuentra la víctima, más lejana se vuelve la persona real, sumiéndola en un estado predepresivo de insatisfacción.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: DE LA UTOPÍA A LA MATRIZ Y COMPARACIONES -->
+    <section id="utopia-matriz" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Sección 03</span>
+          <span class="dossier-meta">Historia, arrepentimiento y cambio de vía · Capítulos 3, 4, 5 y 6</span>
+        </div>
+        <span class="dossier-meta">Línea de tiempo y comparativas</span>
+      </div>
+
+      <h2 class="section-title">Cómo el sueño de la «noosfera» fue confiscado por la captología y la publicidad dirigida</h2>
+      <p class="prose">
+        Internet nació con vocación emancipadora, descentralizada y gratuita. Patino reconstruye cómo los pioneros libertarios confiaron en la autorregulación de la red sin prever la llegada de un modelo económico basado en la extracción de datos personales (<em>service for data</em>) y el secuestro del tiempo.
+      </p>
+
+      <!-- Línea de tiempo interactiva -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <span class="stat-label">Línea de tiempo interactiva · 1989–2019</span>
+        <h3 class="card-title" style="margin-bottom: var(--space-md);">Seis momentos clave del giro digital</h3>
+
+        <div class="timeline-strip" role="group" aria-label="Hitos históricos de Internet">
+          <button type="button" class="timeline-node" aria-pressed="true" onclick="selectTimeline(0, this)">
+            <span class="timeline-year">1989</span>
+            <span class="timeline-short">Nace la Web (CERN)</span>
+          </button>
+          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectTimeline(1, this)">
+            <span class="timeline-year">1996</span>
+            <span class="timeline-short">Utopía de Barlow</span>
+          </button>
+          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectTimeline(2, this)">
+            <span class="timeline-year">1998</span>
+            <span class="timeline-short">Stanford y Google</span>
+          </button>
+          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectTimeline(3, this)">
+            <span class="timeline-year">2008</span>
+            <span class="timeline-short">Cambio de vía en FB</span>
+          </button>
+          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectTimeline(4, this)">
+            <span class="timeline-year">2018</span>
+            <span class="timeline-short">Los arrepentidos</span>
+          </button>
+          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectTimeline(5, this)">
+            <span class="timeline-year">2019</span>
+            <span class="timeline-short">Múnich: el modelo intacto</span>
+          </button>
+        </div>
+
+        <div class="aside-box" id="timeline-detail" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xs);">
+            <span class="dossier-pill" id="tl-year-badge">1989</span>
+            <span class="stat-label" id="tl-location">Ginebra · CERN</span>
+          </div>
+          <h4 class="card-title" id="tl-title" style="margin-top: var(--space-xs);">Tim Berners-Lee enlaza hipertexto e Internet</h4>
+          <p class="prose" id="tl-desc" style="margin-bottom: var(--space-xs);">
+            Berners-Lee publica el código fuente de la World Wide Web sobre dos principios: acceso universal gratuito y colaboración descentralizada sin permiso previo. Su objetivo era democratizar el saber, no crear plataformas monopolísticas.
+          </p>
+          <p class="prose-muted" id="tl-impact" style="margin: 0; font-size: 0.9rem;">
+            <strong>Legado actual:</strong> Hoy denuncia que «la Web ha sido un fracaso» por la captación de datos e impulsa <em>Solid</em> para devolver el control al usuario.
+          </p>
+        </div>
+      </div>
+
+      <!-- Comparaciones interactivas -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="stat-label">Matriz comparativa interactiva</span>
+            <h3 class="card-title" id="comp-title">Utopía Digital vs. Economía de la Atención</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Seleccionar comparación">
+            <button type="button" class="btn btn-secondary" id="comp-btn-utopia" aria-pressed="true" onclick="switchComparison('utopia')">Utopía vs. Mercado</button>
+            <button type="button" class="btn btn-secondary" id="comp-btn-distopia" aria-pressed="false" onclick="switchComparison('distopia')">Orwell vs. Huxley</button>
+            <button type="button" class="btn btn-secondary" id="comp-btn-prensa" aria-pressed="false" onclick="switchComparison('prensa')">Prensa vs. Redes</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="briefing-table" id="comp-table">
+            <thead>
+              <tr>
+                <th scope="col" id="comp-col-0">Dimensión</th>
+                <th scope="col" id="comp-col-1">Utopía libertaria (1990–2000)</th>
+                <th scope="col" id="comp-col-2">Capitalismo de la atención (Actual)</th>
+              </tr>
+            </thead>
+            <tbody id="comp-tbody"></tbody>
+          </table>
+        </div>
+        <p class="prose-muted" id="comp-caption" style="margin: var(--space-md) 0 0; font-size: 0.92rem;">
+          Basado en los capítulos 3, 5 y 6: Google y Facebook absorben hoy entre el 75% y el 80% de toda la nueva publicidad; el 98% de los 40.000 millones de dólares de ingresos de Facebook proceden de publicidad dirigida.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: UN DÍA SIN FIN, BURBUJAS Y POSVERDAD -->
+    <section id="dia-sin-fin" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Sección 04</span>
+          <span class="dossier-meta">Aceleración, burbujas y guerra de relatos · Capítulos 7, 8, 9 y 10</span>
+        </div>
+        <span class="dossier-meta">Datos y sesgos cognitivos</span>
+      </div>
+
+      <h2 class="section-title">Un día de 31 horas, realidades fragmentadas y la economía de la duda</h2>
+
+      <div class="split-asymmetric" style="margin-bottom: var(--space-xl);">
+        <!-- Gráfico del día de 31 horas -->
+        <div class="figure-card">
+          <span class="stat-label">Superposición temporal · EE. UU. 2018</span>
+          <h3 class="card-title">Mi día ya no tiene 24 horas, sino más de 31</h3>
+          <p class="prose-muted" style="margin: 0 0 var(--space-md);">
+            Frente a la regla de San Benito (24 horas repartidas en tres tercios excluyentes), la simultaneidad digital añade <strong>12 h 04 min</strong> de pantallas sobre el resto de la vida cotidiana: la mitad de una vida es comercializable.
+          </p>
+          <div class="chart-wrap" style="min-height: 270px;">
+            <canvas id="dayChart" aria-label="Distribución de las horas del día frente a la regla de 24 horas"></canvas>
+          </div>
+          <p class="prose-muted" style="font-family: var(--font-label); font-size: var(--label-size); margin: var(--space-sm) 0 0;">
+            Total acumulado: 31 h 12 min de actividad en una jornada de 24 h (Capítulo 7).
+          </p>
+        </div>
+
+        <!-- Estroboscopio cultural & burbujas -->
+        <div style="display: grid; gap: var(--space-md);">
+          <article class="aside-box">
+            <span class="tag" style="margin-bottom: var(--space-xs);">El estroboscopio cultural</span>
+            <h3 class="card-title">Umbrales mínimos de supervivencia digital</h3>
+            <ul class="keypoint-list" style="margin-top: var(--space-sm); gap: var(--space-sm);">
+              <li class="keypoint-item" style="padding-bottom: var(--space-sm);">
+                <span class="index-badge">3 s</span>
+                <div><strong>Facebook vídeos:</strong> el 30% de los usuarios abandona antes del 4.º segundo.</div>
+              </li>
+              <li class="keypoint-item" style="padding-bottom: var(--space-sm);">
+                <span class="index-badge">11 s</span>
+                <div><strong>Spotify y Deezer:</strong> umbral de remuneración musical; los primeros 10 segundos deciden si una canción existe.</div>
+              </li>
+              <li class="keypoint-item" style="padding-bottom: 0;">
+                <span class="index-badge">4 clics</span>
+                <div><strong>YouTube (WSJ, 2018):</strong> la recomendación progresivamente más intensa lleva en 4 clics a teorías conspiracionistas.</div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="figure-card">
+            <span class="stat-label">Inversión y falsificación · Cap. 8</span>
+            <h3 class="card-title">El imperio de lo falso</h3>
+            <p class="prose-muted" style="margin: var(--space-xs) 0 0;">
+              Menos del <strong>60%</strong> del tráfico en Internet es humano; cerca del <strong>40%</strong> procede de bots y «fábricas de clics». En 2018, Facebook admitió haber sobreestimado el visionado de vídeo entre un <strong>60% y un 80%</strong>. Como en la broma del laberinto de IKEA en Atlanta o en la teoría de la <em>Umwelt</em> de Uexküll, cada algoritmo encierra a cada usuario en una burbuja aislada (Eli Pariser).
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Explorador de sesgos y mecanismos de posverdad -->
+      <div class="figure-card">
+        <span class="stat-label">Laboratorio de desinformación · Capítulos 9 y 10</span>
+        <h3 class="card-title">¿Por qué la verosimilitud y la duda derrotan a la verdad?</h3>
+        <p class="prose-muted" style="margin: 0 0 var(--space-md);">
+          Las redes democratizaron la estrategia de la industria del tabaco de 1969 («nuestro producto es la duda»). Explora los sesgos cognitivos y efectos de red que explican el caleidoscopio asimétrico:
+        </p>
+
+        <div class="bias-tabs" role="group" aria-label="Seleccionar sesgo o efecto digital">
+          <button type="button" class="btn btn-secondary" aria-pressed="true" onclick="selectBias('dunning', this)">Efecto Dunning-Kruger</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="selectBias('bronner', this)">3 sesgos (G. Bronner)</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="selectBias('poe', this)">Ley de Poe y QAnon</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="selectBias('rashomon', this)">Efecto Rashomon y Welles</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="selectBias('spurious', this)">Correlaciones espurias</button>
+        </div>
+
+        <div id="bias-content" aria-live="polite">
+          <!-- Rellenado dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: CUESTIONARIO DE AUTOEVALUACIÓN -->
+    <section id="autoevaluacion" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Sección 05</span>
+          <span class="dossier-meta">Experiencia de aprendizaje interactiva</span>
+        </div>
+        <span class="dossier-meta">Cuestionario · 7 preguntas</span>
+      </div>
+
+      <h2 class="section-title">Cuestionario de autoevaluación: comprensión crítica y diagnóstico digital</h2>
+      <p class="prose">
+        Pon a prueba tu comprensión de las tesis de Bruno Patino y evalúa tus propios reflejos frente a la economía de la atención. Tus respuestas se guardan automáticamente en la sesión.
+      </p>
+
+      <div class="figure-card" id="quiz-container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); border-bottom: var(--card-border); padding-bottom: var(--space-md); margin-bottom: var(--space-lg);">
+          <div>
+            <span class="stat-label" id="quiz-progress-label">Pregunta 1 de 7</span>
+            <div style="font-family: var(--font-label); font-size: 0.9rem; color: var(--secondary); font-weight: 600;" id="quiz-score-label">Aciertos: 0 / 0 respondidas</div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="handleQuizReset(this)">
+            <i data-lucide="refresh-cw" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+            <span>Reiniciar cuestionario</span>
+          </button>
+        </div>
+
+        <div id="quiz-stage">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: PREGUNTAS FRECUENTES -->
+    <section id="faq" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Sección 06</span>
+          <span class="dossier-meta">Dudas esenciales sobre el ensayo</span>
+        </div>
+        <span class="dossier-meta">Preguntas frecuentes</span>
+      </div>
+
+      <h2 class="section-title">Preguntas frecuentes</h2>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-1" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">01</span>
+              <span>¿Propone Bruno Patino rechazar la tecnología y abandonar Internet?</span>
+            </span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="accordion-panel" id="faq-1" hidden>
+            <p>
+              No. Patino subraya en los capítulos 1 y 11 que combatir la economía de la atención no implica rechazar la civilización digital ni sus logros (acceso universal al saber, avances médicos, democracia deliberativa). El problema no es la herramienta digital, sino el modelo económico basado en la captación compulsiva de tiempo para publicidad dirigida.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-2" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">02</span>
+              <span>¿Es cierto que los peces rojos solo tienen 8 segundos de memoria?</span>
+            </span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="accordion-panel" id="faq-2" hidden>
+            <p>
+              La cifra de los 8 segundos fue presentada por Google como umbral de atención del pez en su pecera. Sin embargo, en la Adenda del libro, Patino cita a la <em>Association Française du Poisson Rouge</em>: en libertad y en grupo, estos peces viven de 20 a 30 años y alcanzan los 20 cm. Es la estrechez de la pecera la que los atrofia, exactamente como las pantallas reducen nuestro horizonte mental.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-3" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">03</span>
+              <span>¿Por qué las noticias falsas se difunden mejor que el periodismo verificado?</span>
+            </span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="accordion-panel" id="faq-3" hidden>
+            <p>
+              Por tres razones económicas descritas en los capítulos 9 y 10: (1) producir verosimilitud emocional es mucho más barato que investigar hechos; (2) la indignación, el choque y la ira generan más clics, <em>likes</em> y reenvíos («prima de viralidad»); y (3) algoritmos como las <em>meaningful interactions</em> de Facebook mezclan propaganda pagada, memes y periodismo sin jerarquía de fiabilidad.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-4" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">04</span>
+              <span>¿Por qué los directivos de Silicon Valley limitan las pantallas a sus propios hijos?</span>
+            </span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="accordion-panel" id="faq-4" hidden>
+            <p>
+              Arrepentidos como Sean Parker (ex Facebook), Tristan Harris (ex Google) o el creador del iPad conocen desde dentro que el diseño de estas plataformas explota vulnerabilidades psicológicas —especialmente en cerebros jóvenes cuyo córtex orbitofrontal aún está en desarrollo—. Por ello eligen escuelas <em>tech free</em> y prohíben el uso de sus propios inventos en casa, creando una nueva fractura social: el privilegio de la desconexión.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-5" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">05</span>
+              <span>¿La inteligencia artificial superará a la humanidad en 2045 como anuncia el transhumanismo?</span>
+            </span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="accordion-panel" id="faq-5" hidden>
+            <p>
+              Patino desmonta el determinismo apocalíptico de la «singularidad» de Ray Kurzweil. Hoy la IA cotidiana es limitada —como censurar dos huevos pasados por agua confundiéndolos con pornografía o cerrar hoteles robotizados en Japón en 2019 por exceso de errores—. Su verdadero poder actual no es la conciencia autónoma, sino optimizar la captación de atención humana.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 07: LLAMADAS A LA ACCIÓN (4 COMBATES Y 4 RECETAS) -->
+    <section id="accion" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Sección 07</span>
+          <span class="dossier-meta">Llamadas a la acción · Capítulo 11</span>
+        </div>
+        <span class="dossier-meta">Proyecto político y de sociedad</span>
+      </div>
+
+      <h2 class="section-title">Combatir y sanar: tu plan de acción contra la memoria de pez</h2>
+      <p class="prose">
+        «Combatir es un proyecto político. Sanar es un proyecto de sociedad.» Patino concluye su ensayo con cuatro combates colectivos para transformar las reglas del ecosistema digital y cuatro recetas personales para reconquistar nuestra libertad. Marca las acciones que deseas priorizar y descarga tu hoja de ruta.
+      </p>
+
+      <div class="split-balanced" style="margin-bottom: var(--space-lg);">
+        <!-- 4 Combates -->
+        <div class="figure-card">
+          <span class="tag" style="margin-bottom: var(--space-sm);">Dimensión colectiva</span>
+          <h3 class="card-title">Los 4 combates</h3>
+          <p class="prose-muted" style="margin: 0 0 var(--space-md); font-size: 0.92rem;">
+            Cambiar el modelo económico de las plataformas mediante regulación y alternativas públicas.
+          </p>
+          <div style="display: grid; gap: var(--space-sm);" id="checklist-combates">
+            <label class="action-check-item">
+              <input type="checkbox" data-action-id="combate-1" onchange="toggleActionItem(this)">
+              <div>
+                <strong>01. Superar el mito de la autorregulación</strong>
+                <div class="prose-muted" style="font-size: 0.88rem;">Exigir negociación y reglas públicas sobre redistribución del tiempo, igual que se limita el acceso a los casinos.</div>
+              </div>
+            </label>
+            <label class="action-check-item">
+              <input type="checkbox" data-action-id="combate-2" onchange="toggleActionItem(this)">
+              <div>
+                <strong>02. Regular los algoritmos de captura</strong>
+                <div class="prose-muted" style="font-size: 0.88rem;">Transparencia algorítmica, prohibición del <em>dark design</em> / <em>brain hacking</em> y separación estricta entre publicidad e información.</div>
+              </div>
+            </label>
+            <label class="action-check-item">
+              <input type="checkbox" data-action-id="combate-3" onchange="toggleActionItem(this)">
+              <div>
+                <strong>03. Revisar la responsabilidad jurídica</strong>
+                <div class="prose-muted" style="font-size: 0.88rem;">Abandonar la irresponsabilidad editorial total de las plataformas y garantizar financiación justa al periodismo verificado.</div>
+              </div>
+            </label>
+            <label class="action-check-item">
+              <input type="checkbox" data-action-id="combate-4" onchange="toggleActionItem(this)">
+              <div>
+                <strong>04. Apoyar un «contrainternet» público</strong>
+                <div class="prose-muted" style="font-size: 0.88rem;">Impulsar redes fuera de la economía de la atención (como <em>Solid</em>), medios públicos sin anuncios e IA «ecológica» de descubrimiento.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 4 Recetas -->
+        <div class="figure-card">
+          <span class="tag tag-positive" style="margin-bottom: var(--space-sm);">Dimensión personal</span>
+          <h3 class="card-title">Las 4 recetas</h3>
+          <p class="prose-muted" style="margin: 0 0 var(--space-md); font-size: 0.92rem;">
+            La nueva desigualdad será el acceso a la desconexión, al silencio y a la reflexión.
+          </p>
+          <div style="display: grid; gap: var(--space-sm);" id="checklist-recetas">
+            <label class="action-check-item">
+              <input type="checkbox" data-action-id="receta-1" onchange="toggleActionItem(this)">
+              <div>
+                <strong>01. Santuario (espacios sin conexión)</strong>
+                <div class="prose-muted" style="font-size: 0.88rem;">Establecer zonas libres de móviles en comidas familiares, aulas escolares y encuentros compartidos.</div>
+              </div>
+            </label>
+            <label class="action-check-item">
+              <input type="checkbox" data-action-id="receta-2" onchange="toggleActionItem(this)">
+              <div>
+                <strong>02. Preservación (tiempos protegidos)</strong>
+                <div class="prose-muted" style="font-size: 0.88rem;">Proteger las noches sin pantallas, usar cestas para móviles en reuniones y programar pausas digitales semanales.</div>
+              </div>
+            </label>
+            <label class="action-check-item">
+              <input type="checkbox" data-action-id="receta-3" onchange="toggleActionItem(this)">
+              <div>
+                <strong>03. Explicación (alfabetización crítica)</strong>
+                <div class="prose-muted" style="font-size: 0.88rem;">Enseñar en escuelas cómo operan la adicción, la viralidad y el continuo entre lo virtual y la vida real.</div>
+              </div>
+            </label>
+            <label class="action-check-item">
+              <input type="checkbox" data-action-id="receta-4" onchange="toggleActionItem(this)">
+              <div>
+                <strong>04. Deceleración (tiempo lento)</strong>
+                <div class="prose-muted" style="font-size: 0.88rem;">Instaurar media hora de lectura diaria sin interrupciones y defender el silencio frente al flujo estroboscópico.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de estado del plan y descarga -->
+      <div class="aside-box" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div>
+          <span class="stat-label">Progreso de tu compromiso</span>
+          <div id="action-summary-text" style="font-weight: 600; margin-top: var(--space-xs);">
+            0 de 8 medidas seleccionadas. Marca las acciones que deseas adoptar hoy.
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="exportActionPlan()">
+            <i data-lucide="download" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+            <span>Descargar plan (.txt)</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="clearActionPlan(this)">
+            <span>Limpiar selección</span>
+          </button>
+        </div>
+      </div>
+      <p id="export-status" class="prose-muted" aria-live="polite" style="font-size: 0.88rem; margin: var(--space-xs) 0 0;"></p>
+    </section>
+
+    <!-- SECCIÓN 08: RECURSOS DIDÁCTICOS (GLOSARIO BUSCABLE Y BIBLIOGRAFÍA) -->
+    <section id="recursos" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Sección 08</span>
+          <span class="dossier-meta">Recursos didácticos y referencias</span>
+        </div>
+        <span class="dossier-meta">Glosario buscable</span>
+      </div>
+
+      <h2 class="section-title">Glosario interactivo de conceptos, autores y bibliografía</h2>
+      <p class="prose">
+        Filtra por categoría o busca cualquier término, pensador o estudio citado por Bruno Patino en <em>La civilización de la memoria de pez</em>.
+      </p>
+
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div class="search-row">
+          <div class="field-group">
+            <label for="glossary-search" class="field-label">Buscar término o autor</label>
+            <input type="text" id="glossary-search" class="input-text" placeholder="Ej. Skinner, FoMO, noosfera, Pariser, 30 minutos…" oninput="filterGlossary()">
+          </div>
+          <div class="field-group">
+            <label for="glossary-cat" class="field-label">Categoría</label>
+            <select id="glossary-cat" class="input-select" onchange="filterGlossary()">
+              <option value="all">Todas las categorías</option>
+              <option value="psicologia">Psicología y adicción</option>
+              <option value="economia">Economía y tecnología</option>
+              <option value="informacion">Información y sesgos</option>
+              <option value="autores">Autores e investigadores</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="glossary-count" class="stat-label" style="margin-bottom: var(--space-md);">Mostrando 12 entradas</div>
+        <div class="card-grid" id="glossary-grid">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+
+      <footer class="aside-box">
+        <span class="stat-label">Referencias y obras esenciales citadas en la fuente</span>
+        <h3 class="card-title" style="margin-top: var(--space-xs);">Para profundizar</h3>
+        <div class="split-balanced" style="margin-top: var(--space-md); font-size: 0.92rem;">
+          <div>
+            <strong>Libros clave citados</strong>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: 1.2rem; color: var(--on-surface-variant);">
+              <li>Tim Wu — <em>Comerciantes de atención</em> (2016)</li>
+              <li>Eli Pariser — <em>El filtro burbuja</em> (2011)</li>
+              <li>Neil Postman — <em>Divertirse hasta morir</em> (1985)</li>
+              <li>Michiko Kakutani — <em>La muerte de la verdad</em> (2018)</li>
+              <li>Hartmut Rosa — <em>Aceleración</em> (2005)</li>
+              <li>Bernard Stiegler — <em>Dans la disruption</em> (2016)</li>
+              <li>Éric Sadin — <em>L'Intelligence artificielle ou l'enjeu du siècle</em> (2018)</li>
+              <li>A. Brad Schwartz — <em>Broadcast Hysteria</em> (2016)</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Documentales y obra base</strong>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: 1.2rem; color: var(--on-surface-variant);">
+              <li>Bruno Patino — <em>La civilización de la memoria de pez: Pequeño tratado sobre el mercado de la atención</em> (trad. de Alicia Martorell, Alianza Editorial, 2020; orig. Éditions Grasset &amp; Fasquelle, 2019).</li>
+              <li>Léo Favier — <em>Dopamine</em> (documental, Arte).</li>
+              <li>Elena Sender y Raphaël Hitier — <em>Génération écran: Génération malade?</em> (documental, Arte).</li>
+              <li>Estudio del <em>Journal of Social and Clinical Psychology</em> (Universidad de Pensilvania, 2018).</li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATOS ESTRUCTURADOS DE LA FUENTE (SIN INFORMACIÓN INVENTADA)
+    // =========================================================================
+
+    const timelineData = [
+      {
+        year: `1989`,
+        location: `Ginebra · CERN`,
+        title: `Tim Berners-Lee enlaza hipertexto e Internet`,
+        desc: `Berners-Lee diseña la World Wide Web para compartir conocimiento científico sin autorización ni licencia previa. Al publicar el código fuente, consagra el principio de acceso universal gratuito y colaboración descentralizada.`,
+        impact: `En 2018 lamentó que la centralización haya convertido la red en vigilancia y acumulación; hoy impulsa el proyecto Solid para devolver el control al usuario.`
+      },
+      {
+        year: `1996`,
+        location: `Ciberespacio · Davos`,
+        title: `John Perry Barlow y la Declaración de Independencia`,
+        desc: `Letrista de Grateful Dead y cofundador de la EFF, Barlow proclama que el ciberespacio no pertenece a los gobiernos ni a la materia, inspirado en la «noosfera» de Pierre Teilhard de Chardin y la inteligencia colectiva.`,
+        impact: `Creyeron que la red se autocorregiría como una mano invisible, pero las pasiones desatadas y la acumulación económica destruyeron esa utopía libertaria.`
+      },
+      {
+        year: `1998`,
+        location: `Stanford · Silicon Valley`,
+        title: `B. J. Fogg funda el Persuasive Technology Lab (y nace Google)`,
+        desc: `En el corazón de Stanford nace la «captología»: diseñar interfaces capaces de modificar actitudes y comportamientos humanos mediante motivación, habilidad y desencadenantes sociales como el miedo a quedarse fuera (FoMO).`,
+        impact: `Sus alumnos lideraron los unicornios de Silicon Valley (como los fundadores de Instagram). La experiencia de usuario (UX) se transformó en arma económica.`
+      },
+      {
+        year: `2008`,
+        location: `Palo Alto · Facebook`,
+        title: `Sheryl Sandberg lleva el modelo publicitario de Google a Facebook`,
+        desc: `Procedente de Google (donde impulsó AdWords en 2000 tras el estallido de la burbuja), Sandberg implanta la publicidad dirigida basada en datos personales. El servicio a cambio de datos (service for data) sella la economía de la atención.`,
+        impact: `Google y Facebook pasaron a absorber el 75–80% de toda la nueva publicidad; el 98% de los ingresos de Facebook proviene de anuncios segmentados.`
+      },
+      {
+        year: `2018`,
+        location: `Washington y Europa`,
+        title: `El desfile de los «arrepentidos» y las comparecencias`,
+        desc: `Exdirectivos como Sean Parker, Tristan Harris (Time Well Spent / Center for Humane Technology), Chamath Palihapitiya, Justin Rosenstein y los fundadores de Instagram denuncian el aprovechamiento deliberado de la vulnerabilidad psicológica.`,
+        impact: `Mark Zuckerberg comparece ante el Congreso estadounidense defendiendo la neutralidad tecnológica y culpando a «malos actores» externos.`
+      },
+      {
+        year: `2019`,
+        location: `Múnich · Enero de 2019`,
+        title: `Sheryl Sandberg ante Europa: transparencia sin tocar el modelo`,
+        desc: `Con un fondo naranja del color del pez rojo tras ella («¿Qué tipo de Internet queremos?»), Sandberg promete seguridad y cierre de cuentas falsas, pero reafirma sin fisuras la publicidad personalizada.`,
+        impact: `Para Patino, la crisis informativa y adictiva es intrínseca al modelo económico: no basta con frenar a los «malos actores», hay que reformar la estructura.`
+      }
+    ];
+
+    const comparisonsData = {
+      utopia: {
+        title: `Utopía Digital (Noosfera) vs. Economía de la Atención`,
+        cols: [`Dimensión`, `Utopía libertaria (1990–2000)`, `Economía de la atención (Actual)`],
+        caption: `Basado en los capítulos 3, 5 y 6: el proyecto de «economía compartida» se convirtió en una economía de captación basada en el modelo service for data.`,
+        rows: [
+          [`Metáfora central`, `Noosfera de Teilhard de Chardin: conciencia planetaria compartida.`, `Pecera y mina a cielo abierto: extracción intensiva de datos y tiempo humano.`],
+          [`Naturaleza de la red`, `Descentralizada, horizontal, gratuita y sin fricciones comerciales.`, `Oligopolios (GAFAM) que centralizan el 75–80% de la nueva publicidad digital.`],
+          [`Objetivo del diseño`, `Facilitar acceso al conocimiento y debate abierto (Web semántica).`, `Captología y dark design: maximizar tiempo en pantalla mediante dopamina.`],
+          [`Rol del usuario`, `Ciudadano autónomo y creador en pie de igualdad.`, `Producto y minero: «autoconsumo» de tiempo convertido en inventario publicitario.`]
+        ]
+      },
+      distopia: {
+        title: `1984 (George Orwell) vs. Un mundo feliz (Aldous Huxley) según Neil Postman`,
+        cols: [`Rasgo distópico`, `1984 (Orwell)`, `Un mundo feliz (Huxley) — nuestra era`],
+        caption: `Capítulo 8: Neil Postman (Divertirse hasta morir) advirtió que caeríamos en Huxley; Patino añade que la vigilancia orwelliana ha regresado de la mano de la economía, no solo del Estado.`,
+        rows: [
+          [`Mecanismo de control`, `Opresión violenta impuesta por un poder político exterior.`, `Seducción voluntaria mediante un torrente infinito de entretenimiento y placer.`],
+          [`Relación con los libros`, `Prohibición expresa y destrucción de la verdad.`, `No hace falta prohibirlos: nadie tiene tiempo ni atención para leerlos.`],
+          [`Flujo informativo`, `Propaganda estatal única y censura rígida.`, `Información anegada en un «mar de absurdos» y pseudorrealidades.`],
+          [`Posición del individuo`, `Súbdito vigilado contra su voluntad.`, `Actor de su propia propaganda, atrapado en el autosometimiento (Byung-Chul Han).`]
+        ]
+      },
+      prensa: {
+        title: `Modelo Lineal de Prensa Clásica vs. Modelo Circular Algorítmico`,
+        cols: [`Función mediática`, `Prensa y medios clásicos (siglo XX)`, `Plataformas sociales (siglo XXI)`],
+        caption: `Capítulo 10: El comercio libre de las ideas (Milton, Mill, Jefferson) dio paso a un tambor de lavadora donde el periodismo verificado compite en desventaja emocional.`,
+        rows: [
+          [`Arquitectura del flujo`, `Lineal: producción → edición profesional → difusión al público ciudadano.`, `Circular y multidireccional mediado por algoritmos de búsqueda y recomendación.`],
+          [`Gatekeeping (filtro)`, `Profesional y explícito (Kurt Lewin / D. M. White), separado de la publicidad.`, `Invertido y opaco: todo entra, pero solo lo cercano o emocionalmente activo circula.`],
+          [`Agenda setting`, `Pública y compartida: define los temas comunes del ágora democrática.`, `Personalizada por usuario según su eficacia pasional (meaningful interactions).`],
+          [`Financiación`, `Publicidad separada del contenido editorial (ej. periódico = precio de un pan).`, `Espacio ilimitado con precios a la baja; contenido mezclado sin jerarquía con anuncios.`]
+        ]
+      }
+    };
+
+    const biasData = {
+      dunning: {
+        title: `Efecto Dunning-Kruger (1999)`,
+        tag: `Psicología del exceso de confianza`,
+        desc: `Descrito por David Dunning y Justin Kruger: cuanto menor es el conocimiento real sobre un tema, mayor es la confianza ciega en las propias afirmaciones («Mr. Stupid Peak»). Al empezar a aprender se cae al «valle de la desesperación», y la confianza recuperada en la «curva de la ilustración» jamás iguala la arrogancia inicial del ignorante. En redes asimétricas, quienes menos saben son los que más afirman y más visibilidad obtienen.`,
+        showChart: true
+      },
+      bronner: {
+        title: `Los 3 sesgos cognitivos de la red (Gérald Bronner)`,
+        tag: `La démocratie des crédules`,
+        desc: `En una red donde «algunos votan una vez y otros mil veces», Bronner identifica tres sesgos estructurales: (1) Sesgo de confirmación: buscar «la tierra es plana» en Google eleva tesis terraplanistas a los primeros resultados; (2) Sesgo de representatividad: un ejemplo aislado espectacular se toma por verdad universal; (3) Sesgo de repetición: lo que vemos cien veces ocupa más espacio mental que un dato riguroso visto una vez.`,
+        showChart: false
+      },
+      poe: {
+        title: `Ley de Poe (2005) y el fenómeno QAnon (2017)`,
+        tag: `Contextos fragmentados`,
+        desc: `Nathan Poe observó que sin una marca clara de humor es imposible parodiar un extremismo sin que alguien lo tome por serio. Al personalizar cada timeline, las plataformas destruyen el contexto común: una sátira circula como noticia real. Algo similar ocurrió con «Q» en 4chan: nacido probablemente como broma o ficción política (como en Borges o Umberto Eco), acabó convirtiéndose en una conspiración real para miles de seguidores.`,
+        showChart: false
+      },
+      rashomon: {
+        title: `Efecto Rashomon y el pánico de Orson Welles (1938)`,
+        tag: `Polifonía y credulidad`,
+        desc: `Como en la película de Kurosawa, cada usuario aporta su propia versión «verídica» hasta disolver la realidad del hecho (truth decay, distinción de Hannah Arendt entre verdad científica y factual). Ya en 1938, A. Brad Schwartz demostró con las cartas a Orson Welles tras «La guerra de los mundos» que casi nadie creyó la invasión alienígena, pero quienes exigieron censurar la radio estaban convencidos de que «los otros» sí eran crédulos.`,
+        showChart: false
+      },
+      spurious: {
+        title: `Correlaciones espurias (causalidad ilusoria)`,
+        tag: `Estadística y conspiracionismo`,
+        desc: `Las redes conectan hechos independientes como si fueran causa y efecto. El proyecto Spurious Correlations (y Les Décodeurs de Le Monde) demostró con humor cómo manipular escalas crea vínculos estadísticos «impecables»: por ejemplo, una correlación del 66% (r = 0,666004) entre el número de personas ahogadas en piscinas en Estados Unidos y el número de películas protagonizadas por Nicolas Cage cada año.`,
+        showChart: false
+      }
+    };
+
+    const quizQuestions = [
+      {
+        q: `Según las mediciones presentadas por Google al inicio del libro, ¿cuál es el tiempo de atención de la generación millennial frente al del pez rojo?`,
+        options: [
+          `15 segundos frente a 5 segundos del pez.`,
+          `9 segundos frente a 8 segundos del pez rojo.`,
+          `30 segundos frente a 12 segundos del pez.`,
+          `3 segundos frente a 8 segundos del pez.`
+        ],
+        correct: 1,
+        explanation: `En el Capítulo 1, el enviado de Google anuncia que el pez rojo fija su atención 8 segundos y la generación millennial apenas 9 segundos; en el segundo 10 necesita un nuevo estímulo.`
+      },
+      {
+        q: `¿Cuál fue la conclusión principal del estudio de la Universidad de Pensilvania (Journal of Social and Clinical Psychology) sobre uso de redes sociales?`,
+        options: [
+          `A partir de 30 minutos diarios existe riesgo para la salud mental.`,
+          `El límite seguro son 2 horas al día si se usa antes de dormir.`,
+          `Solo afecta a menores de 14 años, no a estudiantes universitarios.`,
+          `La adicción desaparece tras una semana sin notificaciones.`
+        ],
+        correct: 0,
+        explanation: `Tras estudiar a 143 estudiantes de 18 a 22 años durante dos semestres, los investigadores fijaron el umbral en 30 minutos diarios.`
+      },
+      {
+        q: `¿Qué experimento psicológico de 1931 explica el poder adictivo de los muros infinitos y del «swipe» en Tinder?`,
+        options: [
+          `El condicionamiento clásico del perro de Pavlov.`,
+          `La caja de Skinner con recompensas aleatorias.`,
+          `La curva del olvido de Ebbinghaus.`,
+          `El test de conformidad de Asch.`
+        ],
+        correct: 1,
+        explanation: `B. F. Skinner demostró que cuando la comida cae de forma imprevisible y aleatoria, el ratón pulsa el botón compulsivamente incluso sin hambre, igual que en las máquinas tragaperras y los feeds algorítmicos.`
+      },
+      {
+        q: `¿Qué hito de 2008 marcó el «cambio de vía» definitivo de Facebook hacia el modelo de Google?`,
+        options: [
+          `La compra de YouTube y la eliminación de los comentarios.`,
+          `La contratación de Sheryl Sandberg y la adopción de la publicidad dirigida basada en datos personales.`,
+          `El lanzamiento del iPhone y las notificaciones push por SMS.`,
+          `La aprobación de la Declaración de Independencia del Ciberespacio.`
+        ],
+        correct: 1,
+        explanation: `En 2008 Zuckerberg contrató a Sheryl Sandberg, quien llevó desde Google el modelo de publicidad segmentada (AdWords, 2000), convirtiendo los datos personales en el motor del negocio.`
+      },
+      {
+        q: `En el análisis de Neil Postman citado por Patino, ¿qué distopía describe mejor la saturación digital actual y por qué?`,
+        options: [
+          `1984 de Orwell, porque los gobiernos prohíben todos los libros.`,
+          `Un mundo feliz de Huxley, porque estamos seducidos y anestesiados por un torrente de diversión voluntaria.`,
+          `Fahrenheit 451, por el coste ecológico de los servidores.`,
+          `Ninguna: Internet restauró el comercio libre de las ideas de John Stuart Mill.`
+        ],
+        correct: 1,
+        explanation: `En Huxley no hace falta prohibir los libros porque nadie desea leer entre un mar de estímulos; Patino precisa además que hoy somos actores de nuestra propia propaganda dentro de una economía depredadora.`
+      },
+      {
+        q: `Reflexión personal basada en los umbrales del libro: si revisas tu teléfono justo antes de dormir y al despertar, ¿qué mecanismo biológico se activa según el Capítulo 2?`,
+        options: [
+          `La luz azul estimula las células ganglionares de la retina y engaña al hipotálamo haciéndole creer que es de día.`,
+          `El núcleo accumbens bloquea por completo la producción de dopamina nocturna.`,
+          `El córtex orbitofrontal se hipertrofia durante el sueño profundo.`,
+          `Se produce un efecto Zeigarnik inverso que mejora la memoria a largo plazo.`
+        ],
+        correct: 0,
+        explanation: `Las células ganglionares sobre la melanopsina confunden la luz azul de los LED con la luz diurna, enviando a los núcleos supraquiasmáticos del hipotálamo la orden de despertar.`
+      },
+      {
+        q: `Frente a la tesis de los gigantes digitales («la solución es solo tecnológica»), ¿qué propone Bruno Patino en el capítulo final?`,
+        options: [
+          `Esperar a que la singularidad de Ray Kurzweil resuelva el problema en 2045.`,
+          `Prohibir por ley todo acceso a Internet a menores de 30 años.`,
+          `Combinar 4 combates políticos (regulación de algoritmos, responsabilidad jurídica, contrainternet público) con 4 recetas sociales (santuario, preservación, explicación y deceleración).`,
+          `Confiar en la autorregulación voluntaria de las plataformas cotizadas.`
+        ],
+        correct: 2,
+        explanation: `Patino rechaza tanto la pasividad fatalista como el rechazo total a la red: aboga por un nuevo humanismo digital basado en acción política colectiva e higiene social cotidiana.`
+      }
+    ];
+
+    const glossaryEntries = [
+      { term: `Economía de la atención`, cat: `economia`, desc: `Modelo económico donde el tiempo y la concentración humana son el recurso escaso que las plataformas captan mediante algoritmos para venderlo a los anunciantes.` },
+      { term: `Captología`, cat: `psicologia`, desc: `Término acuñado por B. J. Fogg en Stanford (1998): estudio del diseño de interfaces hombre-máquina para persuadir y modificar comportamientos de forma autónoma.` },
+      { term: `Dark design / Brain hacking`, cat: `psicologia`, desc: `Diseño agresivo de interfaces pensado para explotar vulnerabilidades psicológicas, generar dependencia y sortear el libre albedrío del usuario.` },
+      { term: `FoMO (Fear of Missing Out)`, cat: `psicologia`, desc: `Miedo social a perderse algo importante a lo que nuestros contactos tienen acceso; desencadenante clave de la atención aversiva.` },
+      { term: `Efecto Zeigarnik`, cat: `psicologia`, desc: `Descubierto por Bluma Zeigarnik (1929): tendencia a experimentar frustración por tareas inacabadas, explotada por el autoplay de las series.` },
+      { term: `Phnubbing / Nomofobia`, cat: `psicologia`, desc: `Phnubbing: consultar el móvil mientras alguien nos habla (de phone + snubbing). Nomofobia: pánico ante la separación del teléfono móvil.` },
+      { term: `Atazagorafobia y Atenuación`, cat: `psicologia`, desc: `Patologías descritas por el Near Future Laboratory: miedo obsesivo a ser olvidado por pares digitales y rastreo enfermizo de vidas ajenas en redes.` },
+      { term: `Noosfera`, cat: `autores`, desc: `Concepto de Pierre Teilhard de Chardin adoptado por John Perry Barlow: esfera planetaria del pensamiento colectivo que los pioneros identificaron con Internet.` },
+      { term: `Burbuja de filtrado (Filter Bubble)`, cat: `informacion`, desc: `Concepto de Eli Pariser (2011): aislamiento cognitivo provocado por algoritmos que devuelven al usuario solo visiones afines a su historial.` },
+      { term: `Service for data`, cat: `economia`, desc: `Contrato implícito por el que servicios aparentemente gratuitos recolectan datos identitarios, conductuales y contextuales para publicidad dirigida.` },
+      { term: `Efecto Rashomon y Truth Decay`, cat: `informacion`, desc: `Multiplicación de relatos contradictorios sobre un mismo hecho que erosiona la verdad factual (Hannah Arendt) en beneficio de la verosimilitud emocional.` },
+      { term: `Shoshana Zuboff y Bernard Stiegler`, cat: `autores`, desc: `Zuboff compara la extracción de datos con el capitalismo extractivo industrial; Stiegler define la IA actual como «estupidez artificial» y la disrupción como velocidad superior a la voluntad.` }
+    ];
+
+    // =========================================================================
+    // ESTADO PERSISTENTE (notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      quizIndex: 0,
+      quizAnswers: {}, // { questionIndex: selectedOptionIndex }
+      actionsChecked: {}, // { actionId: true }
+      activeTimeline: 0,
+      activeBias: `dunning`
+    };
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silencioso en caso de entorno sin backend
+        }
+      }
+    }
+
+    function getThemeColor(varName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    }
+
+    // =========================================================================
+    // SIMULADOR DE LOS 9 SEGUNDOS
+    // =========================================================================
+
+    let simTimer = null;
+    let simElapsed = 0;
+    let simRunning = false;
+
+    function toggleNineSecSim() {
+      const btn = document.getElementById('btn-sim-start');
+      if (!btn) return;
+      if (simRunning) {
+        clearInterval(simTimer);
+        simRunning = false;
+        btn.innerHTML = `<i data-lucide="play" aria-hidden="true" style="width: 16px; height: 16px;"></i><span>Reanudar ciclo</span>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      if (simElapsed >= 10) simElapsed = 0;
+      simRunning = true;
+      btn.innerHTML = `<i data-lucide="pause" aria-hidden="true" style="width: 16px; height: 16px;"></i><span>Pausar</span>`;
+      if (window.lucide) lucide.createIcons();
+
+      simTimer = setInterval(function () {
+        simElapsed = Math.min(10, +(simElapsed + 0.1).toFixed(1));
+        updateSimUI();
+        if (simElapsed >= 10) {
+          clearInterval(simTimer);
+          simRunning = false;
+          btn.innerHTML = `<i data-lucide="play" aria-hidden="true" style="width: 16px; height: 16px;"></i><span>Repetir ciclo (9 s)</span>`;
+          if (window.lucide) lucide.createIcons();
+        }
+      }, 100);
+    }
+
+    function resetNineSecSim() {
+      clearInterval(simTimer);
+      simRunning = false;
+      simElapsed = 0;
+      const btn = document.getElementById('btn-sim-start');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" aria-hidden="true" style="width: 16px; height: 16px;"></i><span>Iniciar ciclo (9 s)</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      updateSimUI();
+    }
+
+    function updateSimUI() {
+      const clock = document.getElementById('sim-clock');
+      const fill = document.getElementById('sim-fill');
+      const bar = document.getElementById('sim-progressbar');
+      const status = document.getElementById('sim-status');
+      const detail = document.getElementById('sim-detail');
+      if (!clock || !fill || !bar || !status || !detail) return;
+
+      clock.textContent = `${simElapsed.toFixed(1)} s`;
+      fill.style.width = `${(simElapsed / 10) * 100}%`;
+      bar.setAttribute('aria-valuenow', simElapsed.toFixed(1));
+
+      fill.classList.remove('warning', 'reset');
+      if (simElapsed === 0) {
+        status.textContent = `Listo para observar un ciclo de atención estroboscópica.`;
+        detail.textContent = `Compara la duración de una lectura pausada frente al ritmo de notificaciones.`;
+      } else if (simElapsed < 4) {
+        status.textContent = `Fase 1 · Captura inicial (0–3 s)`;
+        detail.textContent = `En Facebook, el 30% de los usuarios ya ha abandonado un vídeo antes del 4.º segundo.`;
+      } else if (simElapsed < 8) {
+        status.textContent = `Fase 2 · Ventana crítica (4–7 s)`;
+        detail.textContent = `Tu cerebro busca una recompensa inmediata antes de perder el foco en el tema actual.`;
+      } else if (simElapsed < 9.1) {
+        fill.classList.add('warning');
+        status.textContent = `Umbral del pez rojo (8 s) y límite millennial (9 s)`;
+        detail.textContent = `En 8 s el pez reinicia su universo mental; en 9 s la atención humana empieza a desengancharse.`;
+      } else {
+        fill.classList.add('reset');
+        status.textContent = `Segundo 10 · Desenganche y nuevo estímulo`;
+        detail.textContent = `El algoritmo inyecta otra alerta, tuit o reproducción automática para evitar que cierres la pecera.`;
+      }
+    }
+
+    // =========================================================================
+    // GRÁFICOS CON CHART.JS
+    // =========================================================================
+
+    let worldChartInstance = null;
+    let dayChartInstance = null;
+
+    function initWorldChart(mode) {
+      const canvas = document.getElementById('worldChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (worldChartInstance) {
+        worldChartInstance.destroy();
+      }
+
+      const cPrimary = getThemeColor('--data-1');
+      const cGold = getThemeColor('--data-2');
+      const cText = getThemeColor('--on-surface');
+      const cMuted = getThemeColor('--on-surface-variant');
+      const cGrid = getThemeColor('--outline-variant');
+
+      if (mode === 'countries') {
+        worldChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [`Brasil`, `China`, `Estados Unidos`, `Francia`],
+            datasets: [{
+              label: `Minutos diarios en el teléfono (2016)`,
+              data: [288, 180, 157, 92],
+              backgroundColor: [cGold, cPrimary, cPrimary, cPrimary],
+              borderRadius: 4,
+              barThickness: 32
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (context) {
+                    const mins = context.raw;
+                    const h = Math.floor(mins / 60);
+                    const m = mins % 60;
+                    return ` ${h} h ${m < 10 ? '0' : ''}${m} min al día (${mins} min)`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 320,
+                grid: { color: cGrid },
+                ticks: {
+                  color: cMuted,
+                  font: { family: 'Geist Mono, monospace', size: 12 },
+                  callback: function (v) { return `${v} min`; }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: {
+                  color: cText,
+                  font: { family: 'Plus Jakarta Sans, sans-serif', size: 13, weight: '600' }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        worldChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [
+              `Correos enviados`,
+              `Mensajes (apps)`,
+              `SMS enviados`,
+              `Vídeos en YouTube`,
+              `Snaps (Snapchat)`,
+              `Swipes en Tinder`,
+              `Conexiones Facebook`,
+              `Tuits publicados`,
+              `Consultas Instagram`
+            ],
+            datasets: [{
+              label: `Millones por minuto`,
+              data: [187, 38, 18, 4.3, 2.4, 1.1, 0.973, 0.48, 0.174],
+              backgroundColor: [cGold, cPrimary, cPrimary, cPrimary, cPrimary, cPrimary, cPrimary, cPrimary, cPrimary],
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (context) {
+                    const val = context.raw;
+                    return val >= 1 ? ` ${val} millones cada 60 s` : ` ${Math.round(val * 1000).toLocaleString('es-ES')} cada 60 s`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                type: 'logarithmic',
+                grid: { color: cGrid },
+                ticks: {
+                  color: cMuted,
+                  font: { family: 'Geist Mono, monospace', size: 11 },
+                  callback: function (val) {
+                    if ([0.2, 1, 5, 20, 100, 200].includes(val)) return `${val}M`;
+                    return '';
+                  }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: {
+                  color: cText,
+                  font: { family: 'Plus Jakarta Sans, sans-serif', size: 12, weight: '600' }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function switchWorldChart(mode) {
+      const btnC = document.getElementById('btn-view-countries');
+      const btnM = document.getElementById('btn-view-minute');
+      const title = document.getElementById('chart-world-title');
+      const sub = document.getElementById('chart-world-sub');
+      if (btnC) btnC.setAttribute('aria-pressed', mode === 'countries' ? 'true' : 'false');
+      if (btnM) btnM.setAttribute('aria-pressed', mode === 'minute' ? 'true' : 'false');
+      if (title && sub) {
+        if (mode === 'countries') {
+          title.textContent = `Uso diario medio del teléfono móvil por país (2016)`;
+          sub.textContent = `El tiempo dedicado al móvil se duplicó entre 2012 y 2016 en la mayoría de los países.`;
+        } else {
+          title.textContent = `Avalancha de signos: qué ocurre en 60 segundos en Internet`;
+          sub.textContent = `Escala logarítmica en millones de interacciones por minuto (Capítulo 2).`;
+        }
+      }
+      initWorldChart(mode);
+    }
+
+    function initDayChart() {
+      const canvas = document.getElementById('dayChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const cPrimary = getThemeColor('--data-1');
+      const cGold = getThemeColor('--data-2');
+      const cPine = getThemeColor('--data-3');
+      const cContext = getThemeColor('--data-context');
+      const cText = getThemeColor('--on-surface');
+      const cMuted = getThemeColor('--on-surface-variant');
+      const cGrid = getThemeColor('--outline-variant');
+
+      dayChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [`Regla de San Benito (24 h)`, `Jornada EE. UU. 2018 (31,2 h)`],
+          datasets: [
+            {
+              label: `Sueño / Cuerpo (8 h vs. 7 h)`,
+              data: [8, 7],
+              backgroundColor: cContext
+            },
+            {
+              label: `Vida social, comida e intelectual`,
+              data: [8, 6.92],
+              backgroundColor: cPine
+            },
+            {
+              label: `Trabajo (8 h vs. 5 h 13 min)`,
+              data: [8, 5.22],
+              backgroundColor: cPrimary
+            },
+            {
+              label: `Pantallas y medios superpuestos (12 h 04 min)`,
+              data: [0, 12.07],
+              backgroundColor: cGold
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              max: 34,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                font: { family: 'Geist Mono, monospace', size: 11 },
+                callback: function (v) { return `${v} h`; }
+              }
+            },
+            y: {
+              stacked: true,
+              grid: { display: false },
+              ticks: {
+                color: cText,
+                font: { family: 'Plus Jakarta Sans, sans-serif', size: 12, weight: '600' }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: cText,
+                font: { family: 'Plus Jakarta Sans, sans-serif', size: 12 },
+                boxWidth: 12
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  return ` ${context.dataset.label}: ${context.raw} h`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // ACORDEONES, LÍNEA DE TIEMPO, COMPARACIONES Y SESGOS
+    // =========================================================================
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (panel) {
+        panel.hidden = expanded;
+      }
+    }
+
+    function selectTimeline(index, btn) {
+      const item = timelineData[index];
+      if (!item) return;
+
+      const nodes = document.querySelectorAll('.timeline-node');
+      nodes.forEach(function (n, idx) {
+        n.setAttribute('aria-pressed', idx === index ? 'true' : 'false');
+      });
+
+      const badge = document.getElementById('tl-year-badge');
+      const loc = document.getElementById('tl-location');
+      const title = document.getElementById('tl-title');
+      const desc = document.getElementById('tl-desc');
+      const impact = document.getElementById('tl-impact');
+
+      if (badge) badge.textContent = item.year;
+      if (loc) loc.textContent = item.location;
+      if (title) title.textContent = item.title;
+      if (desc) desc.textContent = item.desc;
+      if (impact) impact.innerHTML = `<strong>Consecuencia:</strong> ${item.impact}`;
+
+      appState.activeTimeline = index;
+      saveState();
+    }
+
+    function switchComparison(key) {
+      const data = comparisonsData[key];
+      if (!data) return;
+
+      ['utopia', 'distopia', 'prensa'].forEach(function (k) {
+        const b = document.getElementById(`comp-btn-${k}`);
+        if (b) b.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+
+      const title = document.getElementById('comp-title');
+      const caption = document.getElementById('comp-caption');
+      const tbody = document.getElementById('comp-tbody');
+      if (title) title.textContent = data.title;
+      if (caption) caption.textContent = data.caption;
+
+      data.cols.forEach(function (colText, i) {
+        const th = document.getElementById(`comp-col-${i}`);
+        if (th) th.textContent = colText;
+      });
+
+      if (tbody) {
+        tbody.innerHTML = data.rows.map(function (r) {
+          return `<tr>
+            <td><strong>${r[0]}</strong></td>
+            <td>${r[1]}</td>
+            <td>${r[2]}</td>
+          </tr>`;
+        }).join('');
+      }
+    }
+
+    function selectBias(key, btn) {
+      const item = biasData[key];
+      if (!item) return;
+
+      const tabs = document.querySelectorAll('.bias-tabs button');
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-pressed', 'false');
+      });
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+
+      const container = document.getElementById('bias-content');
+      if (!container) return;
+
+      let svgHtml = '';
+      if (item.showChart) {
+        svgHtml = `
+          <div class="dk-svg-box">
+            <div class="stat-label" style="margin-bottom: var(--space-xs);">Curva de Dunning-Kruger en redes sociales (Cap. 9)</div>
+            <svg viewBox="0 0 640 210" width="100%" height="auto" role="img" aria-label="Gráfico de la curva Dunning-Kruger: cumbre del señor Idiota, valle de la desesperación y curva de la ilustración">
+              <line x1="50" y1="175" x2="610" y2="175" stroke="var(--outline)" stroke-width="1.5" />
+              <line x1="50" y1="20" x2="50" y2="175" stroke="var(--outline)" stroke-width="1.5" />
+              <path d="M 55 168 C 80 165, 95 35, 130 35 C 165 35, 195 152, 245 152 C 320 152, 430 85, 595 75" fill="none" stroke="var(--data-1)" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="130" cy="35" r="6" fill="var(--data-4)" />
+              <circle cx="245" cy="152" r="6" fill="var(--data-2)" />
+              <circle cx="595" cy="75" r="6" fill="var(--data-3)" />
+              <text x="142" y="34" fill="var(--data-4)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">Cumbre del Sr. Idiota</text>
+              <text x="142" y="48" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Mínimo saber · Máxima certeza</text>
+              <text x="200" y="138" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">Valle de la desesperación</text>
+              <text x="415" y="65" fill="var(--data-3)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">Curva de la ilustración</text>
+              <text x="52" y="195" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">IGNORANCIA TOTAL → → → → → CONOCIMIENTO EXPERTO</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="aside-box">
+          <span class="tag" style="margin-bottom: var(--space-xs);">${item.tag}</span>
+          <h4 class="card-title">${item.title}</h4>
+          <p class="prose" style="margin-bottom: 0;">${item.desc}</p>
+          ${svgHtml}
+        </div>
+      `;
+
+      appState.activeBias = key;
+      saveState();
+    }
+
+    // =========================================================================
+    // CUESTIONARIO DE AUTOEVALUACIÓN
+    // =========================================================================
+
+    function renderQuiz() {
+      const stage = document.getElementById('quiz-stage');
+      const progLabel = document.getElementById('quiz-progress-label');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      if (!stage || !progLabel || !scoreLabel) return;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach(function (idx) {
+        if (appState.quizAnswers[idx] === quizQuestions[idx].correct) {
+          correctCount++;
+        }
+      });
+
+      scoreLabel.textContent = `Aciertos: ${correctCount} / ${answeredCount} respondidas`;
+
+      if (appState.quizIndex >= quizQuestions.length) {
+        progLabel.textContent = `Autoevaluación completada`;
+        let profileTitle = `Lector en alerta`;
+        let profileDesc = `Has identificado las bases económicas y psicológicas del libro. Revisa los apartados sobre sesgos y regulación para reforzar tu criterio.`;
+        if (correctCount >= 6) {
+          profileTitle = `Ciudadano emancipado del algoritmo`;
+          profileDesc = `Dominas con precisión los mecanismos de captología, los umbrales de atención y las propuestas de humanismo digital de Bruno Patino.`;
+        } else if (correctCount >= 4) {
+          profileTitle = `Observador crítico en transición`;
+          profileDesc = `Comprendes el núcleo de la economía de la atención. Te recomendamos explorar la sección de sesgos cognitivos y las 4 recetas de higiene digital.`;
+        }
+
+        stage.innerHTML = `
+          <div class="aside-box">
+            <span class="dossier-pill" style="margin-bottom: var(--space-sm);">Resultado final</span>
+            <h3 class="card-title">${profileTitle} (${correctCount} de ${quizQuestions.length} aciertos)</h3>
+            <p class="prose">${profileDesc}</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="jumpToFirstQuestion()">Revisar preguntas</button>
+              <a href="#accion" class="btn btn-secondary" style="text-decoration: none;">Ir a las 4 recetas y combates</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const qIdx = appState.quizIndex;
+      const qObj = quizQuestions[qIdx];
+      const userChoice = appState.quizAnswers[qIdx];
+      const hasAnswered = userChoice !== undefined;
+
+      progLabel.textContent = `Pregunta ${qIdx + 1} de ${quizQuestions.length}`;
+
+      const optionsHtml = qObj.options.map(function (optText, oIdx) {
+        let cls = 'quiz-option';
+        if (hasAnswered) {
+          if (oIdx === userChoice && oIdx === qObj.correct) {
+            cls += ' selected-correct';
+          } else if (oIdx === userChoice && oIdx !== qObj.correct) {
+            cls += ' selected-wrong';
+          } else if (oIdx === qObj.correct) {
+            cls += ' reveal-correct';
+          }
+        }
+        return `<button type="button" class="${cls}" ${hasAnswered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})">
+          <span class="index-badge">${String.fromCharCode(65 + oIdx)}</span>
+          <span>${optText}</span>
+        </button>`;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (hasAnswered) {
+        const isOk = userChoice === qObj.correct;
+        feedbackHtml = `
+          <div class="quiz-feedback" aria-live="polite">
+            <strong style="color: ${isOk ? 'var(--positive)' : 'var(--error)'};">
+              ${isOk ? 'Respuesta correcta.' : 'No es exacto.'}
+            </strong>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.94rem;">${qObj.explanation}</p>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <h3 class="card-title" style="margin-bottom: var(--space-md);">${qObj.q}</h3>
+        <div style="display: grid; gap: var(--space-sm);">
+          ${optionsHtml}
+        </div>
+        ${feedbackHtml}
+        <div class="btn-row" style="margin-top: var(--space-lg); justify-content: space-between;">
+          <button type="button" class="btn btn-secondary" ${qIdx === 0 ? 'disabled' : ''} onclick="moveQuiz(-1)">Anterior</button>
+          <button type="button" class="btn btn-primary" onclick="moveQuiz(1)">
+            ${qIdx === quizQuestions.length - 1 ? 'Ver resultado final' : 'Siguiente pregunta'}
+          </button>
+        </div>
+      `;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuiz(delta) {
+      appState.quizIndex = Math.max(0, Math.min(quizQuestions.length, appState.quizIndex + delta));
+      saveState();
+      renderQuiz();
+    }
+
+    function jumpToFirstQuestion() {
+      appState.quizIndex = 0;
+      saveState();
+      renderQuiz();
+    }
+
+    function handleQuizReset(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<span>Confirmar reinicio</span>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="refresh-cw" aria-hidden="true" style="width: 16px; height: 16px;"></i><span>Reiniciar cuestionario</span>`;
+            if (window.lucide) lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="refresh-cw" aria-hidden="true" style="width: 16px; height: 16px;"></i><span>Reiniciar cuestionario</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      saveState();
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // PLAN DE ACCIÓN Y EXPORTACIÓN
+    // =========================================================================
+
+    function toggleActionItem(checkbox) {
+      if (!checkbox) return;
+      const id = checkbox.getAttribute('data-action-id');
+      if (!id) return;
+      if (checkbox.checked) {
+        appState.actionsChecked[id] = true;
+      } else {
+        delete appState.actionsChecked[id];
+      }
+      updateActionSummary();
+      saveState();
+    }
+
+    function updateActionSummary() {
+      const count = Object.keys(appState.actionsChecked).length;
+      const label = document.getElementById('action-summary-text');
+      if (!label) return;
+      if (count === 0) {
+        label.textContent = `0 de 8 medidas seleccionadas. Marca las acciones que deseas adoptar hoy.`;
+      } else {
+        label.textContent = `${count} de 8 medidas seleccionadas en tu plan contra la economía de la atención.`;
+      }
+    }
+
+    function clearActionPlan(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Pulsar otra vez para limpiar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Limpiar selección`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Limpiar selección`;
+      }
+      appState.actionsChecked = {};
+      document.querySelectorAll('input[data-action-id]').forEach(function (cb) {
+        cb.checked = false;
+      });
+      updateActionSummary();
+      saveState();
+    }
+
+    function exportActionPlan() {
+      const status = document.getElementById('export-status');
+      const selectedIds = Object.keys(appState.actionsChecked);
+      if (selectedIds.length === 0) {
+        if (status) status.textContent = `Selecciona al menos un combate o receta antes de descargar tu plan.`;
+        return;
+      }
+
+      const labelsMap = {
+        'combate-1': `[Combate 01] Superar el mito de la autorregulación y negociar límites de tiempo.`,
+        'combate-2': `[Combate 02] Regular algoritmos de captura, prohibir el dark design y separar publicidad de información.`,
+        'combate-3': `[Combate 03] Revisar la irresponsabilidad editorial jurídica y financiar la información fiable.`,
+        'combate-4': `[Combate 04] Apoyar ofertas digitales fuera de la economía de la atención (Solid, medios públicos, IA ecológica).`,
+        'receta-1': `[Receta 01 — Santuario] Crear espacios libres de conexión (comidas, aulas, reuniones).`,
+        'receta-2': `[Receta 02 — Preservación] Proteger las noches y programar pausas digitales periódicas.`,
+        'receta-3': `[Receta 03 — Explicación] Educar sobre adicción, viralidad y continuo entre lo virtual y lo real.`,
+        'receta-4': `[Receta 04 — Deceleración] Practicar media hora diaria de lectura y silencio sin interrupciones.`
+      };
+
+      const lines = [
+        `PLAN DE ACCIÓN — LA CIVILIZACIÓN DE LA MEMORIA DE PEZ (BRUNO PATINO)`,
+        `==================================================================`,
+        ``,
+        `Compromisos seleccionados (${selectedIds.length}/8):`,
+        ``
+      ];
+      selectedIds.forEach(function (id) {
+        if (labelsMap[id]) lines.push(`- ${labelsMap[id]}`);
+      });
+      lines.push(``);
+      lines.push(`Umbral de referencia del libro: 30 minutos/día máximo en redes sociales.`);
+      lines.push(`«Combatir es un proyecto político. Sanar es un proyecto de sociedad.»`);
+
+      const content = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'plan-memoria-de-pez.txt'
+        });
+        if (status) status.textContent = `Plan descargado como plan-memoria-de-pez.txt.`;
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'plan-memoria-de-pez.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        if (status) status.textContent = `Plan generado para descarga.`;
+      }
+    }
+
+    // =========================================================================
+    // GLOSARIO BUSCABLE
+    // =========================================================================
+
+    function filterGlossary() {
+      const searchEl = document.getElementById('glossary-search');
+      const catEl = document.getElementById('glossary-cat');
+      const grid = document.getElementById('glossary-grid');
+      const countEl = document.getElementById('glossary-count');
+      if (!searchEl || !catEl || !grid || !countEl) return;
+
+      const query = searchEl.value.trim().toLowerCase();
+      const cat = catEl.value;
+
+      const filtered = glossaryEntries.filter(function (entry) {
+        const matchesCat = cat === 'all' || entry.cat === cat;
+        const matchesQuery = !query || entry.term.toLowerCase().includes(query) || entry.desc.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      countEl.textContent = `Mostrando ${filtered.length} de ${glossaryEntries.length} entradas`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="aside-box" style="grid-column: 1 / -1;">
+          <strong>Sin coincidencias.</strong>
+          <p class="prose-muted" style="margin: var(--space-xs) 0 0;">Prueba con otro término (por ejemplo «Skinner», «FoMO» o «noosfera») o cambia el filtro de categoría.</p>
+        </div>`;
+        return;
+      }
+
+      const catLabels = {
+        psicologia: `Psicología`,
+        economia: `Economía`,
+        informacion: `Información`,
+        autores: `Autores`
+      };
+
+      grid.innerHTML = filtered.map(function (entry) {
+        return `<article class="aside-box" style="padding: var(--space-md);">
+          <span class="tag tag-secondary" style="margin-bottom: var(--space-xs);">${catLabels[entry.cat] || entry.cat}</span>
+          <h3 class="card-title" style="font-size: 1.1rem;">${entry.term}</h3>
+          <p class="prose-muted" style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">${entry.desc}</p>
+        </article>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN Y PROGRESO DE LECTURA
+    // =========================================================================
+
+    function updateReadingProgress() {
+      const fill = document.getElementById('progress-fill');
+      if (!fill) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      fill.style.width = `${pct}%`;
+    }
+
+    document.addEventListener('DOMContentLoaded', async function () {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Continuar con estado por defecto
+        }
+      }
+
+      // Restaurar interfaz
+      const tlNodes = document.querySelectorAll('.timeline-node');
+      selectTimeline(appState.activeTimeline || 0, tlNodes[appState.activeTimeline || 0]);
+
+      switchComparison('utopia');
+
+      const biasBtnMap = { dunning: 0, bronner: 1, poe: 2, rashomon: 3, spurious: 4 };
+      const biasBtns = document.querySelectorAll('.bias-tabs button');
+      const bKey = appState.activeBias || 'dunning';
+      selectBias(bKey, biasBtns[biasBtnMap[bKey] || 0]);
+
+      document.querySelectorAll('input[data-action-id]').forEach(function (cb) {
+        const id = cb.getAttribute('data-action-id');
+        if (id && appState.actionsChecked[id]) {
+          cb.checked = true;
+        }
+      });
+      updateActionSummary();
+
+      renderQuiz();
+      filterGlossary();
+      initWorldChart('countries');
+      initDayChart();
+
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+      updateReadingProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
