@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>La Física de Aristóteles — Guía Interactiva de Estudio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --arch-featured-border: #c98a6b;
+      --badge-emerald-border: #b5d6c9;
+      --btn-secondary-border: #c4b29e;
+      --error-border: #e3b2b2;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae8e8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Shared tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .kicker-secondary {
+      color: var(--secondary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .title em, .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .prose-narrow {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    .prose-body {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+    }
+
+    .greek-term {
+      font-style: italic;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Terracotta brass diamond rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Zellige emerald badge */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--badge-emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--arch-featured-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Hero section */
+    .hero-block {
+      padding-top: var(--space-lg);
+    }
+
+    /* Arch metric cards (Terracotta defining treatment #1) */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--arch-featured-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-caption {
+      font-size: 0.9rem;
+      color: var(--tertiary);
+      font-weight: 500;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Quick navigation strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-decoration: none;
+      background-color: transparent;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      color: var(--primary);
+    }
+
+    /* Section bands */
+    .section-band {
+      padding: var(--space-xl) 0;
+      border-top: var(--warm-hairline);
+    }
+
+    .tonal-panel {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--warm-hairline);
+    }
+
+    .surface-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Container queries for interactive explorer inner panels */
+    .explorer-wrap {
+      container-type: inline-size;
+    }
+    .explorer-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    @container (min-width: 680px) {
+      .explorer-inner {
+        grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+      }
+    }
+
+    /* Pill selector buttons */
+    .selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .choice-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .choice-pill:hover {
+      background-color: var(--surface-container-high);
+    }
+    .choice-pill.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .tab-pill:hover {
+      background-color: var(--surface-container-high);
+    }
+    .tab-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Key point lists */
+    .key-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .key-list li {
+      position: relative;
+      padding-left: var(--space-lg);
+    }
+    .key-list li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 0.1em;
+      color: var(--secondary);
+      font-size: 0.75rem;
+    }
+
+    /* Example callout */
+    .example-box {
+      background-color: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .example-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Collapsible details (Explicaciones desplegables & FAQ) */
+    .accordion-group {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    details.terracotta-details {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    details.terracotta-details[open] {
+      box-shadow: var(--soft-shadow);
+    }
+    details.terracotta-details summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      user-select: none;
+    }
+    details.terracotta-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.terracotta-details summary:hover {
+      background-color: var(--surface-container);
+    }
+    .summary-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    details.terracotta-details[open] .summary-icon {
+      transform: rotate(180deg);
+    }
+    .details-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      color: var(--on-surface-variant);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+    }
+
+    /* Interactive SVG / Diagram container */
+    .diagram-stage {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Slider control with visible label */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    /* Comparison Table */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      background-color: var(--surface-container-low);
+    }
+    table.terracotta-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    .terracotta-table thead th {
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline);
+    }
+    .terracotta-table tbody td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+    .terracotta-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .terracotta-table tbody tr:hover {
+      background-color: var(--primary-container);
+    }
+
+    /* Quiz styles */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background-color: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: inset 3px 0 0 var(--tertiary);
+    }
+    .quiz-option.is-wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding-top: 0.15rem;
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-ok {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--badge-emerald-border);
+    }
+    .quiz-feedback.is-err {
+      background-color: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--warm-hairline);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .split-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .tonal-panel, .quiz-shell {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- PORTADA / HERO -->
+    <header class="hero-block" id="inicio">
+      <div class="kicker-row">
+        <span>Physiké akróasis · 335 a. C.</span>
+        <span class="kicker-secondary">Guía interactiva de estudio</span>
+      </div>
+
+      <h1 class="title">La <em>Física</em> de Aristóteles: ontología de la naturaleza y el movimiento</h1>
+
+      <p class="prose-narrow">
+        En el pensamiento griego, la <em>phýsis</em> no designa una parcela aislada de la materia inerte, sino la totalidad de cuanto existe y deviene en el cosmos. Estas lecciones orales —conservadas por los discípulos de Aristóteles y ordenadas por Andrónico de Rodas— investigan los principios más generales del ser en movimiento dentro de un universo eterno, finito y sin vacío.
+      </p>
+
+      <div class="btn-row">
+        <a href="#panorama" class="btn-primary">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          Explorar los 8 libros
+        </a>
+        <a href="#cuestionario" class="btn-secondary">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          Autoevaluación interactiva
+        </a>
+      </div>
+
+      <div class="ornament-rule">◆ Los pilares del cosmos aristotélico ◆</div>
+
+      <div class="arch-grid">
+        <article class="arch-card">
+          <div class="arch-label">Cosmos</div>
+          <div class="arch-figure">Eterno</div>
+          <p class="arch-caption">Carece de inicio y de final en el tiempo; es un todo finito sin vacío más allá.</p>
+        </article>
+        <article class="arch-card is-featured">
+          <div class="arch-label">Principios del cambio</div>
+          <div class="arch-figure">3</div>
+          <p class="arch-caption">Materia, forma y privación estructuran todo ente sujeto a devenir.</p>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Modos del «por qué»</div>
+          <div class="arch-figure">4</div>
+          <p class="arch-caption">Causa material, formal, eficiente y final integran la explicación física.</p>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Estructura</div>
+          <div class="arch-figure">VIII</div>
+          <p class="arch-caption">Ocho libros desde los principios naturales hasta el Primer Motor Inmóvil.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN RÁPIDA -->
+    <nav class="toc-strip" aria-label="Secciones principales">
+      <div class="toc-links">
+        <a class="toc-link" href="#naturaleza">Naturaleza</a>
+        <a class="toc-link" href="#movimiento">Movimiento</a>
+        <a class="toc-link" href="#causas">Cuatro Causas</a>
+        <a class="toc-link" href="#lugar-tiempo">Lugar y Tiempo</a>
+        <a class="toc-link" href="#continuo">Continuo y Zenón</a>
+        <a class="toc-link" href="#motor-inmovil">Primer Motor</a>
+        <a class="toc-link" href="#comparativa">Comparativa</a>
+        <a class="toc-link" href="#cuestionario">Cuestionario</a>
+        <a class="toc-link" href="#faq">FAQ</a>
+      </div>
+      <span class="badge-emerald" id="progress-badge">Cuestionario: 0 / 8</span>
+    </nav>
+
+    <!-- PANORAMA DE LOS 8 LIBROS -->
+    <section class="section-band reveal-item" id="panorama">
+      <div class="kicker-row">
+        <span>Mapa de la obra</span>
+        <span class="kicker-secondary">Libros I – VIII</span>
+      </div>
+      <h2 class="section-title">Arquitectura de la <em>Física</em> en ocho tratados</h2>
+      <p class="prose-narrow">
+        Selecciona cada libro para inspeccionar su problema central, los conceptos clave y su función dentro del argumento que asciende desde la materia cambiante hasta la causa inmóvil del universo.
+      </p>
+
+      <div class="tonal-panel explorer-wrap">
+        <div class="explorer-inner">
+          <div>
+            <div class="selector-row" id="books-selector" role="tablist" aria-label="Selector de libros de la Física">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="surface-card" id="book-detail-panel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: NATURALEZA Y PRINCIPIOS -->
+    <section class="section-band reveal-item" id="naturaleza">
+      <div class="kicker-row">
+        <span>Libros I y II</span>
+        <span class="kicker-secondary">Phýsis, materia, forma y privación</span>
+      </div>
+      <h2 class="section-title">La <em>phýsis</em> posee en sí misma el principio del cambio</h2>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose-body">
+            Algunas cosas existen <strong>por naturaleza</strong> —los animales, las plantas y los cuatro cuerpos simples: tierra, fuego, aire y agua— y otras por causas distintas, como el arte o técnica (<span class="greek-term">téchne</span>). Tener naturaleza significa poseer un <strong>principio intrínseco de movimiento y reposo</strong> por sí mismo (<span class="greek-term">per se</span>), no de manera accidental ni impuesto desde fuera.
+          </p>
+          <ul class="key-list">
+            <li><strong>Materia (<span class="greek-term">hýle</span>):</strong> sustrato potencial e indeterminado que permanece a través del cambio; es un «no-ser accidental» respecto de lo que llegará a ser.</li>
+            <li><strong>Forma (<span class="greek-term">eîdos</span> / <span class="greek-term">morphé</span>):</strong> principio determinante y actualizante; para Aristóteles es más naturaleza que la materia, porque una cosa es plenamente lo que es cuando existe en acto.</li>
+            <li><strong>Privación (<span class="greek-term">stéresis</span>):</strong> carencia de forma o término inicial desde donde parte el cambio; un «no-ser de suyo» respecto a la cualidad que se adquiere.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="example-box">
+            <div class="example-label">Ejemplo ilustrativo · Libro II, 1</div>
+            <p class="prose-body">
+              <strong>El hombre y la cama de madera:</strong> Un hombre nace de un hombre, pero una cama no nace de una cama. Si se enterrase una cama y la madera pudriese hasta germinar, no brotaría una cama, sino madera. Esto demuestra que la configuración artificial de la cama es accidental, mientras que su naturaleza reside en la madera; en los entes naturales, en cambio, la forma misma se transmite y realiza internamente.
+            </p>
+          </div>
+          <div class="example-box">
+            <div class="example-label">Ejemplo del cambio · Libro I, 7</div>
+            <p class="prose-body">
+              <strong>El hombre que aprende música:</strong> En quien llega a ser músico permanecen un <em>sujeto</em> (el hombre), una <em>privación</em> inicial (ser «a-músico») y una <em>forma</em> adquirida (la condición musical). Todo llegar a ser natural es siempre compuesto.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-group">
+        <details class="terracotta-details">
+          <summary>
+            <span>¿Cómo refuta Aristóteles a Parménides, Meliso y Anaxágoras sobre los principios?</span>
+            <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p>
+              Contra el monismo de Parménides y Meliso —quienes afirmaban que el Ser es uno e inmóvil—, Aristóteles recuerda que «ser» se dice en muchos sentidos (sustancia, cantidad, cualidad) y que la física da por supuesto el movimiento a partir de la experiencia. Contra Anaxágoras, quien postulaba infinitos principios mezclados porque nada surge de la nada absoluta, demuestra que bastan <strong>principios finitos</strong>: un sustrato material y un par de contrarios (forma y privación), pues la privación es un no-ser relativo, no la nada absoluta.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: MOVIMIENTO Y CAMBIO -->
+    <section class="section-band reveal-item" id="movimiento">
+      <div class="kicker-row">
+        <span>Libros III y V</span>
+        <span class="kicker-secondary">Kínesis, potencia y acto</span>
+      </div>
+      <h2 class="section-title">El <em>movimiento</em> es la actualidad de lo potencial en cuanto tal</h2>
+      <p class="prose-narrow">
+        Para Aristóteles, el movimiento (<span class="greek-term">kínesis</span>) no es un estado inercial ni una entidad independiente separada de las cosas, sino un proceso activo de realización. Como «no hay movimiento del movimiento», todo cambio se predica siempre de un sustrato concreto.
+      </p>
+
+      <div class="tonal-panel explorer-wrap">
+        <div class="kicker-row">
+          <span>Explorador interactivo · Libro V, 1–2</span>
+          <span class="kicker-secondary">Clases de cambio y movimiento</span>
+        </div>
+        <div class="explorer-inner">
+          <div class="selector-list" id="motion-selector" role="tablist" aria-label="Clases de cambio según Aristóteles">
+            <!-- Populated by JS -->
+          </div>
+          <div class="surface-card" id="motion-detail-panel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-group">
+        <details class="terracotta-details">
+          <summary>
+            <span>Suerte (týche) y casualidad (autómaton): ¿son causas independientes?</span>
+            <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p>
+              No. En el Libro II (caps. 4–6), Aristóteles distingue entre lo que ocurre siempre o en la mayoría de los casos y lo excepcional. Tanto la <strong>casualidad</strong> (<span class="greek-term">autómaton</span>, aplicable a procesos naturales en general) como la <strong>suerte</strong> (<span class="greek-term">týche</span>, restringida a acciones humanas con deliberación) son <strong>causas accidentales</strong> (<span class="greek-term">per accidens</span>) en el orden eficiente. Por ello, son siempre posteriores a la inteligencia y a la naturaleza.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: LAS CUATRO CAUSAS -->
+    <section class="section-band reveal-item" id="causas">
+      <div class="kicker-row">
+        <span>Libro II, capítulos 3 y 7–9</span>
+        <span class="kicker-secondary">Doctrina de las aítia</span>
+      </div>
+      <h2 class="section-title">Conocer es captar el «por qué» en <em>cuatro</em> causas</h2>
+      <p class="prose-narrow">
+        No creemos conocer algo mientras no hayamos establecido su causa primera. El físico debe dominar cuatro sentidos complementarios de causalidad —y comprender que, en la naturaleza, la forma, el agente motriz y el fin suelen coincidir.
+      </p>
+
+      <div class="surface-card">
+        <div class="control-group">
+          <span class="control-label">Selecciona un ejemplo del tratado para analizar sus cuatro causas:</span>
+          <div class="selector-row" id="causes-example-tabs" role="tablist" aria-label="Ejemplos de las cuatro causas">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="card-grid" id="causes-grid" style="margin-top: var(--space-lg);" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="example-box" id="causes-note" style="margin-top: var(--space-lg);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="accordion-group">
+        <details class="terracotta-details">
+          <summary>
+            <span>¿Cómo actúa la necesidad condicional (hipotética) en la naturaleza?</span>
+            <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p>
+              Frente a quienes reducen todo a necesidad material ciega (como «lo caliente y lo frío»), Aristóteles sostiene en el Libro II, 9 que la necesidad en la naturaleza es <strong>condicional o hipotética</strong>: la materia no determina el fin por sí sola, sino que, <em>si ha de darse cierto fin</em>, son necesarias determinadas condiciones materiales para que se realice (como en los artefactos: para cumplir su función, requieren una materia apta).
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: LUGAR, VACÍO Y TIEMPO -->
+    <section class="section-band reveal-item" id="lugar-tiempo">
+      <div class="kicker-row">
+        <span>Libro IV</span>
+        <span class="kicker-secondary">Tópos, kenón y chrónos</span>
+      </div>
+      <h2 class="section-title">El <em>lugar</em> contiene los cuerpos; el <em>tiempo</em> numera el movimiento</h2>
+
+      <div class="card-grid">
+        <article class="surface-card">
+          <span class="badge-emerald">Lugar · Tópos</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">El límite interno de lo que contiene</h3>
+          <p class="prose-body">
+            El lugar no es la forma ni la materia de la cosa, pues puede abandonarse y es separable. Se define como el <strong>límite inmóvil inmediato del cuerpo continente</strong>. Todo lugar posee un «arriba» y un «abajo» cósmicos: el fuego tiende hacia arriba y la tierra hacia abajo, hacia el centro.
+          </p>
+          <div class="example-box">
+            <div class="example-label">Ejemplo · El vaso y el agua</div>
+            <p style="margin: 0;">El lugar primario del agua es la superficie interna del recipiente que la contiene y está en contacto con ella, sin ser parte suya.</p>
+          </div>
+        </article>
+
+        <article class="surface-card">
+          <span class="badge-terracotta">Vacío · Kenón</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Por qué no existe el vacío separado</h3>
+          <p class="prose-body">
+            Aristóteles niega el vacío como espacio separado carente de cuerpo. Si existiera, un cuerpo puesto en él no tendría razón para desplazarse hacia arriba o hacia abajo ni para detenerse en ningún punto. La expansión y compresión ocurren porque una misma materia es potencialmente <strong>densa y rara</strong>, sin huecos vacíos.
+          </p>
+          <div class="example-box">
+            <div class="example-label">Ejemplo · Densidad y ligereza</div>
+            <p style="margin: 0;">El agua y el aire no necesitan vacíos internos para transformarse ni expandirse: su materia pasa de potencia a acto entre lo pesado y lo ligero.</p>
+          </div>
+        </article>
+
+        <article class="surface-card">
+          <span class="badge-emerald">Tiempo · Chrónos</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Número del movimiento según antes y después</h3>
+          <p class="prose-body">
+            El tiempo no es idéntico al movimiento (el cambio es rápido o lento, el tiempo no), pero tampoco existe sin él. El <strong>«ahora»</strong> (<span class="greek-term">nýn</span>) es indivisible: es a la vez límite final del pasado e inicial del futuro, uniendo el continuo temporal sin constituir por sí mismo una duración.
+          </p>
+          <div class="example-box">
+            <div class="example-label">Medida cósmica · Libro IV, 14</div>
+            <p style="margin: 0;">El tiempo es primariamente el número del movimiento circular primero (el movimiento uniforme del cielo), referencia de todo «antes» y «después».</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="accordion-group">
+        <details class="terracotta-details">
+          <summary>
+            <span>¿Qué relación hay entre el tiempo y el alma, y por qué importa distinguir «ser» y «estar»?</span>
+            <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p>
+              En el capítulo 14 del Libro IV, Aristóteles plantea la aporía de si existiría el tiempo sin un alma (<span class="greek-term">psyché</span>) capaz de numerar: si nada pudiera contar, solo habría el sustrato del movimiento, pero no su número. Además, el traductor Guillermo R. de Echandía advierte que en español «estar en movimiento» sugiere un <em>estado</em> moderno; en Aristóteles conviene recordar el sentido activo de <em>ser</em> (<span class="greek-term">eînai</span>) como proceso de llegar a ser.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: EL CONTINUO, EL INFINITO Y ZENÓN -->
+    <section class="section-band reveal-item" id="continuo">
+      <div class="kicker-row">
+        <span>Libros III, V y VI</span>
+        <span class="kicker-secondary">Synechés, infinito potencial y aporías</span>
+      </div>
+      <h2 class="section-title">El <em>continuo</em> es infinitamente divisible, nunca hecho de puntos</h2>
+      <p class="prose-narrow">
+        El infinito (<span class="greek-term">ápeiron</span>) no existe como una sustancia acabada en acto, sino únicamente <strong>en potencia</strong>, como divisibilidad sin límite. Ninguna línea, tiempo o movimiento puede componerse de elementos indivisibles.
+      </p>
+
+      <!-- Jerarquía de cohesión Libro V, 3 -->
+      <div class="surface-card" style="margin-bottom: var(--space-lg);">
+        <div class="kicker-row">
+          <span>Jerarquía conceptual · Libro V, 3</span>
+          <span class="kicker-secondary">De la sucesión a la continuidad</span>
+        </div>
+        <div class="selector-row" id="continuum-steps" role="tablist" aria-label="Niveles de continuidad">
+          <!-- Populated by JS -->
+        </div>
+        <div id="continuum-detail" style="margin-top: var(--space-md);" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Visualizador de la Paradoja de la Flecha de Zenón -->
+      <div class="diagram-stage">
+        <div class="kicker-row" style="margin-bottom: 0;">
+          <span>Demostración interactiva · Libro VI, 9</span>
+          <span class="kicker-secondary">Refutación de la flecha de Zenón</span>
+        </div>
+
+        <div class="split-layout" style="align-items: center;">
+          <div>
+            <div class="selector-row" style="margin-bottom: var(--space-md);">
+              <button type="button" class="tab-pill is-active" id="btn-zenon-mode" onclick="setZenoMode('zenon')">
+                Paralogismo de Zenón («ahoras» indivisibles)
+              </button>
+              <button type="button" class="tab-pill" id="btn-aristoteles-mode" onclick="setZenoMode('aristoteles')">
+                Solución de Aristóteles (continuo divisible)
+              </button>
+            </div>
+
+            <div class="control-group" style="margin-bottom: var(--space-md);">
+              <label class="control-label" for="zeno-slider">
+                División potencial del trayecto (<span id="zeno-divisions-label">4</span> intervalos temporales):
+              </label>
+              <input class="range-input" id="zeno-slider" type="range" min="2" max="12" step="1" value="4" oninput="setZenoDivisions(this.value)">
+            </div>
+
+            <p class="prose-body" id="zeno-explanation" aria-live="polite">
+              <!-- Updated by JS -->
+            </p>
+          </div>
+
+          <div>
+            <svg id="zeno-svg" class="diagram-svg" viewBox="0 0 460 220" role="img" aria-label="Diagrama comparativo entre tiempo discreto de Zenón y tiempo continuo de Aristóteles">
+              <!-- Rendered dynamically by JS using CSS tokens -->
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: EL PRIMER MOTOR INMÓVIL -->
+    <section class="section-band reveal-item" id="motor-inmovil">
+      <div class="kicker-row">
+        <span>Libros VII y VIII</span>
+        <span class="kicker-secondary">Prôton kinoûn akíneton</span>
+      </div>
+      <h2 class="section-title">Todo lo movido remite a un <em>Primer Motor Inmóvil</em></h2>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose-body">
+            El Libro VII formula el axioma causal: <strong>«todo lo movido es movido por algo»</strong>, y exige contacto inmediato entre el moviente próximo y lo movido. Si cada moviente fuese a su vez movido por otro, la serie no podría retroceder hasta el infinito ni explicar un cosmos en movimiento eterno.
+          </p>
+          <ul class="key-list">
+            <li><strong>Primacía del movimiento local circular:</strong> los cambios cualitativos, cuantitativos y de generación se detienen al alcanzar sus extremos contrarios. Solo el desplazamiento circular es uno, incesante y continuo.</li>
+            <li><strong>El Primer Moviente es inmóvil y eterno:</strong> ni se mueve por sí mismo ni accidentalmente; mantiene su relación invariable respecto al primer cielo movido.</li>
+            <li><strong>Sin magnitud ni partes:</strong> una magnitud finita no puede albergar una potencia infinita capaz de mover durante un tiempo infinito, y en acto no existe ninguna magnitud infinita. Luego el Primer Motor es indivisible y sin magnitud.</li>
+          </ul>
+
+          <div class="accordion-group">
+            <details class="terracotta-details">
+              <summary>
+                <span>¿Cómo mueve el Primer Motor si es inmóvil y carece de magnitud?</span>
+                <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+              </summary>
+              <div class="details-body">
+                <p>
+                  En los libros VII–VIII de la <em>Física</em>, Aristóteles demuestra la necesidad física y ontológica de un primer moviente inmóvil e incorpóreo como exigencia interna para explicar la eternidad y continuidad del movimiento cósmico. En la <em>Metafísica</em> (como señalan las notas de la edición), se precisa que el <span class="greek-term">prôton kinoûn akíneton</span> no mueve mediante choque físico, sino que suscita el movimiento como <strong>objeto de amor y deseo</strong>, siendo puro <span class="greek-term">eîdos</span> y actualidad (<span class="greek-term">enérgeia</span>).
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="diagram-stage" aria-label="Esquema cósmico de la transmisión del movimiento">
+          <div class="kicker-row" style="margin-bottom: 0;">
+            <span>Estructura cósmica · Libro VIII</span>
+            <span class="kicker-secondary">Del primer cielo al mundo sublunar</span>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 380 280" aria-hidden="true">
+            <circle cx="190" cy="145" r="122" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <circle cx="190" cy="145" r="92" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+            <circle cx="190" cy="145" r="58" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <circle cx="190" cy="145" r="24" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="190" y="16" text-anchor="middle" fill="var(--secondary)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">PRIMER MOTOR INMÓVIL (sin magnitud)</text>
+            <text x="190" y="47" text-anchor="middle" fill="var(--on-primary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Primer Cielo · Movimiento circular eterno</text>
+            <text x="190" y="81" text-anchor="middle" fill="var(--tertiary)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">Astros · Movimientos compuestos</text>
+            <text x="190" y="149" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Sublunar</text>
+            <text x="190" y="264" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Génesis, alteración y desplazamiento intermitentes</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7: COMPARATIVA CONCEPTUAL -->
+    <section class="section-band reveal-item" id="comparativa">
+      <div class="kicker-row">
+        <span>Comparativa conceptual</span>
+        <span class="kicker-secondary">Introducción y notas críticas</span>
+      </div>
+      <h2 class="section-title">Física de Aristóteles frente a la mecánica moderna</h2>
+      <p class="prose-narrow">
+        La <em>Física</em> aristotélica no es una física moderna fallida, sino una investigación ontológica con otro horizonte de preguntas. Filtra por dimensión para comparar ambos paradigmas.
+      </p>
+
+      <div class="selector-row" id="compare-filters" style="margin-bottom: var(--space-md);" role="tablist" aria-label="Filtrar ejes comparativos">
+        <button type="button" class="tab-pill is-active" onclick="filterComparison('todos', this)">Todos los ejes</button>
+        <button type="button" class="tab-pill" onclick="filterComparison('objeto', this)">Objeto y método</button>
+        <button type="button" class="tab-pill" onclick="filterComparison('movimiento', this)">Movimiento y causalidad</button>
+        <button type="button" class="tab-pill" onclick="filterComparison('espacio', this)">Lugar y espacio</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="terracotta-table">
+          <thead>
+            <tr>
+              <th>Dimensión</th>
+              <th>Física de Aristóteles (335 a. C.)</th>
+              <th>Mecánica clásica (desde Galileo)</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 8: CUESTIONARIO INTERACTIVO -->
+    <section class="section-band reveal-item" id="cuestionario">
+      <div class="kicker-row">
+        <span>Comprueba tu comprensión</span>
+        <span class="kicker-secondary">8 preguntas · Retroalimentación inmediata</span>
+      </div>
+      <h2 class="section-title">Cuestionario de <em>autoevaluación</em></h2>
+      <p class="prose-narrow">
+        Responde a las siguientes cuestiones basadas directamente en los ocho libros y las notas críticas de la obra. Tu progreso se guarda automáticamente durante la sesión de estudio.
+      </p>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-header">
+          <div>
+            <span class="badge-emerald" id="quiz-score-pill">Aciertos: 0 / 8</span>
+          </div>
+          <div class="btn-row" style="margin-top: 0;">
+            <button type="button" class="btn-secondary" id="btn-export-summary" onclick="exportStudySummary()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Descargar resumen (.txt)
+            </button>
+            <button type="button" class="btn-secondary" id="btn-reset-quiz" onclick="handleResetQuiz(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              Reiniciar cuestionario
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div id="quiz-question-area">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between; margin-top: var(--space-lg);">
+          <button type="button" class="btn-secondary" id="btn-prev-q" onclick="navigateQuiz(-1)">Anterior</button>
+          <span class="kicker-secondary" id="quiz-counter" style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">Pregunta 1 de 8</span>
+          <button type="button" class="btn-primary" id="btn-next-q" onclick="navigateQuiz(1)">Siguiente</button>
+        </div>
+
+        <div id="quiz-status-msg" class="prose-narrow" style="margin-top: var(--space-md); margin-bottom: 0; font-size: 0.9rem;" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 9: PREGUNTAS FRECUENTES (FAQ) -->
+    <section class="section-band reveal-item" id="faq">
+      <div class="kicker-row">
+        <span>Dudas habituales</span>
+        <span class="kicker-secondary">Preguntas frecuentes</span>
+      </div>
+      <h2 class="section-title">Preguntas <em>frecuentes</em> sobre el tratado</h2>
+
+      <div class="accordion-group">
+        <details class="terracotta-details">
+          <summary>
+            <span>¿Es la Física de Aristóteles una obra de ciencia empírica como su zoología?</span>
+            <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p>
+              No en el sentido observacional de la <em>Historia animalium</em>. Aunque incluye exigencias empíricas como los lugares naturales, la <em>Física</em> no parte de datos experimentales medidos sino de una investigación conceptual, aporética y dialéctica sobre los principios más generales del ente móvil.
+            </p>
+          </div>
+        </details>
+
+        <details class="terracotta-details">
+          <summary>
+            <span>¿Qué significa que el movimiento no es un «estado» sino un «proceso»?</span>
+            <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p>
+              En la mecánica clásica, movimiento y reposo son estados equivalentes del cuerpo. Para Aristóteles, en cambio, el movimiento es un <em>llegar a ser</em>, la actualización activa de una potencia mientras sigue en potencia; una vez alcanzado plenamente el fin, el movimiento cesa.
+            </p>
+          </div>
+        </details>
+
+        <details class="terracotta-details">
+          <summary>
+            <span>¿Cuál es la diferencia exacta entre el infinito en potencia y el infinito en acto?</span>
+            <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p>
+              Un infinito en acto sería una sustancia o magnitud actualmente completa e ilimitada, lo cual Aristóteles demuestra imposible (cualquier parte suya sería infinita o indivisible). El infinito en potencia existe únicamente como proceso abierto: siempre es posible dividir un continuo en partes menores o añadir un término más en el tiempo.
+            </p>
+          </div>
+        </details>
+
+        <details class="terracotta-details">
+          <summary>
+            <span>¿Por qué el lugar de un cuerpo no es su propia forma ni su materia?</span>
+            <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p>
+              Porque la forma y la materia son partes inseparables de la cosa localizada. En cambio, un cuerpo puede abandonar un lugar y ocupar otro (como el agua que sale de un vaso y es reemplazada por aire). Por ello el lugar es el límite inmóvil de lo que contiene al cuerpo, no parte del cuerpo contenido.
+            </p>
+          </div>
+        </details>
+
+        <details class="terracotta-details">
+          <summary>
+            <span>¿Por qué Aristóteles afirma que la teología es una exigencia interna de su física?</span>
+            <i data-lucide="chevron-down" class="summary-icon" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p>
+              Porque al analizar el movimiento físico descubre que un movimiento eterno y continuo exige una causa primera que no sea movida por otra ni posea potencialidad ni magnitud corpórea. De esa analítica del movimiento surge el concepto de la suprema sustancia inmóvil e inteligible (<span class="greek-term">theós</span>).
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="tonal-panel" style="margin-top: var(--space-xl);">
+        <div class="kicker-row" style="margin-bottom: var(--space-xs);">
+          <span>Siguiente paso</span>
+          <span class="kicker-secondary">Repaso activo</span>
+        </div>
+        <h3 class="subhead">Consolida lo aprendido recorriendo de nuevo los conceptos clave</h3>
+        <p class="prose-narrow" style="margin-bottom: var(--space-md);">
+          Puedes volver al mapa de los ocho libros para contrastar un concepto específico o repetir el cuestionario hasta dominar la terminología griega fundamental.
+        </p>
+        <div class="btn-row" style="margin-top: 0;">
+          <a href="#panorama" class="btn-primary">Volver al mapa de libros</a>
+          <a href="#inicio" class="btn-secondary">Subir al inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p style="margin: 0 0 var(--space-xs);">
+        <strong>Fuente documental:</strong> Aristóteles, <em>Física</em> (<em>Physiké akróasis</em>, 335 a. C.), traducción, introducción y notas de Guillermo R. de Echandía (Biblioteca Clásica Gredos, Madrid).
+      </p>
+      <p style="margin: 0;">
+        Todo el contenido conceptual, las citas de ejemplos y las distinciones terminológicas de esta guía proceden estrictamente del texto y aparato crítico proporcionados.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BOOKS_DATA = [
+      {
+        id: `I`,
+        label: `Libro I`,
+        title: `Los tres principios de los objetos naturales`,
+        greek: `Hýle · Eîdos · Stéresis`,
+        summary: `Critica las doctrinas anteriores —desde el monismo inmóvil de Parménides y Meliso hasta las infinitas mezclas de Anaxágoras— y establece que todo ente sujeto a cambio requiere tres principios: materia (sustrato potencial), forma (determinación actualizante) y privación (carencia inicial de forma).`,
+        example: `El bronce que llega a ser estatua o el hombre «a-músico» que aprende música conservan un sustrato común.`
+      },
+      {
+        id: `II`,
+        label: `Libro II`,
+        title: `Naturaleza, cuatro causas y finalidad`,
+        greek: `Phýsis · Aítia · Télos`,
+        summary: `Define la naturaleza como principio intrínseco de movimiento y reposo, diferenciándola del arte (téchne). Expone las cuatro causas (material, formal, eficiente y final), ubica la suerte (týche) y la casualidad (autómaton) como causas accidentales y formula la necesidad condicional o hipotética.`,
+        example: `Un hombre engendra un hombre; una cama enterrada germinaría en madera, no en cama.`
+      },
+      {
+        id: `III`,
+        label: `Libro III`,
+        title: `Definición del movimiento y el infinito`,
+        greek: `Kínesis · Ápeiron`,
+        summary: `Define el movimiento como «la actualidad de lo potencial en cuanto tal». Analiza el vínculo entre agente y paciente (como enseñar y aprender, cuya actualidad común está en quien aprende) y demuestra que el infinito no existe como sustancia en acto, sino solo en potencia.`,
+        example: `El camino de Atenas a Tebas es el mismo que el de Tebas a Atenas, aunque difieren en dirección y definición.`
+      },
+      {
+        id: `IV`,
+        label: `Libro IV`,
+        title: `Lugar, rechazo del vacío y naturaleza del tiempo`,
+        greek: `Tópos · Kenón · Chrónos`,
+        summary: `Define el lugar como el límite interno inmóvil del continente y refuta la existencia del vacío separado. Establece que el tiempo no es movimiento, pero pertenece al movimiento como su número según el antes y el después, articulado por el «ahora» indivisible.`,
+        example: `El lugar del agua está en la superficie interna del recipiente que la contiene, separable de ella.`
+      },
+      {
+        id: `V`,
+        label: `Libro V`,
+        title: `Estructura, clases de movimiento y continuidad`,
+        greek: `Metabolé · Synechés`,
+        summary: `Distingue el cambio sustancial (generación y destrucción por contradicción) del movimiento propiamente dicho entre contrarios (cualitativo, cuantitativo y local). Prueba que no hay movimiento del movimiento y jerarquiza los conceptos de junto, separado, contacto, sucesión, contigüidad y continuo.`,
+        example: `Una antorcha que pasa de mano en mano en una carrera forma movimientos contiguos, pero no un movimiento único y continuo.`
+      },
+      {
+        id: `VI`,
+        label: `Libro VI`,
+        title: `Lo continuo frente a lo indivisible y refutación de Zenón`,
+        greek: `Diaíresis · Nýn`,
+        summary: `Demuestra que ningún continuo (magnitud, tiempo o movimiento) puede componerse de puntos o «ahoras» indivisibles. Resuelve las cuatro paradojas de Zenón mostrando que un tiempo finito es infinitamente divisible en potencia y que en un «ahora» puntual no hay reposo ni movimiento.`,
+        example: `La flecha que vuela no está inmóvil en cada instante porque el tiempo no es una suma de «ahoras» indivisibles.`
+      },
+      {
+        id: `VII`,
+        label: `Libro VII`,
+        title: `El principio causal y la proporción entre fuerzas y móviles`,
+        greek: `Kinoûn · Kinoúmenon`,
+        summary: `Establece el axioma fundamental: todo lo movido es movido por algo, y el primer moviente inmediato está junto a lo movido sin nada intermedio. Analiza la comparabilidad de las alteraciones y las relaciones proporcionales entre fuerza motriz, peso, distancia y tiempo.`,
+        example: `Si una fuerza A mueve el peso B a lo largo de la distancia C en el tiempo T, la mitad de A mueve la mitad de B la misma distancia en T.`
+      },
+      {
+        id: `VIII`,
+        label: `Libro VIII`,
+        title: `Eternidad del movimiento y Primer Motor Inmóvil`,
+        greek: `Prôton kinoûn akíneton`,
+        summary: `Demuestra que el movimiento del cosmos no tuvo comienzo ni tendrá fin. Prueba la primacía del desplazamiento local circular como único movimiento verdaderamente continuo y eterno, concluyendo la existencia de un Primer Moviente eterno, uno, inmóvil, indivisible y sin magnitud.`,
+        example: `El primer cielo gira eternamente movido por el principio inmóvil y transmite los movimientos derivados e intermitentes al mundo.`
+      }
+    ];
+
+    const MOTION_TYPES = [
+      {
+        id: `sustancial`,
+        title: `Generación y destrucción`,
+        category: `Cambio por contradicción (no es kínesis estricta)`,
+        terms: `Ser ↔ No-ser (Libro V, 1)`,
+        explanation: `Ocurre cuando cambia el sujeto sustancial mismo: del no-ser hacia el ser (generación) o del ser hacia el no-ser (destrucción). No se considera movimiento en sentido estricto porque la sustancia no tiene contrario y exige un cambio entre contradictorios.`,
+        example: `El nacimiento o la muerte de un ser vivo; la producción de una nueva sustancia desde una privación sustancial.`
+      },
+      {
+        id: `cualitativo`,
+        title: `Alteración (alloíosis)`,
+        category: `Movimiento cualitativo`,
+        terms: `Cualidad contraria ↔ Cualidad contraria`,
+        explanation: `El sujeto sustancial permanece idéntico mientras cambia de una cualidad sensible a su contraria o a un término intermedio. El movimiento toma su nombre del «hacia lo que» tiende el cambio.`,
+        example: `La madera que pasa de fría a caliente; un cuerpo que pasa de enfermo a sano o de un color a otro.`
+      },
+      {
+        id: `cuantitativo`,
+        title: `Aumento y disminución`,
+        category: `Movimiento cuantitativo (aúxesis / phthísis)`,
+        terms: `Grandeza ↔ Pequeñez`,
+        explanation: `Cambio en la magnitud de un cuerpo manteniendo la identidad sustancial del sujeto, hacia la perfección o imperfección de su tamaño natural.`,
+        example: `El crecimiento de una planta o un animal desde un tamaño menor hacia su magnitud madura.`
+      },
+      {
+        id: `local`,
+        title: `Desplazamiento (phorá)`,
+        category: `Movimiento local · El movimiento primero`,
+        terms: `Lugar ↔ Lugar (arriba, abajo, circular)`,
+        explanation: `Es anterior en tiempo y naturaleza a todos los demás movimientos. Puede existir sin los otros y es el único que, en su modalidad circular, puede mantenerse uno, continuo y eterno sin interrumpirse en extremos opuestos.`,
+        example: `El fuego que asciende hacia su lugar propio, la piedra que cae hacia el centro, o la rotación perpetua del primer cielo.`
+      }
+    ];
+
+    const CAUSES_EXAMPLES = [
+      {
+        id: `estatua`,
+        label: `La estatua de bronce`,
+        material: `El bronce (constitutivo interno del cual la estatua está hecha).`,
+        formal: `La configuración o figura de la estatua (definición de su esencia).`,
+        eficiente: `El arte del escultor (o el escultor Policleto en tanto que escultor).`,
+        final: `El propósito o fin para el cual se realiza la estatua.`,
+        note: `Aristóteles muestra aquí que una misma cosa tiene varias causas no por accidente, y distingue causas propias («el escultor») de causas accidentales («Policleto» o «el músico»).`
+      },
+      {
+        id: `salud`,
+        label: `Ejercicio y buen estado físico`,
+        material: `El cuerpo humano en tanto que sujeto susceptible de salud y esfuerzo.`,
+        formal: `El equilibrio o disposición saludable (<span class="greek-term">héxis</span>) del organismo.`,
+        eficiente: `El ejercicio físico, como principio primero de donde proviene el cambio.`,
+        final: `El buen estado del cuerpo, aquello con vistas a lo cual se ejercita.`,
+        note: `Ejemplo clásico de causas recíprocas: el ejercicio es causa eficiente del buen estado del cuerpo, y el buen estado del cuerpo es causa final del ejercicio.`
+      },
+      {
+        id: `octava`,
+        label: `La octava musical`,
+        material: `Los sonidos o vibraciones físicas que suenan en el intervalo.`,
+        formal: `La relación matemática del dos al uno (2:1) y, en general, el número.`,
+        eficiente: `El músico o instrumento que pulsa y produce la consonancia.`,
+        final: `La armonía o consonancia sonora buscada en la pieza musical.`,
+        note: `En el Libro II, 3 este caso ilustra cómo la causa formal abarca tanto la proporción exacta (el doble) como los géneros superiores que la contienen (el número).`
+      },
+      {
+        id: `hombre`,
+        label: `Generación de un ser humano`,
+        material: `La materia orgánica aportada como sustrato potencial.`,
+        formal: `La forma o esencia específica de ser humano.`,
+        eficiente: `El padre (quien posee actualmente la forma humana y origina el cambio).`,
+        final: `La realización plena de la forma humana adulta (<span class="greek-term">télos</span>).`,
+        note: `En los seres naturales, las causas formal, eficiente y final convergen en especie: «el hombre engendra al hombre», y el fin del embrión es realizar su propia forma.`
+      }
+    ];
+
+    const CONTINUUM_LEVELS = [
+      {
+        id: `sucesion`,
+        label: `1. En sucesión (ephexês)`,
+        title: `Sucesión sin elementos del mismo género en medio`,
+        body: `Una cosa está en sucesión respecto a otra cuando viene después de ella y no hay nada intermedio del mismo género entre ambas (aunque pueda haber cosas de otro género).`
+      },
+      {
+        id: `contacto`,
+        label: `2. En contacto (haptómenon)`,
+        title: `Extremos juntos en un mismo lugar`,
+        body: `Dos cosas están en contacto cuando sus extremos están «juntos» (<span class="greek-term">háma</span>). Los puntos indivisibles no pueden tocarse por partes porque carecen de ellas; si se tocasen como todo con todo, no generarían extensión.`
+      },
+      {
+        id: `contiguo`,
+        label: `3. Contiguo (echómenon)`,
+        title: `Sucesión más contacto`,
+        body: `Algo es contiguo cuando está en sucesión inmediata y además en contacto. Sus extremos permanecen siendo dos límites distintos que se tocan.`
+      },
+      {
+        id: `continuo`,
+        label: `4. Continuo (synechés)`,
+        title: `Los extremos se vuelven uno y lo mismo`,
+        body: `Subdivisión de lo contiguo: dos cosas son continuas cuando los límites en contacto llegan a ser <strong>uno y lo mismo</strong> y se «contienen» entre sí. Por eso todo continuo es siempre divisible en partes divisibles hasta el infinito.`
+      }
+    ];
+
+    const COMPARISON_ROWS = [
+      {
+        group: `objeto`,
+        dim: `Campo de estudio`,
+        aristoteles: `Ciencia omnicomprensiva de la phýsis: abarca astros, materia inerte, plantas, animales, hombre y pasiones del alma.`,
+        moderna: `Estudia la materia y fuerzas elementales bajo leyes universales (la biología se separa metodológicamente de la física).`
+      },
+      {
+        group: `objeto`,
+        dim: `Método predominante`,
+        aristoteles: `Ontología del ente móvil mediante análisis conceptual, aporética y argumentación dialéctico-deductiva.`,
+        moderna: `Cinemática matemática y experimentación empírica cuantitativa.`
+      },
+      {
+        group: `movimiento`,
+        dim: `Naturaleza del movimiento`,
+        aristoteles: `Proceso de llegar a ser: actualidad de lo potencial en cuanto tal. No tiene autonomía respecto de las cosas.`,
+        moderna: `Estado del cuerpo (status): movimiento rectilíneo uniforme y reposo son equivalentes.`
+      },
+      {
+        group: `movimiento`,
+        dim: `Principio de causalidad`,
+        aristoteles: `Todo lo movido es movido por otro en contacto persistente; exige causa actual continua.`,
+        moderna: `Principio de inercia: el movimiento uniforme no requiere una fuerza o causa activa constante.`
+      },
+      {
+        group: `movimiento`,
+        dim: `Finalidad`,
+        aristoteles: `Explicación teleológica: la naturaleza actúa para un fin (télos) y con necesidad condicional.`,
+        moderna: `Leyes causales eficientes y matemáticas sin recurso a causas finales.`
+      },
+      {
+        group: `espacio`,
+        dim: `Lugar y vacío`,
+        aristoteles: `Lugar (tópos) cualitativo y relacional con arriba y abajo naturales; rechazo del vacío separado.`,
+        moderna: `Espacio geométrico homogéneo e isótropo; existencia física del vacío.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `Según el Libro I de la Física, ¿cuáles son los tres primeros principios de todo ente natural sujeto a cambio?`,
+        options: [
+          `Fuego, aire y agua`,
+          `Materia, forma y privación`,
+          `Átomo, vacío y azar`,
+          `Tiempo, lugar y magnitud`
+        ],
+        correct: 1,
+        explanation: `En el Libro I, Aristóteles establece que todo llegar a ser es compuesto y exige un sustrato potencial (materia), un principio determinante (forma o eîdos) y una carencia inicial (privación o stéresis).`
+      },
+      {
+        q: `¿Cómo ilustra Aristóteles en el Libro II la diferencia entre la naturaleza (phýsis) y el arte (téchne)?`,
+        options: [
+          `Una piedra cae más lento en el aire que en el agua`,
+          `La madera de una cama germinaría en madera, no en una cama`,
+          `El escultor Policleto es causa accidental de la estatua`,
+          `Un médico puede curarse a sí mismo accidentalmente`
+        ],
+        correct: 1,
+        explanation: `«Un hombre nace de un hombre, pero una cama no nace de una cama»: si la cama germinase, brotaría madera, mostrando que su forma artificial es externa mientras la naturaleza es principio intrínseco.`
+      },
+      {
+        q: `En el ejemplo del ejercicio y el buen estado del cuerpo (Libro II, 3), ¿de qué modo actúa el buen estado del cuerpo?`,
+        options: [
+          `Como causa material`,
+          `Como causa accidental`,
+          `Como causa final (el «para qué»)`,
+          `Como privación`
+        ],
+        correct: 2,
+        explanation: `El ejercicio y el buen estado físico son causas recíprocas de distinto modo: el ejercicio es causa eficiente del buen estado, y el buen estado es causa final del ejercicio.`
+      },
+      {
+        q: `¿Cuál es la definición célebre de movimiento (kínesis) formulada en el Libro III?`,
+        options: [
+          `El cambio de posición de un cuerpo en un espacio vacío homogéneo`,
+          `La actualidad de lo potencial en cuanto tal`,
+          `La suma de instantes indivisibles en el tiempo`,
+          `El paso del ser absoluto al no-ser absoluto`
+        ],
+        correct: 1,
+        explanation: `He toû dynámei óntos entelécheia hêi toioûton: el movimiento no es mera actualidad ni un estado inercial, sino la actualización activa de aquello que está en potencia mientras sigue siéndolo.`
+      },
+      {
+        q: `Según el Libro IV, ¿qué es estrictamente el lugar (tópos) de un cuerpo?`,
+        options: [
+          `La materia indeterminada que ocupa el cuerpo`,
+          `Un espacio vacío separado que preexiste a las cosas`,
+          `El límite interno inmóvil de lo que contiene inmediatamente al cuerpo`,
+          `La forma geométrica externa del propio objeto`
+        ],
+        correct: 2,
+        explanation: `El lugar no es ni materia ni forma (porque es separable del cuerpo), sino la superficie límite inmóvil del cuerpo continente inmediato, como el interior de un recipiente respecto del agua.`
+      },
+      {
+        q: `¿Por qué rechaza Aristóteles la paradoja de Zenón sobre «la flecha que vuela está inmóvil» (Libro VI, 9)?`,
+        options: [
+          `Porque la flecha posee un motor interno que vence al vacío`,
+          `Porque el tiempo no está compuesto de «ahoras» indivisibles`,
+          `Porque la flecha cambia de sustancia en cada punto`,
+          `Porque el movimiento es independiente de los objetos`
+        ],
+        correct: 1,
+        explanation: `Zenón asume que el tiempo está hecho de instantes puntuales («ahoras» indivisibles). Aristóteles demuestra que ningún continuo se compone de indivisibles y que en un «ahora» puntual no hay ni movimiento ni reposo.`
+      },
+      {
+        q: `De acuerdo con el Libro V, ¿cuáles son las únicas tres clases de movimiento (kínesis) propiamente dichas?`,
+        options: [
+          `Sustancial, relacional y accidental`,
+          `Cualitativo (alteración), cuantitativo (aumento/disminución) y local (desplazamiento)`,
+          `Generación, destrucción y azar`,
+          `Violento, circular y vacío`
+        ],
+        correct: 1,
+        explanation: `La generación y destrucción son cambios por contradicción, y no hay movimiento de la relación ni del movimiento mismo. El movimiento entre contrarios solo se da en cualidad, cantidad y lugar.`
+      },
+      {
+        q: `¿Qué característica esencial demuestra Aristóteles sobre el Primer Motor Inmóvil en el Libro VIII?`,
+        options: [
+          `Es una esfera corpórea de tamaño infinito en acto`,
+          `Es indivisible, sin partes y no tiene magnitud`,
+          `Se mueve a sí mismo en línea recta y luego reposa`,
+          `Actúa únicamente por azar o necesidad material`
+        ],
+        correct: 1,
+        explanation: `Al causar un movimiento eterno y continuo en un tiempo infinito —y dado que ninguna magnitud finita puede tener potencia infinita ni existe magnitud infinita en acto—, el Primer Motor carece de partes y magnitud.`
+      }
+    ];
+
+    const appState = {
+      activeBook: `I`,
+      activeMotion: `sustancial`,
+      activeCauseExample: `estatua`,
+      activeContinuum: `sucesion`,
+      zenoMode: `zenon`,
+      zenoDivisions: 4,
+      compareFilter: `todos`,
+      currentQuizIdx: 0,
+      quizAnswers: {}
+    };
+
+    function renderBooksExplorer() {
+      const selector = document.getElementById(`books-selector`);
+      const panel = document.getElementById(`book-detail-panel`);
+      if (!selector || !panel) return;
+
+      selector.innerHTML = BOOKS_DATA.map((book) => {
+        const activeClass = book.id === appState.activeBook ? `is-active` : ``;
+        return `<button type="button" class="tab-pill ${activeClass}" role="tab" aria-selected="${book.id === appState.activeBook}" onclick="selectBook('${book.id}')">${book.label}</button>`;
+      }).join(``);
+
+      const current = BOOKS_DATA.find((b) => b.id === appState.activeBook) || BOOKS_DATA[0];
+      panel.innerHTML = `
+        <div class="kicker-row" style="margin-bottom: var(--space-xs);">
+          <span>${current.label}</span>
+          <span class="greek-term">${current.greek}</span>
+        </div>
+        <h3 class="subhead">${current.title}</h3>
+        <p class="prose-body">${current.summary}</p>
+        <div class="example-box" style="margin-top: var(--space-sm);">
+          <div class="example-label">Referencia del texto</div>
+          <p style="margin: 0;">${current.example}</p>
+        </div>
+      `;
+    }
+
+    function selectBook(bookId) {
+      appState.activeBook = bookId;
+      renderBooksExplorer();
+      persistState();
+    }
+
+    function renderMotionExplorer() {
+      const selector = document.getElementById(`motion-selector`);
+      const panel = document.getElementById(`motion-detail-panel`);
+      if (!selector || !panel) return;
+
+      selector.innerHTML = MOTION_TYPES.map((m) => {
+        const activeClass = m.id === appState.activeMotion ? `is-active` : ``;
+        return `<button type="button" class="choice-pill ${activeClass}" role="tab" aria-selected="${m.id === appState.activeMotion}" onclick="selectMotion('${m.id}')"><span>${m.title}</span><span class="kicker-secondary">◆</span></button>`;
+      }).join(``);
+
+      const current = MOTION_TYPES.find((m) => m.id === appState.activeMotion) || MOTION_TYPES[0];
+      panel.innerHTML = `
+        <span class="badge-emerald">${current.category}</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">${current.title}</h3>
+        <p style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; color: var(--secondary); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 var(--space-sm);">${current.terms}</p>
+        <p class="prose-body">${current.explanation}</p>
+        <div class="example-box" style="margin-top: var(--space-sm);">
+          <div class="example-label">Ejemplo ilustrativo</div>
+          <p style="margin: 0;">${current.example}</p>
+        </div>
+      `;
+    }
+
+    function selectMotion(motionId) {
+      appState.activeMotion = motionId;
+      renderMotionExplorer();
+      persistState();
+    }
+
+    function renderCausesExplorer() {
+      const tabs = document.getElementById(`causes-example-tabs`);
+      const grid = document.getElementById(`causes-grid`);
+      const note = document.getElementById(`causes-note`);
+      if (!tabs || !grid || !note) return;
+
+      tabs.innerHTML = CAUSES_EXAMPLES.map((ex) => {
+        const activeClass = ex.id === appState.activeCauseExample ? `is-active` : ``;
+        return `<button type="button" class="tab-pill ${activeClass}" role="tab" aria-selected="${ex.id === appState.activeCauseExample}" onclick="selectCauseExample('${ex.id}')">${ex.label}</button>`;
+      }).join(``);
+
+      const current = CAUSES_EXAMPLES.find((e) => e.id === appState.activeCauseExample) || CAUSES_EXAMPLES[0];
+      const cards = [
+        { num: `01 · Material`, sub: `Aquello de lo que está hecho`, text: current.material, badge: `badge-terracotta` },
+        { num: `02 · Formal`, sub: `La forma, modelo o esencia`, text: current.formal, badge: `badge-emerald` },
+        { num: `03 · Eficiente`, sub: `Principio primero del cambio`, text: current.eficiente, badge: `badge-terracotta` },
+        { num: `04 · Final`, sub: `El «para qué» o télos`, text: current.final, badge: `badge-emerald` }
+      ];
+
+      grid.innerHTML = cards.map((c) => `
+        <article class="arch-card" style="text-align: left;">
+          <span class="${c.badge}">${c.num}</span>
+          <div class="arch-label" style="margin-top: var(--space-sm);">${c.sub}</div>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface);">${c.text}</p>
+        </article>
+      `).join(``);
+
+      note.innerHTML = `
+        <div class="example-label">Clave de lectura · Libro II</div>
+        <p style="margin: 0;">${current.note}</p>
+      `;
+    }
+
+    function selectCauseExample(exampleId) {
+      appState.activeCauseExample = exampleId;
+      renderCausesExplorer();
+      persistState();
+    }
+
+    function renderContinuumExplorer() {
+      const stepsEl = document.getElementById(`continuum-steps`);
+      const detailEl = document.getElementById(`continuum-detail`);
+      if (!stepsEl || !detailEl) return;
+
+      stepsEl.innerHTML = CONTINUUM_LEVELS.map((lv) => {
+        const activeClass = lv.id === appState.activeContinuum ? `is-active` : ``;
+        return `<button type="button" class="tab-pill ${activeClass}" role="tab" aria-selected="${lv.id === appState.activeContinuum}" onclick="selectContinuum('${lv.id}')">${lv.label}</button>`;
+      }).join(``);
+
+      const current = CONTINUUM_LEVELS.find((l) => l.id === appState.activeContinuum) || CONTINUUM_LEVELS[0];
+      detailEl.innerHTML = `
+        <h3 class="subhead">${current.title}</h3>
+        <p class="prose-body" style="margin-bottom: 0;">${current.body}</p>
+      `;
+    }
+
+    function selectContinuum(levelId) {
+      appState.activeContinuum = levelId;
+      renderContinuumExplorer();
+      persistState();
+    }
+
+    function renderZenoDiagram() {
+      const svg = document.getElementById(`zeno-svg`);
+      const explanation = document.getElementById(`zeno-explanation`);
+      const labelEl = document.getElementById(`zeno-divisions-label`);
+      const btnZ = document.getElementById(`btn-zenon-mode`);
+      const btnA = document.getElementById(`btn-aristoteles-mode`);
+      if (!svg || !explanation || !labelEl || !btnZ || !btnA) return;
+
+      const n = Number(appState.zenoDivisions);
+      labelEl.textContent = String(n);
+
+      btnZ.classList.toggle(`is-active`, appState.zenoMode === `zenon`);
+      btnA.classList.toggle(`is-active`, appState.zenoMode === `aristoteles`);
+
+      const startX = 40;
+      const endX = 420;
+      const width = endX - startX;
+      const step = width / n;
+
+      let marksSvg = ``;
+      if (appState.zenoMode === `zenon`) {
+        for (let i = 0; i <= n; i += 1) {
+          const x = startX + i * step;
+          marksSvg += `
+            <circle cx="${x}" cy="92" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+            <text x="${x}" y="122" text-anchor="middle" fill="var(--on-primary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">ahora ${i + 1}</text>
+          `;
+        }
+        svg.innerHTML = `
+          <text x="230" y="28" text-anchor="middle" fill="var(--primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">HIPÓTESIS DE ZENÓN: TIEMPO COMPUESTO DE «AHORAS» INDIVISIBLES</text>
+          <line x1="${startX}" y1="92" x2="${endX}" y2="92" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4" />
+          ${marksSvg}
+          <path d="M 195 54 L 260 54 L 252 48 M 260 54 L 252 60" stroke="var(--on-surface)" stroke-width="2" fill="none" />
+          <text x="228" y="44" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Flecha «detenida» en cada instante puntual</text>
+          <rect x="40" y="152" width="380" height="44" rx="6" fill="var(--primary-container)" stroke="var(--arch-featured-border)" />
+          <text x="230" y="178" text-anchor="middle" fill="var(--on-primary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Paralogismo: puntos sin partes no pueden formar extensión ni movimiento</text>
+        `;
+        explanation.innerHTML = `<strong>Supuesto erróneo de Zenón:</strong> trata el tiempo como una suma de ${n + 1} «ahoras» indivisibles. Como en un instante sin duración la flecha ocupa un lugar igual a sí misma, concluye falsamente que está inmóvil.`;
+      } else {
+        let dividersSvg = ``;
+        for (let i = 0; i <= n; i += 1) {
+          const x = startX + i * step;
+          dividersSvg += `<line x1="${x}" y1="80" x2="${x}" y2="104" stroke="var(--tertiary)" stroke-width="1.5" />`;
+        }
+        svg.innerHTML = `
+          <text x="230" y="28" text-anchor="middle" fill="var(--tertiary)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">SOLUCIÓN DE ARISTÓTELES: EL TIEMPO ES UN CONTINUO DIVISIBLE</text>
+          <rect x="${startX}" y="84" width="${width}" height="16" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+          ${dividersSvg}
+          <path d="M 160 54 L 300 54 L 290 47 M 300 54 L 290 61" stroke="var(--primary)" stroke-width="2.5" fill="none" />
+          <text x="230" y="44" text-anchor="middle" fill="var(--primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Desplazamiento continuo en ${n} intervalos siempre divisibles</text>
+          <text x="230" y="128" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Cada «ahora» es un límite potencial, no un bloque del tiempo</text>
+          <rect x="40" y="152" width="380" height="44" rx="6" fill="var(--tertiary-container)" stroke="var(--badge-emerald-border)" />
+          <text x="230" y="178" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">El movimiento solo ocurre entre dos «ahoras» (duración continua)</text>
+        `;
+        explanation.innerHTML = `<strong>Respuesta de Aristóteles (Libro VI, 9):</strong> el tiempo continuo se puede dividir en ${n} partes —y siempre en más partes en potencia—, pero jamás en átomos temporales. En el «ahora» puntual no hay ni movimiento ni reposo.`;
+      }
+    }
+
+    function setZenoMode(mode) {
+      appState.zenoMode = mode;
+      renderZenoDiagram();
+      persistState();
+    }
+
+    function setZenoDivisions(val) {
+      appState.zenoDivisions = Number(val);
+      renderZenoDiagram();
+      persistState();
+    }
+
+    function renderComparisonTable() {
+      const tbody = document.getElementById(`comparison-tbody`);
+      if (!tbody) return;
+      const rows = appState.compareFilter === `todos`
+        ? COMPARISON_ROWS
+        : COMPARISON_ROWS.filter((r) => r.group === appState.compareFilter);
+
+      tbody.innerHTML = rows.map((row) => `
+        <tr>
+          <td><strong>${row.dim}</strong></td>
+          <td>${row.aristoteles}</td>
+          <td>${row.moderna}</td>
+        </tr>
+      `).join(``);
+    }
+
+    function filterComparison(group, btnEl) {
+      appState.compareFilter = group;
+      const container = document.getElementById(`compare-filters`);
+      if (container) {
+        const pills = container.querySelectorAll(`.tab-pill`);
+        pills.forEach((p) => p.classList.remove(`is-active`));
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderComparisonTable();
+    }
+
+    function renderQuiz() {
+      const area = document.getElementById(`quiz-question-area`);
+      const counter = document.getElementById(`quiz-counter`);
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      const progressBadge = document.getElementById(`progress-badge`);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+
+      if (!area || !counter || !scorePill || !progressBadge || !progressFill || !prevBtn || !nextBtn) return;
+
+      const idx = appState.currentQuizIdx;
+      const qObj = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[idx];
+      const hasAnswered = typeof chosen === `number`;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach((k) => {
+        const qIndex = Number(k);
+        if (QUIZ_QUESTIONS[qIndex] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qIndex].correct) {
+          correctCount += 1;
+        }
+      });
+
+      scorePill.textContent = `Aciertos: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      progressBadge.textContent = `Cuestionario: ${answeredCount} / ${QUIZ_QUESTIONS.length}`;
+      progressFill.style.width = `${(answeredCount / QUIZ_QUESTIONS.length) * 100}%`;
+      counter.textContent = `Pregunta ${idx + 1} de ${QUIZ_QUESTIONS.length}`;
+
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optionsHtml = qObj.options.map((opt, optIdx) => {
+        let stateClass = ``;
+        if (hasAnswered) {
+          if (optIdx === qObj.correct) {
+            stateClass = `is-correct`;
+          } else if (optIdx === chosen) {
+            stateClass = `is-wrong`;
+          }
+        }
+        return `
+          <button type="button" class="quiz-option ${stateClass}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${idx}, ${optIdx})">
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        const isCorrect = chosen === qObj.correct;
+        feedbackHtml = `
+          <div class="quiz-feedback is-visible ${isCorrect ? `is-ok` : `is-err`}" aria-live="polite">
+            <p style="margin: 0 0 var(--space-xs); font-weight: 700;">
+              ${isCorrect ? `Respuesta correcta` : `Respuesta incorrecta`}
+            </p>
+            <p style="margin: 0;">${qObj.explanation}</p>
+          </div>
+        `;
+      }
+
+      area.innerHTML = `
+        <h3 class="subhead">${idx + 1}. ${qObj.q}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (statusMsg) statusMsg.textContent = ``;
+      renderQuiz();
+      persistState();
+    }
+
+    function navigateQuiz(delta) {
+      const next = appState.currentQuizIdx + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.currentQuizIdx = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        if (statusMsg) statusMsg.textContent = `Pulsa «Confirmar reinicio» de nuevo para borrar tus respuestas actuales.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reiniciar cuestionario`;
+      appState.quizAnswers = {};
+      appState.currentQuizIdx = 0;
+      if (statusMsg) statusMsg.textContent = `Cuestionario reiniciado.`;
+      if (window.lucide) window.lucide.createIcons();
+      renderQuiz();
+      persistState();
+    }
+
+    function exportStudySummary() {
+      const lines = [
+        `RESUMEN DE AUTOEVALUACIÓN — FÍSICA DE ARISTÓTELES`,
+        `===================================================`,
+        ``
+      ];
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const chosen = appState.quizAnswers[idx];
+        const status = typeof chosen === `number`
+          ? (chosen === q.correct ? `Correcta` : `Incorrecta`)
+          : `Sin responder`;
+        if (chosen === q.correct) correctCount += 1;
+        lines.push(`${idx + 1}. ${q.q}`);
+        lines.push(`   Estado: ${status}`);
+        lines.push(`   Clave: ${q.options[q.correct]}`);
+        lines.push(``);
+      });
+      lines.push(`Puntuación final: ${correctCount} / ${QUIZ_QUESTIONS.length}`);
+      const content = lines.join(`\n`);
+
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `resumen_fisica_aristoteles.txt`
+        });
+        if (statusMsg) statusMsg.textContent = `Resumen exportado como archivo de texto.`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `resumen_fisica_aristoteles.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusMsg) statusMsg.textContent = `Resumen descargado.`;
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* ignore outside sandbox */
+      }
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.activeBook) appState.activeBook = saved.activeBook;
+      if (saved.activeMotion) appState.activeMotion = saved.activeMotion;
+      if (saved.activeCauseExample) appState.activeCauseExample = saved.activeCauseExample;
+      if (saved.activeContinuum) appState.activeContinuum = saved.activeContinuum;
+      if (saved.zenoMode) appState.zenoMode = saved.zenoMode;
+      if (typeof saved.zenoDivisions === `number`) appState.zenoDivisions = saved.zenoDivisions;
+      if (typeof saved.currentQuizIdx === `number`) appState.currentQuizIdx = saved.currentQuizIdx;
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+    }
+
+    function initRevealObserver() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`is-revealed`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-revealed`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        }
+      } catch (err) {
+        /* fallback if standalone */
+      }
+
+      const slider = document.getElementById(`zeno-slider`);
+      if (slider) slider.value = String(appState.zenoDivisions);
+
+      renderBooksExplorer();
+      renderMotionExplorer();
+      renderCausesExplorer();
+      renderContinuumExplorer();
+      renderZenoDiagram();
+      renderComparisonTable();
+      renderQuiz();
+      initRevealObserver();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* ignore outside sandbox */
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -151,6 +151,14 @@ def tarjeta_obra(o, href, autor=None):
             f'<h3>{e(o["titulo"])}</h3><p>{e(o["descripcion"])}</p></a>')
 
 
+def anio_nac(fechas):
+    """Año de nacimiento para ordenar; «a. C.» da negativo; sin año, al final."""
+    m = re.search(r"(\d{1,4})(\s*a\.\s*C\.)?", fechas)
+    if not m:
+        return 9999
+    return -int(m.group(1)) if m.group(2) else int(m.group(1))
+
+
 def main():
     cat = json.loads((RAIZ / "catalogo.json").read_text(encoding="utf-8"))
     sitio = cat["sitio"]
@@ -199,7 +207,7 @@ def main():
             html_autor = html_autor.replace("</head>", f'<style>:root[data-theme="light"]{{--accent:{a["acento"]}}}@media (prefers-color-scheme:light){{:root:not([data-theme="dark"]){{--accent:{a["acento"]}}}}}</style>\n</head>')
         (dest / "index.html").write_text(html_autor, encoding="utf-8")
         tarjetas_autores.append(
-            f'<a class="autor-card" href="{a["slug"]}/index.html" data-buscar="{e(a["nombre"])}" data-nac="{(re.search(r"\d{4}", a["fechas"]) or [9999])[0]}" data-pos="{len(tarjetas_autores)}">'
+            f'<a class="autor-card" href="{a["slug"]}/index.html" data-buscar="{e(a["nombre"])}" data-nac="{anio_nac(a["fechas"])}" data-pos="{len(tarjetas_autores)}">'
             f'<span class="inicial">{e(a["nombre"].split()[-1][0])}</span><div><h3>{e(a["nombre"])}</h3>'
             f'<p class="meta">{e(a["fechas"])} · {n} obras</p><p>{e(a["resumen"])}</p></div></a>')
         print(f"  {a['nombre']}: {n} obras")

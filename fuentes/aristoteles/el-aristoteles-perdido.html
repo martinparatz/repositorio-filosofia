@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>El Aristóteles Perdido · Fragmentos, Diálogos y Debate Historiográfico</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1b6b4b;
+      --positive-container: #dcebe3;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2.35rem, 1.35rem + 3.6vw, 4.2rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.18;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .standfirst {
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    .aside-panel .tag,
+    .dossier-detail .tag,
+    .work-card-btn.is-active .tag,
+    .timeline-step-btn.is-active .tag {
+      color: var(--primary);
+    }
+
+    .tag-muted {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: inline-block;
+    }
+
+    .key-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .pull-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+      max-width: 56ch;
+    }
+    .pull-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) 0;
+    }
+    .masthead-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .masthead-nav a:hover,
+    .masthead-nav a:focus-visible {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+
+    /* Hairline columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .columns-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    /* Section framing */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .aside-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+
+    /* Interactive buttons & controls */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: var(--rule-ink);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-tab {
+      background-color: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .btn-tab:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-tab[aria-pressed="true"],
+    .btn-tab.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    /* Comparison matrix */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .compare-col {
+      padding: var(--space-lg);
+      padding-left: 0;
+    }
+    .compare-col + .compare-col {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      padding-right: 0;
+    }
+    .compare-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .compare-list li {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+    .compare-list li:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.95rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    table.broadsheet-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table .num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-family: var(--font-headline);
+      font-weight: 700;
+    }
+
+    /* Chart wrapper */
+    .chart-panel {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+    }
+    .chart-box {
+      position: relative;
+      min-height: 280px;
+      height: 280px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Interactive Timeline */
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .timeline-step-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      color: var(--on-surface);
+    }
+    .timeline-step-btn:first-child {
+      border-left: 0;
+    }
+    .timeline-step-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .timeline-step-btn.is-active {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 3px 0 0 var(--primary);
+    }
+    .timeline-step-date {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+    .timeline-step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .lens-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+    }
+
+    /* Works Selector Grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .work-card-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      border-right: var(--rule-column);
+      padding: var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .work-card-btn:nth-child(2n) {
+      border-right: 0;
+    }
+    .work-card-btn:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+    .work-card-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .work-card-btn.is-active {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 0 var(--primary);
+    }
+
+    .dossier-detail {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Learning Modules */
+    .learning-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .quiz-box, .matcher-box {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-option {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      background-color: var(--primary-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .feedback-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-left: 3px solid var(--outline);
+      background-color: var(--surface-container-low);
+      font-size: 0.96rem;
+    }
+    .feedback-banner.is-correct {
+      border-left-color: var(--positive);
+      background-color: var(--positive-container);
+    }
+    .feedback-banner.is-wrong {
+      border-left-color: var(--error);
+      background-color: var(--primary-container);
+    }
+
+    .matcher-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-sm);
+      border: var(--rule-ink);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .matcher-select:focus {
+      border-color: var(--primary);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .matcher-item {
+      border-top: var(--rule-column);
+      padding: var(--space-md) 0;
+    }
+    .matcher-item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: var(--rule-ink);
+    }
+    .faq-item {
+      border-bottom: var(--rule-column);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.12rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+    .faq-answer {
+      padding-bottom: var(--space-md);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Footer / CTA */
+    .closing-band {
+      border-top: var(--rule-masthead);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .fade-in.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive container & viewport rules */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .compare-col + .compare-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) 0; }
+      .columns > :nth-child(odd) { border-left: 0; padding-left: 0; }
+      .columns-3 { grid-template-columns: 1fr; }
+      .columns-3 > * { border-left: 0; border-top: var(--rule-column); padding: var(--space-md) 0; }
+      .columns-3 > :first-child { border-top: 0; padding-top: 0; }
+      .timeline-steps { grid-template-columns: 1fr; }
+      .timeline-step-btn { border-left: 0; border-top: var(--rule-column); }
+      .timeline-step-btn:first-child { border-top: 0; }
+      .two-col-asymmetric,
+      .lens-panel,
+      .learning-grid,
+      .closing-band { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .columns { grid-template-columns: 1fr; }
+      .columns > * { border-left: 0; border-top: var(--rule-column); padding: var(--space-sm) 0; }
+      .columns > :first-child { border-top: 0; padding-top: 0; }
+      .works-grid { grid-template-columns: 1fr; }
+      .work-card-btn { border-right: 0; border-bottom: var(--rule-column); padding: var(--space-md) 0; }
+      .work-card-btn:nth-last-child(-n+2) { border-bottom: var(--rule-column); }
+      .work-card-btn:last-child { border-bottom: 0; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .compare-col + .compare-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .fade-in { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Archivo Filológico · Biblioteca Clásica Gredos 338</span>
+        <span>Aristóteles · Fragmentos (Ed. y trad. Álvaro Vallejo Campos)</span>
+      </div>
+      <nav class="masthead-nav" aria-label="Navegación principal">
+        <a href="#exoterico">Exotérico vs. Acroamático</a>
+        <a href="#ediciones">Ediciones (Rose · Ross · Gigon)</a>
+        <a href="#evolucion">Evolución e Historiografía</a>
+        <a href="#obras">Obras Perdidas</a>
+        <a href="#modulos">Módulos de Estudio</a>
+        <a href="#faq">Preguntas Frecuentes</a>
+      </nav>
+      <div class="masthead">
+        <h1>El Aristóteles olvidado: los diálogos que la Antigüedad admiraba</h1>
+        <p class="standfirst">
+          Antes de que Andrónico de Rodas difundiera los tratados escolares del Liceo en el siglo I a. C., la fama literaria de Aristóteles descansaba en obras hoy perdidas como el <em>Eudemo</em>, el <em>Protréptico</em> y <em>Sobre la Filosofía</em>, celebradas por Cicerón por el «flujo áureo de su discurso».
+        </p>
+      </div>
+    </header>
+
+    <!-- CIFRAS CLAVE -->
+    <section aria-label="Cifras clave del corpus fragmentario">
+      <div class="columns">
+        <div>
+          <span class="tag-muted">Ediciones modernas</span>
+          <div class="key-num">3</div>
+          <p class="source-note">V. Rose (1886), W. D. Ross (1955) y O. Gigon (1987).</p>
+        </div>
+        <div>
+          <span class="tag-muted">Autocitas del Estagirita</span>
+          <div class="key-num">8 pasajes</div>
+          <p class="source-note">Menciones directas a los <em>exoterikoì lógoi</em> en el corpus.</p>
+        </div>
+        <div>
+          <span class="tag-muted">Punto de inflexión</span>
+          <div class="key-num">s. I a. C.</div>
+          <p class="source-note">Edición de Andrónico de Rodas que relegó los diálogos.</p>
+        </div>
+        <div>
+          <span class="tag-muted">Década formativa</span>
+          <div class="key-num">354–345 a. C.</div>
+          <p class="source-note">Composición de <em>Eudemo</em>, <em>Protréptico</em> y transición académica.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCCIÓN NARRATIVA -->
+    <section class="two-col-asymmetric fade-in">
+      <div>
+        <span class="section-label">Contexto histórico de la pérdida</span>
+        <h2>Por qué desaparecieron las obras más leídas de Aristóteles</h2>
+        <p>
+          La imagen actual de Aristóteles procede de sus tratados internos o escolares —la <em>Metafísica</em>, la <em>Física</em> o las <em>Éticas</em>—, textos concisos y a menudo áridos pensados para la enseñanza dentro del Perípatos. Sin embargo, hasta el último tercio del siglo I a. C., el público antiguo conocía sobre todo sus escritos literarios publicados.
+        </p>
+        <p>
+          Cuando Andrónico de Rodas editó y difundió los tratados sistemáticos, aquellas obras públicas quedaron postergadas y acabaron perdiéndose. Hoy solo podemos reconstruirlas mediante testimonios y citas indirectas conservadas por autores posteriores como Cicerón, Plutarco, Alejandro de Afrodisias, Jámblico, Proclo, Simplicio, Filópono o Elías.
+        </p>
+      </div>
+      <aside class="aside-panel" aria-label="Testimonio de Cicerón">
+        <span class="tag">Testimonio antiguo · Cicerón</span>
+        <blockquote class="pull-quote">
+          «Vendrá Aristóteles explayándose con el flujo áureo de su discurso, para decir que aquel ha perdido el juicio: afirmará que el mundo no ha tenido nacimiento jamás…»
+          <cite>Cicerón, Académicos Primeros (Lúculo) II 38, 119</cite>
+        </blockquote>
+        <p>
+          Quintiliano (<em>Inst. orat.</em> X 1, 83) elogió también «el vigor y la elegancia de su estilo» y la «abundancia de sus escritos», rasgos casi invisibles en los apuntes de clase conservados, pero característicos de sus diálogos perdidos.
+        </p>
+      </aside>
+    </section>
+
+    <!-- SECCIÓN 1: EXOTÉRICO VS ACROAMÁTICO -->
+    <section id="exoterico" class="section-open fade-in">
+      <div>
+        <span class="section-label">Sección I · Comparador estructural</span>
+        <h2>Discursos exotéricos frente a tratados acroamáticos</h2>
+        <p>
+          El propio Aristóteles distingue en sus tratados entre discusiones o discursos exotéricos (<em>exoterikoì lógoi</em>) y razonamientos estrictamente filosóficos (<em>katà philosophían</em>). Los comentaristas antiguos —como Amonio, Elías y Simplicio— trazaron la frontera entre dos maneras de escribir y argumentar.
+        </p>
+      </div>
+
+      <div class="control-bar" role="group" aria-label="Dimensiones de comparación">
+        <span class="tag-muted">Explorar dimensión:</span>
+        <button type="button" class="btn btn-tab is-active" data-dim="publico" onclick="selectDimension('publico')">Público y finalidad</button>
+        <button type="button" class="btn btn-tab" data-dim="estilo" onclick="selectDimension('estilo')">Estilo literario</button>
+        <button type="button" class="btn btn-tab" data-dim="metodo" onclick="selectDimension('metodo')">Método argumentativo</button>
+        <button type="button" class="btn btn-tab" data-dim="clasificacion" onclick="selectDimension('clasificacion')">Clasificación neoplatónica</button>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="compare-grid" id="compare-container">
+          <div class="compare-col">
+            <span class="tag">Obras exotéricas · Exoterikoì lógoi</span>
+            <h3 id="exo-title">Escritos publicados para el público general</h3>
+            <p id="exo-desc">Pensadas para lectores externos a la escuela y para quienes no estaban iniciados en tecnicismos filosóficos.</p>
+            <ul class="compare-list" id="exo-points">
+              <li>Incluyen los diálogos (<em>Eudemo</em>, <em>Sobre la Filosofía</em>) y también exposiciones publicadas no dialogadas como <em>Sobre el Bien</em> o <em>Sobre las Ideas</em>.</li>
+              <li>Aristóteles remite a ellas en sus lecciones como lecturas conocidas que dispensan de repetir distinciones básicas.</li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <span class="tag">Obras acroamáticas · Akroáseis</span>
+            <h3 id="acro-title">Tratados internos para oyentes del Perípatos</h3>
+            <p id="acro-desc">Redactadas en primera persona (<em>autoprósopa</em>) para la enseñanza e investigación dentro del Liceo.</p>
+            <ul class="compare-list" id="acro-points">
+              <li>Dirigidas a un público ya introducido en la terminología técnica de la ciencia y la filosofía (<em>katà philosophían</em>).</li>
+              <li>Constituyen el núcleo del <em>corpus Aristotelicum</em> difundido por Andrónico de Rodas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Debate sobre el significado de exoterikoì lógoi + tabla de 8 pasajes -->
+      <div class="two-col-asymmetric">
+        <div>
+          <h3>Los ocho pasajes donde Aristóteles cita los <em>exoterikoì lógoi</em></h3>
+          <p>
+            Aunque H. Diels dudó inicialmente de que aludieran a libros propios, la tesis de J. Bernays (1863) y W. Jaeger —aceptada hoy mayoritariamente— demostró que en expresiones como «como ha quedado escrito en el discurso» Aristóteles remite a sus obras literarias publicadas. A. P. Bos propuso ver en ellos discursos sobre realidades más allá de la esfera celeste, pero la continuidad doctrinal apunta a escritos divulgativos.
+          </p>
+          <div class="control-bar" style="margin-bottom: var(--space-md);" role="group" aria-label="Filtrar pasajes por tratado">
+            <button type="button" class="btn btn-tab is-active" data-cat="all" onclick="filterPassages('all')">Todos (8)</button>
+            <button type="button" class="btn btn-tab" data-cat="etica" onclick="filterPassages('etica')">Éticas (5)</button>
+            <button type="button" class="btn btn-tab" data-cat="politica" onclick="filterPassages('politica')">Política (2)</button>
+            <button type="button" class="btn btn-tab" data-cat="metafisica" onclick="filterPassages('metafisica')">Metafísica (1)</button>
+          </div>
+          <div class="table-wrap">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th>Pasaje del corpus</th>
+                  <th>Función de la referencia</th>
+                </tr>
+              </thead>
+              <tbody id="passages-tbody"></tbody>
+            </table>
+          </div>
+          <p class="source-note">Nota: En <em>Física</em> IV 10, 217b30 aparece también la expresión «a través de los discursos exotéricos» (<em>dià tôn exoterikôn lógon</em>), que Bernays y Ross consideraron alusión a discusiones orales o preliminares más que a libros.</p>
+        </div>
+        <aside class="aside-panel">
+          <span class="tag">Síntesis de los comentaristas</span>
+          <h3>Hiponemáticas frente a sintagmáticas</h3>
+          <p>
+            Los comentaristas neoplatónicos de los siglos V y VI (Amonio, Elías) distinguieron entre:
+          </p>
+          <ul class="compare-list">
+            <li><strong>Obras hiponemáticas:</strong> apuntes en bruto, resúmenes y notas personales sin orden ni estilo literario para su publicación.</li>
+            <li><strong>Obras sintagmáticas:</strong> obras terminadas y ordenadas, divididas en diálogos (exotéricos) y tratados en primera persona (acroamáticos).</li>
+          </ul>
+          <p style="margin-top: var(--space-md);">
+            Como señala P. Moraux y destaca Álvaro Vallejo Campos, esta clasificación es algo artificial: los tratados conservados ocupan en realidad un lugar intermedio entre el cuaderno de notas y la obra literaria acabada.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: LAS TRES EDICIONES -->
+    <section id="ediciones" class="section-open fade-in">
+      <div>
+        <span class="section-label">Sección II · Historia textual</span>
+        <h2>Tres formas de editar los fragmentos: Rose, Ross y Gigon</h2>
+        <p>
+          Recuperar un texto perdido exige decidir qué citas son auténticas, qué extensión de contexto incluir y a qué obra pertenece cada pasaje. Las tres grandes ediciones modernas responden a criterios filológicos opuestos.
+        </p>
+      </div>
+
+      <div class="columns columns-3">
+        <div>
+          <span class="tag">1886 · El pionero escéptico</span>
+          <h3>Valentín Rose (Rose³)</h3>
+          <p>
+            Publicó la edición clásica de referencia decimonónica (1867; 3.ª ed., 1886), ampliada con extractos de Jámblico identificados por I. Bywater (1869). Sin embargo, en su <em>Aristoteles pseudepigraphus</em> (1863) sostuvo una tesis paradójica: creía que todos estos fragmentos pertenecían a <strong>obras espurias</strong> escritas por discípulos posteriores, pues juzgaba imposible que Aristóteles defendiera tesis platónicas. E. Zeller, J. Bernays y E. Heitz refutaron este rechazo sumario.
+          </p>
+        </div>
+        <div>
+          <span class="tag">1955 · El estándar académico</span>
+          <h3>W. D. Ross (Fragmenta Selecta)</h3>
+          <p>
+            Tras el giro evolucionista de W. Jaeger (1923) y los hallazgos de E. Bignone (en Epicuro y autores helenísticos), R. Walzer y P. Wilpert (en Alejandro de Afrodisias y Sexto Empírico), la edición de Rose quedó desfasada. Ross reunió los fragmentos auténticos esenciales siguiendo una atribución equilibrada por obras. Sigue siendo <strong>la edición más citada</strong> y la base seguida por la traducción española de Gredos.
+          </p>
+        </div>
+        <div>
+          <span class="tag">1987 · Criterio restrictivo y contexto</span>
+          <h3>Olof Gigon (Opera, vol. III)</h3>
+          <p>
+            Integra casi todo el material previo, pero imprime capítulos enteros de comentaristas griegos como contexto. Además, aplica un criterio muy restrictivo en los diálogos: excluye de la sección de una obra todo fragmento que no la cite expresamente y reubica casi <strong>200 fragmentos</strong> en una sección ordenada alfabéticamente por el nombre del autor que transmite la cita.
+          </p>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <span class="tag">Comparación cuantitativa de atribución</span>
+        <h3>Fragmentos atribuidos directamente por obra: Ross (1955) frente a Gigon (1987)</h3>
+        <p class="standfirst" style="margin-top: var(--space-xs); font-size: 1rem;">
+          Al exigir mención explícita del título, Gigon reduce drásticamente el número de fragmentos asignados a cada diálogo y traslada el resto a una sección por autores fuente.
+        </p>
+        <div class="chart-box">
+          <canvas id="editionsChart" aria-label="Gráfico comparativo de fragmentos atribuidos en las ediciones de Ross y Gigon"></canvas>
+        </div>
+        <p class="source-note">Fuente: Álvaro Vallejo Campos, Introducción a <em>Aristóteles. Fragmentos</em> (Biblioteca Clásica Gredos 338). Ross atribuye 20 fragmentos al <em>Protréptico</em> y 28 a <em>Sobre la Filosofía</em>; Gigon los reduce a 7 y 10 respectivamente, reubicando casi 200 fragmentos en una tercera sección alfabética.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: EVOLUCIÓN INTELECTUAL Y DEBATE HISTORIOGRÁFICO -->
+    <section id="evolucion" class="section-open fade-in">
+      <div>
+        <span class="section-label">Sección III · Línea de tiempo y controversia</span>
+        <h2>¿De discípulo platónico a crítico independiente? El debate sobre su evolución</h2>
+        <p>
+          La publicación del libro de Werner Jaeger en 1923 transformó los fragmentos en la clave para rastrear un «Aristóteles perdido» de juventud. Selecciona una etapa cronológica y contrasta las dos grandes escuelas interpretativas.
+        </p>
+      </div>
+
+      <div class="timeline-steps" role="group" aria-label="Etapas de la evolución intelectual de Aristóteles">
+        <button type="button" class="timeline-step-btn is-active" data-step="eudemo" onclick="selectTimeline('eudemo')">
+          <span class="timeline-step-date">c. 354–352 a. C.</span>
+          <span class="timeline-step-title">Eudemo o Sobre el alma</span>
+        </button>
+        <button type="button" class="timeline-step-btn" data-step="protreptico" onclick="selectTimeline('protreptico')">
+          <span class="timeline-step-date">c. 351–350 a. C.</span>
+          <span class="timeline-step-title">El Protréptico</span>
+        </button>
+        <button type="button" class="timeline-step-btn" data-step="transicion" onclick="selectTimeline('transicion')">
+          <span class="timeline-step-date">c. 348/7–345/4 a. C.</span>
+          <span class="timeline-step-title">Sobre la Filosofía e Ideas</span>
+        </button>
+        <button type="button" class="timeline-step-btn" data-step="liceo" onclick="selectTimeline('liceo')">
+          <span class="timeline-step-date">Madurez · Liceo</span>
+          <span class="timeline-step-title">Tratados acroamáticos</span>
+        </button>
+        <button type="button" class="timeline-step-btn" data-step="andronico" onclick="selectTimeline('andronico')">
+          <span class="timeline-step-date">Último tercio s. I a. C.</span>
+          <span class="timeline-step-title">Edición de Andrónico</span>
+        </button>
+      </div>
+
+      <div class="lens-panel">
+        <div class="aside-panel" style="margin: 0;">
+          <span class="tag" id="tl-tag">Etapa en la Academia · ~30 años</span>
+          <h3 id="tl-heading" style="margin-top: var(--space-xs);">Eudemo o Sobre el alma (c. 354–352 a. C.)</h3>
+          <p id="tl-summary" style="margin-top: var(--space-sm);">
+            Compuesto tras la muerte en combate de su amigo chipriota Eudemo en Siracusa (354 o 353 a. C.). Es uno de los pocos diálogos juveniles cuya fecha puede fijarse con gran verosimilitud durante la estancia de Aristóteles en la Academia de Platón.
+          </p>
+          <ul class="compare-list" id="tl-facts">
+            <li>Forma dialogada con preguntas y respuestas al modo platónico (atestiguada por Plutarco, frag. 6).</li>
+            <li>Defiende la preexistencia del alma, la pervivencia de los recuerdos tras la muerte y refuta la doctrina del alma-armonía.</li>
+          </ul>
+        </div>
+
+        <div style="border-top: var(--rule-ink); border-bottom: var(--rule-ink); padding: var(--space-lg) 0;">
+          <div class="control-bar" style="margin-bottom: var(--space-md);" role="group" aria-label="Perspectiva historiográfica">
+            <span class="tag-muted">Lente crítica:</span>
+            <button type="button" class="btn btn-tab is-active" data-lens="jaeger" onclick="selectLens('jaeger')">Evolución (Jaeger)</button>
+            <button type="button" class="btn btn-tab" data-lens="continuidad" onclick="selectLens('continuidad')">Continuidad (Düring / Berti / Owen)</button>
+          </div>
+          <span class="section-label" id="lens-author">Tesis evolucionista · W. Jaeger y E. Bignone</span>
+          <h3 id="lens-title">Platonismo pleno de juventud</h3>
+          <p id="lens-body" style="margin-top: var(--space-sm);">
+            Para Jaeger, el <em>Eudemo</em> es el mejor testimonio de un primer periodo platónico: Aristóteles habría aceptado la teoría de las Formas, la reminiscencia, la inmortalidad del alma entera y la unión antinatural del alma con el cuerpo, ideas que abandonará en el tratado maduro <em>Acerca del alma</em>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CUATRO OBRAS PERDIDAS CLAVE -->
+    <section id="obras" class="section-open fade-in">
+      <div>
+        <span class="section-label">Sección IV · Dossier de obras perdidas</span>
+        <h2>Cuatro obras fundamentales y sus argumentos conservados</h2>
+        <p>
+          Selecciona cualquiera de las cuatro obras clave para inspeccionar su destinatario, los autores antiguos que la transmitieron y sus argumentos más celebrados.
+        </p>
+      </div>
+
+      <div class="works-grid" role="group" aria-label="Selector de obras perdidas">
+        <button type="button" class="work-card-btn is-active" data-work="eudemo" onclick="selectWork('eudemo')">
+          <span class="tag">Diálogo consolatorio · c. 354–352 a. C.</span>
+          <h3>Eudemo o Sobre el alma</h3>
+          <p>El sueño profético en Feras, el olvido al nacer como enfermedad y la refutación del alma como armonía corporal.</p>
+        </button>
+        <button type="button" class="work-card-btn" data-work="protreptico" onclick="selectWork('protreptico')">
+          <span class="tag">Exhortación a Temisón · c. 351–350 a. C.</span>
+          <h3>Protréptico</h3>
+          <p>La defensa de la filosofía como fin en sí mismo, la teleología del intelecto y la distinción temprana entre acto y potencia.</p>
+        </button>
+        <button type="button" class="work-card-btn" data-work="filosofia" onclick="selectWork('filosofia')">
+          <span class="tag">3 libros · Transición o madurez temprana</span>
+          <h3>Sobre la filosofía</h3>
+          <p>Los cataclismos periódicos y los proverbios, las fuentes del conocimiento de lo divino, la crítica a los números ideales y la eternidad del cosmos.</p>
+        </button>
+        <button type="button" class="work-card-btn" data-work="ideas" onclick="selectWork('ideas')">
+          <span class="tag">2 libros · Crítica sistemática</span>
+          <h3>Sobre las Ideas (o Sobre las Formas)</h3>
+          <p>El primer examen interno de los cinco argumentos platónicos y las contradicciones del Uno, la Diada indefinida y la mezcla.</p>
+        </button>
+      </div>
+
+      <article class="dossier-detail" id="work-dossier" aria-live="polite">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); border-bottom: var(--rule-column); padding-bottom: var(--space-sm);">
+          <div>
+            <span class="section-label" id="wk-meta">Diálogo consolatorio · Catálogos de Diógenes Laercio y Hesiquio (núm. 13)</span>
+            <h3 id="wk-title">Eudemo o Sobre el alma</h3>
+          </div>
+          <span class="tag-muted" id="wk-sources">Fuentes: Cicerón, Proclo, Filópono, Simplicio, Temistio, Olimpiodoro, Plutarco</span>
+        </div>
+        <p id="wk-intro">
+          Escrito hacia los treinta años tras la muerte de Eudemo de Chipre en Siracusa, sobrevivió hasta la época bizantina y fue una de las obras más conocidas del Estagirita en la Antigüedad.
+        </p>
+        <div class="compare-grid" style="border-bottom: 0;">
+          <div class="compare-col" style="padding-top: var(--space-md); padding-bottom: 0;">
+            <span class="tag-muted">Argumentos y motivos centrales</span>
+            <ul class="compare-list" id="wk-args"></ul>
+          </div>
+          <div class="compare-col" style="padding-top: var(--space-md); padding-bottom: 0;">
+            <span class="tag-muted">Alcance filosófico y testimonios</span>
+            <ul class="compare-list" id="wk-impact"></ul>
+          </div>
+        </div>
+      </article>
+
+      <div class="columns columns-2" style="padding-top: var(--space-sm);">
+        <div>
+          <span class="tag">Obra filosófica · 3 libros</span>
+          <h3>Sobre el Bien</h3>
+          <p>
+            Según los comentaristas (Alejandro de Afrodisias, Simplicio, Filópono), Aristóteles recogió en esta obra las «doctrinas no escritas» de Platón sobre los principios últimos de lo real —el Uno y la Diada indefinida («lo Grande y lo Pequeño»)— y la reducción matemática de las Ideas a números.
+          </p>
+        </div>
+        <div>
+          <span class="tag">Diálogo literario y otros escritos</span>
+          <h3>Sobre los poetas, Político y Simposio</h3>
+          <p>
+            En <em>Sobre los poetas</em>, Aristóteles respondió a la condena platónica de la tragedia defendiendo el valor educativo y purificador (catarsis) de las pasiones; en el <em>Político</em> afirmó que «el bien es la medida más exacta de todas las cosas»; y en <em>Sobre la embriaguez</em> analizó ritos antiguos y templanza.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: MÓDULOS DE APRENDIZAJE INTERACTIVO -->
+    <section id="modulos" class="section-open fade-in">
+      <div>
+        <span class="section-label">Sección V · Módulos de aprendizaje interactivo</span>
+        <h2>Pon a prueba tu lectura filológica</h2>
+        <p>
+          Dos ejercicios prácticos para consolidar la diferencia entre escritos exotéricos y acroamáticos, las posiciones historiográficas y los argumentos propios de cada obra perdida. Tu progreso se conserva automáticamente.
+        </p>
+      </div>
+
+      <div class="learning-grid">
+        <!-- Módulo A: Diagnóstico Filológico -->
+        <div class="quiz-box">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <div>
+              <span class="tag">Módulo 01 · Diagnóstico</span>
+              <h3>Identifica la obra, el género o el intérprete</h3>
+            </div>
+            <span class="tag-muted" id="quiz-progress">Pregunta 1 de 6 · Aciertos: 0</span>
+          </div>
+
+          <p id="quiz-question" style="margin-top: var(--space-md); font-weight: 600;"></p>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div id="quiz-feedback" class="feedback-banner" hidden></div>
+
+          <div class="control-bar" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" hidden>Siguiente pregunta</button>
+            <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar diagnóstico</button>
+          </div>
+        </div>
+
+        <!-- Módulo B: Reconstructor de Argumentos -->
+        <div class="matcher-box">
+          <span class="tag">Módulo 02 · Reconstructor</span>
+          <h3>Asocia el problema con su obra perdida</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            Elige qué obra perdida desarrolla cada argumento conservado por los comentaristas antiguos.
+          </p>
+
+          <div id="matcher-list" style="margin-top: var(--space-md);"></div>
+
+          <div class="control-bar" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="checkMatches()">Comprobar asociaciones</button>
+            <button type="button" class="btn" id="matcher-reset-btn" onclick="resetMatches(this)">Limpiar selección</button>
+          </div>
+          <div id="matcher-feedback" class="feedback-banner" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: PREGUNTAS FRECUENTES -->
+    <section id="faq" class="section-open fade-in">
+      <div>
+        <span class="section-label">Sección VI · Preguntas frecuentes</span>
+        <h2>Dudas clave sobre los fragmentos de Aristóteles</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>¿Por qué la edición de Ross sigue siendo la más citada frente a la de Gigon?</summary>
+          <div class="faq-answer">
+            <p>
+              Aunque O. Gigon (1987) aporta capítulos enteros de contexto de los comentaristas, excluye de las secciones de los diálogos todo fragmento donde no se cite explícitamente el título de la obra y reubica casi doscientos pasajes en un índice alfabético de autores. Eso reduce el <em>Protréptico</em> de 20 a 7 fragmentos y <em>Sobre la Filosofía</em> de 28 a 10, por lo que la mayoría de los especialistas y la edición de Gredos prefieren el orden de W. D. Ross (1955).
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Cómo sabemos lo que decía el <em>Protréptico</em> si la obra desapareció?</summary>
+          <div class="faq-answer">
+            <p>
+              En 1869, I. Bywater demostró que el filósofo neoplatónico Jámblico (c. 245–325) había incorporado amplios extractos literales del <em>Protréptico</em> de Aristóteles dentro de su propio <em>Protréptico</em> sin citarlo expresamente, del mismo modo que había reutilizado pasajes de Platón. Comparar esos capítulos con citas explícitas en otros autores permitió reconstruir la obra.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Eran todos los escritos exotéricos diálogos con varios personajes?</summary>
+          <div class="faq-answer">
+            <p>
+              No necesariamente. Los comentaristas neoplatónicos identificaron sin más las obras exotéricas con los diálogos, pero se trata de una simplificación. Existían obras publicadas y accesibles fuera de la escuela —como las exposiciones sobre el pensamiento platónico (<em>Sobre el Bien</em>, <em>Sobre las Ideas</em>)— que eran exotéricas sin tener forma dialogada. Incluso sobre el <em>Protréptico</em> se discute si fue un diálogo (como el <em>Hortensio</em> de Cicerón, según Ross y Diels) o un discurso exhortativo continuo (según Jaeger y Düring).
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Cuál es la relación entre <em>Sobre la Filosofía</em> y <em>Sobre las Ideas</em>?</summary>
+          <div class="faq-answer">
+            <p>
+              Los especialistas discrepan sobre su orden cronológico. P. Wilpert situó <em>Sobre la Filosofía</em> antes de <em>Sobre las Ideas</em>, porque en la primera aún veía huellas de grados de perfección platónicos mientras que en la segunda la crítica a las Formas es total. E. Berti invirtió ese orden: en <em>Sobre las Ideas</em> Aristóteles critica las Formas sin atacar los números ideales, y en <em>Sobre la Filosofía</em> critica también esa doctrina de los principios.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Qué evidencia aporta <em>Sobre el Bien</em> sobre las «doctrinas no escritas» de Platón?</summary>
+          <div class="faq-answer">
+            <p>
+              En <em>Sobre el Bien</em>, Aristóteles —al igual que Espeusipo, Jenócrates o Heráclides Póntico— recogió las enseñanzas orales de Platón en las que este derivaba las Ideas a partir del Uno y la Diada indefinida («lo Grande y lo Pequeño») y las reducía a números o proporciones. Esta obra complementa la <em>Metafísica</em> para reconstruir la enseñanza oral platónica ausente de sus diálogos.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CIERRE Y LLAMADA A LA ACCIÓN -->
+    <footer class="closing-band">
+      <div>
+        <span class="section-label">Síntesis y exportación de estudio</span>
+        <h3>Lleva contigo el mapa de los fragmentos</h3>
+        <p style="margin-top: var(--space-sm);">
+          Descarga un resumen estructurado en texto plano con los cuadros comparativos, las tres ediciones (Rose, Ross, Gigon), la cronología de las obras perdidas y tu resultado en los módulos interactivos.
+        </p>
+        <div class="control-bar" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="exportStudyGuide()">
+            <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Descargar guía de estudio (.txt)
+          </button>
+          <a href="#exoterico" class="btn" style="text-decoration: none;">Volver al inicio del dossier</a>
+        </div>
+        <p id="export-status" class="source-note" aria-live="polite"></p>
+      </div>
+      <div class="aside-panel">
+        <span class="tag-muted">Atribución de fuentes</span>
+        <p style="margin-top: var(--space-xs);">
+          Contenido elaborado íntegramente a partir de <em>Aristóteles. Fragmentos</em> (Biblioteca Clásica Gredos, núm. 338), traducción, introducción y notas de Álvaro Vallejo Campos (Madrid, sobre la edición selecta de W. D. Ross y cotejo con V. Rose y O. Gigon).
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==========================================================
+       DATA (Backtick template literals for safe string escaping)
+       ========================================================== */
+    const DIMENSIONS = {
+      publico: {
+        exoTitle: `Escritos publicados para el público general`,
+        exoDesc: `Pensadas para lectores externos a la escuela y para quienes no estaban iniciados en los tecnicismos científicos del Perípatos.`,
+        exoPoints: [
+          `Incluyen los diálogos (<em>Eudemo</em>, <em>Sobre la Filosofía</em>) y exposiciones publicadas no dialogadas como <em>Sobre el Bien</em> o <em>Sobre las Ideas</em>.`,
+          `En sus lecciones regulares, Aristóteles remite a sus alumnos a estas obras ya conocidas para no repetir distinciones ya explicadas.`
+        ],
+        acroTitle: `Tratados internos para oyentes del Liceo`,
+        acroDesc: `Redactadas en primera persona (<em>autoprósopa</em>) para el estudio, comentario y enseñanza dentro del círculo escolar.`,
+        acroPoints: [
+          `Dirigidas a un público ya formado en filosofía y dispuesto a seguir demostraciones técnicas rigurosas (<em>katà philosophían</em>).`,
+          `Fueron difundidas ampliamente a partir de la edición de Andrónico de Rodas en el último tercio del siglo I a. C., formando el <em>corpus</em> actual.`
+        ]
+      },
+      estilo: {
+        exoTitle: `Prosa áurea, claridad e imitación dramática`,
+        exoDesc: `Cicerón alabó su «flujo áureo del discurso» y Elías destacó que «Afrodita y las Gracias están presentes por doquier».`,
+        exoPoints: [
+          `Exposición clara y accesible, rica en imágenes literarias, mitos (como el de Sileno o los sueños proféticos) y recursos retóricos.`,
+          `En el <em>Protréptico</em>, según Jaeger, Aristóteles fundió el contenido filosófico platónico con la prosa uniforme isocrática.`
+        ],
+        acroTitle: `Expresión concisa, técnica y deliberadamente densa`,
+        acroDesc: `Elías (124, 3-6) y Temistio subrayan que en los tratados en primera persona Aristóteles resulta «oscuro en la expresión».`,
+        acroPoints: [
+          `Carecen del pulido retórico de las obras públicas porque su fin es la investigación y la docencia especializada.`,
+          `A menudo ofrecen resúmenes sumarios (como en <em>Metafísica</em> I 9 respecto a las Ideas) que solo se comprenden por completo acudiendo a las obras exotéricas.`
+        ]
+      },
+      metodo: {
+        exoTitle: `Argumentación dialéctica a partir de éndoxa`,
+        exoDesc: `Simplicio define los discursos exotéricos como aquellos en los que se argumenta mediante premisas plausibles y opiniones acreditadas.`,
+        exoPoints: [
+          `Confrontan opiniones opuestas y puntos de vista ajenos al propio Aristóteles para discernir lo verdadero de lo falso.`,
+          `Permiten exponer «dialécticamente» su visión del mundo frente a las concepciones populares y académicas.`
+        ],
+        acroTitle: `Demostración científica de carácter necesario`,
+        acroDesc: `Elías (114, 22) señala que en las obras acroamáticas Aristóteles emplea «argumentos de carácter necesario».`,
+        acroPoints: [
+          `Según Alejandro de Afrodisias (citado por Elías), en las acroamáticas expone sus propios puntos de vista y la verdad científica.`,
+          `Avanzan mediante análisis categorial, silogística demostrativa y crítica sistemática de principios.`
+        ]
+      },
+      clasificacion: {
+        exoTitle: `Clasificación neoplatónica: obras sintagmáticas dialogadas`,
+        exoDesc: `Amonio y Elías (ss. V–VI) encuadran los diálogos dentro de las obras sistemáticas o acabadas (<em>syntagmatiká</em>).`,
+        exoPoints: [
+          `Simplifican al identificar sin más «exotérico» con «diálogo», olvidando exposiciones exotéricas no dialogadas.`,
+          `Rechazan como falso el argumento de Alejandro de que en los diálogos Aristóteles solo representaba opiniones ajenas falsas.`
+        ],
+        acroTitle: `Entre apuntes hiponemáticos y tratados sintagmáticos`,
+        acroDesc: `Los comentaristas tardíos llamaron <em>autoprósopa</em> y sintagmáticas a las acroamáticas, frente a las notas en bruto (<em>hypomnémata</em>).`,
+        acroPoints: [
+          `P. Moraux advierte que esa dicotomía es artificial: las <em>akroáseis</em> aristotélicas se sitúan a medio camino entre el cuaderno de notas y el tratado literario.`,
+          `De hecho, escritos de carácter claramente hiponemático (resúmenes y anotaciones) circulaban también junto al corpus escolar.`
+        ]
+      }
+    };
+
+    const PASSAGES = [
+      { cat: `etica`, ref: `Ética Nicomáquea I 13, 1102a26-28`, note: `Insiste en tener presente y «servirse de» las distinciones sobre el alma ya explicadas en los discursos exotéricos.` },
+      { cat: `etica`, ref: `Ética Nicomáquea VI 4, 1140a2`, note: `Expresa su confianza en lo ya dicho en ellos respecto a la distinción entre producción (poíesis) y acción (praxis).` },
+      { cat: `etica`, ref: `Ética Eudemia I 8, 1217b19-23`, note: `Contrasta discusiones exotéricas y filosóficas (katà philosophían), dispensándose de detallar lo ya tratado.` },
+      { cat: `etica`, ref: `Ética Eudemia II 1, 1218a33-38 / 1218b32-34`, note: `Emplea la fórmula «como ha quedado escrito en el discurso» y afirma la continuidad doctrinal en primera persona del plural.` },
+      { cat: `etica`, ref: `Ética Eudemia VII 12, 1244b26-32`, note: `Remite expresamente a lo escrito en el discurso para un tratamiento más pormenorizado de la cuestión.` },
+      { cat: `politica`, ref: `Política III 6, 1278b30-32`, note: `Vuelve a usar la primera persona del plural mostrando continuidad directa con sus propios escritos exotéricos.` },
+      { cat: `politica`, ref: `Política VII 1, 1323a21-23`, note: `Recurre a lo ya expuesto en los discursos exotéricos acerca de la mejor vida y los bienes del alma.` },
+      { cat: `metafisica`, ref: `Metafísica XIII 1, 1076a26-29`, note: `Dispensa de un examen exhaustivo sobre las Ideas remitiendo a lo abordado en los discursos exotéricos (posiblemente Sobre las Ideas).` }
+    ];
+
+    const TIMELINE_DATA = {
+      eudemo: {
+        tag: `Etapa en la Academia · ~30 años`,
+        heading: `Eudemo o Sobre el alma (c. 354–352 a. C.)`,
+        summary: `Compuesto tras la muerte en combate de su amigo chipriota Eudemo en Siracusa (354 o 353 a. C.). Es uno de los pocos diálogos juveniles cuya fecha puede fijarse con gran verosimilitud durante la estancia de Aristóteles en la Academia de Platón.`,
+        facts: [
+          `Forma dialogada con preguntas y respuestas al modo platónico (atestiguada literalmente por Plutarco, frag. 6).`,
+          `Defiende la preexistencia del alma, la pervivencia de los recuerdos tras la muerte y refuta la doctrina del alma-armonía.`
+        ],
+        jaegerAuthor: `Tesis evolucionista · W. Jaeger y E. Bignone`,
+        jaegerTitle: `Platonismo pleno de juventud`,
+        jaegerBody: `Para Jaeger, el <em>Eudemo</em> es el mejor testimonio de un primer periodo platónico: Aristóteles habría sostenido la teoría de las Formas, el saber como reminiscencia, la inmortalidad del alma entera y su unión antinatural con el cuerpo, tesis opuestas al tratado maduro <em>Acerca del alma</em>.`,
+        contAuthor: `Crítica y continuidad · I. Düring, G. E. L. Owen y E. Berti`,
+        contTitle: `¿Platonismo sin Formas o género consolatorio?`,
+        contBody: `Düring atribuye los motivos platónicos al género consolatorio y a opiniones populares de personajes del diálogo. Owen señala que el argumento de que «el alma es entidad y no tiene contrario» ya supone el análisis categorial incompatible con las Formas del <em>Fedón</em>. Berti ve un «platonismo sin Formas» compatible con el sustancialismo posterior.`
+      },
+      protreptico: {
+        tag: `Madurez en la Academia · ~33 años`,
+        heading: `El Protréptico (c. 351–350 a. C.)`,
+        summary: `Exhortación a la vida filosófica dirigida a Temisón, rey de alguna ciudad de Chipre, rivalizando en influencia con los discursos chipriotas de Isócrates poco antes de la guerra de Chipre con los persas.`,
+        facts: [
+          `Reconstruido en gran parte gracias a I. Bywater (1869), quien descubrió extensos extractos en el <em>Protréptico</em> de Jámblico.`,
+          `Introduce la distinción entre <em>enérgeia</em> (acto) y <em>dýnamis</em> (potencia) y fundamenta la felicidad en la función propia (<em>érgon</em>) del intelecto.`
+        ],
+        jaegerAuthor: `Tesis evolucionista · W. Jaeger`,
+        jaegerTitle: `Phrónesis theoretiké y fusión de ser y valor`,
+        jaegerBody: `Jaeger observó que en el <em>Protréptico</em> la palabra <em>phrónesis</em> designa una razón donde permanecen indisociados el conocimiento teorético y el discernimiento práctico, algo que solo sería posible mientras Aristóteles aceptaba aún la metafísica platónica de las Formas.`,
+        contAuthor: `Crítica y continuidad · I. Düring y E. Berti`,
+        contTitle: `Señas tempranas del pensamiento aristotélico propio`,
+        contBody: `Düring y Berti defienden que en el <em>Protréptico</em> ya se distingue la vertiente práctica de la prudencia frente a la especulación teórica (<em>sophía</em>), y que la aparición de acto y potencia sitúa ya a Aristóteles en su propia metafísica y ética maduras, sin requerir adhesión a las Ideas separadas.`
+      },
+      transicion: {
+        tag: `Ruptura y revisión crítica · c. 348/7–345/4 a. C.`,
+        heading: `Sobre la Filosofía y Sobre las Ideas`,
+        summary: `Obras decisivas en las que Aristóteles somete a escrutinio sistemático la teoría platónica de las Formas y los números ideales, además de exponer su cosmología de la eternidad del mundo y una teología astral.`,
+        facts: [
+          `En <em>Sobre la Filosofía</em> (libro II) critica los números ideales; en el libro III defiende que el cosmos es ingénito e incorruptible.`,
+          `En <em>Sobre las Ideas</em> (conservado gracias a Alejandro de Afrodisias) examina cinco argumentos platónicos y esboza su doctrina de los universales.`
+        ],
+        jaegerAuthor: `Tesis evolucionista · W. Jaeger`,
+        jaegerTitle: `Viaje a Asos y ruptura pública con el platonismo`,
+        jaegerBody: `Apoyándose en Plinio, Jaeger fechó <em>Sobre la Filosofía</em> tras la muerte de Platón (348/7 a. C.), durante el viaje a Asos, viendo en ella la obra de transición donde Aristóteles «criticó, rehízo y se independizó» públicamente de la teoría de las Formas.`,
+        contAuthor: `Debate cronológico · P. Wilpert frente a E. Berti`,
+        contTitle: `¿Qué crítica precedió a cuál?`,
+        contBody: `Muchos especialistas datan <em>Sobre la Filosofía</em> antes de la muerte de Platón. Wilpert la consideró anterior a <em>Sobre las Ideas</em> por conservar argumentos de grados de perfección; Berti invierte el orden: primero criticó las Formas en <em>Sobre las Ideas</em> y luego los números ideales en <em>Sobre la Filosofía</em>.`
+      },
+      liceo: {
+        tag: `Escuela peripatética · Tratados internos`,
+        heading: `Los tratados acroamáticos del corpus`,
+        summary: `Lecciones y tratados científicos (<em>Física</em>, <em>Metafísica</em>, <em>Acerca del alma</em>, <em>Éticas</em>, <em>Política</em>) destinados a la docencia e investigación dentro del Liceo, en los que Aristóteles remite al menos ocho veces a sus escritos exotéricos.`,
+        facts: [
+          `En <em>Metafísica</em> I 9 resume en pocas líneas los argumentos contra las Ideas dando por supuesto el conocimiento de <em>Sobre las Ideas</em>.`,
+          `La psicología de <em>Acerca del alma</em> concibe el alma como forma o entelequia del cuerpo natural, frente al énfasis en el alma separada del <em>Eudemo</em>.`
+        ],
+        jaegerAuthor: `Tesis evolucionista · W. Jaeger`,
+        jaegerTitle: `Separación tajante entre metafísica, ética y psicología`,
+        jaegerBody: `En la madurez desaparece la amalgama platónica: el intelecto especulativo (<em>sophía</em>) se distingue nítidamente de la prudencia moral (<em>phrónesis</em>), y la inmortalidad personal del alma entera cede ante la supervivencia exclusiva del intelecto.`,
+        contAuthor: `Crítica y continuidad · I. Düring y E. Berti`,
+        contTitle: `Diferencia de género, no de doctrina`,
+        contBody: `Los críticos de Jaeger sostienen que las diferencias entre tratados y diálogos obedecen sobre todo a la función literaria (persuasión pública frente a demostración técnica) y no a una conversión doctrinal radical desde el platonismo.`
+      },
+      andronico: {
+        tag: `Último tercio del siglo I a. C. · Transmisión`,
+        heading: `La edición de Andrónico de Rodas`,
+        summary: `Acontecimiento decisivo en la historia del texto aristotélico: al editar y poner en circulación los tratados internos del Liceo, desplazó el interés hacia el corpus científico y condenó gradualmente al olvido a los diálogos literarios.`,
+        facts: [
+          `Antes de Andrónico, las obras más célebres de Aristóteles eran precisamente el <em>Eudemo</em>, el <em>Protréptico</em> y <em>Sobre la Filosofía</em>.`,
+          `Algunos diálogos como el <em>Eudemo</em> todavía sobrevivieron hasta época bizantina antes de perderse definitivamente.`
+        ],
+        jaegerAuthor: `Tesis evolucionista · W. Jaeger y E. Bignone`,
+        jaegerTitle: `Rastros del Aristóteles joven en autores helenísticos`,
+        jaegerBody: `Bignone mostró que Epicuro y los autores helenísticos anteriores a Andrónico polemizaron precisamente con los diálogos perdidos de Aristóteles porque eran las obras accesibles y famosas antes del siglo I a. C.`,
+        contAuthor: `Balance editorial · W. D. Ross y Á. Vallejo Campos`,
+        contTitle: `Reconstrucción filológica desde los testimonios`,
+        contBody: `La pérdida material obliga a juzgar cada fragmento junto a sus Testimonios: distinguir qué procede literalmente de Aristóteles, qué es paráfrasis de comentaristas (Alejandro, Proclo, Simplicio, Filópono) y qué pertenece al marco del diálogo.`
+      }
+    };
+
+    const WORKS_DATA = {
+      eudemo: {
+        meta: `Diálogo consolatorio · Catálogos de Diógenes Laercio y Hesiquio (núm. 13) · c. 354–352 a. C.`,
+        title: `Eudemo o Sobre el alma`,
+        sources: `Fuentes: Cicerón, Plutarco, Proclo, J. Filópono, Simplicio, Temistio, Olimpiodoro`,
+        intro: `Escrito por Aristóteles hacia los treinta años en honor de su amigo Eudemo de Chipre, muerto combatiendo en Siracusa. Su carácter dialogado en preguntas y respuestas está atestiguado por una cita literal en Plutarco.`,
+        args: [
+          `<strong>El sueño profético en Feras (frag. 1a, Cicerón):</strong> enfermo en Tesalia, Eudemo soñó que sanaría, el tirano Alejandro moriría pronto y él volvería a su patria en cinco años; al quinto año murió en Siracusa, interpretándose que su alma había regresado a su verdadera patria.`,
+          `<strong>Olvido y memoria del alma (frag. 5, Proclo):</strong> la vida en el cuerpo es contraria a la naturaleza del alma (como enfermedad) y la vida sin cuerpo conforme a ella (como salud); por eso el alma olvida el más allá al encarnarse, pero al morir recuerda lo vivido aquí.`,
+          `<strong>Refutación del alma-armonía (frags. 7a–7e):</strong> la armonía tiene contrario (la desarmonía), mientras que el alma es entidad y nada le es contrario; además, la armonía corporal es propia de la salud y virtudes del cuerpo, no del alma.`
+        ],
+        impact: [
+          `<strong>Núcleo del debate sobre el platonismo juvenil:</strong> Jaeger vio aquí la adhesión a la preexistencia e inmortalidad del alma entera y a la reminiscencia de las Formas.`,
+          `<strong>Objeción de Owen y Berti:</strong> el argumento de que «el alma es entidad sin contrario» aplica ya las categorías aristotélicas (incompatibles con las Ideas del <em>Fedón</em>), y el sustancialismo del alma es compatible con <em>Acerca del alma</em>.`
+        ]
+      },
+      protreptico: {
+        meta: `Exhortación a la filosofía · Dirigida a Temisón, rey de Chipre · c. 351–350 a. C.`,
+        title: `Protréptico`,
+        sources: `Fuentes: Jámblico (recuperado por I. Bywater, 1869), Estobeo, San Agustín / Cicerón (Hortensio), Estrabón`,
+        intro: `Obra de enorme fama en la Antigüedad, modelo directo del <em>Hortensio</em> de Cicerón. Estobeo relata la anécdota de Crates leyendo en voz alta el <em>Protréptico</em> en la zapatería de Filisco, mientras el zapatero seguía cosiendo y escuchando.`,
+        args: [
+          `<strong>El saber como fin en sí mismo (frag. 12b / B 42 y B 70):</strong> preguntar siempre «para qué sirve» confunde lo necesario (concausa) con lo bueno en sí; contemplar es deseable por sí mismo como ver para los ojos.`,
+          `<strong>Teleología del intelecto (B 22–23):</strong> la naturaleza no hace nada al azar; el cuerpo existe con vistas al alma, la parte irracional con vistas a la racional y todo en el hombre existe con vistas al intelecto (su <em>érgon</em> y <em>télos</em> que produce felicidad).`,
+          `<strong>Acto y potencia (<em>enérgeia</em> y <em>dýnamis</em>):</strong> introduce una de las formulaciones más tempranas de esta distinción decisiva, diferenciando la mera capacidad de saber de su ejercicio activo.`,
+          `<strong>Crítica a la vida de placeres (epitafio de Sardanápalo):</strong> burla de quien solo posee tras la muerte lo que devoraron sus deseos, epitafio más propio de un buey que de un monarca.`
+        ],
+        impact: [
+          `<strong>Forma debatida:</strong> Ross y Diels lo consideran un diálogo (siguiendo el <em>Hortensio</em> de Cicerón y la lista de Diógenes Laercio); Jaeger y Düring sostienen que fue un discurso exhortativo continuo de prosa isocrática.`,
+          `<strong>Concepto de <em>phrónesis</em>:</strong> Jaeger ve aún unidad platónica entre saber teórico y práctico; Düring y Berti detectan ya la distinción frente a <em>sophía</em>.`
+        ]
+      },
+      filosofia: {
+        meta: `Diálogo en tres libros · Datación debatida (antes o tras la muerte de Platón) · Transición`,
+        title: `Sobre la filosofía`,
+        sources: `Fuentes: Cicerón, Filón, Filópono, Simplicio, Sinesio, Asclepio, Siriano, Filodemo`,
+        intro: `Obra capital en tres libros donde Aristóteles traza una historia cíclica del saber humano, expone y critica las doctrinas platónicas de los números ideales, y formula su cosmología y teología astral.`,
+        args: [
+          `<strong>Cataclismos y reliquias del saber (libro I, Sinesio y Filópono):</strong> las destrucciones periódicas de la humanidad borran civilizaciones, pero los proverbios sobreviven por su concisión como reliquias de una antigua sabiduría (<em>sophía</em> ligada a <em>sápheia</em>/claridad).`,
+          `<strong>Dos orígenes de la idea de lo divino:</strong> la experiencia profética del alma al quedar a solas en el sueño o ante la muerte (como Patroclo y Héctor en Homero), y el asombro ante el orden regular de los astros.`,
+          `<strong>Eternidad del cosmos (Filón y Cicerón):</strong> frente al mundo generado e indestructible del <em>Timeo</em> platónico y frente a los atomistas, el cosmos es ingénito e incorruptible porque cada elemento (tierra, agua, aire, fuego) ocupa su lugar natural en armonía.`,
+          `<strong>Crítica a los números ideales y teología astral:</strong> en el libro II critica los números ideales; en el III (según Cicerón) identifica lo divino con la mente, el cosmos, el regidor celeste o el calor del cielo (éter).`
+        ],
+        impact: [
+          `<strong>Posición en la evolución aristotélica:</strong> considerada por Jaeger la obra de ruptura pública con la Academia tras la muerte de Platón; otros la sitúan antes.`,
+          `<strong>Influencia en la armonía y educación:</strong> incluye también análisis de las proporciones armónicas musicales (4:3, 3:2, 2:1, 9:8) vinculadas a los sentidos divinos de vista y oído.`
+        ]
+      },
+      ideas: {
+        meta: `Tratado crítico · 2 libros según Alejandro de Afrodisias (1 o 3 en catálogos)`,
+        title: `Sobre las Ideas (o Sobre las Formas)`,
+        sources: `Fuentes: Alejandro de Afrodisias (Com. a la Metafísica I), Siriano, Ps. Filópono, Aristóteles (Metaf. I 9 y XIII 1)`,
+        intro: `Constituye la primera exposición sistemática de la teoría platónica de las Formas y sus fundamentos semánticos, epistemológicos y metafísicos, mucho más metódica que un diálogo. El resumen de <em>Metafísica</em> I 9 resulta casi incomprensible sin los extractos de Alejandro.`,
+        args: [
+          `<strong>Examen de los cinco argumentos platónicos:</strong> Aristóteles analiza el argumento desde las ciencias, el de «lo uno sobre lo múltiple», el del objeto del pensar, el de los relativos y el que conduce al regreso del «tercer hombre».`,
+          `<strong>Contradicciones de la Diada indefinida (frag. 4, Alejandro):</strong> si la Diada indefinida es principio, no puede participar de una Diada en sí anterior a ella; además, habría una multiplicidad absurda de diadas (en sí, indefinida, matemática y sensible).`,
+          `<strong>Refutación de la «mezcla» de Eudoxo (frag. 5):</strong> si las cosas existieran por mezcla con las Ideas, las Ideas serían cuerpos, serían contrarias entre sí y deberían estar enteras o divididas en cada cosa sensible.`
+        ],
+        impact: [
+          `<strong>Alternativa aristotélica ya formada:</strong> la crítica es interna y revela que Aristóteles ya poseía su concepción de los universales inteligibles sin independencia ontológica separada.`,
+          `<strong>Orden respecto a <em>Sobre la Filosofía</em>:</strong> Wilpert la cree posterior (crítica global tras abandonar los grados de perfección); Berti la sitúa antes (ataca las Formas antes de criticar los números ideales).`
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `¿Por qué V. Rose consideró espurios los fragmentos de las obras perdidas en su edición de 1886?`,
+        options: [
+          `Porque contenían demasiados errores gramaticales de época bizantina.`,
+          `Porque no creía que Aristóteles hubiera escrito obras con rasgos platónicos y las atribuyó a discípulos posteriores.`,
+          `Porque ningún catálogo antiguo mencionaba títulos como el Eudemo o el Protréptico.`
+        ],
+        correct: 1,
+        explain: `Correcto. Rose sostuvo en <em>Aristoteles pseudepigraphus</em> (1863) que los bibliógrafos alejandrinos atribuyeron falsamente a Aristóteles obras platónicas de discípulos posteriores; tesis rechazada por Zeller, Bernays y Heitz.`
+      },
+      {
+        q: `¿Qué distingue a las obras acroamáticas de las exotéricas según los comentaristas antiguos (Amonio, Elías y Simplicio)?`,
+        options: [
+          `Las acroamáticas son diálogos elegantes dirigidos al gran público; las exotéricas son apuntes oscuros.`,
+          `Las acroamáticas emplean argumentos necesarios en primera persona para oyentes formados; las exotéricas usan premisas plausibles (éndoxa) y estilo literario claro.`,
+          `Las exotéricas solo trataban de música y las acroamáticas únicamente de metafísica.`
+        ],
+        correct: 1,
+        explain: `Exacto. En los diálogos y obras exotéricas Aristóteles argumenta dialécticamente desde <em>éndoxa</em> para un público amplio con estilo elaborado; en las <em>akroáseis</em> habla en primera persona con rigor técnico para iniciados.`
+      },
+      {
+        q: `¿Qué criterio aplica O. Gigon (1987) que hace que el Protréptico pase de 20 fragmentos en Ross a solo 7 en su sección?`,
+        options: [
+          `Excluye de la sección de un diálogo los fragmentos que no citan expresamente el título de la obra y los reubica por autor fuente.`,
+          `Elimina todos los testimonios procedentes de autores latinos como Cicerón.`,
+          `Acepta únicamente fragmentos conservados en papiro.`
+        ],
+        correct: 0,
+        explain: `Así es. Gigon exige mención explícita de la obra para ubicarla en el diálogo y traslada casi 200 fragmentos a una tercera sección alfabética por autores, además de imprimir capítulos enteros de contexto.`
+      },
+      {
+        q: `¿Quién descubrió en 1869 que el Protréptico de Jámblico conservaba extensos extractos del Protréptico de Aristóteles?`,
+        options: [
+          `Werner Jaeger`,
+          `Ingram Bywater`,
+          `Paul Wilpert`
+        ],
+        correct: 1,
+        explain: `Correcto. I. Bywater demostró en 1869 que Jámblico reutilizó capítulos del <em>Protréptico</em> aristotélico igual que había hecho con diálogos de Platón.`
+      },
+      {
+        q: `¿Cuál es la postura de I. Düring frente a la tesis evolucionista de W. Jaeger?`,
+        options: [
+          `Sostiene que Aristóteles fue un platónico ortodoxo hasta su muerte.`,
+          `Rechaza que hubiera un periodo platónico juvenil: afirma que Aristóteles se opuso desde el principio a la teoría de las Ideas y mantuvo en lo esencial la misma filosofía.`,
+          `Afirma que el Eudemo fue escrito por Eudemo de Chipre y no por Aristóteles.`
+        ],
+        correct: 1,
+        explain: `Exacto. Düring calificó de <em>fable convenue</em> la idea de un joven Aristóteles platónico y explicó las diferencias entre diálogos y tratados por su forma literaria y público.`
+      },
+      {
+        q: `En el Eudemo, ¿qué argumento usa Aristóteles para refutar que el alma sea una «armonía» del cuerpo?`,
+        options: [
+          `Que la armonía solo existe en los instrumentos de cuerda y no en los seres vivos.`,
+          `Que la armonía tiene contrario (la desarmonía), mientras que el alma es entidad y no tiene contrario; además, la armonía corporal corresponde a la salud.`,
+          `Que el alma está compuesta de aire y fuego en movimiento circular.`
+        ],
+        correct: 1,
+        explain: `Correcto. Según Olimpiodoro y Filópono, Aristóteles argumentó que al alma, por ser entidad, nada le es contrario, y que es más propio llamar armonía a la salud corporal.`
+      }
+    ];
+
+    const MATCHER_ITEMS = [
+      {
+        id: `m1`,
+        prompt: `Analogía de la salud y la enfermedad para explicar por qué el alma olvida el más allá al unirse al cuerpo, pero recuerda esta vida tras la muerte.`,
+        answer: `Eudemo`,
+        explain: `Eudemo (frag. 5, Proclo): el paso a la enfermedad (cuerpo) produce olvido; el retorno a la salud (sin cuerpo), no.`
+      },
+      {
+        id: `m2`,
+        prompt: `Crítica a quienes preguntan siempre «qué utilidad tiene» la filosofía, distinguiendo lo bueno en sí (como la visión) de las concausas necesarias.`,
+        answer: `Protréptico`,
+        explain: `Protréptico (frag. 12b / B 42 y B 70, Jámblico): el conocimiento puro es un fin en sí mismo que funda la felicidad.`
+      },
+      {
+        id: `m3`,
+        prompt: `Defensa de que el cosmos es ingénito e incorruptible porque todos los elementos ocupan su espacio natural en orden armonioso.`,
+        answer: `Sobre la Filosofía`,
+        explain: `Sobre la Filosofía (libro III, Filón y Cicerón): el mundo no puede destruirse porque ninguna parte ocupa un lugar antinatural.`
+      },
+      {
+        id: `m4`,
+        prompt: `Objeciones sistemáticas contra la mezcla de Eudoxo y contra los absurdos de derivar las Formas del Uno y la Diada indefinida.`,
+        answer: `Sobre las Ideas`,
+        explain: `Sobre las Ideas (frags. 4–5, Alejandro de Afrodisias): analiza los cinco argumentos platónicos y defiende los universales sin separación ontológica.`
+      }
+    ];
+
+    /* ==========================================================
+       STATE MANAGEMENT (In-memory + notebookAppApi persistence)
+       ========================================================== */
+    const DEFAULT_STATE = {
+      dimension: `publico`,
+      passageFilter: `all`,
+      timelineStep: `eudemo`,
+      lens: `jaeger`,
+      selectedWork: `eudemo`,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswers: {},
+      matcherSelections: {},
+      matcherChecked: false
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let editionsChartInstance = null;
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore persistence errors gracefully */
+        }
+      }
+    }
+
+    /* ==========================================================
+       INTERACTIVE HANDLERS (Hoisted function declarations)
+       ========================================================== */
+    function selectDimension(dimId) {
+      const data = DIMENSIONS[dimId];
+      if (!data) return;
+      appState.dimension = dimId;
+
+      const btns = document.querySelectorAll(`[data-dim]`);
+      btns.forEach(function (b) {
+        const active = b.getAttribute(`data-dim`) === dimId;
+        b.classList.toggle(`is-active`, active);
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const exoTitle = document.getElementById(`exo-title`);
+      const exoDesc = document.getElementById(`exo-desc`);
+      const exoPoints = document.getElementById(`exo-points`);
+      const acroTitle = document.getElementById(`acro-title`);
+      const acroDesc = document.getElementById(`acro-desc`);
+      const acroPoints = document.getElementById(`acro-points`);
+
+      if (exoTitle) exoTitle.innerHTML = data.exoTitle;
+      if (exoDesc) exoDesc.innerHTML = data.exoDesc;
+      if (exoPoints) exoPoints.innerHTML = data.exoPoints.map(function (p) { return `<li>` + p + `</li>`; }).join(``);
+      if (acroTitle) acroTitle.innerHTML = data.acroTitle;
+      if (acroDesc) acroDesc.innerHTML = data.acroDesc;
+      if (acroPoints) acroPoints.innerHTML = data.acroPoints.map(function (p) { return `<li>` + p + `</li>`; }).join(``);
+
+      persistState();
+    }
+
+    function filterPassages(cat) {
+      appState.passageFilter = cat;
+      const btns = document.querySelectorAll(`[data-cat]`);
+      btns.forEach(function (b) {
+        const active = b.getAttribute(`data-cat`) === cat;
+        b.classList.toggle(`is-active`, active);
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const tbody = document.getElementById(`passages-tbody`);
+      if (!tbody) return;
+      const rows = PASSAGES.filter(function (p) {
+        return cat === `all` || p.cat === cat;
+      });
+      tbody.innerHTML = rows.map(function (r) {
+        return `<tr><td><strong>` + r.ref + `</strong></td><td>` + r.note + `</td></tr>`;
+      }).join(``);
+
+      persistState();
+    }
+
+    function selectTimeline(stepId) {
+      const item = TIMELINE_DATA[stepId];
+      if (!item) return;
+      appState.timelineStep = stepId;
+
+      const btns = document.querySelectorAll(`[data-step]`);
+      btns.forEach(function (b) {
+        b.classList.toggle(`is-active`, b.getAttribute(`data-step`) === stepId);
+      });
+
+      const tlTag = document.getElementById(`tl-tag`);
+      const tlHeading = document.getElementById(`tl-heading`);
+      const tlSummary = document.getElementById(`tl-summary`);
+      const tlFacts = document.getElementById(`tl-facts`);
+
+      if (tlTag) tlTag.textContent = item.tag;
+      if (tlHeading) tlHeading.innerHTML = item.heading;
+      if (tlSummary) tlSummary.innerHTML = item.summary;
+      if (tlFacts) tlFacts.innerHTML = item.facts.map(function (f) { return `<li>` + f + `</li>`; }).join(``);
+
+      renderLens(item);
+      persistState();
+    }
+
+    function selectLens(lensId) {
+      appState.lens = lensId;
+      const btns = document.querySelectorAll(`[data-lens]`);
+      btns.forEach(function (b) {
+        const active = b.getAttribute(`data-lens`) === lensId;
+        b.classList.toggle(`is-active`, active);
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const item = TIMELINE_DATA[appState.timelineStep] || TIMELINE_DATA.eudemo;
+      renderLens(item);
+      persistState();
+    }
+
+    function renderLens(item) {
+      const authorEl = document.getElementById(`lens-author`);
+      const titleEl = document.getElementById(`lens-title`);
+      const bodyEl = document.getElementById(`lens-body`);
+      if (!item) return;
+
+      if (appState.lens === `jaeger`) {
+        if (authorEl) authorEl.textContent = item.jaegerAuthor;
+        if (titleEl) titleEl.innerHTML = item.jaegerTitle;
+        if (bodyEl) bodyEl.innerHTML = item.jaegerBody;
+      } else {
+        if (authorEl) authorEl.textContent = item.contAuthor;
+        if (titleEl) titleEl.innerHTML = item.contTitle;
+        if (bodyEl) bodyEl.innerHTML = item.contBody;
+      }
+    }
+
+    function selectWork(workId) {
+      const w = WORKS_DATA[workId];
+      if (!w) return;
+      appState.selectedWork = workId;
+
+      const btns = document.querySelectorAll(`[data-work]`);
+      btns.forEach(function (b) {
+        b.classList.toggle(`is-active`, b.getAttribute(`data-work`) === workId);
+      });
+
+      const metaEl = document.getElementById(`wk-meta`);
+      const titleEl = document.getElementById(`wk-title`);
+      const srcEl = document.getElementById(`wk-sources`);
+      const introEl = document.getElementById(`wk-intro`);
+      const argsEl = document.getElementById(`wk-args`);
+      const impactEl = document.getElementById(`wk-impact`);
+
+      if (metaEl) metaEl.textContent = w.meta;
+      if (titleEl) titleEl.innerHTML = w.title;
+      if (srcEl) srcEl.textContent = w.sources;
+      if (introEl) introEl.innerHTML = w.intro;
+      if (argsEl) argsEl.innerHTML = w.args.map(function (a) { return `<li>` + a + `</li>`; }).join(``);
+      if (impactEl) impactEl.innerHTML = w.impact.map(function (im) { return `<li>` + im + `</li>`; }).join(``);
+
+      persistState();
+    }
+
+    /* ==========================================================
+       MODULE 1: QUIZ
+       ========================================================== */
+    function renderQuiz() {
+      const total = QUIZ_QUESTIONS.length;
+      const idx = Math.max(0, Math.min(appState.quizIndex, total - 1));
+      appState.quizIndex = idx;
+      const qObj = QUIZ_QUESTIONS[idx];
+
+      const progressEl = document.getElementById(`quiz-progress`);
+      const qEl = document.getElementById(`quiz-question`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let score = 0;
+      Object.keys(appState.quizAnswers).forEach(function (k) {
+        if (appState.quizAnswers[k] === QUIZ_QUESTIONS[Number(k)].correct) score++;
+      });
+      appState.quizScore = score;
+
+      if (progressEl) {
+        progressEl.textContent = `Pregunta ` + (idx + 1) + ` de ` + total + ` · Aciertos: ` + score + ` / ` + answeredCount;
+      }
+      if (qEl) qEl.innerHTML = qObj.q;
+
+      const chosen = appState.quizAnswers[String(idx)];
+      const hasAnswered = chosen !== undefined;
+
+      if (optsEl) {
+        optsEl.innerHTML = qObj.options.map(function (optText, i) {
+          let cls = `quiz-option`;
+          let marker = ``;
+          if (hasAnswered) {
+            if (i === qObj.correct) {
+              cls += ` is-correct`;
+              marker = `<span class="tag-muted">Correcta</span>`;
+            } else if (i === chosen) {
+              cls += ` is-wrong`;
+              marker = `<span class="tag-muted">Tu elección</span>`;
+            }
+          }
+          return `<button type="button" class="` + cls + `" ` + (hasAnswered ? `disabled` : ``) + ` onclick="answerQuiz(` + i + `)"><span>` + optText + `</span>` + marker + `</button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (hasAnswered) {
+          const isOk = chosen === qObj.correct;
+          fbEl.hidden = false;
+          fbEl.className = `feedback-banner ` + (isOk ? `is-correct` : `is-wrong`);
+          fbEl.innerHTML = `<strong>` + (isOk ? `Acierto:` : `Revisión:`) + `</strong> ` + qObj.explain;
+        } else {
+          fbEl.hidden = true;
+          fbEl.innerHTML = ``;
+        }
+      }
+
+      if (nextBtn) {
+        if (hasAnswered && idx < total - 1) {
+          nextBtn.hidden = false;
+          nextBtn.textContent = `Siguiente pregunta`;
+        } else if (hasAnswered && idx === total - 1) {
+          nextBtn.hidden = false;
+          nextBtn.textContent = `Volver a la pregunta 1`;
+        } else {
+          nextBtn.hidden = true;
+        }
+      }
+    }
+
+    function answerQuiz(optionIdx) {
+      const idxKey = String(appState.quizIndex);
+      if (appState.quizAnswers[idxKey] !== undefined) return;
+      appState.quizAnswers[idxKey] = optionIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+      } else {
+        appState.quizIndex = 0;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar diagnóstico`;
+      }
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    /* ==========================================================
+       MODULE 2: ARGUMENT MATCHER
+       ========================================================== */
+    function renderMatcher() {
+      const container = document.getElementById(`matcher-list`);
+      if (!container) return;
+
+      const worksChoices = [`Eudemo`, `Protréptico`, `Sobre la Filosofía`, `Sobre las Ideas`];
+
+      container.innerHTML = MATCHER_ITEMS.map(function (item, idx) {
+        const currentVal = appState.matcherSelections[item.id] || ``;
+        const optionsHtml = [`<option value="">Selecciona una obra perdida…</option>`].concat(
+          worksChoices.map(function (w) {
+            return `<option value="` + w + `"` + (currentVal === w ? ` selected` : ``) + `>` + w + `</option>`;
+          })
+        ).join(``);
+
+        let itemNote = ``;
+        if (appState.matcherChecked) {
+          const ok = currentVal === item.answer;
+          itemNote = `<div class="feedback-banner ` + (ok ? `is-correct` : `is-wrong`) + `" style="margin-top: var(--space-sm);"><strong>` + (ok ? `Correcto:` : `Corresponde a ` + item.answer + `:`) + `</strong> ` + item.explain + `</div>`;
+        }
+
+        return (
+          `<div class="matcher-item">` +
+          `<label class="field-label" for="match-` + item.id + `">Problema ` + (idx + 1) + `</label>` +
+          `<p style="margin-bottom: var(--space-sm);">` + item.prompt + `</p>` +
+          `<select id="match-` + item.id + `" class="matcher-select" onchange="updateMatch('` + item.id + `', this.value)">` + optionsHtml + `</select>` +
+          itemNote +
+          `</div>`
+        );
+      }).join(``);
+
+      const fb = document.getElementById(`matcher-feedback`);
+      if (fb) {
+        if (appState.matcherChecked) {
+          let hits = 0;
+          MATCHER_ITEMS.forEach(function (it) {
+            if (appState.matcherSelections[it.id] === it.answer) hits++;
+          });
+          fb.hidden = false;
+          fb.className = `feedback-banner ` + (hits === MATCHER_ITEMS.length ? `is-correct` : `is-wrong`);
+          fb.innerHTML = `<strong>Resultado:</strong> ` + hits + ` de ` + MATCHER_ITEMS.length + ` asociaciones correctas.`;
+        } else {
+          fb.hidden = true;
+          fb.innerHTML = ``;
+        }
+      }
+    }
+
+    function updateMatch(itemId, val) {
+      appState.matcherSelections[itemId] = val;
+      appState.matcherChecked = false;
+      const fb = document.getElementById(`matcher-feedback`);
+      if (fb) fb.hidden = true;
+      persistState();
+    }
+
+    function checkMatches() {
+      const fb = document.getElementById(`matcher-feedback`);
+      const anyEmpty = MATCHER_ITEMS.some(function (it) {
+        return !appState.matcherSelections[it.id];
+      });
+      if (anyEmpty) {
+        if (fb) {
+          fb.hidden = false;
+          fb.className = `feedback-banner is-wrong`;
+          fb.textContent = `Selecciona una obra perdida en los cuatro problemas antes de comprobar.`;
+        }
+        return;
+      }
+      appState.matcherChecked = true;
+      renderMatcher();
+      persistState();
+    }
+
+    function resetMatches(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar limpieza`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Limpiar selección`;
+      }
+      appState.matcherSelections = {};
+      appState.matcherChecked = false;
+      renderMatcher();
+      persistState();
+    }
+
+    /* ==========================================================
+       CHART.JS: ROSS VS GIGON ATTRIBUTION CHART
+       ========================================================== */
+    function initChart() {
+      const canvas = document.getElementById(`editionsChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colorRoss = styles.getPropertyValue(`--data-1`).trim();
+      const colorGigon = styles.getPropertyValue(`--data-2`).trim();
+      const colorInk = styles.getPropertyValue(`--on-surface`).trim();
+      const colorMuted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const colorGrid = styles.getPropertyValue(`--outline-variant`).trim();
+
+      if (editionsChartInstance) {
+        editionsChartInstance.destroy();
+      }
+
+      editionsChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: [`Protréptico`, `Sobre la Filosofía`],
+          datasets: [
+            {
+              label: `W. D. Ross (1955) · Edición estándar`,
+              data: [20, 28],
+              backgroundColor: colorRoss,
+              borderWidth: 0,
+              borderRadius: 0
+            },
+            {
+              label: `O. Gigon (1987) · Criterio restrictivo por título`,
+              data: [7, 10],
+              backgroundColor: colorGigon,
+              borderWidth: 0,
+              borderRadius: 0
+            }
+          ]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: {
+                color: colorInk,
+                boxWidth: 14,
+                boxHeight: 14,
+                font: {
+                  family: `'Source Sans 3', sans-serif`,
+                  weight: `700`,
+                  size: 12
+                }
+              }
+            },
+            tooltip: {
+              backgroundColor: colorInk,
+              cornerRadius: 0,
+              padding: 10
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              suggestedMax: 32,
+              grid: { color: colorGrid },
+              border: { color: colorInk, width: 1 },
+              ticks: {
+                color: colorMuted,
+                font: {
+                  family: `'Source Sans 3', sans-serif`,
+                  weight: `600`,
+                  size: 12
+                }
+              },
+              title: {
+                display: true,
+                text: `Número de fragmentos asignados directamente a la obra`,
+                color: colorMuted,
+                font: {
+                  family: `'Source Sans 3', sans-serif`,
+                  weight: `700`,
+                  size: 11
+                }
+              }
+            },
+            y: {
+              grid: { display: false },
+              border: { color: colorInk, width: 1 },
+              ticks: {
+                color: colorInk,
+                font: {
+                  family: `'Bitter', serif`,
+                  weight: `700`,
+                  size: 13
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ==========================================================
+       STUDY GUIDE EXPORT
+       ========================================================== */
+    function exportStudyGuide() {
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const lines = [
+        `GUÍA DE ESTUDIO · FRAGMENTOS DE ARISTÓTELES`,
+        `Fuente: Biblioteca Clásica Gredos 338 (Trad. e introd. de Álvaro Vallejo Campos)`,
+        `====================================================================`,
+        ``,
+        `1. EXOTÉRICO VS. ACROAMÁTICO`,
+        `- Exoterikoì lógoi: obras literarias publicadas para un público amplio (diálogos y exposiciones como Sobre el Bien o Sobre las Ideas); estilo áureo y argumentación dialéctica desde éndoxa.`,
+        `- Akroáseis: tratados internos en primera persona (autoprósopa) para alumnos del Liceo; argumentos necesarios y expresión concisa/oscura.`,
+        `- 8 menciones en el corpus: Ét. Nic. I 13, VI 4; Ét. Eud. I 8, II 1, VII 12; Pol. III 6, VII 1; Metaf. XIII 1 (además de Fís. IV 10).`,
+        ``,
+        `2. TRES EDICIONES MODERNAS`,
+        `- V. Rose (1886): Pionero, pero juzgó espurios los fragmentos platónicos.`,
+        `- W. D. Ross (1955): Edición estándar más citada (Protréptico: 20 frags.; Sobre la Filosofía: 28 frags.).`,
+        `- O. Gigon (1987): Contexto extenso, pero atribuye solo si se cita la obra (Protréptico: 7; Sobre la Filosofía: 10) y reubica casi 200 fragmentos por autor.`,
+        ``,
+        `3. DEBATE HISTORIOGRÁFICO`,
+        `- W. Jaeger / E. Bignone: Evolución desde un periodo platónico juvenil (Formas, reminiscencia, inmortalidad del alma entera en Eudemo) hacia la madurez.`,
+        `- I. Düring / G. E. L. Owen / E. Berti / P. Wilpert: Crítica al evolucionismo; continuidad filosófica o diferencias debidas al género literario.`,
+        ``,
+        `4. CUATRO OBRAS PERDIDAS CLAVE`,
+        `- Eudemo o Sobre el alma (c. 354-352 a. C.): Sueño de Feras, olvido al encarnarse, crítica al alma-armonía.`,
+        `- Protréptico (c. 351-350 a. C.): A Temisón de Chipre; reconstruido desde Jámblico (Bywater, 1869); saber como fin en sí, acto/potencia, teleología del intelecto.`,
+        `- Sobre la Filosofía (3 libros): Cataclismos periódicos, orígenes del conocimiento divino, crítica a números ideales y eternidad del cosmos.`,
+        `- Sobre las Ideas (2 libros): Examen sistemático de los cinco argumentos platónicos (Alejandro de Afrodisias) y esbozo de los universales.`,
+        ``,
+        `5. PROGRESO DEL ESTUDIANTE`,
+        `- Diagnóstico filológico: ` + appState.quizScore + ` aciertos de ` + answeredCount + ` respondidas (total ` + QUIZ_QUESTIONS.length + `).`,
+        `- Lente historiográfica activa: ` + (appState.lens === `jaeger` ? `Evolucionista (Jaeger)` : `Continuidad (Düring / Berti / Owen)`) + `.`
+      ];
+
+      const content = lines.join(`\n`);
+      const statusEl = document.getElementById(`export-status`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `guia-fragmentos-aristoteles.txt`
+        });
+        if (statusEl) statusEl.textContent = `Guía de estudio exportada como guia-fragmentos-aristoteles.txt.`;
+        return;
+      }
+
+      const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `guia-fragmentos-aristoteles.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      if (statusEl) statusEl.textContent = `Guía de estudio descargada como guia-fragmentos-aristoteles.txt.`;
+    }
+
+    /* ==========================================================
+       SCROLL REVEAL & INITIALIZATION
+       ========================================================== */
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.fade-in`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+          }
+        } catch (err) {
+          /* Use defaults */
+        }
+      }
+
+      selectDimension(appState.dimension);
+      filterPassages(appState.passageFilter);
+      selectTimeline(appState.timelineStep);
+      selectLens(appState.lens);
+      selectWork(appState.selectedWork);
+      renderQuiz();
+      renderMatcher();
+      initChart();
+      initScrollReveal();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
