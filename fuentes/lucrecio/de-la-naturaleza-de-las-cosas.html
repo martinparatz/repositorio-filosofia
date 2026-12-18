@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>De la naturaleza de las cosas — Guía interactiva sobre Lucrecio</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --on-positive: #071b13;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.6rem, 1.5rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2.1vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.14rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: none;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .hero-lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-size: clamp(1.06rem, 1rem + 0.3vw, 1.22rem);
+      line-height: 1.62;
+    }
+    .hero-lede strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Navigation Strip */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Pillars / Key Figures */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .stat-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .stat-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    .stat-ref {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Asymmetric split layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Key takeaways list */
+    .key-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .key-points li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .key-points li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .point-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--brass-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .point-body h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .point-body p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Quote Block */
+    .verse-quote {
+      margin: 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .verse-quote blockquote {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.28rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .verse-quote figcaption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Inputs & Controls */
+    .controls-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    select.nocturne-select,
+    input[type="number"].nocturne-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      padding-right: var(--space-xl);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+    input[type="range"].nocturne-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Observation Wells (Canvases) */
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      min-height: 290px;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      overflow: hidden;
+    }
+    .canvas-frame canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .telemetry-item strong {
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    /* Expandables (<details>) */
+    .details-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    details.nocturne-details {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--panel-highlight);
+      overflow: hidden;
+    }
+    details.nocturne-details[open] {
+      border-color: var(--outline);
+    }
+    details.nocturne-details summary {
+      list-style: none;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    details.nocturne-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.nocturne-details summary:hover {
+      background: var(--surface-container-high);
+    }
+    .summary-indicator {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--primary);
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    details.nocturne-details[open] .summary-indicator {
+      transform: rotate(45deg);
+    }
+    .details-content {
+      padding: 0 var(--space-lg) var(--space-lg);
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .details-content p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Comparison Table & Inspector */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table.nocturne-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    table.nocturne-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+    }
+    table.nocturne-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    table.nocturne-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.nocturne-table tbody tr.is-highlighted {
+      background: var(--surface-container-high);
+    }
+    table.nocturne-table tbody tr.is-highlighted td:first-child {
+      color: var(--primary);
+    }
+    table.nocturne-table td:first-child {
+      color: var(--on-surface);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    table.nocturne-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Soul Explorer & SVG */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .soul-schematic-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      place-items: center;
+    }
+    .soul-schematic-box svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+    }
+
+    /* Quiz */
+    .quiz-progress-bar {
+      height: 6px;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-correct {
+      background: var(--positive-tint);
+      border: 1px solid color-mix(in srgb, var(--positive) 45%, transparent);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-tint);
+      border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--on-surface);
+    }
+
+    /* Book Study Tracker & CTA */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .book-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .book-card.is-explored {
+      border-color: var(--positive);
+      background: color-mix(in srgb, var(--surface-container) 92%, var(--positive));
+    }
+    .book-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .book-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .book-summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @container (max-width: 480px) {
+      .split-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .split-layout,
+      .split-layout-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .canvas-frame {
+        height: 260px;
+        min-height: 250px;
+      }
+      table.nocturne-table td:first-child {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="coord-label">Observatorio epicúreo · Poema didáctico en seis libros</p>
+      <h1 class="title">De la <em>naturaleza</em> de las cosas</h1>
+      <p class="deck-brass">De rerum natura · Tito Lucrecio Caro · Física, alma y liberación del miedo</p>
+      <p class="hero-lede">
+        Al trasladar al verso latino la filosofía de Epicuro, Lucrecio compara su poesía con la <strong>miel</strong> untada en el borde de la copa para que el lector beba una doctrina exigente: comprender las leyes naturales sin intervención divina disipa las tinieblas del temor mediante la razón, no con los rayos del sol.
+      </p>
+
+      <nav class="section-nav" aria-label="Navegación principal del tratado">
+        <a class="nav-link" href="#fundamentos">01 · Átomos y vacío</a>
+        <a class="nav-link" href="#comparador">02 · Escuelas presocráticas</a>
+        <a class="nav-link" href="#clinamen">03 · El clinamen</a>
+        <a class="nav-link" href="#alma">04 · El alma mortal</a>
+        <a class="nav-link" href="#quiz">05 · Autoevaluación</a>
+        <a class="nav-link" href="#faq">06 · Preguntas frecuentes</a>
+      </nav>
+
+      <div class="card-grid">
+        <article class="panel">
+          <p class="stat-label">Principio I · Libro I</p>
+          <h2 class="stat-title">Nada nace de la nada</h2>
+          <p class="stat-desc">Cada ser procede de «simientes» o «primordios» determinados en su especie, lugar y tiempo; nada se aniquila del todo, sino que se disuelve en sus elementos eternos.</p>
+          <p class="stat-ref">Versos I, 146–264</p>
+        </article>
+        <article class="panel">
+          <p class="stat-label">Principio II · Libros I–II</p>
+          <h2 class="stat-title">Solo cuerpos y vacío</h2>
+          <p class="stat-desc">Todo lo existente es cuerpo tangible o espacio impalpable donde moverse. Un desvío mínimo e incierto —el <em>clinamen</em>— rompe el fatalismo y hace posible la creación y la voluntad.</p>
+          <p class="stat-ref">Versos I, 418–448 · II, 216–293</p>
+        </article>
+        <article class="panel">
+          <p class="stat-label">Principio III · Libros III–V</p>
+          <h2 class="stat-title">La muerte no nos toca</h2>
+          <p class="stat-desc">Ánimo y ánima son partes corpóreas, divisibles y mortales. Al disolverse el organismo cesa toda sensación, igual que no sufrimos antes de nacer.</p>
+          <p class="stat-ref">Versos III, 417–869</p>
+        </article>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECCIÓN 1: ATOMISMO Y RAYO DE SOL -->
+    <section id="fundamentos" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">01 · Libros I y II · Física de la materia y del espacio</p>
+        <h2 class="section-title">El submundo invisible de los <em>primordios</em> y el vacío</h2>
+        <p class="prose-muted">
+          Para evitar que la lengua latina careciera de términos griegos técnicos, Lucrecio llama a los átomos «simientes», «primordios» o «cuerpos primeros». Aunque escapan a la vista, sus efectos físicos los revelan en lo cotidiano.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="observation-well">
+          <div class="section-header">
+            <span class="badge">Simulación interactiva · Libro II, 114–141</span>
+            <h3 class="stat-title" style="margin-top: var(--space-xs);">Las motas de polvo en un rayo de sol</h3>
+            <p class="prose-muted" style="font-size: 0.94rem;">
+              En una habitación en penumbra atravesada por un haz solar, las motas visibles libran combates incesantes. Ese movimiento visible testimonia los choques clandestinos de los átomos invisibles que impulsan a los conglomerados menores y luego a los mayores.
+            </p>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-field">
+              <label class="control-label" for="dust-mode-select">Régimen de materia observado</label>
+              <select id="dust-mode-select" class="nocturne-select" onchange="setDustMode(this.value)">
+                <option value="sunbeam">Motas en rayo de sol (analogía directa)</option>
+                <option value="air">Fluido ralo: aire y luz (largo rebote)</option>
+                <option value="iron">Cuerpo duro: roca y hierro (enredo breve)</option>
+              </select>
+            </div>
+            <div class="control-field">
+              <label class="control-label" for="dust-void-slider">Proporción de vacío interno (<span id="dust-void-val">70%</span>)</label>
+              <input id="dust-void-slider" class="nocturne-range" type="range" min="15" max="90" value="70" oninput="syncDustVoidSlider(this.value)">
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-toggle-impulses" class="btn is-active" onclick="toggleAtomImpulses()" aria-pressed="true">
+                Mostrar impulsos invisibles
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="dust-canvas" aria-label="Simulación de partículas de polvo agitadas por átomos invisibles en un rayo de sol"></canvas>
+          </div>
+
+          <div class="telemetry-strip">
+            <span class="telemetry-item">ESTADO: <strong id="dust-state-readout">Haz de luz en penumbra</strong></span>
+            <span class="telemetry-item">REBOTE: <strong id="dust-bounce-readout">Intervalos medios</strong></span>
+            <span class="telemetry-item">VELOCIDAD EN VACÍO PURO: <strong>Insuperable</strong></span>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-lg);">
+          <ul class="key-points">
+            <li>
+              <span class="point-idx">01</span>
+              <div class="point-body">
+                <h3>Prueba de los cuerpos invisibles</h3>
+                <p>El viento que derriba árboles, el olor, la humedad que se evapora de la ropa y el desgaste lento de rejas de arado, adoquines o estatuas besadas en las puertas demuestran que la naturaleza opera mediante corpúsculos imperceptibles.</p>
+              </div>
+            </li>
+            <li>
+              <span class="point-idx">02</span>
+              <div class="point-body">
+                <h3>Por qué el vacío es indispensable</h3>
+                <p>Sin vacío (<em>inane</em>) las cosas no podrían moverse, las voces no atravesarían muros ni el agua filtraría rocas. Además, un ovillo de lana y una pieza de plomo del mismo volumen pesan distinto porque la lana encierra mucho más vacío y el cuerpo siempre empuja hacia abajo.</p>
+              </div>
+            </li>
+            <li>
+              <span class="point-idx">03</span>
+              <div class="point-body">
+                <h3>Solidez eterna y el «mínimo»</h3>
+                <p>Los compuestos se quiebran porque contienen vacío; los átomos puros carecen de vacío interno y son perfectamente sólidos e indestructibles. La división no es infinita: existe un mínimo sin partes, pues sin él lo menor tendría infinitas partes igual que el todo.</p>
+              </div>
+            </li>
+            <li>
+              <span class="point-idx">04</span>
+              <div class="point-body">
+                <h3>Átomos sin cualidades sensibles</h3>
+                <p>Carecen de color, sonido, olor, sabor y temperatura: si mudaran de color o tuvieran cualidades blandas, perecerían. El color nace de la postura y orden de los átomos ante la luz —como el mar negro que blanquea al agitarse.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="details-stack">
+            <details class="nocturne-details">
+              <summary>
+                <span>Desplegar prueba: La flecha en el límite del universo (Libro I, 951–1051)</span>
+                <span class="summary-indicator" aria-hidden="true">+</span>
+              </summary>
+              <div class="details-content">
+                <p>La suma de átomos y el espacio vacío son infinitos. Si el todo tuviera un borde, imagina situarte en ese extremo y arrojar una flecha: o bien vuela más allá (luego no era el límite), o bien choca con algo que la detiene (luego había cuerpo más allá).</p>
+                <p>Además, si el espacio fuera finito, en el tiempo infinito ya transcurrido toda la materia habría caído hasta amontonarse inerte en el fondo.</p>
+              </div>
+            </details>
+
+            <details class="nocturne-details">
+              <summary>
+                <span>Desplegar prueba: La velocidad de los átomos frente a la luz solar (Libro II, 142–205)</span>
+                <span class="summary-indicator" aria-hidden="true">+</span>
+              </summary>
+              <div class="details-content">
+                <p>Al amanecer, los rayos del sol inundan de golpe cielo y tierra, aun siendo haces complejos que deben abrirse paso venciendo la resistencia del aire.</p>
+                <p>Los átomos aislados y simples, que cruzan el vacío puro sin obstáculo externo ni resistencia interna, viajan con una rapidez insuperable e inconmensurable respecto a los cuerpos visibles.</p>
+              </div>
+            </details>
+
+            <details class="nocturne-details">
+              <summary>
+                <span>Desplegar prueba: La sensibilidad nace de átomos insensibles (Libro II, 865–990)</span>
+                <span class="summary-indicator" aria-hidden="true">+</span>
+              </summary>
+              <div class="details-content">
+                <p>De materia inanimada —como tierra húmeda con lluvia o alimentos— surgen gusanos y tejidos vivos. La vida y el sentir dependen de la conjunción y orden de las partes.</p>
+                <p>Si los átomos humanos sintieran, deberían reír a carcajadas, llorar y filosofar sobre sus propios componentes. Así como reímos sin «átomos risueños», sentimos gracias a la disposición de principios insensibles.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: COMPARADOR PRESOCRÁTICO -->
+    <section id="comparador" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">02 · Libro I, 635–920 · Confrontación filosófica</p>
+        <h2 class="section-title">El atomismo frente a las <em>escuelas presocráticas</em></h2>
+        <p class="prose-muted">
+          Antes de exponer la infinitud del universo, Lucrecio refuta a quienes buscan el fundamento en un solo elemento visible, en cuatro raíces o en partículas con las mismas cualidades del compuesto. Selecciona una escuela para aislar sus argumentos y compararla directamente con el sistema de Epicuro.
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="Filtrar o resaltar escuela filosófica">
+        <button type="button" class="btn is-active" id="filter-all" onclick="selectSchool('all')">Todas las escuelas</button>
+        <button type="button" class="btn" id="filter-epicuro" onclick="selectSchool('epicuro')">Epicuro y Lucrecio</button>
+        <button type="button" class="btn" id="filter-heraclito" onclick="selectSchool('heraclito')">Heráclito</button>
+        <button type="button" class="btn" id="filter-empedocles" onclick="selectSchool('empedocles')">Empédocles</button>
+        <button type="button" class="btn" id="filter-anaxagoras" onclick="selectSchool('anaxagoras')">Anaxágoras</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="nocturne-table" aria-label="Matriz comparativa entre el atomismo epicúreo y las escuelas presocráticas">
+          <thead>
+            <tr>
+              <th scope="col">Doctrina / Autor</th>
+              <th scope="col">Principio último</th>
+              <th scope="col">Vacío</th>
+              <th scope="col">Divisibilidad</th>
+              <th scope="col">Origen de la diversidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-epicuro" class="is-highlighted">
+              <td>Epicuro y Lucrecio</td>
+              <td>Átomos invisibles, sólidos y eternos (<em>primordios</em>)</td>
+              <td>Sí, infinito</td>
+              <td>Limitada en un <em>mínimo</em> sin partes</td>
+              <td>Combinación y posición (como letras en versos)</td>
+            </tr>
+            <tr id="row-heraclito">
+              <td>Heráclito de Éfeso</td>
+              <td>Un solo elemento visible: el fuego</td>
+              <td>No lo admite</td>
+              <td>Sin límite atómico</td>
+              <td>Rarefacción y condensación del fuego</td>
+            </tr>
+            <tr id="row-empedocles">
+              <td>Empédocles de Agrigento</td>
+              <td>Cuatro raíces visibles: fuego, aire, agua y tierra</td>
+              <td>No lo admite</td>
+              <td>División sin fin</td>
+              <td>Mezcla y lucha de los cuatro elementos</td>
+            </tr>
+            <tr id="row-anaxagoras">
+              <td>Anaxágoras de Clazomenas</td>
+              <td><em>Homeomería</em>: partículas iguales al todo (huesecitos, sangre)</td>
+              <td>No lo admite</td>
+              <td>División al infinito</td>
+              <td>Predominio superficial de partículas entre todas las demás</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-layout-equal">
+        <div class="panel" id="school-detail-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="badge badge-brass" id="school-detail-tag">Sistema de referencia</span>
+            <span class="coord-label" id="school-detail-verses">Libro I, 485–634 · 820–829</span>
+          </div>
+          <h3 class="stat-title" id="school-detail-title" style="margin-top: var(--space-sm);">Epicuro y Lucrecio: la analogía de las letras</h3>
+          <p class="prose-muted" id="school-detail-summary">
+            Así como unos mismos fonemas o letras comunes se combinan en distinto orden para producir versos y palabras opuestas en sentido y sonido, los mismos átomos invisibles originan cielo, mar, tierra, árboles y animales sin cambiar jamás su propia esencia indestructible.
+          </p>
+          <p class="stat-ref" id="school-detail-verdict">Veredicto: Única doctrina que salva el principio de que nada nace ni vuelve a la nada.</p>
+        </div>
+
+        <div class="panel-low">
+          <div class="control-field" style="margin-bottom: var(--space-md);">
+            <label class="control-label" for="compare-target-select">Comparar Epicuro / Lucrecio frente a:</label>
+            <select id="compare-target-select" class="nocturne-select" onchange="updateDualComparator(this.value)">
+              <option value="heraclito">Heráclito de Éfeso (Fuego único)</option>
+              <option value="empedocles">Empédocles de Agrigento (Cuatro elementos)</option>
+              <option value="anaxagoras">Anaxágoras (Homeomería)</option>
+            </select>
+          </div>
+          <div id="dual-comparator-output" style="display: grid; gap: var(--space-sm);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: EL CLINAMEN -->
+    <section id="clinamen" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">03 · Libro II, 216–293 · Dinámica y libertad</p>
+        <h2 class="section-title">El <em>clinamen</em>: desvío mínimo y ruptura del hado</h2>
+        <p class="prose-muted">
+          En el vacío puro no hay resistencia: átomos de distinta masa caen verticalmente a igual velocidad, de modo que los más pesados nunca alcanzan a los más ligeros. Sin una mínima desviación —el <em>clinamen</em>—, caerían eternamente en paralelo como gotas de lluvia, sin choque ni creación posible.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="observation-well">
+          <div class="controls-grid">
+            <div class="btn-row" role="group" aria-label="Modo de trayectoria atómica">
+              <button type="button" id="btn-clinamen-off" class="btn" onclick="setClinamenMode(false)">
+                1. Caída determinista (sin desvío)
+              </button>
+              <button type="button" id="btn-clinamen-on" class="btn is-active" onclick="setClinamenMode(true)">
+                2. Clinamen epicúreo (desvío mínimo)
+              </button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="triggerClinamenImpulse()">
+                Generar nuevo desvío
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="clinamen-canvas" aria-label="Simulación comparativa de caída vertical determinista frente al clinamen o desvío mínimo de los átomos"></canvas>
+          </div>
+
+          <div class="telemetry-strip">
+            <span class="telemetry-item">RÉGIMEN: <strong id="clinamen-mode-readout">Clinamen activo (desvío incierto)</strong></span>
+            <span class="telemetry-item">CHOQUES ACUMULADOS: <strong id="clinamen-collisions-readout">0</strong></span>
+            <span class="telemetry-item">CONSECUENCIA: <strong id="clinamen-fate-readout">Creación y libre potestad</strong></span>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="panel">
+            <p class="stat-label">Postura determinista · Demócrito y el hado</p>
+            <h3 class="stat-title">Cadena infinita de causas necesarias</h3>
+            <p class="stat-desc">Si cada movimiento procediera siempre de un peso fijo o de un choque anterior en sucesión eterna, todo quedaría atado a una necesidad inexorable. El ánimo actuaría como una sustancia puramente pasiva.</p>
+          </div>
+
+          <div class="panel" style="border-color: var(--outline);">
+            <p class="stat-label" style="color: var(--primary);">Aporte de Epicuro y Lucrecio · Libro II, 251–293</p>
+            <h3 class="stat-title">Voluntad arrancada al destino</h3>
+            <p class="stat-desc">Una declinación mínima, en tiempo incierto y lugar impreciso —apenas lo suficiente para decir que mudó la trayectoria sin admitir movimientos oblicuos visibles—, rompe la cadena causal. Así explicamos por qué los caballos al abrirse la barrera o el pecho humano frente a un empuje externo inician movimiento desde dentro, nacidos del <em>animus</em>.</p>
+          </div>
+
+          <figure class="verse-quote">
+            <blockquote>«…en indeterminados tiempos y espacios se desvían de línea recta; pero son tan leves estas declinaciones, que no deben apellidarse casi de este modo.»</blockquote>
+            <figcaption>Libro II, 275–279 (lat. 218–220)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: EL ALMA MORTAL Y LA SERENIDAD -->
+    <section id="alma" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">04 · Libros III, IV y V · Psicología materialista</p>
+        <h2 class="section-title">Estructura del <em>animus</em> y el <em>anima</em>: por qué la muerte no nos toca</h2>
+        <p class="prose-muted">
+          El terror a las penas de ultratumba —Aqueronte— emponzoña la vida humana y alimenta la avaricia, la traición y la superstición. Para disiparlo, Lucrecio demuestra que la mente y el principio vital son órganos materiales inseparables del cuerpo.
+        </p>
+      </div>
+
+      <div class="split-layout card-wrapper">
+        <div class="panel-low" style="display: grid; gap: var(--space-md);">
+          <div class="soul-schematic-box">
+            <svg viewBox="0 0 360 280" role="img" aria-labelledby="svg-soul-title" aria-describedby="svg-soul-desc">
+              <title id="svg-soul-title">Esquema de la anatomía material del alma según Lucrecio</title>
+              <desc id="svg-soul-desc">Diagrama que muestra el animus concentrado en el pecho, el anima distribuida por todo el cuerpo, y los cuatro elementos sutiles contenidos como líquido en su vasija.</desc>
+              <!-- Outer body vessel -->
+              <rect x="30" y="20" width="300" height="240" rx="28" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="6 4" />
+              <text x="180" y="42" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">EL CUERPO COMO VASIJA PROTECTORA</text>
+
+              <!-- Diffused Anima dots -->
+              <circle cx="72" cy="82" r="4" fill="var(--data-2)" opacity="0.8" />
+              <circle cx="95" cy="140" r="4" fill="var(--data-2)" opacity="0.8" />
+              <circle cx="74" cy="205" r="4" fill="var(--data-2)" opacity="0.8" />
+              <circle cx="288" cy="82" r="4" fill="var(--data-2)" opacity="0.8" />
+              <circle cx="265" cy="145" r="4" fill="var(--data-2)" opacity="0.8" />
+              <circle cx="286" cy="208" r="4" fill="var(--data-2)" opacity="0.8" />
+              <circle cx="130" cy="222" r="4" fill="var(--data-2)" opacity="0.8" />
+              <circle cx="230" cy="222" r="4" fill="var(--data-2)" opacity="0.8" />
+
+              <!-- Transmission lines from Animus to Anima -->
+              <line x1="180" y1="132" x2="72" y2="82" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <line x1="180" y1="132" x2="95" y2="140" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <line x1="180" y1="132" x2="288" y2="82" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <line x1="180" y1="132" x2="265" y2="145" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <line x1="180" y1="132" x2="130" y2="222" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <line x1="180" y1="132" x2="230" y2="222" stroke="var(--outline-variant)" stroke-width="1.2" />
+
+              <!-- Central Animus (Chest) -->
+              <circle cx="180" cy="132" r="46" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2" />
+              <circle cx="180" cy="132" r="18" fill="var(--primary)" opacity="0.22" />
+              <text x="180" y="128" text-anchor="middle" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="16" font-weight="500">Animus</text>
+              <text x="180" y="144" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="9">JUICIO · PECHO</text>
+
+              <!-- Legend row -->
+              <circle cx="62" cy="244" r="4" fill="var(--data-2)" />
+              <text x="72" y="247" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="9.5">ANIMA (ESPÍRITU VITAL DIFUSO)</text>
+              <circle cx="244" cy="244" r="4" fill="var(--data-3)" />
+              <text x="254" y="247" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="9.5">4.ª NATURA</text>
+            </svg>
+          </div>
+
+          <div class="btn-row" role="tablist" aria-label="Aspectos de la doctrina del alma">
+            <button type="button" role="tab" aria-selected="true" id="soul-tab-partes" class="btn is-active" onclick="selectSoulTopic('partes')">Ánimo y ánima</button>
+            <button type="button" role="tab" aria-selected="false" id="soul-tab-elementos" class="btn" onclick="selectSoulTopic('elementos')">4 principios</button>
+            <button type="button" role="tab" aria-selected="false" id="soul-tab-pruebas" class="btn" onclick="selectSoulTopic('pruebas')">Pruebas de mortalidad</button>
+            <button type="button" role="tab" aria-selected="false" id="soul-tab-simetria" class="btn" onclick="selectSoulTopic('simetria')">Cero temor</button>
+          </div>
+        </div>
+
+        <div class="panel" id="soul-topic-panel" style="display: grid; gap: var(--space-md);">
+          <!-- Populated dynamically, initialized with 'partes' -->
+          <span class="badge badge-brass" id="soul-topic-badge">Libro III, 94–176 · 396–416</span>
+          <h3 class="stat-title" id="soul-topic-title">No es «armonía», sino parte corpórea del hombre</h3>
+          <div id="soul-topic-body" style="display: grid; gap: var(--space-sm); color: var(--on-surface-variant);">
+            <p style="margin: 0;">Contra la idea pitagórica y de Aristóxeno de que el alma es una simple <em>armonía</em> o salud general del organismo, Lucrecio demuestra que es una cosa y parte anatómica, capaz de regocijarse o sufrir mientras otras partes del cuerpo descansan o son amputadas.</p>
+            <p style="margin: 0;">El <strong>ánimo (<em>animus</em>)</strong> —sede de la razón, voluntad y pasiones— reside en medio del pecho y domina al <strong>ánima (<em>anima</em>)</strong>, el espíritu vital esparcido por venas, huesos y miembros. Ambos son corpóreos, pues solo lo corporal puede tocar y mover el cuerpo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="panel-low">
+          <p class="stat-label">Libro IV · Conocimiento y ensueños</p>
+          <h3 class="stat-title">La doctrina de los <em>simulacra</em></h3>
+          <p class="stat-desc">De la superficie de los cuerpos se desprenden continuamente películas atómicas sutiles o «ídolos». Toda sensación es verdadera; el error surge cuando el ánimo añade conjeturas precipitadas (como juzgar redonda una torre cuadrada lejana). En el sueño, los ídolos errantes hieren directamente el ánimo mientras los sentidos reposan.</p>
+        </article>
+        <article class="panel-low">
+          <p class="stat-label">Libro V · Cosmos e historia humana</p>
+          <h3 class="stat-title">Un mundo mortal sin dioses arquitectos</h3>
+          <p class="stat-desc">Los dioses llevan una vida serena y apartada en moradas claras; ni fabricaron un mundo tan inhóspito para nosotros ni gobiernan los rayos. Tierra, cielo y astros nacieron por choques aleatorios de átomos tras infinitos ensayos y envejecerán hasta perecer. El lenguaje y las artes humanas nacieron de la necesidad y la experiencia.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: AUTOEVALUACIÓN INTERACTIVA -->
+    <section id="quiz" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">05 · Autoevaluación interactiva</p>
+        <h2 class="section-title">Comprueba tu comprensión de <em>De rerum natura</em></h2>
+        <p class="prose-muted">
+          Seis preguntas basadas directamente en los argumentos físicos y morales de Lucrecio. Tu progreso se guarda automáticamente en la sesión actual.
+        </p>
+      </div>
+
+      <div class="panel" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+            <span class="badge badge-brass" id="quiz-progress-badge">0 / 6 respondidas</span>
+            <span class="coord-label" id="quiz-score-readout" style="color: var(--positive);">Aciertos: 0</span>
+          </div>
+          <button type="button" id="btn-reset-quiz" class="btn" onclick="handleQuizResetClick(this)">Reiniciar cuestionario</button>
+        </div>
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="quiz-container" style="display: grid; gap: var(--space-md);">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">06 · Preguntas frecuentes</p>
+        <h2 class="section-title">Cuestiones clave sobre la obra y el <em>método epicúreo</em></h2>
+      </div>
+
+      <div class="details-stack">
+        <details class="nocturne-details">
+          <summary>
+            <span>¿Por qué eligió Lucrecio el verso épico para exponer un tratado físico?</span>
+            <span class="summary-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <p>Lucrecio enfrenta un doble desafío: pasar la ciencia griega de Epicuro a una lengua latina aún falta de vocablos abstractos y vencer el rechazo que su doctrina austera provocaba en el vulgo.</p>
+            <p>Por ello recurre a la «música pieria» de las musas como el médico que unta con dulce miel los bordes de una copa para que los niños beban el amargo ajenjo que ha de sanarlos (Libro I, 136–145 y 921–950).</p>
+          </div>
+        </details>
+
+        <details class="nocturne-details">
+          <summary>
+            <span>¿Niega Lucrecio la existencia de los dioses?</span>
+            <span class="summary-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <p>No niega que existan, pero sí niega que hayan creado el universo, que lo gobiernen o que castiguen a los mortales. Según el principio epicúreo, los dioses gozan de inmortalidad y paz absoluta en sedes luminosas apartadas de los asuntos humanos, libres de cólera o favor.</p>
+            <p>La verdadera piedad no consiste en inmolar reses ni postrarse ante piedras con temor, sino en contemplar todas las cosas con mente tranquila (Libro II, 824–833; Libro V, 1729–1737; Libro VI, 42–95).</p>
+          </div>
+        </details>
+
+        <details class="nocturne-details">
+          <summary>
+            <span>Si nada queda del alma tras morir, ¿por qué vemos a los difuntos en sueños?</span>
+            <span class="summary-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <p>Los fantasmas oníricos no prueban la inmortalidad del alma, sino la circulación de <em>simulacra</em>: láminas atómicas sumamente tenues desprendidas de los cuerpos o formadas espontáneamente en el aire (como nubes que dibujan figuras).</p>
+            <p>Durante el sueño, al estar cerrados los sentidos externos y adormecida la memoria, esos ídolos penetran directamente en el sutil ánimo sin que la vigilia pueda desmentir su irrealidad (Libro IV, 722–822 y 1046–1059).</p>
+          </div>
+        </details>
+
+        <details class="nocturne-details">
+          <summary>
+            <span>¿Por qué propone varias explicaciones posibles para un mismo fenómeno natural?</span>
+            <span class="summary-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <p>En los libros V y VI —siguiendo la <em>Carta a Pitocles</em> de Epicuro—, ante fenómenos lejanos como el curso de los astros o las crecidas del Nilo, Lucrecio enumera varias causas físicas plausibles, igual que al ver un cadáver desde lejos enumeramos las posibles causas de muerte.</p>
+            <p>Basta saber que existe una explicación puramente natural entre ellas para asegurar la serenidad del ánimo y evitar recaer en el mito divino (Libro V, 738–750; Libro VI, 703–737).</p>
+          </div>
+        </details>
+
+        <details class="nocturne-details">
+          <summary>
+            <span>¿Cómo se conservó el texto hasta la época moderna?</span>
+            <span class="summary-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <p>Pese a que fue considerada obra dura por muchos contemporáneos —con elogios significativos de poetas como Virgilio, Ovidio y Estacio—, el poema sobrevivió en copias medievales, entre ellas dos manuscritos del siglo IX conservados hoy en Leiden.</p>
+            <p>En 1417, el humanista Poggio Bracciolini localizó otro ejemplar e hizo sacar una copia, cuya circulación entre los lectores del Renacimiento impulsó la recuperación del atomismo antiguo.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7: LLAMADAS A LA ACCIÓN Y MAPA DE LOS SEIS LIBROS -->
+    <section id="explorar" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">07 · Profundiza en el poema completo</p>
+        <h2 class="section-title">Mapa de estudio de los <em>seis libros</em></h2>
+        <p class="prose-muted">
+          Recorre la arquitectura completa de <em>De rerum natura</em> y marca los libros que desees repasar. Una verdad esclarece a la siguiente para que no te sorprenda la noche sin penetrar los secretos de la naturaleza.
+        </p>
+      </div>
+
+      <div class="books-grid" id="books-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="panel-low" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <p class="stat-label">Siguiente paso en tu lectura</p>
+            <h3 class="stat-title" style="margin-bottom: 0;">Lleva la razón física a la práctica</h3>
+          </div>
+          <span class="coord-label" id="books-explored-count">0 / 6 libros marcados</span>
+        </div>
+        <p class="prose-muted" style="font-size: 0.96rem;">
+          Contrasta cada argumento directamente con las fuentes epicúreas citadas en el aparato de la obra —las cartas de Epicuro <em>A Heródoto</em>, <em>A Meneceo</em> y <em>A Pitocles</em>— o pon a prueba los conceptos clave en los módulos de esta guía.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#quiz">Realizar autoevaluación</a>
+          <a class="btn" href="#clinamen">Probar simulador del clinamen</a>
+          <button type="button" class="btn" onclick="copyStudySummary()">Copiar guía de estudio</button>
+        </div>
+        <p class="status-note" id="copy-status-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin: 0;">
+      <strong>Fuentes de referencia:</strong> Contenido elaborado estrictamente a partir de <em>De la naturaleza de las cosas</em> (<em>De rerum natura</em>) de Tito Lucrecio Caro, versión española de José Marchena con estudio introductorio, notas críticas y referencias a Epicuro (<em>Carta a Heródoto</em>, <em>Carta a Meneceo</em> y <em>Carta a Pitocles</em>).
+    </p>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ---------------------------------------------------------
+    // 1. State & Persistence (notebookAppApi)
+    // ---------------------------------------------------------
+    const appState = {
+      selectedSchool: 'all',
+      dualTarget: 'heraclito',
+      dustMode: 'sunbeam',
+      dustVoidPct: 70,
+      showImpulses: true,
+      clinamenActive: true,
+      soulTopic: 'partes',
+      quizAnswers: {},
+      exploredBooks: []
+    };
+
+    let saveTimeout = null;
+
+    function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(function () {
+        window.notebookAppApi.setAppState({
+          quizAnswers: appState.quizAnswers,
+          exploredBooks: appState.exploredBooks,
+          soulTopic: appState.soulTopic,
+          selectedSchool: appState.selectedSchool
+        }).catch(function () { /* ignore in non-host environments */ });
+      }, 120);
+    }
+
+    // ---------------------------------------------------------
+    // 2. Theme Token Reader for Canvases
+    // ---------------------------------------------------------
+    function getThemeColors() {
+      const styles = getComputedStyle(document.documentElement);
+      return {
+        bg: styles.getPropertyValue('--background').trim(),
+        primary: styles.getPropertyValue('--primary').trim(),
+        tertiary: styles.getPropertyValue('--tertiary').trim(),
+        positive: styles.getPropertyValue('--positive').trim(),
+        coral: styles.getPropertyValue('--data-4').trim(),
+        ivory: styles.getPropertyValue('--on-surface').trim(),
+        muted: styles.getPropertyValue('--data-context').trim(),
+        outline: styles.getPropertyValue('--outline').trim(),
+        outlineVariant: styles.getPropertyValue('--outline-variant').trim()
+      };
+    }
+
+    // ---------------------------------------------------------
+    // 3. Simulation 1: Sunbeam Dust Motes & Void Density
+    // ---------------------------------------------------------
+    let dustAnimId = null;
+    const dustMotes = [];
+    const hiddenAtoms = [];
+
+    function initDustParticles(w, h) {
+      dustMotes.length = 0;
+      hiddenAtoms.length = 0;
+      const moteCount = 34;
+      for (let i = 0; i < moteCount; i++) {
+        dustMotes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: (Math.random() - 0.5) * 1.1,
+          r: 2.8 + Math.random() * 2.2,
+          baseX: (i % 7) * (w / 7) + w / 14,
+          baseY: Math.floor(i / 7) * (h / 5) + h / 10
+        });
+      }
+      const atomCount = 60;
+      for (let j = 0; j < atomCount; j++) {
+        hiddenAtoms.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 3.4,
+          vy: (Math.random() - 0.5) * 3.4
+        });
+      }
+    }
+
+    function setDustMode(mode) {
+      appState.dustMode = mode;
+      const slider = document.getElementById('dust-void-slider');
+      if (mode === 'sunbeam') {
+        appState.dustVoidPct = 70;
+      } else if (mode === 'air') {
+        appState.dustVoidPct = 88;
+      } else if (mode === 'iron') {
+        appState.dustVoidPct = 18;
+      }
+      if (slider) slider.value = String(appState.dustVoidPct);
+      updateDustUIReadouts();
+    }
+
+    function syncDustVoidSlider(val) {
+      appState.dustVoidPct = Number(val);
+      updateDustUIReadouts();
+    }
+
+    function toggleAtomImpulses() {
+      appState.showImpulses = !appState.showImpulses;
+      const btn = document.getElementById('btn-toggle-impulses');
+      if (btn) {
+        btn.classList.toggle('is-active', appState.showImpulses);
+        btn.setAttribute('aria-pressed', appState.showImpulses ? 'true' : 'false');
+      }
+    }
+
+    function updateDustUIReadouts() {
+      const pctEl = document.getElementById('dust-void-val');
+      const stateEl = document.getElementById('dust-state-readout');
+      const bounceEl = document.getElementById('dust-bounce-readout');
+      if (pctEl) pctEl.textContent = appState.dustVoidPct + '%';
+
+      let stateText = `Haz de luz en penumbra`;
+      let bounceText = `Intervalos medios`;
+      if (appState.dustVoidPct <= 30 || appState.dustMode === 'iron') {
+        stateText = `Cuerpo sólido (roca / hierro)`;
+        bounceText = `Entrechoque espeso y enredado`;
+      } else if (appState.dustVoidPct >= 80 || appState.dustMode === 'air') {
+        stateText = `Fluido ralo (aire / luz solar)`;
+        bounceText = `Rebotes a largos trechos`;
+      }
+      if (stateEl) stateEl.textContent = stateText;
+      if (bounceEl) bounceEl.textContent = bounceText;
+    }
+
+    function startDustCanvas() {
+      const canvas = document.getElementById('dust-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(rect.width, 280);
+      const height = Math.max(rect.height, 240);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      initDustParticles(width, height);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const colors = getThemeColors();
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Diagonal sunbeam in penumbra when sunbeam mode or high void
+        if (appState.dustMode === 'sunbeam') {
+          const grad = ctx.createLinearGradient(0, 0, width, height);
+          grad.addColorStop(0, 'rgba(223, 170, 91, 0.02)');
+          grad.addColorStop(0.5, 'rgba(223, 170, 91, 0.14)');
+          grad.addColorStop(1, 'rgba(223, 170, 91, 0.02)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(width * 0.12, 0);
+          ctx.lineTo(width * 0.45, 0);
+          ctx.lineTo(width * 0.92, height);
+          ctx.lineTo(width * 0.56, height);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        const voidRatio = appState.dustVoidPct / 100;
+        const speedFactor = 0.25 + voidRatio * 1.45;
+        const isSolid = appState.dustVoidPct <= 30;
+
+        // Hidden invisible atoms
+        if (appState.showImpulses) {
+          for (let j = 0; j < hiddenAtoms.length; j++) {
+            const a = hiddenAtoms[j];
+            if (!reducedMotion) {
+              a.x += a.vx * (isSolid ? 0.5 : 1.2);
+              a.y += a.vy * (isSolid ? 0.5 : 1.2);
+              if (a.x < 0 || a.x > width) a.vx *= -1;
+              if (a.y < 0 || a.y > height) a.vy *= -1;
+            }
+            ctx.fillStyle = colors.tertiary;
+            ctx.globalAlpha = 0.32;
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Visible dust motes / conglomerates
+        for (let i = 0; i < dustMotes.length; i++) {
+          const m = dustMotes[i];
+          if (!reducedMotion) {
+            if (isSolid) {
+              // Tight vibration around lattice anchor (short-range tight interlocking)
+              m.x += (m.baseX - m.x) * 0.12 + (Math.random() - 0.5) * 1.8;
+              m.y += (m.baseY - m.y) * 0.12 + (Math.random() - 0.5) * 1.8;
+            } else {
+              // Free motion with clandestine impulse kicks
+              if (Math.random() < 0.06) {
+                m.vx += (Math.random() - 0.5) * 1.1;
+                m.vy += (Math.random() - 0.5) * 1.1;
+              }
+              const maxV = 1.6 * speedFactor;
+              m.vx = Math.max(-maxV, Math.min(maxV, m.vx));
+              m.vy = Math.max(-maxV, Math.min(maxV, m.vy));
+              m.x += m.vx;
+              m.y += m.vy;
+              if (m.x < 8 || m.x > width - 8) m.vx *= -1;
+              if (m.y < 8 || m.y > height - 8) m.vy *= -1;
+            }
+          }
+
+          // Draw interlocking bonds if solid
+          if (isSolid && i > 0) {
+            const prev = dustMotes[i - 1];
+            const dx = m.x - prev.x;
+            const dy = m.y - prev.y;
+            if (dx * dx + dy * dy < 6800) {
+              ctx.strokeStyle = colors.outline;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(m.x, m.y);
+              ctx.lineTo(prev.x, prev.y);
+              ctx.stroke();
+            }
+          }
+
+          const inBeam = appState.dustMode !== 'sunbeam' || (m.x > width * 0.12 + (m.y / height) * width * 0.44 && m.x < width * 0.45 + (m.y / height) * width * 0.47);
+          ctx.fillStyle = inBeam ? colors.primary : colors.muted;
+          ctx.globalAlpha = inBeam ? 0.92 : 0.35;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (!reducedMotion) {
+          dustAnimId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      if (dustAnimId) cancelAnimationFrame(dustAnimId);
+      drawFrame();
+    }
+
+    // ---------------------------------------------------------
+    // 4. Presocratic Comparator Data & Logic
+    // ---------------------------------------------------------
+    const schoolsData = {
+      all: {
+        tag: `Panorama general · Libro I, 485–920`,
+        verses: `Libro I · Versos 485–920`,
+        title: `Por qué solo los átomos invisibles salvan las apariencias`,
+        summary: `Lucrecio descarta todo principio que sea visible y mudable. Si el fuego, el aire, el agua o partículas iguales al compuesto fueran el fundamento, al transformarse en otras cosas perderían su ser y todo nacería y volvería a la nada.`,
+        verdict: `Conclusión: El fundamento debe ser eterno, sólido, indivisible y carente de cualidades perecederas.`
+      },
+      epicuro: {
+        tag: `Sistema de referencia`,
+        verses: `Libro I, 485–634 · 820–829`,
+        title: `Epicuro y Lucrecio: la analogía de las letras`,
+        summary: `Así como unos mismos fonemas o letras comunes se combinan en distinto orden para producir versos y palabras opuestas en sentido y sonido, los mismos átomos invisibles originan cielo, mar, tierra, árboles y animales sin cambiar jamás su propia esencia indestructible.`,
+        verdict: `Veredicto: Única doctrina que salva el principio de que nada nace ni vuelve a la nada.`
+      },
+      heraclito: {
+        tag: `Refutación del monismo ígneo`,
+        verses: `Libro I, 635–704`,
+        title: `Heráclito: «celebrado por su oscuro lenguaje»`,
+        summary: `Si todo fuera fuego, condensarlo o rarificarlo solo daría fuego más intenso o más flojo, nunca rocas, agua o vida. Además, Heráclito rechaza el vacío (necesario para condensar) y destruye la fiabilidad de los sentidos al negar las cosas distintas del fuego.`,
+        verdict: `Crítica central: Si el fuego mudara su esencia para ser otra cosa, el fuego se reduciría a la nada.`
+      },
+      empedocles: {
+        tag: `Admiración y crítica`,
+        verses: `Libro I, 705–829`,
+        title: `Empédocles de Agrigento: modelo poético, error en los principios`,
+        summary: `Lucrecio exalta con veneración a Empédocles como físico y antecesor del poema didáctico, pero señala su error: tomar cuatro sustancias visibles y blandas (fuego, aire, agua, tierra) como principios, negando el vacío y aceptando la división sin fin.`,
+        verdict: `Crítica central: En la mezcla, los cuatro elementos visibles perecerían o no dejarían de ser lo que son.`
+      },
+      anaxagoras: {
+        tag: `Refutación de la homeomería`,
+        verses: `Libro I, 830–920`,
+        title: `Anaxágoras: huesos hechos de huesecitos`,
+        summary: `Sostiene que cada cosa se forma de partículas semejantes a ella misma (sangre de gotas diminutas, oro de moléculas de oro) y que todo contiene gérmenes de todo, dominando el más numeroso. Pero al moler leños o trigo no brotan llamas ni gotas de sangre visibles.`,
+        verdict: `Crítica central: Sus principios son tan frágiles y perecederos como las cosas mismas, sin vacío ni mínimo.`
+      }
+    };
+
+    const dualComparisons = {
+      heraclito: {
+        epicuroPoint: `Admite el vacío infinito y átomos inmutables sin color ni calor propio.`,
+        otherName: `Heráclito`,
+        otherPoint: `Reduce todo al fuego visible; rechaza el vacío, por lo que no puede explicar rarefacción ni diversidad sin aniquilar el fuego.`,
+        lucretiusNote: `Lucrecio juega con clarus ob obscuram linguam: «famoso por su lenguaje oscuro» entre superficiales que prefieren misterios a la verdad.`
+      },
+      empedocles: {
+        epicuroPoint: `Establece mínimos indivisibles invisibles anteriores a toda materia sensible.`,
+        otherName: `Empédocles`,
+        otherPoint: `Postula cuatro raíces visibles (fuego, aire, agua, tierra) sin vacío y divisibles al infinito.`,
+        lucretiusNote: `Aunque adopta su aliento poético en hexámetros, rechaza sus elementos perecederos y su idea primitiva de seres híbridos como centauros.`
+      },
+      anaxagoras: {
+        epicuroPoint: `Elementos diferentes del compuesto crean cosas diversas por orden y posición, como letras en palabras.`,
+        otherName: `Anaxágoras`,
+        otherPoint: `Supone partículas idénticas al todo (homeomería) que contienen semillas de todas las demás sustancias.`,
+        lucretiusNote: `Si en los alimentos hubiera partículas ocultas de sangre y hueso, al triturar el grano entre piedras debería manar sangre.`
+      }
+    };
+
+    function selectSchool(schoolKey) {
+      appState.selectedSchool = schoolKey;
+
+      const filterIds = ['all', 'epicuro', 'heraclito', 'empedocles', 'anaxagoras'];
+      for (let i = 0; i < filterIds.length; i++) {
+        const key = filterIds[i];
+        const btn = document.getElementById('filter-' + key);
+        if (btn) btn.classList.toggle('is-active', key === schoolKey);
+      }
+
+      const rowKeys = ['epicuro', 'heraclito', 'empedocles', 'anaxagoras'];
+      for (let j = 0; j < rowKeys.length; j++) {
+        const rKey = rowKeys[j];
+        const row = document.getElementById('row-' + rKey);
+        if (row) {
+          const highlight = schoolKey === 'all' ? rKey === 'epicuro' : rKey === schoolKey;
+          row.classList.toggle('is-highlighted', highlight);
+        }
+      }
+
+      const info = schoolsData[schoolKey] || schoolsData.all;
+      const tagEl = document.getElementById('school-detail-tag');
+      const versesEl = document.getElementById('school-detail-verses');
+      const titleEl = document.getElementById('school-detail-title');
+      const sumEl = document.getElementById('school-detail-summary');
+      const verdEl = document.getElementById('school-detail-verdict');
+
+      if (tagEl) tagEl.textContent = info.tag;
+      if (versesEl) versesEl.textContent = info.verses;
+      if (titleEl) titleEl.textContent = info.title;
+      if (sumEl) sumEl.textContent = info.summary;
+      if (verdEl) verdEl.textContent = info.verdict;
+
+      if (schoolKey === 'heraclito' || schoolKey === 'empedocles' || schoolKey === 'anaxagoras') {
+        const sel = document.getElementById('compare-target-select');
+        if (sel) sel.value = schoolKey;
+        updateDualComparator(schoolKey);
+      }
+
+      persistState();
+    }
+
+    function updateDualComparator(targetKey) {
+      appState.dualTarget = targetKey;
+      const out = document.getElementById('dual-comparator-output');
+      const item = dualComparisons[targetKey];
+      if (!out || !item) return;
+
+      out.innerHTML = `
+        <div style="padding: var(--space-sm) var(--space-md); background: var(--surface-container); border: var(--hairline); border-radius: var(--rounded);">
+          <p class="stat-label" style="color: var(--primary);">Epicuro / Lucrecio</p>
+          <p style="margin: 0; font-size: 0.93rem; color: var(--on-surface);">${item.epicuroPoint}</p>
+        </div>
+        <div style="padding: var(--space-sm) var(--space-md); background: var(--surface-container); border: var(--hairline); border-radius: var(--rounded);">
+          <p class="stat-label">${item.otherName}</p>
+          <p style="margin: 0; font-size: 0.93rem; color: var(--on-surface-variant);">${item.otherPoint}</p>
+        </div>
+        <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem; color: var(--tertiary);">${item.lucretiusNote}</p>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 5. Simulation 2: Clinamen (Minimal Swerve vs Determinism)
+    // ---------------------------------------------------------
+    let clinamenAnimId = null;
+    const fallingAtoms = [];
+    const clinamenSparks = [];
+    let collisionCount = 0;
+
+    function initClinamenAtoms(w, h) {
+      fallingAtoms.length = 0;
+      clinamenSparks.length = 0;
+      collisionCount = 0;
+      const cols = 10;
+      const spacing = w / (cols + 1);
+      for (let i = 0; i < 24; i++) {
+        const colIdx = i % cols;
+        const rowIdx = Math.floor(i / cols);
+        fallingAtoms.push({
+          x: spacing * (colIdx + 1),
+          y: (rowIdx * (h / 3)) + Math.random() * 20,
+          vx: 0,
+          vy: 1.55, // Equal speed in pure void regardless of mass!
+          r: i % 3 === 0 ? 4.5 : 3.2,
+          swerved: false,
+          swerveAtY: h * (0.25 + Math.random() * 0.45),
+          trail: []
+        });
+      }
+      updateClinamenReadout();
+    }
+
+    function setClinamenMode(active) {
+      appState.clinamenActive = active;
+      const btnOff = document.getElementById('btn-clinamen-off');
+      const btnOn = document.getElementById('btn-clinamen-on');
+      if (btnOff) btnOff.classList.toggle('is-active', !active);
+      if (btnOn) btnOn.classList.toggle('is-active', active);
+
+      const canvas = document.getElementById('clinamen-canvas');
+      if (canvas) {
+        const rect = canvas.getBoundingClientRect();
+        initClinamenAtoms(Math.max(rect.width, 280), Math.max(rect.height, 240));
+      }
+      updateClinamenReadout();
+    }
+
+    function triggerClinamenImpulse() {
+      if (!appState.clinamenActive) {
+        setClinamenMode(true);
+        return;
+      }
+      for (let i = 0; i < fallingAtoms.length; i++) {
+        if (Math.random() < 0.45) {
+          fallingAtoms[i].vx += (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.8);
+          fallingAtoms[i].swerved = true;
+        }
+      }
+    }
+
+    function updateClinamenReadout() {
+      const modeEl = document.getElementById('clinamen-mode-readout');
+      const colEl = document.getElementById('clinamen-collisions-readout');
+      const fateEl = document.getElementById('clinamen-fate-readout');
+
+      if (modeEl) {
+        modeEl.textContent = appState.clinamenActive
+          ? `Clinamen activo (desvío mínimo)`
+          : `Caída vertical paralela (sin desvío)`;
+      }
+      if (colEl) colEl.textContent = String(collisionCount);
+      if (fateEl) {
+        fateEl.textContent = appState.clinamenActive
+          ? `Encuentros creadores y libre albedrío`
+          : `Cero choques · Fatalismo estéril`;
+      }
+    }
+
+    function startClinamenCanvas() {
+      const canvas = document.getElementById('clinamen-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(rect.width, 280);
+      const height = Math.max(rect.height, 240);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      initClinamenAtoms(width, height);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const colors = getThemeColors();
+
+      function drawClinamen() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Subtle vertical void guide lines
+        ctx.strokeStyle = colors.outlineVariant;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 6]);
+        for (let g = 1; g <= 10; g++) {
+          const gx = (width / 11) * g;
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, height);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        for (let i = 0; i < fallingAtoms.length; i++) {
+          const a = fallingAtoms[i];
+
+          if (!reducedMotion) {
+            if (appState.clinamenActive && !a.swerved && a.y >= a.swerveAtY) {
+              // Minimal uncertain swerve
+              a.vx = (Math.random() < 0.5 ? -1 : 1) * (0.42 + Math.random() * 0.45);
+              a.swerved = true;
+            }
+
+            a.x += a.vx;
+            a.y += a.vy;
+
+            a.trail.push({ x: a.x, y: a.y });
+            if (a.trail.length > 18) a.trail.shift();
+
+            if (a.x < 10) { a.x = 10; a.vx = Math.abs(a.vx); }
+            if (a.x > width - 10) { a.x = width - 10; a.vx = -Math.abs(a.vx); }
+
+            if (a.y > height + 10) {
+              a.y = -8;
+              a.trail = [];
+              if (!appState.clinamenActive) {
+                a.vx = 0;
+                a.vy = 1.55;
+                a.swerved = false;
+              } else {
+                a.vx *= 0.8;
+                a.vy = 1.45;
+              }
+            }
+          } else if (appState.clinamenActive && !a.swerved) {
+            // Static demonstration step for reduced motion
+            a.vx = (i % 2 === 0 ? 1 : -1) * 0.45;
+            a.x += a.vx * 18;
+            a.swerved = true;
+          }
+
+          // Trail
+          if (a.trail.length > 1) {
+            ctx.strokeStyle = a.swerved ? colors.primary : colors.tertiary;
+            ctx.globalAlpha = 0.38;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(a.trail[0].x, a.trail[0].y);
+            for (let t = 1; t < a.trail.length; t++) {
+              ctx.lineTo(a.trail[t].x, a.trail[t].y);
+            }
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+
+          ctx.fillStyle = a.swerved ? colors.primary : colors.tertiary;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Collisions only possible when clinamen is active
+        if (appState.clinamenActive && !reducedMotion) {
+          for (let i = 0; i < fallingAtoms.length; i++) {
+            for (let j = i + 1; j < fallingAtoms.length; j++) {
+              const a = fallingAtoms[i];
+              const b = fallingAtoms[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const minDist = a.r + b.r + 2;
+              if (dx * dx + dy * dy < minDist * minDist) {
+                const tempVx = a.vx;
+                const tempVy = a.vy;
+                a.vx = b.vx + (Math.random() - 0.5) * 0.5;
+                a.vy = Math.max(0.7, Math.min(2.2, b.vy + (Math.random() - 0.5) * 0.4));
+                b.vx = tempVx + (Math.random() - 0.5) * 0.5;
+                b.vy = Math.max(0.7, Math.min(2.2, tempVy + (Math.random() - 0.5) * 0.4));
+
+                // Separate slightly
+                a.x -= dx * 0.35;
+                b.x += dx * 0.35;
+
+                collisionCount += 1;
+                clinamenSparks.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, life: 1.0 });
+                updateClinamenReadout();
+              }
+            }
+          }
+        }
+
+        // Draw sparks
+        for (let s = clinamenSparks.length - 1; s >= 0; s--) {
+          const sp = clinamenSparks[s];
+          ctx.strokeStyle = colors.positive;
+          ctx.globalAlpha = sp.life;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, (1.2 - sp.life) * 14 + 3, 0, Math.PI * 2);
+          ctx.stroke();
+          sp.life -= 0.05;
+          if (sp.life <= 0) clinamenSparks.splice(s, 1);
+        }
+        ctx.globalAlpha = 1;
+
+        if (!reducedMotion) {
+          clinamenAnimId = requestAnimationFrame(drawClinamen);
+        }
+      }
+
+      if (clinamenAnimId) cancelAnimationFrame(clinamenAnimId);
+      drawClinamen();
+    }
+
+    // ---------------------------------------------------------
+    // 6. Soul Topics Explorer (Libro III)
+    // ---------------------------------------------------------
+    const soulTopics = {
+      partes: {
+        badge: `Libro III, 94–176 · 396–416`,
+        title: `No es «armonía», sino parte corpórea del hombre`,
+        paragraphs: [
+          `Contra la idea pitagórica y de Aristóxeno de que el alma es una simple <em>armonía</em> o salud general del organismo, Lucrecio demuestra que es una cosa y parte anatómica, capaz de regocijarse o sufrir mientras otras partes del cuerpo descansan o son amputadas.`,
+          `El <strong>ánimo (<em>animus</em>)</strong> —sede de la razón, voluntad y pasiones— reside en medio del pecho y domina al <strong>ánima (<em>anima</em>)</strong>, el espíritu vital esparcido por venas, huesos y miembros. Ambos son corpóreos, pues solo lo corporal puede tocar y mover el cuerpo.`
+        ]
+      },
+      elementos: {
+        badge: `Libro III, 177–322`,
+        title: `Cuatro principios sumamente menudos, lisos y redondos`,
+        paragraphs: [
+          `La rapidez incomparable con que obran la mente y la voluntad revela que el alma se compone de átomos pequeñísimos, lisos y redondos. Por eso, al expirar, su fuga es imperceptible y no resta ni forma ni peso al cadáver.`,
+          `Consta de cuatro elementos mezclados: <strong>vaho cálido</strong> (predominante en el león corajudo), <strong>soplo frío</strong> (en el tímido ciervo), <strong>aire sereno</strong> (en el tranquilo buey) y un cuarto elemento anónimo, sumamente sutil, que actúa como «alma de la misma alma» y origina el movimiento.`
+        ]
+      },
+      pruebas: {
+        badge: `Libro III, 417–829`,
+        title: `Nace, crece, enferma, se divide y muere con el cuerpo`,
+        paragraphs: [
+          `El alma no es inmortal: acompaña al cuerpo en la infancia, madura y envejece con él, sufre alteraciones por el vino o las enfermedades y sana con la medicina. Además, es divisible: si se corta de golpe un miembro o una serpiente en trozos, estos aún se agitan aislados.`,
+          `Como el líquido fuera de su vasija o un ojo arrancado, el alma separada del cuerpo se dispersa al instante en el aire sin órganos de sensación. Tampoco transmigra de un cuerpo a otro: si fuera eterna, recordaría sus vidas pasadas.`
+        ]
+      },
+      simetria: {
+        badge: `Libro III, 830–1328`,
+        title: `«A nosotros la muerte no nos toca en nada»`,
+        paragraphs: [
+          `Así como nada sentimos de las terribles guerras púnicas antes de nacer, nada sentiremos tras la disolución de nuestra unión cuerpo-alma. Ni siquiera si la eternidad volviera a reunir nuestros mismos átomos nos afectaría, al haberse roto la memoria de nuestra existencia actual.`,
+          `La propia Naturaleza reprende a quien gime ante la muerte: si la vida fue grata, retírate como el convidado satisfecho del banquete; si fue amarga, ¿por qué prolongarla si nada nuevo hay bajo el sol?`
+        ]
+      }
+    };
+
+    function selectSoulTopic(topicKey) {
+      appState.soulTopic = topicKey;
+      const keys = ['partes', 'elementos', 'pruebas', 'simetria'];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const tab = document.getElementById('soul-tab-' + k);
+        if (tab) {
+          const active = k === topicKey;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+
+      const data = soulTopics[topicKey] || soulTopics.partes;
+      const badgeEl = document.getElementById('soul-topic-badge');
+      const titleEl = document.getElementById('soul-topic-title');
+      const bodyEl = document.getElementById('soul-topic-body');
+
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) {
+        bodyEl.innerHTML = data.paragraphs.map(function (p) {
+          return `<p style="margin: 0;">${p}</p>`;
+        }).join('');
+      }
+      persistState();
+    }
+
+    // ---------------------------------------------------------
+    // 7. Interactive Quiz (6 Grounded Questions)
+    // ---------------------------------------------------------
+    const quizQuestions = [
+      {
+        id: 'q1',
+        ref: `Libro I, 360–369 · 418–448`,
+        question: `Según Lucrecio, si un ovillo de lana y un trozo de plomo ocupan exactamente el mismo volumen, ¿por qué pesa más el plomo?`,
+        options: [
+          `Porque el plomo posee átomos de fuego que empujan hacia abajo con mayor fuerza`,
+          `Porque la lana encierra mayor cuantía de vacío en su interior, y el vacío carece de peso`,
+          `Porque los sentidos nos engañan al percibir las diferencias de densidad`,
+          `Porque la Tierra atrae selectivamente a los metales más oscuros`
+        ],
+        correct: 1,
+        explanation: `Solo existen cuerpos y vacío. Es deber de todo cuerpo hacer fuerza hacia abajo, mientras que el vacío no pesa; a igual volumen, el cuerpo más ligero contiene más vacío diseminado.`
+      },
+      {
+        id: 'q2',
+        ref: `Libro I, 635–920`,
+        question: `¿Cuál es la objeción principal de Lucrecio contra Heráclito, Empédocles y Anaxágoras?`,
+        options: [
+          `Que escribieron en prosa y no en hexámetros dactílicos`,
+          `Que postularon dioses coléricos encargados de dirigir los astros`,
+          `Que negaron el vacío, permitieron la división infinita y tomaron sustancias visibles y perecederas como principios`,
+          `Que afirmaron que las cosas surgen directamente de las palabras y letras`
+        ],
+        correct: 2,
+        explanation: `Lucrecio demuestra que ni el fuego de Heráclito, ni los cuatro elementos de Empédocles, ni la homeomería de Anaxágoras explican la diversidad sin vacío y sin mínimos indivisibles eternos.`
+      },
+      {
+        id: 'q3',
+        ref: `Libro II, 114–141`,
+        question: `¿Qué función cumple la escena de las motas de polvo agitándose en un rayo de sol en una estancia oscura?`,
+        options: [
+          `Probar que los átomos tienen color dorado cuando reciben la luz`,
+          `Servir de testimonio directo y analogía del movimiento invisible de los átomos que impulsan a los conglomerados`,
+          `Demostrar que los cuerpos pesados caen más rápido que los ligeros en el vacío`,
+          `Explicar cómo nacen los ensueños cuando cerramos los ojos`
+        ],
+        correct: 1,
+        explanation: `Los choques y rebotes invisibles de los átomos se comunican a sus pequeños conglomerados y de estos a partículas mayores hasta llegar a las motas visibles en el haz de luz.`
+      },
+      {
+        id: 'q4',
+        ref: `Libro II, 216–293`,
+        question: `¿Por qué es indispensable el «clinamen» o desvío mínimo e incierto de los átomos?`,
+        options: [
+          `Sin él, los átomos caerían en paralelo sin chocar nunca, y además funda el libre albedrío frente al fatalismo`,
+          `Permite que el agua y el fuego asciendan por propia voluntad hacia el centro del cielo`,
+          `Hace que el alma pueda separarse intacta del cuerpo tras la muerte`,
+          `Explica por qué las torres cuadradas parecen redondas a gran distancia`
+        ],
+        correct: 0,
+        explanation: `En el vacío todos los átomos caen a igual velocidad sin resistencia. El desvío mínimo en tiempo y lugar inciertos hace posibles los choques creadores y rompe la cadena eterna de causas necesarias.`
+      },
+      {
+        id: 'q5',
+        ref: `Libro III, 94–176 · 830–869`,
+        question: `¿Qué concluye Lucrecio tras demostrar que «animus» y «anima» son partes corpóreas del organismo?`,
+        options: [
+          `Que el ánimo es inmortal pero el ánima se disipa como humo al morir`,
+          `Que el alma es una armonía musical que pasa de un animal a otro`,
+          `Que ambos son mortales y, al disolverse el cuerpo, cesa todo recuerdo y sensación, por lo que la muerte no nos toca`,
+          `Que solo los sabios conservan la conciencia tras la separación del cuerpo`
+        ],
+        correct: 2,
+        explanation: `Sin el vaso del cuerpo y los órganos sensoriales, los átomos sutiles del alma se dispersan. Como en las guerras púnicas antes de nacer, en la muerte no queda ningún sujeto que pueda sufrir.`
+      },
+      {
+        id: 'q6',
+        ref: `Libro I, 921–950 · Libro VI, 42–95`,
+        question: `Según Lucrecio, ¿en qué consiste la verdadera piedad frente a la naturaleza y los dioses?`,
+        options: [
+          `En ofrecer sacrificios frecuentes para evitar el castigo de los rayos`,
+          `En mirar todas las cosas con mente serena, sin atribuir cóleras ni gobiernos mundanos a dioses dichosos y apartados`,
+          `En renunciar a la razón científica y aceptar la oscuridad de los oráculos`,
+          `En temer el Tártaro para contener las pasiones humanas`
+        ],
+        correct: 1,
+        explanation: `La verdadera blasfemia es imaginar a los dioses iracundos o vengativos; la piedad consiste en contemplar el universo con tranquilidad de espíritu comprendiendo sus causas naturales.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = quizQuestions.map(function (q, idx) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === q.correct;
+
+        const optionsHtml = q.options.map(function (opt, oIdx) {
+          let cls = 'quiz-option-btn';
+          if (hasAnswered) {
+            if (oIdx === q.correct) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          return `
+            <button type="button"
+              class="${cls}"
+              onclick="answerQuiz('${q.id}', ${oIdx})"
+              ${hasAnswered ? 'disabled' : ''}>
+              <span class="quiz-letter">${letters[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const feedbackCls = hasAnswered
+          ? `quiz-feedback is-visible ${isCorrect ? 'is-correct' : 'is-wrong'}`
+          : `quiz-feedback`;
+        const feedbackPrefix = isCorrect ? `Correcto.` : `Revisa este argumento.`;
+
+        return `
+          <article class="quiz-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="stat-label" style="margin: 0;">Pregunta 0${idx + 1}</span>
+              <span class="badge">${q.ref}</span>
+            </div>
+            <h3 class="stat-title" style="margin: 0;">${q.question}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="${feedbackCls}">
+              <strong>${feedbackPrefix}</strong> ${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateQuizStats();
+    }
+
+    function answerQuiz(qId, optionIndex) {
+      if (typeof appState.quizAnswers[qId] === 'number') return;
+      appState.quizAnswers[qId] = optionIndex;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizStats() {
+      let answered = 0;
+      let correct = 0;
+      for (let i = 0; i < quizQuestions.length; i++) {
+        const q = quizQuestions[i];
+        const ans = appState.quizAnswers[q.id];
+        if (typeof ans === 'number') {
+          answered += 1;
+          if (ans === q.correct) correct += 1;
+        }
+      }
+      const badgeEl = document.getElementById('quiz-progress-badge');
+      const scoreEl = document.getElementById('quiz-score-readout');
+      const fillEl = document.getElementById('quiz-progress-fill');
+
+      if (badgeEl) badgeEl.textContent = `${answered} / ${quizQuestions.length} respondidas`;
+      if (scoreEl) scoreEl.textContent = `Aciertos: ${correct}`;
+      if (fillEl) fillEl.style.width = `${(answered / quizQuestions.length) * 100}%`;
+    }
+
+    function handleQuizResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmar reinicio`;
+        btn.classList.add('is-active');
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reiniciar cuestionario`;
+            btn.classList.remove('is-active');
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reiniciar cuestionario`;
+      btn.classList.remove('is-active');
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    // ---------------------------------------------------------
+    // 8. Six Books Explorer & Study Summary CTA
+    // ---------------------------------------------------------
+    const sixBooks = [
+      {
+        num: `Libro I`,
+        theme: `Principios de la física`,
+        summary: `Exalta a Epicuro liberando a los hombres del miedo religioso. Prueba que nada nace de nada ni vuelve a ella, que solo hay átomos sólidos e indivisibles y vacío, refuta a Heráclito, Empédocles y Anaxágoras, y demuestra la infinitud del todo.`
+      },
+      {
+        num: `Libro II`,
+        theme: `Movimiento, clinamen y mundos`,
+        summary: `Elogio de la serenidad filosófica. Describe el perpetuo choque de los átomos (analogía del polvo en el rayo de sol), introduce el clinamen como base de la creación y el libre albedrío, niega cualidades sensibles a los átomos y afirma mundos innumerables.`
+      },
+      {
+        num: `Libro III`,
+        theme: `Mortalidad del alma`,
+        summary: `Distingue animus y anima como partes corpóreas compuestas de cuatro principios sutiles. Refuta la armonía y la transmigración, prueba que el alma muere con el cuerpo y disipa el temor al Aqueronte.`
+      },
+      {
+        num: `Libro IV`,
+        theme: `Percepción, ensueños y pasión`,
+        summary: `Expone la doctrina de los simulacra o ídolos que explican la visión, los demás sentidos (todos reducidos al tacto) y la infalibilidad sensorial frente a los errores del juicio. Analiza el sueño, los ensueños y las ilusiones de la pasión amorosa.`
+      },
+      {
+        num: `Libro V`,
+        theme: `Cosmos mortal e historia humana`,
+        summary: `Demuestra que la Tierra, el cielo y los astros nacieron por choques casuales y perecerán. Explica los fenómenos celestes por causas naturales, el surgimiento de plantas y animales y la evolución humana: lenguaje, fuego, leyes, metales y artes.`
+      },
+      {
+        num: `Libro VI`,
+        theme: `Meteorología, imán y peste`,
+        summary: `Aplica la explicación física múltiple a truenos, rayos, volcanes, crecidas del Nilo, lagos avernos y atracción magnética de la piedra imán, cerrando el poema con la descripción de la peste de Atenas.`
+      }
+    ];
+
+    function renderBooksGrid() {
+      const grid = document.getElementById('books-grid');
+      if (!grid) return;
+
+      grid.innerHTML = sixBooks.map(function (b, idx) {
+        const explored = appState.exploredBooks.indexOf(idx) !== -1;
+        return `
+          <article class="book-card ${explored ? 'is-explored' : ''}">
+            <div style="display: grid; gap: var(--space-xs);">
+              <div class="book-header">
+                <span class="stat-label" style="margin: 0;">${b.num}</span>
+                <span class="badge ${explored ? 'badge-positive' : ''}">${explored ? 'Explorado' : 'Pendiente'}</span>
+              </div>
+              <h3 class="book-title">${b.theme}</h3>
+              <p class="book-summary">${b.summary}</p>
+            </div>
+            <button type="button" class="btn ${explored ? 'is-active' : ''}" onclick="toggleBookExplored(${idx})">
+              ${explored ? 'Marcar como pendiente' : 'Marcar como explorado'}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      const countEl = document.getElementById('books-explored-count');
+      if (countEl) countEl.textContent = `${appState.exploredBooks.length} / 6 libros marcados`;
+    }
+
+    function toggleBookExplored(idx) {
+      const pos = appState.exploredBooks.indexOf(idx);
+      if (pos === -1) {
+        appState.exploredBooks.push(idx);
+      } else {
+        appState.exploredBooks.splice(pos, 1);
+      }
+      renderBooksGrid();
+      persistState();
+    }
+
+    function copyStudySummary() {
+      const msgEl = document.getElementById('copy-status-msg');
+      const lines = [
+        `GUÍA DE ESTUDIO — DE LA NATURALEZA DE LAS COSAS (LUCRECIO)`,
+        `1. Nada nace de la nada ni vuelve a la nada (Libro I).`,
+        `2. Solo existen cuerpos indivisibles (átomos) y espacio impalpable (vacío).`,
+        `3. El clinamen (desvío mínimo en tiempo y lugar inciertos) rompe el fatalismo y funda la libertad (Libro II).`,
+        `4. Animus y anima son partes corpóreas mortales; tras la muerte cesa todo sentimiento (Libro III).`,
+        `5. Los simulacra explican percepción y sueños; los dioses viven serenos y ajenos al mundo (Libros IV–V).`
+      ].join('\n');
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(lines).then(function () {
+          if (msgEl) msgEl.textContent = `Resumen copiado al portapapeles.`;
+        }).catch(function () {
+          if (msgEl) msgEl.textContent = `Guía lista para consultar en pantalla (portapapeles bloqueado en este visor).`;
+        });
+      } else {
+        if (msgEl) msgEl.textContent = `Guía lista en pantalla para tu repaso de los seis libros.`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 9. Scroll Reveal Observer & Lifecycle Init
+    // ---------------------------------------------------------
+    function setupRevealObserver() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        for (let i = 0; i < items.length; i++) items[i].classList.add('is-revealed');
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-revealed');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (let j = 0; j < items.length; j++) {
+        observer.observe(items[j]);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+            if (Array.isArray(saved.exploredBooks)) {
+              appState.exploredBooks = saved.exploredBooks;
+            }
+            if (typeof saved.soulTopic === 'string' && soulTopics[saved.soulTopic]) {
+              appState.soulTopic = saved.soulTopic;
+            }
+            if (typeof saved.selectedSchool === 'string' && schoolsData[saved.selectedSchool]) {
+              appState.selectedSchool = saved.selectedSchool;
+            }
+          }
+        } catch (err) {
+          /* continue with defaults */
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      selectSchool(appState.selectedSchool);
+      updateDualComparator(appState.dualTarget);
+      selectSoulTopic(appState.soulTopic);
+      renderQuiz();
+      renderBooksGrid();
+      updateDustUIReadouts();
+      startDustCanvas();
+      startClinamenCanvas();
+      setupRevealObserver();
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          startDustCanvas();
+          startClinamenCanvas();
+        }, 180);
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
