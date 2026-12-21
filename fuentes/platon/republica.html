@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>La República de Platón — Estudio Interactivo sobre la Justicia, Calípolis y el Bien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta style) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9e3d1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #f9e4e4;
+      --on-error-container: #7d1a1a;
+
+      /* Semantic tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Cosmic spindle colors (Book X) */
+      --spindle-1: #261b15;
+      --spindle-2: #c99d3b;
+      --spindle-3: #f7f3ec;
+      --spindle-4: #b84a24;
+      --spindle-5: #d4ad54;
+      --spindle-6: #ebe4d8;
+      --spindle-7: #e8c76b;
+      --spindle-8: #dfc073;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Type scale (Narrative, stepped up for Cormorant Garamond x-height) */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.55rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --focus-ring-shadow: 0 0 0 3px rgb(184 74 36 / 0.16);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--primary-hover);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em, .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.6;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .kicker-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Terracotta Defining Treatments */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .arch-card.is-featured .arch-caption {
+      color: var(--on-primary-container);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Navigation & Search Bar */
+    .hero-block {
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-sm);
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: var(--on-primary);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-pill-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-pill-active:hover {
+      background: var(--primary-hover);
+      color: var(--on-primary);
+    }
+
+    /* Panels & Bands */
+    .plaster-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 1px solid var(--outline-variant);
+    }
+    .panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-featured {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Search & Filter Explorer */
+    .search-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-control {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1rem;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .input-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-shadow);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .search-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .result-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Narrative Two-Column Asymmetric Splits */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout-even {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Expandable Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    details.accordion-item {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    details.accordion-item[open] {
+      box-shadow: var(--soft-shadow);
+      border-color: var(--featured-border);
+    }
+    details.accordion-item summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    details.accordion-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.accordion-item summary:hover {
+      background: var(--surface-container);
+    }
+    .accordion-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+      color: var(--on-surface);
+    }
+    .summary-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .summary-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .chevron-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Interactive Polis & Soul Simulator */
+    .polis-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .stratum-card {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .stratum-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+
+    /* Timeline (Education of Guardians) */
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-btn {
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .timeline-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .timeline-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .timeline-age {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .timeline-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    /* Divided Line + Cave Explorer */
+    .divided-line-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr 1.4fr;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .line-segment-btn {
+      min-height: 54px;
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .line-segment-btn:hover {
+      border-color: var(--primary);
+    }
+    .line-segment-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .line-segment-btn.is-active .seg-realm {
+      color: var(--primary-container);
+    }
+    .seg-realm {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .seg-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .svg-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Regimes Stepper & Soul Calculator */
+    .regime-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .slider-val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    tbody tr:hover td {
+      background: var(--background);
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+    .quiz-feedback.is-ok {
+      border-color: var(--tertiary-border);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.is-err {
+      border-color: var(--featured-border);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Call to action & Footer */
+    .cta-band {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .adaptive-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .adaptive-two {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .split-layout,
+      .split-layout-even {
+        grid-template-columns: 1fr;
+      }
+      .divided-line-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .search-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .divided-line-bar {
+        grid-template-columns: 1fr;
+      }
+      .plaster-band,
+      .quiz-card,
+      .cta-band {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO / MASTHEAD -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <span class="kicker">Politeia &middot; Platón (ca. 370 a. C.)</span>
+        <span class="kicker-meta">Traducción de Patricio de Azcárate</span>
+      </div>
+      <h1 class="title">La República: la <em>justicia</em> como armonía del alma y de la Polis</h1>
+      <p class="lede" style="margin-top: var(--space-md);">
+        En el diálogo que mejor condensa su pensamiento, Platón plantea una tesis decisiva: el Estado ideal (<em>Calípolis</em>) y el alma humana poseen la misma estructura moral. Comprender qué es la justicia exige elevar la mirada desde la vida cotidiana en El Pireo hasta la Idea del Bien.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">&#9670; Arquitectura del Diálogo &#9670;</div>
+
+      <!-- Key figures in Terracotta arch cards -->
+      <div class="card-grid">
+        <div class="arch-card is-featured">
+          <div class="arch-label">Eje del Diálogo</div>
+          <div class="arch-figure">La Justicia</div>
+          <div class="arch-caption">Orden interior y virtud suprema</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">Estructura Dual</div>
+          <div class="arch-figure">3 Partes</div>
+          <div class="arch-caption">Alma tripartita &harr; 3 clases sociales</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">Grados del Saber</div>
+          <div class="arch-figure">4 Niveles</div>
+          <div class="arch-caption">De la conjetura a la pura intelección</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">Proporción Geométrica</div>
+          <div class="arch-figure">729&times;</div>
+          <div class="arch-caption">Mayor felicidad del rey justo vs. tirano</div>
+        </div>
+      </div>
+
+      <!-- Quick navigation pills -->
+      <nav class="nav-strip" aria-label="Navegación por secciones">
+        <a class="nav-pill" href="#buscador">Buscador temático</a>
+        <a class="nav-pill" href="#debate-justicia">I. Debate sobre la justicia</a>
+        <a class="nav-pill" href="#calipolis-alma">II. Calípolis y el alma</a>
+        <a class="nav-pill" href="#caverna-conocimiento">III. Caverna y Línea Dividida</a>
+        <a class="nav-pill" href="#regimenes-felicidad">IV. 5 Regímenes y felicidad</a>
+        <a class="nav-pill" href="#mito-er">V. Inmortalidad y Mito de Er</a>
+        <a class="nav-pill" href="#matriz-comparativa">Matriz comparativa</a>
+        <a class="nav-pill" href="#cuestionario">Cuestionario</a>
+        <a class="nav-pill" href="#faq">Preguntas frecuentes</a>
+      </nav>
+    </header>
+
+    <!-- SEARCHABLE INDEX MODULE -->
+    <section id="buscador" class="plaster-band reveal" aria-labelledby="buscador-heading">
+      <div class="kicker-row" style="margin-bottom: var(--space-xs);">
+        <span class="kicker">Explorador Temático</span>
+        <span class="badge-emerald"><i data-lucide="search" aria-hidden="true" style="width:14px;height:14px;"></i> Índice buscable</span>
+      </div>
+      <h2 id="buscador-heading" class="section-title">Busca conceptos, libros o argumentos en <em>La República</em></h2>
+      <p>Filtra por tema o escribe un concepto clave (por ejemplo: <em>Trasímaco</em>, <em>oro</em>, <em>caverna</em>, <em>timocracia</em>, <em>729</em> o <em>huso</em>) para saltar directamente a su explicación.</p>
+
+      <div class="search-toolbar">
+        <div class="field-group">
+          <label class="field-label" for="concept-search">Buscar concepto o personaje</label>
+          <input id="concept-search" class="input-control" type="search" placeholder="Ej. Trasímaco, caverna, templanza, Er…" oninput="filterConcepts()">
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetSearch()">
+          <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Limpiar filtro
+        </button>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filtrar por eje temático">
+        <button type="button" class="btn btn-sm btn-pill-active" data-topic="todos" onclick="setTopicFilter('todos', this)">Todos</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-topic="justicia" onclick="setTopicFilter('justicia', this)">Justicia</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-topic="polis" onclick="setTopicFilter('polis', this)">Polis y Alma</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-topic="conocimiento" onclick="setTopicFilter('conocimiento', this)">Conocimiento</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-topic="regimenes" onclick="setTopicFilter('regimenes', this)">Regímenes</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-topic="alma" onclick="setTopicFilter('alma', this)">Inmortalidad y Er</button>
+      </div>
+
+      <div id="search-status" class="kicker-meta" style="margin-top: var(--space-md);">Mostrando 6 conceptos fundamentales</div>
+      <div id="search-results" class="search-results-grid"></div>
+    </section>
+
+    <!-- SECTION I: EL DEBATE INICIAL DE LA JUSTICIA -->
+    <section id="debate-justicia" class="reveal" aria-labelledby="debate-heading">
+      <div class="kicker-row">
+        <span class="kicker">Libros I y II &middot; El Pireo</span>
+        <span class="kicker-meta">Preludio dialéctico</span>
+      </div>
+      <h2 id="debate-heading" class="section-title">¿Es la justicia un bien <em>en sí misma</em> o solo una máscara útil?</h2>
+
+      <div class="split-layout">
+        <div>
+          <p>
+            La conversación comienza en casa del anciano Céfalo, tras las fiestas de la diosa Bendis en El Pireo. Antes de fundar una ciudad ideal, Sócrates examina y refuta las definiciones convencionales de la justicia, demostrando que ninguna capta su esencia interior.
+          </p>
+          <p>
+            El verdadero giro dramático llega en el Libro II: <strong>Glaucón</strong> y <strong>Adimanto</strong> retan a Sócrates a defender la justicia prescindiendo de premios, honores o castigos divinos. Si alguien pudiera ser injusto impunemente, ¿por qué seguiría siendo justo?
+          </p>
+
+          <blockquote class="pull-quote">
+            «Haznos ver cómo por su naturaleza propia son en el alma en que habitan, tengan o no conocimiento de ello los dioses y los hombres, la una un bien y la otra un mal.»
+            <cite>Reto de Glaucón y Adimanto a Sócrates &middot; Libro II</cite>
+          </blockquote>
+
+          <div class="panel-featured">
+            <h3>La estrategia metodológica de Sócrates</h3>
+            <p>
+              Para responder al reto, Sócrates propone observar la justicia primero en letras grandes: en el nacimiento y estructura de un <strong>Estado</strong>, para luego reconocer sus mismos rasgos en pequeño dentro del <strong>alma individual</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: var(--space-md);">Las 4 posturas refutadas (despliega cada análisis)</h3>
+          <div class="accordion-list">
+            <details class="accordion-item" open>
+              <summary>
+                <div class="summary-meta">
+                  <span class="summary-tag">Céfalo &middot; Libro I</span>
+                  <span>«Decir la verdad y devolver lo recibido»</span>
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true" style="width:20px;height:20px;"></i>
+              </summary>
+              <div class="accordion-body">
+                <p><strong>Refutación de Sócrates:</strong> Si un amigo en su sano juicio te confía sus armas y luego te las reclama habiendo enloquecido, devolvérselas o decirle toda la verdad sería injusto y perjudicial. Las reglas externas rígidas no definen la justicia.</p>
+              </div>
+            </details>
+
+            <details class="accordion-item">
+              <summary>
+                <div class="summary-meta">
+                  <span class="summary-tag">Polemarco (Simónides) &middot; Libro I</span>
+                  <span>«Hacer bien a los amigos y mal a los enemigos»</span>
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true" style="width:20px;height:20px;"></i>
+              </summary>
+              <div class="accordion-body">
+                <p><strong>Refutación de Sócrates:</strong> Primero, las apariencias engañan y podríamos dañar a buenos inocentes creyéndolos enemigos. Segundo, dañar a alguien lo empeora en su virtud humana (como maltratar un caballo lo vuelve peor); y es imposible que el hombre justo vuelva injusto a otro, pues nunca es lícito al justo hacer mal.</p>
+              </div>
+            </details>
+
+            <details class="accordion-item">
+              <summary>
+                <div class="summary-meta">
+                  <span class="summary-tag">Trasímaco &middot; Libro I</span>
+                  <span>«La justicia es lo que conviene al más fuerte»</span>
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true" style="width:20px;height:20px;"></i>
+              </summary>
+              <div class="accordion-body">
+                <p><strong>Refutación de Sócrates:</strong> Todo arte busca el bien de su objeto, no el del artífice: el médico sirve al enfermo, el piloto al marinero y el verdadero gobernante al gobernado (por eso se pagan salarios u honores para aceptar cargos públicos). Además, incluso una banda de ladrones necesita cierta justicia interna para no destruirse entre sí; la injusticia engendra discordia e impotencia.</p>
+              </div>
+            </details>
+
+            <details class="accordion-item">
+              <summary>
+                <div class="summary-meta">
+                  <span class="summary-tag">Glaucón y Adimanto &middot; Libro II</span>
+                  <span>«Pacto de conveniencia y apariencia de virtud»</span>
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true" style="width:20px;height:20px;"></i>
+              </summary>
+              <div class="accordion-body">
+                <p><strong>El argumento del abogado del diablo:</strong> Exponen la opinión común de que cometer injusticia parece provechoso y sufrirla un mal, por lo que las leyes serían un simple compromiso entre débiles, y los educadores solo recomiendan parecer justo por reputación. Esto obliga a Platón a construir toda la ciudad ideal para probar que la justicia es la salud misma del alma.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: CALÍPOLIS Y EL ALMA TRIPARTITA -->
+    <section id="calipolis-alma" class="plaster-band reveal" aria-labelledby="polis-heading">
+      <div class="kicker-row">
+        <span class="kicker">Libros II, III, IV y V &middot; Isomorfismo Estructural</span>
+        <span class="badge-terracotta">Simulador de Armonía</span>
+      </div>
+      <h2 id="polis-heading" class="section-title">Calípolis y el alma tripartita: cada parte en <em>su propio oficio</em></h2>
+      <p>
+        Al pasar del Estado austero y frugal al Estado civilizado («lleno de humores» y necesidades complejas), surge la necesidad de guerreros guardianes y magistrados. Platón descubre que la ciudad justa y el hombre justo comparten exactamente tres principios internos y cuatro virtudes cardinales.
+      </p>
+
+      <div class="split-layout-even" style="margin-top: var(--space-lg);">
+        <!-- Left: Interactive Simulator Controls + Strata Cards -->
+        <div>
+          <div class="field-label" style="margin-bottom: var(--space-xs);">Estado del sistema (Polis e Individuo)</div>
+          <div class="mode-switch" role="group" aria-label="Modo de la Polis y del Alma">
+            <button type="button" id="btn-mode-harmony" class="btn btn-sm btn-pill-active" onclick="setPolisMode('harmony')">Armonía (Justicia)</button>
+            <button type="button" id="btn-mode-usurp" class="btn btn-sm btn-secondary" onclick="setPolisMode('usurp')">Usurpación de funciones (Injusticia)</button>
+          </div>
+
+          <div class="field-label" style="margin-bottom: var(--space-xs);">Inspecciona cada estamento y su metal mítico</div>
+          <div class="polis-controls" role="group" aria-label="Seleccionar estamento">
+            <button type="button" class="btn btn-sm btn-pill-active" data-stratum="racional" onclick="selectStratum('racional', this)">1. Racional &middot; Oro</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-stratum="irascible" onclick="selectStratum('irascible', this)">2. Irascible &middot; Plata</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-stratum="concupiscible" onclick="selectStratum('concupiscible', this)">3. Apetitiva &middot; Hierro</button>
+          </div>
+
+          <div id="polis-detail-box" class="panel" style="background: var(--background);">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Right: SVG Diagram of Soul <-> Polis <-> Virtues -->
+        <div class="svg-frame">
+          <svg id="polis-svg" viewBox="0 0 540 390" role="img" aria-label="Esquema de correspondencia entre las tres partes del alma, las tres clases de Calípolis y las cuatro virtudes cardinales">
+            <!-- Background architectural arch frame -->
+            <rect x="10" y="10" width="520" height="370" rx="12" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="270" y="36" text-anchor="middle" fill="var(--secondary)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">ARMONÍA TRIPARTITA: MICRO Y MACROCOSMOS</text>
+
+            <!-- Column headers -->
+            <text x="105" y="64" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">ALMA HUMANA</text>
+            <text x="270" y="64" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">CLASE EN CALÍPOLIS</text>
+            <text x="435" y="64" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">VIRTUD PROPIA</text>
+
+            <!-- Row 1: Racional -->
+            <g id="svg-row-racional" style="cursor:pointer;" onclick="selectStratumBySvg('racional')">
+              <rect x="28" y="80" width="154" height="66" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <text x="105" y="107" text-anchor="middle" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700">Parte Racional</text>
+              <text x="105" y="128" text-anchor="middle" fill="var(--on-primary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Conoce y delibera</text>
+
+              <line x1="182" y1="113" x2="196" y2="113" stroke="var(--outline)" stroke-width="1.5" />
+
+              <rect x="196" y="80" width="148" height="66" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <text x="270" y="107" text-anchor="middle" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700">Magistrados (Oro)</text>
+              <text x="270" y="128" text-anchor="middle" fill="var(--on-primary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Reyes Filósofos</text>
+
+              <line x1="344" y1="113" x2="358" y2="113" stroke="var(--outline)" stroke-width="1.5" />
+
+              <rect x="358" y="80" width="154" height="66" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <text x="435" y="107" text-anchor="middle" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700">Prudencia</text>
+              <text x="435" y="128" text-anchor="middle" fill="var(--on-primary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Ciencia del buen consejo</text>
+            </g>
+
+            <!-- Row 2: Irascible -->
+            <g id="svg-row-irascible" style="cursor:pointer;" onclick="selectStratumBySvg('irascible')">
+              <rect x="28" y="162" width="154" height="66" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="105" y="189" text-anchor="middle" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700">Parte Irascible</text>
+              <text x="105" y="210" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Fogosidad y coraje</text>
+
+              <line x1="182" y1="195" x2="196" y2="195" stroke="var(--outline)" stroke-width="1.5" />
+
+              <rect x="196" y="162" width="148" height="66" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="270" y="189" text-anchor="middle" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700">Guardianes (Plata)</text>
+              <text x="270" y="210" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Guerreros auxiliares</text>
+
+              <line x1="344" y1="195" x2="358" y2="195" stroke="var(--outline)" stroke-width="1.5" />
+
+              <rect x="358" y="162" width="154" height="66" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="435" y="189" text-anchor="middle" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700">Fortaleza</text>
+              <text x="435" y="210" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Valor frente al temor</text>
+            </g>
+
+            <!-- Row 3: Concupiscible -->
+            <g id="svg-row-concupiscible" style="cursor:pointer;" onclick="selectStratumBySvg('concupiscible')">
+              <rect x="28" y="244" width="154" height="66" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="105" y="271" text-anchor="middle" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700">Parte Apetitiva</text>
+              <text x="105" y="292" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Deseo, sustento y lucro</text>
+
+              <line x1="182" y1="277" x2="196" y2="277" stroke="var(--outline)" stroke-width="1.5" />
+
+              <rect x="196" y="244" width="148" height="66" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="270" y="271" text-anchor="middle" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700">Productores (Hierro)</text>
+              <text x="270" y="292" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Labradores y artesanos</text>
+
+              <line x1="344" y1="277" x2="358" y2="277" stroke="var(--outline)" stroke-width="1.5" />
+
+              <rect x="358" y="244" width="154" height="66" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+              <text x="435" y="271" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700">Templanza</text>
+              <text x="435" y="292" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Acuerdo en todo el cuerpo</text>
+            </g>
+
+            <!-- Bottom unifying bar: Justicia -->
+            <rect id="svg-justice-bar" x="28" y="324" width="484" height="42" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text id="svg-justice-text" x="270" y="350" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">JUSTICIA: Cada parte realiza su función sin invadir las ajenas (acorde armónico)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Education Timeline & Community Rules -->
+      <div style="margin-top: var(--space-xl); border-top: var(--warm-hairline); padding-top: var(--space-lg);">
+        <div class="kicker-row">
+          <span class="kicker">Plan Educativo de los Guardianes &middot; Libros III, V y VII</span>
+          <span class="kicker-meta">Línea de tiempo formativa</span>
+        </div>
+        <h3>Del ritmo musical a la contemplación del Bien (hasta los 50 años)</h3>
+        <div class="timeline-steps" role="group" aria-label="Etapas de educación en Calípolis">
+          <button type="button" class="timeline-btn is-active" data-edu="0" onclick="selectEduStage(0, this)">
+            <span class="timeline-age">Infancia &ndash; 20 años</span>
+            <span class="timeline-title">Gimnasia y Música</span>
+          </button>
+          <button type="button" class="timeline-btn" data-edu="1" onclick="selectEduStage(1, this)">
+            <span class="timeline-age">20 &ndash; 25 años (5 años)</span>
+            <span class="timeline-title">Ciencias y Dialéctica</span>
+          </button>
+          <button type="button" class="timeline-btn" data-edu="2" onclick="selectEduStage(2, this)">
+            <span class="timeline-age">25 &ndash; 40 años (15 años)</span>
+            <span class="timeline-title">Pruebas en la Caverna</span>
+          </button>
+          <button type="button" class="timeline-btn" data-edu="3" onclick="selectEduStage(3, this)">
+            <span class="timeline-age">50 años en adelante</span>
+            <span class="timeline-title">Gobierno del Filósofo</span>
+          </button>
+        </div>
+        <div id="edu-detail" class="panel" style="background: var(--background);"></div>
+      </div>
+    </section>
+
+    <!-- SECTION III: CAVERNA, LÍNEA DIVIDIDA Y REY FILÓSOFO -->
+    <section id="caverna-conocimiento" class="reveal" aria-labelledby="caverna-heading">
+      <div class="kicker-row">
+        <span class="kicker">Libros VI y VII &middot; Epistemología</span>
+        <span class="badge-emerald">Explorador Interactivo</span>
+      </div>
+      <h2 id="caverna-heading" class="section-title">La Línea Dividida y la <em>Alegoría de la Caverna</em></h2>
+      <p>
+        ¿Por qué solo el filósofo está capacitado para gobernar Calípolis? Porque ha recorrido la escala ascendente del conocimiento: desde las sombras de la opinión (<em>doxa</em>) hasta la contemplación inteligible de la <strong>Idea del Bien</strong>, causa de toda verdad y belleza. Selecciona cada tramo de la Línea Dividida para recorrer el ascenso —y el regreso obligatorio— de la caverna.
+      </p>
+
+      <!-- Divided Line Interactive Bar -->
+      <div class="field-label" style="margin-top: var(--space-lg); margin-bottom: var(--space-xs);">La Línea Dividida en 4 grados proporcionales (selecciona un grado)</div>
+      <div class="divided-line-bar" role="group" aria-label="Grados de la Línea Dividida">
+        <button type="button" class="line-segment-btn is-active" data-know="0" onclick="selectKnowledge(0, this)">
+          <span class="seg-realm">Mundo Visible &middot; Opinión</span>
+          <span class="seg-name">1. Figuración / Conjetura</span>
+        </button>
+        <button type="button" class="line-segment-btn" data-know="1" onclick="selectKnowledge(1, this)">
+          <span class="seg-realm">Mundo Visible &middot; Opinión</span>
+          <span class="seg-name">2. Creencia</span>
+        </button>
+        <button type="button" class="line-segment-btn" data-know="2" onclick="selectKnowledge(2, this)">
+          <span class="seg-realm">Mundo Inteligible &middot; Ciencia</span>
+          <span class="seg-name">3. Pensamiento Discursivo</span>
+        </button>
+        <button type="button" class="line-segment-btn" data-know="3" onclick="selectKnowledge(3, this)">
+          <span class="seg-realm">Mundo Inteligible &middot; Ciencia</span>
+          <span class="seg-name">4. Pura Intelección (Razón)</span>
+        </button>
+      </div>
+
+      <div class="split-layout">
+        <!-- SVG Alegoría de la Caverna -->
+        <div class="svg-frame">
+          <svg id="cave-svg" viewBox="0 0 600 370" role="img" aria-label="Esquema interactivo de la Alegoría de la Caverna de Platón">
+            <!-- Exterior sky & Sun -->
+            <rect x="0" y="0" width="600" height="370" fill="var(--background)" />
+            <!-- Cave rock mass -->
+            <path d="M 0,130 L 290,130 L 380,60 L 420,90 L 330,175 L 330,370 L 0,370 Z" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <!-- Cave interior void -->
+            <path d="M 24,185 L 270,185 L 365,105 L 395,125 L 305,215 L 305,345 L 24,345 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1" />
+
+            <!-- Labels of zones -->
+            <text x="42" y="166" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">ANTRO SUBTERRÁNEO (MUNDO VISIBLE)</text>
+            <text x="420" y="34" fill="var(--secondary)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">MUNDO INTELIGIBLE</text>
+
+            <!-- Wall of shadows (left) -->
+            <line x1="45" y1="205" x2="45" y2="335" stroke="var(--on-surface)" stroke-width="4" />
+            <text x="54" y="220" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">Sombras proyectadas</text>
+
+            <!-- Chained prisoners -->
+            <circle id="cave-stage-0" cx="105" cy="292" r="14" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="2" />
+            <rect x="97" y="308" width="16" height="26" rx="3" fill="var(--on-surface)" />
+            <text x="105" y="270" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Cautivos</text>
+
+            <!-- Puppeteers wall (tabique) & Fire -->
+            <rect x="175" y="270" width="14" height="65" fill="var(--outline)" />
+            <circle cx="182" cy="256" r="8" fill="var(--on-surface-variant)" />
+            <text x="182" y="242" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">Figuras y tabique</text>
+
+            <!-- Fire -->
+            <path id="cave-stage-1" d="M 248,330 Q 235,305 248,284 Q 256,298 262,280 Q 274,306 260,330 Z" fill="var(--data-3)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="254" y="346" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Fuego</text>
+
+            <!-- Steep ascent path -->
+            <path d="M 295,215 L 405,120 L 490,120" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 4" />
+            <text x="368" y="182" fill="var(--primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Sendero áspero</text>
+
+            <!-- Water reflections (Stage 3: Discursive thought) -->
+            <ellipse id="cave-stage-2" cx="445" cy="142" rx="34" ry="10" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text x="445" y="168" text-anchor="middle" fill="var(--tertiary)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Reflejos e hipótesis</text>
+
+            <!-- Sun (Stage 4: Idea of the Good) -->
+            <g id="cave-stage-3">
+              <circle cx="530" cy="64" r="24" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+              <circle cx="530" cy="64" r="13" fill="var(--primary)" />
+              <text x="530" y="103" text-anchor="middle" fill="var(--primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">El Sol (Idea del Bien)</text>
+            </g>
+
+            <!-- Active marker beacon -->
+            <circle id="cave-beacon" cx="105" cy="292" r="22" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="4 3" />
+          </svg>
+        </div>
+
+        <!-- Explanation card + Return to Cave toggle -->
+        <div class="panel">
+          <div id="knowledge-detail"></div>
+          <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--warm-hairline);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleReturnDuty()">
+              <i data-lucide="arrow-down-left" aria-hidden="true" style="width:16px;height:16px;"></i>
+              ¿Por qué el filósofo debe regresar a la caverna?
+            </button>
+            <div id="return-duty-note" style="display:none; margin-top: var(--space-md); padding: var(--space-md); background: var(--primary-container); border-radius: var(--rounded); border: 1px solid var(--featured-border);">
+              <p><strong>El deber del Rey Filósofo (Libro VII):</strong> Quienes han contemplado la Idea del Bien no pueden permanecer aislados en la región superior. El Estado los educó para servir como en «la república de las abejas»: deben descender por turnos a las tinieblas de la caverna, acostumbrar sus ojos y gobernar porque, habiendo visto lo verdadero de lo bello y lo justo, no disputarán el poder por vanas sombras.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Philosophical Ruler & Art Critique callouts -->
+      <div class="card-wrapper" style="margin-top: var(--space-lg);">
+        <div class="adaptive-two">
+          <div class="panel">
+            <span class="kicker">Condición de posibilidad &middot; Libro V</span>
+            <h3 style="margin-top: var(--space-xs);">El Rey Filósofo</h3>
+            <p>«Mientras el poder político y la filosofía no se encuentren juntos, jamás nuestro Estado podrá nacer y ver la luz del día.» Platón distingue tres clases de hombres respecto al saber: los ignorantes (no-ser), los amantes de la opinión (que confunden las apariencias cambiantes con la esencia) y los verdaderos filósofos, enamorados de la verdad inmutable.</p>
+          </div>
+          <div class="panel">
+            <span class="kicker">Crítica a la imitación &middot; Libro X</span>
+            <h3 style="margin-top: var(--space-xs);">Tres grados de distancia de la verdad</h3>
+            <p>Mediante el ejemplo de la cama, Platón muestra tres productores: Dios (que crea la esencia única de la cama), el carpintero (que fabrica camas particulares) y el pintor (mero imitador de la apariencia). La poesía trágica y la pintura imitativa se alejan tres grados de la verdad y alimentan la parte irracional e inferior del alma.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: DEGENERACIÓN DE LOS REGÍMENES Y CÁLCULO DE LA FELICIDAD -->
+    <section id="regimenes-felicidad" class="plaster-band reveal" aria-labelledby="regimenes-heading">
+      <div class="kicker-row">
+        <span class="kicker">Libros VIII y IX &middot; Patología Política y Moral</span>
+        <span class="badge-terracotta">Selector + Calculadora del Alma</span>
+      </div>
+      <h2 id="regimenes-heading" class="section-title">De la Aristocracia a la Tiranía: <em>cinco formas de gobierno</em> y de alma</h2>
+      <p>
+        Mientras la justicia tiene una sola forma, el vicio adopta innumerables rostros. Platón describe cómo el Estado perfecto decae paso a paso cuando la razón cede ante el honor, la riqueza y los deseos desenfrenados.
+      </p>
+
+      <!-- 5 Regimes Stepper -->
+      <div class="regime-pills" role="group" aria-label="Seleccionar régimen político">
+        <button type="button" class="btn btn-sm btn-pill-active" data-regime="0" onclick="selectRegime(0, this)">1. Aristocracia</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-regime="1" onclick="selectRegime(1, this)">2. Timocracia</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-regime="2" onclick="selectRegime(2, this)">3. Oligarquía</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-regime="3" onclick="selectRegime(3, this)">4. Democracia</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-regime="4" onclick="selectRegime(4, this)">5. Tiranía</button>
+      </div>
+
+      <div id="regime-detail" class="panel" style="background: var(--background); margin-bottom: var(--space-xl);"></div>
+
+      <!-- Interactive Soul Profile Calculator + Chart.js 729x visualization -->
+      <div class="split-layout-even">
+        <div class="panel" style="background: var(--background);">
+          <span class="kicker">Diagnóstico del Carácter &middot; Libro IX</span>
+          <h3 style="margin-top: var(--space-xs);">Calculadora platónica de los 3 deseos del alma</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Según el Libro IX, existen tres géneros de deseos (verdad, gloria y ganancia). Ajusta la intensidad de cada impulso para descubrir qué carácter platónico predomina y cuál es su placer dominante.
+          </p>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label class="field-label" for="slider-razon">Parte Racional (Amor a la verdad y ciencia)</label>
+              <span id="val-razon" class="slider-val">8</span>
+            </div>
+            <input id="slider-razon" type="range" min="1" max="10" value="8" oninput="updateSoulCalculator()">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label class="field-label" for="slider-honor">Parte Irascible (Deseo de gloria, honor y dominio)</label>
+              <span id="val-honor" class="slider-val">5</span>
+            </div>
+            <input id="slider-honor" type="range" min="1" max="10" value="5" oninput="updateSoulCalculator()">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label class="field-label" for="slider-deseo">Parte Concupiscible (Deseo de riquezas y placeres sensibles)</label>
+              <span id="val-deseo" class="slider-val">3</span>
+            </div>
+            <input id="slider-deseo" type="range" min="1" max="10" value="3" oninput="updateSoulCalculator()">
+          </div>
+
+          <div id="soul-calc-result" class="panel-featured" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="panel" style="background: var(--background);">
+          <span class="kicker">Las 3 Victorias de la Justicia &middot; Libro IX</span>
+          <h3 style="margin-top: var(--space-xs);">Distancia respecto a la felicidad verdadera (1 a 729)</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Platón concluye con un cálculo geométrico cúbico (9&sup3; = 729): la felicidad real del rey filósofo supera en <strong>729 veces</strong> a la aparente felicidad del tirano, pues solo los placeres del conocimiento se nutren del ser verdadero y no son «fantasmas de placer».
+          </p>
+          <div class="chart-box">
+            <canvas id="happiness-chart" aria-label="Gráfico comparativo de la distancia respecto a la felicidad real entre el Rey Filósofo, el Oligarca y el Tirano"></canvas>
+          </div>
+          <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+            Fuente: Libro IX de <em>La República</em> (cálculo de los grados de realidad: Rey = 1, Oligarca = 3, Tirano = 9 en superficie y 9&sup3; = 729 en razón cúbica de sólido).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: INMORTALIDAD DEL ALMA Y EL MITO DE ER -->
+    <section id="mito-er" class="reveal" aria-labelledby="er-heading">
+      <div class="kicker-row">
+        <span class="kicker">Libro X &middot; Escatología y Libre Elección</span>
+        <span class="badge-emerald">Rueda Cósmica Interactiva</span>
+      </div>
+      <h2 id="er-heading" class="section-title">La inmortalidad del alma y el <em>Mito de Er</em></h2>
+
+      <div class="split-layout">
+        <div>
+          <h3>1. La prueba de la simplicidad del alma</h3>
+          <p>
+            Cada realidad posee un mal propio que la altera y un mal ajeno. Al cuerpo lo destruye su mal propio, la enfermedad. El mal propio del alma es el <strong>vicio y la injusticia</strong>; sin embargo, aunque la injusticia corrompe al alma, es incapaz de disolverla ni darle muerte porque el alma es <strong>simple</strong>, no compuesta. Si su propio mal no puede destruirla, mucho menos podrá hacerlo la muerte del cuerpo.
+          </p>
+
+          <h3 style="margin-top: var(--space-lg);">2. El relato de Er el Armenio</h3>
+          <p>
+            Tras morir en combate y volver a la vida a los doce días, Er relata el juicio de las almas: los justos ascienden al cielo recompensados y los injustos descienden bajo tierra para expiar cada falta con un castigo <strong>décuplo</strong> (en ciclos de mil años).
+          </p>
+          <p>
+            Después, las almas llegan ante una columna de luz recta como el arco iris que sostiene el <strong>Huso de la Necesidad</strong>, formado por ocho torteras concéntricas donde ocho sirenas cantan una sola nota formando la armonía cósmica. Allí, cada alma escoge libremente su próximo destino mortal.
+          </p>
+
+          <blockquote class="pull-quote">
+            «Cada uno es responsable de su elección; Dios es inocente.»
+            <cite>Sentencia de la Parca &middot; Mito de Er, Libro X</cite>
+          </blockquote>
+        </div>
+
+        <!-- Interactive Spindle of Necessity SVG -->
+        <div class="panel">
+          <span class="kicker">El Huso de la Necesidad &middot; Libro X</span>
+          <h3 style="margin-top: var(--space-xs);">Explora las 8 torteras concéntricas</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Haz clic en cualquiera de los 8 círculos concéntricos para conocer su color, anchura relativa y velocidad descritos por Platón.
+          </p>
+          <div class="svg-frame" style="margin-bottom: var(--space-md);">
+            <svg id="spindle-svg" viewBox="0 0 360 320" role="img" aria-label="Diagrama interactivo de las ocho torteras concéntricas del Huso de la Necesidad">
+              <rect x="0" y="0" width="360" height="320" fill="var(--background)" />
+              <!-- 8 concentric rings drawn outside-in -->
+              <circle cx="180" cy="160" r="142" fill="var(--spindle-1)" stroke="var(--outline)" stroke-width="1.5" style="cursor:pointer;" onclick="selectSpindleRing(0)" />
+              <circle cx="180" cy="160" r="122" fill="var(--spindle-2)" stroke="var(--on-surface)" stroke-width="1" style="cursor:pointer;" onclick="selectSpindleRing(1)" />
+              <circle cx="180" cy="160" r="105" fill="var(--spindle-3)" stroke="var(--on-surface)" stroke-width="1" style="cursor:pointer;" onclick="selectSpindleRing(2)" />
+              <circle cx="180" cy="160" r="89" fill="var(--spindle-4)" stroke="var(--on-surface)" stroke-width="1" style="cursor:pointer;" onclick="selectSpindleRing(3)" />
+              <circle cx="180" cy="160" r="72" fill="var(--spindle-5)" stroke="var(--on-surface)" stroke-width="1" style="cursor:pointer;" onclick="selectSpindleRing(4)" />
+              <circle cx="180" cy="160" r="56" fill="var(--spindle-6)" stroke="var(--on-surface)" stroke-width="1" style="cursor:pointer;" onclick="selectSpindleRing(5)" />
+              <circle cx="180" cy="160" r="40" fill="var(--spindle-7)" stroke="var(--on-surface)" stroke-width="1" style="cursor:pointer;" onclick="selectSpindleRing(6)" />
+              <circle cx="180" cy="160" r="24" fill="var(--spindle-8)" stroke="var(--on-surface)" stroke-width="1.5" style="cursor:pointer;" onclick="selectSpindleRing(7)" />
+              <!-- Central steel axis -->
+              <circle cx="180" cy="160" r="7" fill="var(--primary)" />
+              <line x1="180" y1="8" x2="180" y2="312" stroke="var(--on-surface)" stroke-width="1.5" stroke-dasharray="3 3" pointer-events="none" />
+              <!-- Selection highlight ring -->
+              <circle id="spindle-highlight" cx="180" cy="160" r="142" fill="none" stroke="var(--primary)" stroke-width="3.5" pointer-events="none" />
+            </svg>
+          </div>
+          <div id="spindle-info" class="panel-featured"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATRIX COMPARATIVA INTEGRAL -->
+    <section id="matriz-comparativa" class="reveal" aria-labelledby="matriz-heading">
+      <div class="kicker-row">
+        <span class="kicker">Síntesis Estructural</span>
+        <span class="kicker-meta">Correspondencias exactas</span>
+      </div>
+      <h2 id="matriz-heading" class="section-title">Matriz comparativa: Alma, Polis, Metales y Regímenes</h2>
+      <p>Resumen unificado de cómo Platón articula la psicología individual, la arquitectura política de Calípolis y la degradación histórica de los Estados.</p>
+
+      <div class="table-wrap" style="margin-top: var(--space-md);">
+        <table>
+          <thead>
+            <tr>
+              <th>Parte del Alma</th>
+              <th>Clase en Calípolis</th>
+              <th>Metal del Mito</th>
+              <th>Virtud Cardinal</th>
+              <th>Placer / Deseo Propio</th>
+              <th>Régimen si Domina</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Racional</strong><br><span style="color:var(--on-surface-variant);font-size:0.875rem;">Piensa y delibera</span></td>
+              <td>Magistrados / Reyes Filósofos</td>
+              <td>Oro</td>
+              <td><strong>Prudencia</strong> (Sabiduría)</td>
+              <td>Verdad y conocimiento del Bien en sí</td>
+              <td><strong>Aristocracia</strong> (Justo)</td>
+            </tr>
+            <tr>
+              <td><strong>Irascible</strong><br><span style="color:var(--on-surface-variant);font-size:0.875rem;">Se irrita y defiende</span></td>
+              <td>Guardianes / Guerreros</td>
+              <td>Plata</td>
+              <td><strong>Fortaleza</strong> (Valor)</td>
+              <td>Gloria, victoria y honores</td>
+              <td><strong>Timocracia</strong> (Esparta / Creta)</td>
+            </tr>
+            <tr>
+              <td><strong>Concupiscible</strong><br><span style="color:var(--on-surface-variant);font-size:0.875rem;">Desea y produce</span></td>
+              <td>Labradores, Artesanos y Mercenarios</td>
+              <td>Hierro y bronce</td>
+              <td><strong>Templanza</strong> (Armonía general al obedecer)</td>
+              <td>Riquezas y placeres sensibles</td>
+              <td><strong>Oligarquía</strong> (avaro), <strong>Democracia</strong> (deseos libres) y <strong>Tiranía</strong> (desenfreno)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE QUIZ -->
+    <section id="cuestionario" class="reveal" aria-labelledby="quiz-heading">
+      <div class="kicker-row">
+        <span class="kicker">Autoevaluación Guiada</span>
+        <span id="quiz-progress-badge" class="badge-emerald">0 de 8 respondidas</span>
+      </div>
+      <h2 id="quiz-heading" class="section-title">Cuestionario de comprensión sobre <em>La República</em></h2>
+      <p>Pon a prueba tu dominio de los argumentos de Platón en los diez libros. Cada respuesta incluye la explicación textual y tu progreso se guarda automáticamente.</p>
+
+      <div class="quiz-card" style="margin-top: var(--space-md);">
+        <div class="kicker-row" style="margin-bottom: var(--space-sm);">
+          <span id="quiz-book-tag" class="kicker">Pregunta 1 de 8</span>
+          <span id="quiz-score-label" class="kicker-meta">Aciertos: 0</span>
+        </div>
+        <h3 id="quiz-question-text"></h3>
+        <div id="quiz-options-list" class="quiz-options"></div>
+        <div id="quiz-feedback-box" class="quiz-feedback" style="display:none;"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--warm-hairline);">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" id="btn-prev-q" class="btn btn-secondary btn-sm" onclick="prevQuestion()">Anterior</button>
+            <button type="button" id="btn-next-q" class="btn btn-primary btn-sm" onclick="nextQuestion()">Siguiente pregunta</button>
+          </div>
+          <button type="button" id="btn-reset-quiz" class="btn btn-secondary btn-sm" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:15px;height:15px;"></i>
+            Reiniciar cuestionario
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="reveal" aria-labelledby="faq-heading">
+      <div class="kicker-row">
+        <span class="kicker">Dudas Frecuentes</span>
+        <span class="kicker-meta">Respuestas basadas en el texto</span>
+      </div>
+      <h2 id="faq-heading" class="section-title">Preguntas frecuentes sobre la obra</h2>
+
+      <div class="accordion-list" style="margin-top: var(--space-md);">
+        <details class="accordion-item">
+          <summary>
+            <span>¿Pueden las mujeres gobernar o ser guardianas en Calípolis?</span>
+            <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true" style="width:20px;height:20px;"></i>
+          </summary>
+          <div class="accordion-body">
+            <p>Sí. En el Libro V y el Libro VII, Sócrates afirma explícitamente que la naturaleza de la mujer es tan apta para la guarda del Estado como la del hombre, y que las mujeres dotadas de aptitud reciben exactamente la misma educación gimnástica, musical y filosófica para ejercer el gobierno.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item">
+          <summary>
+            <span>¿Por qué los guardianes no pueden tener propiedad privada ni oro terrestre?</span>
+            <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true" style="width:20px;height:20px;"></i>
+          </summary>
+          <div class="accordion-body">
+            <p>Porque la propiedad privada y el dinero despertarían intereses particulares contrarios al bien común y dividirían a la ciudad en ricos y pobres. Según el Libro III, los guardianes poseen «oro y plata divina» en su alma y reciben de los ciudadanos solo la manutención necesaria en mesas comunes.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item">
+          <summary>
+            <span>¿Son inamovibles las tres clases sociales del Mito de los Metales?</span>
+            <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true" style="width:20px;height:20px;"></i>
+          </summary>
+          <div class="accordion-body">
+            <p>No. Aunque por lo general los hijos heredan las disposiciones de sus padres, Platón señala que las clases no están separadas por barreras infranqueables: la asignación depende de la aptitud natural y de las pruebas de educación que cada joven supera.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item">
+          <summary>
+            <span>¿Por qué Platón desconfía de las fábulas tradicionales de Homero y Hesíodo?</span>
+            <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true" style="width:20px;height:20px;"></i>
+          </summary>
+          <div class="accordion-body">
+            <p>En los Libros II, III y X, Platón critica que los poetas presenten a los dioses mintiendo, disfrazándose o cometiendo injusticias, así como descripciones terroríficas del Hades que debilitan el valor de los guardianes. Además, la poesía imitativa está alejada en tres grados de la verdad y estimula las pasiones irracionales.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item">
+          <summary>
+            <span>¿Cree Platón que Calípolis puede realizarse en el mundo físico?</span>
+            <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true" style="width:20px;height:20px;"></i>
+          </summary>
+          <div class="accordion-body">
+            <p>Afirma que es difícil, pero no imposible si coinciden en una misma persona el poder político y la verdadera filosofía (Libros V y VII). No obstante, en el cierre del Libro IX añade que, exista o no en la tierra, esta ciudad sirve como un modelo en el cielo para que el sabio funde a su imagen su propia «ciudad interior».</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-band reveal" aria-labelledby="cta-heading">
+      <div style="max-width: 58ch;">
+        <span class="kicker">Síntesis Práctica</span>
+        <h2 id="cta-heading" class="section-title" style="margin-top: var(--space-xs);">Lleva la filosofía de la caverna a la acción</h2>
+        <p style="margin-bottom: 0;">Repasa la correspondencia entre el alma y la Polis, experimenta con los grados del conocimiento o comprueba tus conocimientos en el cuestionario final.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="#caverna-conocimiento" class="btn btn-primary">
+          <i data-lucide="sun" aria-hidden="true" style="width:18px;height:18px;"></i>
+          Explorar la Caverna
+        </a>
+        <a href="#calipolis-alma" class="btn btn-secondary">
+          <i data-lucide="scale" aria-hidden="true" style="width:18px;height:18px;"></i>
+          Simular Armonía
+        </a>
+        <a href="#cuestionario" class="btn btn-secondary">
+          <i data-lucide="check-circle-2" aria-hidden="true" style="width:18px;height:18px;"></i>
+          Ir al Cuestionario
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="source-footer">
+      <div>
+        <strong>Fuente primaria:</strong> Platón, <em>La República</em> (<em>Politeia</em>, ca. 370 a. C.), traducción y argumento introductorio de Patricio de Azcárate.
+      </div>
+      <div>
+        Todos los argumentos, definiciones, proporciones y citas proceden directamente de los diez libros del diálogo.
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA (Backtick template literals only, no trailing commas)
+    // =========================================================================
+    const CONCEPTS_DATA = [
+      {
+        id: `c1`,
+        topic: `justicia`,
+        title: `Definición de la justicia`,
+        book: `Libros I y IV`,
+        summary: `No consiste en devolver depósitos a un demente ni en dañar enemigos, sino en que cada parte del alma y cada clase del Estado haga su propio oficio sin invadir los ajenos.`,
+        target: `#debate-justicia`
+      },
+      {
+        id: `c2`,
+        topic: `polis`,
+        title: `Mito de los Metales y Calípolis`,
+        book: `Libros III y IV`,
+        summary: `Fábula pedagógica: el Dios puso oro en los gobernantes, plata en los guardianes y hierro/bronce en labradores y artesanos, aunque sin barreras infranqueables según la aptitud.`,
+        target: `#calipolis-alma`
+      },
+      {
+        id: `c3`,
+        topic: `conocimiento`,
+        title: `Línea Dividida y Alegoría de la Caverna`,
+        book: `Libros VI y VII`,
+        summary: `Cuatro grados de conocimiento: figuración/conjetura y creencia (mundo visible) frente a pensamiento discursivo y pura intelección de la Idea del Bien (mundo inteligible).`,
+        target: `#caverna-conocimiento`
+      },
+      {
+        id: `c4`,
+        topic: `conocimiento`,
+        title: `El Rey Filósofo y la educación`,
+        book: `Libros V y VII`,
+        summary: `Solo habrá salvación para los Estados cuando gobiernen filósofos formados durante 50 años en gimnasia, música, cálculo, geometría, dialéctica y servicio práctico.`,
+        target: `#caverna-conocimiento`
+      },
+      {
+        id: `c5`,
+        topic: `regimenes`,
+        title: `5 Regímenes y el cálculo 729×`,
+        book: `Libros VIII y IX`,
+        summary: `Degeneración desde la Aristocracia hacia Timocracia, Oligarquía, Democracia y Tiranía. El rey justo es 729 veces más feliz que el tirano.`,
+        target: `#regimenes-felicidad`
+      },
+      {
+        id: `c6`,
+        topic: `alma`,
+        title: `Inmortalidad del alma y Mito de Er`,
+        book: `Libro X`,
+        summary: `El alma es simple e indestructible por el vicio. En el relato de Er, las almas contemplan el Huso de la Necesidad de 8 torteras y eligen libremente su destino.`,
+        target: `#mito-er`
+      }
+    ];
+
+    const STRATA_DATA = {
+      racional: {
+        title: `Parte Racional · Magistrados Filósofos (Oro)`,
+        virtue: `Prudencia (Sabiduría)`,
+        harmonyDesc: `En el alma justa, la razón manda con ciencia del buen consejo porque conoce lo útil para cada parte y para el todo. En Calípolis, es la clase menos numerosa, elegida tras superar pruebas de dolor, temor y seducción hasta los 50 años.`,
+        usurpDesc: `Cuando la razón es desplazada por el amor al dinero o al desenfreno (como en la Oligarquía o Tiranía), la inteligencia queda esclavizada al servicio de las bestias interiores y el Estado pierde su brújula moral.`
+      },
+      irascible: {
+        title: `Parte Irascible · Guardianes Guerreros (Plata)`,
+        virtue: `Fortaleza (Valor)`,
+        harmonyDesc: `Es la fogosidad que secunda naturalmente a la razón cuando no ha sido corrompida: combate los apetitos desordenados en el interior y defiende la ciudad de los enemigos. Viven sin propiedad privada ni oro terrestre, comiendo en mesas comunes.`,
+        usurpDesc: `Si la parte irascible se rebela contra la razón (Timocracia), el honor militar y el afán de gloria desplazan a la filosofía; o peor aún, si se somete a la avaricia, el león interior degenera en adulador.`
+      },
+      concupiscible: {
+        title: `Parte Apetitiva · Labradores y Artesanos (Hierro y Bronce)`,
+        virtue: `Templanza (Armonía general)`,
+        harmonyDesc: `Comprende los deseos de alimento, bebida, amor y riquezas. En armonía, la templanza crea un concierto entre gobernantes y gobernados sobre quién debe mandar. Si el zapatero y el labrador hacen su oficio, la ciudad prospera.`,
+        usurpDesc: `Si el artesano invade la función del guerrero o del magistrado, o si los apetitos dominan el alma, sobreviene la ruina del Estado: «esta confusión de papeles es el azote llamado injusticia».`
+      }
+    };
+
+    const EDU_STAGES = [
+      {
+        age: `Infancia hasta los 20 años`,
+        title: `Gimnasia para el cuerpo y Música para el alma`,
+        body: `Formación del carácter mediante el ritmo, la armonía y relatos depurados: se prohíben las fábulas donde los dioses mienten o cambian de forma y las descripciones espantosas del Hades que debiliten el valor. Los jóvenes muestran así si poseen un natural a la vez manso con los conciudadanos, fogoso con los enemigos y amante del saber.`
+      },
+      {
+        age: `De los 20 a los 25 años (5 años)`,
+        title: `Ciencias abstractas: Cálculo, Geometría y Dialéctica`,
+        body: `Quienes destacan en las pruebas iniciales se consagran durante cinco años al estudio profundo de los números y la geometría, no con fines mercantiles, sino para elevar el alma desde el mundo cambiante de la generación hacia la esencia inmutable y el preludio de la dialéctica.`
+      },
+      {
+        age: `De los 25 a los 40 años (15 años)`,
+        title: `Descenso a la caverna: empleos militares y servicio público`,
+        body: `Durante quince años asumen los trabajos propios de los guerreros y cargos públicos. Se observa si resisten firmes en medio de las distracciones, el dolor, el combate y la seducción de los placeres, manteniendo la convicción del bien público sin dejarse engañar.`
+      },
+      {
+        age: `Desde los 50 años en adelante`,
+        title: `Contemplación del Bien en sí y gobierno por turnos`,
+        body: `Solo quienes superan con honor las pruebas hasta los cincuenta años contemplan directamente la Idea del Bien y asumen por turnos el gobierno de Calípolis —sin distinción entre hombres y mujeres dotadas de aptitud—, tomando el orden divino como modelo para la ciudad.`
+      }
+    ];
+
+    const KNOWLEDGE_LEVELS = [
+      {
+        realm: `Mundo Visible · Opinión (Doxa)`,
+        name: `1. Figuración / Conjetura (Eikasía)`,
+        object: `Imágenes, sombras y reflejos en el agua o superficies tersas`,
+        cave: `Los prisioneros encadenados desde la infancia que solo ven las sombras proyectadas en el muro del antro subterráneo y las toman por la única realidad.`,
+        character: `Confusión e incertidumbre máximas; se confunde la apariencia derivada con la cosa misma.`,
+        beacon: { x: 105, y: 292 }
+      },
+      {
+        realm: `Mundo Visible · Opinión (Doxa)`,
+        name: `2. Creencia (Pistis)`,
+        object: `Objetos sensibles reales: animales, plantas y obras de la naturaleza o del arte`,
+        cave: `El prisionero liberado que se vuelve hacia el tabique y el fuego, descubriendo las estatuas y figuras artificiales que proyectaban aquellas sombras.`,
+        character: `Conocimiento superior a la mera sombra, pero aún sujeto al cambio continuo del mundo sensible.`,
+        beacon: { x: 254, y: 305 }
+      },
+      {
+        realm: `Mundo Inteligible · Ciencia (Episteme)`,
+        name: `3. Pensamiento Discursivo (Diánoia)`,
+        object: `Hipótesis y figuras geométricas o matemáticas usadas como apoyo`,
+        cave: `Al salir al exterior de día, el liberado aún no soporta el sol y mira primero los reflejos de los seres reales en las aguas.`,
+        character: `El alma razona mediante deducciones rigurosas (geometría, cálculo), pero parte de suposiciones sin remontarse al primer principio absoluto.`,
+        beacon: { x: 445, y: 142 }
+      },
+      {
+        realm: `Mundo Inteligible · Ciencia (Episteme)`,
+        name: `4. Pura Intelección / Razón (Noesis)`,
+        object: `Las Ideas puras y la Idea del Bien (primer principio sin hipótesis)`,
+        cave: `Contemplación directa del Sol, comprendiendo que produce la luz, las estaciones y todo cuanto existe de bello, recto y verdadero.`,
+        character: `Método dialéctico puro: prescinde de todo apoyo sensible, asciende hasta la Idea del Bien y desde ella desciende a cada conclusión con plena certeza.`,
+        beacon: { x: 530, y: 64 }
+      }
+    ];
+
+    const REGIMES_DATA = [
+      {
+        name: `1. Aristocracia (El Estado Justo)`,
+        soul: `Hombre Justo y Filosófico`,
+        principle: `Sabiduría y bien común`,
+        cause: `Gobierno de los mejores en virtud y ciencia; total armonía entre las tres clases y ausencia de propiedad privada en los guardianes.`,
+        portrait: `Su alma está concertada como una armonía musical: la razón manda, el valor obedece y los deseos están moderados. Es el único verdaderamente libre y dichoso.`
+      },
+      {
+        name: `2. Timocracia (Creta y Esparta)`,
+        soul: `Hombre Timocrático (Ambicioso)`,
+        principle: `Honor, gloria y guerra`,
+        cause: `Nace al alterarse la armonía dirigente; los guardianes empiezan a desear bienes materiales en secreto y prevalece el elemento fogoso sobre el racional.`,
+        portrait: `Es rudo con los esclavos, obediente con los magistrados, apasionado por la caza, los ejercicios y los triunfos militares, pero menos amigo de las Musas y la razón.`
+      },
+      {
+        name: `3. Oligarquía`,
+        soul: `Hombre Oligárquico (Avaro e Interesado)`,
+        principle: `Riqueza y censo de fortuna`,
+        cause: `El amor al oro sustituye al amor a la gloria; solo gobiernan los ricos. La ciudad se fractura en dos Estados enemigos: ricos y pobres.`,
+        portrait: `Reprime sus pasiones costosas por pura tacañería, no por virtud. En su interior libran batalla dos hombres distintos y carece de verdadera unidad moral.`
+      },
+      {
+        name: `4. Democracia`,
+        soul: `Hombre Democrático`,
+        principle: `Libertad ilimitada e igualdad indistinta`,
+        cause: `Los pobres vencen a los ricos y reparten el poder por igual. Es un régimen cómodo donde «nadie manda», surgen «zánganos» ociosos con aguijón y se mezcla lo igual con lo desigual.`,
+        portrait: `Vive al día entregándose por igual a placeres necesarios e innecesarios, pasando de la embriaguez al estudio ligero sin orden ni jerarquía interior.`
+      },
+      {
+        name: `5. Tiranía`,
+        soul: `Hombre Tiránico`,
+        principle: `Poder absoluto y desenfreno de los apetitos`,
+        cause: `Nace del exceso de libertad democrática: el pueblo encumbra a un supuesto protector que elimina rivales, se rodea de mercenarios extranjeros y somete la ciudad.`,
+        portrait: `Esclavo de sus propias pasiones tiránicas, vive rodeado de temor, odio y aduladores. Es el más desgraciado de los hombres, y más aún si gobierna un Estado.`
+      }
+    ];
+
+    const SPINDLE_RINGS = [
+      {
+        ring: `1.ª Tortera (Exterior)`,
+        width: `La más ancha de todas`,
+        color: `Borde estrellado`,
+        speed: `Gira con todo el huso en movimiento uniforme`,
+        note: `Su borde circular exterior abarca todo el conjunto celeste; una sirena canta en su esfera una nota constante que se funde con las otras siete.`
+      },
+      {
+        ring: `2.ª Tortera`,
+        width: `La más estrecha (8.º lugar en anchura)`,
+        color: `Amarillo (semejante al quinto círculo)`,
+        speed: `Quinta en velocidad entre los círculos interiores`,
+        note: `Gira lentamente en dirección contraria al movimiento uniforme del huso exterior.`
+      },
+      {
+        ring: `3.ª Tortera`,
+        width: `Séptima en anchura`,
+        color: `El más blanco de todos`,
+        speed: `Cuarta en velocidad entre los círculos interiores`,
+        note: `Emite su propia nota fija por voz de su sirena, contribuyendo a la octava armónica.`
+      },
+      {
+        ring: `4.ª Tortera`,
+        width: `Tercera en anchura`,
+        color: `Ligeramente encarnado (rojizo)`,
+        speed: `Tercera en velocidad`,
+        note: `Se mueve en sentido inverso al huso principal entre las rodillas de la Necesidad.`
+      },
+      {
+        ring: `5.ª Tortera`,
+        width: `Sexta en anchura`,
+        color: `Tira a amarillo (como el segundo)`,
+        speed: `Igual en velocidad a la sexta y séptima`,
+        note: `Comparte la cadencia media del conjunto planetario descrito en el Mito de Er.`
+      },
+      {
+        ring: `6.ª Tortera`,
+        width: `Segunda en anchura`,
+        color: `Segundo en blancura`,
+        speed: `Igual en velocidad a la quinta y séptima`,
+        note: `Es uno de los bordes más amplios tras la esfera estrellada exterior.`
+      },
+      {
+        ring: `7.ª Tortera`,
+        width: `Quinta en anchura`,
+        color: `Muy brillante`,
+        speed: `Igual en velocidad a la quinta y sexta`,
+        note: `Comunica su color y resplandor propio a la octava tortera interior.`
+      },
+      {
+        ring: `8.ª Tortera (Interior)`,
+        width: `Cuarta en anchura`,
+        color: `Toma su color y brillo de la séptima`,
+        speed: `El movimiento más rápido de los siete círculos internos`,
+        note: `Rodea directamente el tronco de acero del Huso de la Necesidad.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        book: `Libro I · El Debate Inicial`,
+        q: `¿Por qué refuta Sócrates la definición de Polemarco de que la justicia es hacer bien a los amigos y mal a los enemigos?`,
+        options: [
+          `Porque las leyes de Atenas prohíben la guerra contra otros pueblos`,
+          `Porque un hombre justo es incapaz de dañar a nadie ni de volver injusto a otro`,
+          `Porque los amigos siempre terminan traicionando al Estado`
+        ],
+        correct: 1,
+        explanation: `Sócrates compara al hombre con el caballo o el músico: hacer daño empeora al otro en su virtud propia (la justicia), y el hombre justo nunca puede volver injusto a otro ni hacer el mal.`
+      },
+      {
+        book: `Libro I · Contra Trasímaco`,
+        q: `Frente a la tesis de Trasímaco («la justicia conviene al más fuerte»), ¿qué afirma Sócrates sobre todo verdadero arte de gobernar?`,
+        options: [
+          `Todo arte busca el bien de su objeto subordinado, como el médico busca el del enfermo`,
+          `El gobernante debe enriquecerse igual que el pastor con su rebaño`,
+          `La injusticia siempre genera mayor fuerza y unidad dentro de las bandas`
+        ],
+        correct: 0,
+        explanation: `El médico sirve al enfermo y el piloto al marinero; el gobernante en cuanto tal busca el bien del gobernado (por ello hacen falta salarios u honores para aceptar cargos públicos).`
+      },
+      {
+        book: `Libro III · Mito de los Metales`,
+        q: `En la fábula fundacional de Calípolis, ¿qué metal puso el Dios en la composición de los guerreros auxiliares?`,
+        options: [
+          `Oro puro`,
+          `Hierro y bronce`,
+          `Plata`
+        ],
+        correct: 2,
+        explanation: `Platón atribuye oro a quienes gobiernan (magistrados filósofos), plata a los guerreros guardianes y hierro o metal a los labradores y artesanos.`
+      },
+      {
+        book: `Libro IV · Las Virtudes`,
+        q: `¿Cómo define Platón la virtud de la Templanza en el Estado y en el alma?`,
+        options: [
+          `Como el valor exclusivo de los guerreros ante el peligro`,
+          `Como el acuerdo y armonía entre quien debe gobernar y quienes deben obedecer`,
+          `Como la astucia comercial de los artesanos`
+        ],
+        correct: 1,
+        explanation: `A diferencia de la prudencia (magistrados) y la fortaleza (guerreros), la templanza es una armonía que reside en todo el Estado cuando todas las partes concuerdan en que mande la razón.`
+      },
+      {
+        book: `Libros VI y VII · Epistemología`,
+        q: `En la Línea Dividida, ¿qué facultad del alma corresponde al tramo superior del mundo inteligible (las Ideas y el Bien)?`,
+        options: [
+          `La figuración o conjetura sobre sombras`,
+          `El pensamiento discursivo de los geómetras que parte de hipótesis`,
+          `La pura intelección o razón mediante la dialéctica`
+        ],
+        correct: 2,
+        explanation: `La pura intelección (razón dialéctica) utiliza las hipótesis solo como peldaños para elevarse sin apoyo sensible hasta un primer principio absoluto: la Idea del Bien.`
+      },
+      {
+        book: `Libro VII · Alegoría de la Caverna`,
+        q: `Una vez que el filósofo contempla el Sol (la Idea del Bien), ¿qué le exige el Estado ideal?`,
+        options: [
+          `Permanecer aislado en la contemplación filosófica para no contaminarse`,
+          `Descender por turnos a la caverna para gobernar y ayudar a los cautivos`,
+          `Destruir el fuego de la caverna y prohibir las artes`
+        ],
+        correct: 1,
+        explanation: `Como en la república de las abejas, los filósofos educados por Calípolis deben descender por turnos a la morada común y gobernar porque distinguen mejor las sombras tras haber visto la verdad.`
+      },
+      {
+        book: `Libros VIII y IX · Regímenes y Felicidad`,
+        q: `¿Cuál es la proporción geométrica exacta con la que Platón estima cuánto más feliz es el rey justo respecto al tirano?`,
+        options: [
+          `3 veces más feliz`,
+          `100 veces más feliz`,
+          `729 veces más feliz`
+        ],
+        correct: 2,
+        explanation: `En el Libro IX, el tirano dista 9 grados del rey en realidad del placer; al elevar esa proporción al cubo como sólidos proporcionales (9³), resulta que el rey es 729 veces más feliz.`
+      },
+      {
+        book: `Libro X · Inmortalidad y Mito de Er`,
+        q: `¿Por qué sostiene Platón que el vicio y la injusticia no pueden hacer perecer al alma?`,
+        options: [
+          `Porque el alma es simple e indisoluble, a diferencia del cuerpo compuesto`,
+          `Porque los dioses perdonan siempre a los injustos tras la muerte`,
+          `Porque el alma no participa en ninguna elección libre`
+        ],
+        correct: 0,
+        explanation: `Aunque el vicio altera y corrompe moralmente al alma, no puede disolverla ni matarla porque el alma es simple; y si su propio mal no la destruye, tampoco lo hará la enfermedad del cuerpo.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let appState = {
+      topic: `todos`,
+      searchQuery: ``,
+      polisMode: `harmony`,
+      stratum: `racional`,
+      eduStage: 0,
+      knowledgeIdx: 0,
+      returnDutyOpen: false,
+      regimeIdx: 0,
+      soulRazon: 8,
+      soulHonor: 5,
+      soulDeseo: 3,
+      spindleIdx: 0,
+      quizCurrent: 0,
+      quizAnswers: {} // { [idx]: selectedOptionIndex }
+    };
+
+    let happinessChart = null;
+
+    // =========================================================================
+    // PERSISTENCE HELPERS
+    // =========================================================================
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback in standalone preview
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = Object.assign({}, appState, loaded);
+          }
+        }
+      } catch (err) {
+        // Silent fallback
+      }
+    }
+
+    // =========================================================================
+    // SEARCH & FILTER
+    // =========================================================================
+    function setTopicFilter(topic, btn) {
+      appState.topic = topic;
+      const buttons = document.querySelectorAll(`[data-topic]`);
+      buttons.forEach(function (el) {
+        el.classList.remove(`btn-pill-active`);
+        el.classList.add(`btn-secondary`);
+      });
+      if (btn) {
+        btn.classList.remove(`btn-secondary`);
+        btn.classList.add(`btn-pill-active`);
+      }
+      renderConcepts();
+      saveAppState();
+    }
+
+    function filterConcepts() {
+      const input = document.getElementById(`concept-search`);
+      if (input) {
+        appState.searchQuery = input.value;
+      }
+      renderConcepts();
+      saveAppState();
+    }
+
+    function resetSearch() {
+      appState.topic = `todos`;
+      appState.searchQuery = ``;
+      const input = document.getElementById(`concept-search`);
+      if (input) input.value = ``;
+      const firstBtn = document.querySelector(`[data-topic="todos"]`);
+      setTopicFilter(`todos`, firstBtn);
+    }
+
+    function renderConcepts() {
+      const container = document.getElementById(`search-results`);
+      const status = document.getElementById(`search-status`);
+      if (!container) return;
+
+      const q = (appState.searchQuery || ``).trim().toLowerCase();
+      const filtered = CONCEPTS_DATA.filter(function (item) {
+        const matchTopic = appState.topic === `todos` || item.topic === appState.topic;
+        const text = (item.title + ` ` + item.book + ` ` + item.summary).toLowerCase();
+        const matchQuery = !q || text.indexOf(q) !== -1;
+        return matchTopic && matchQuery;
+      });
+
+      if (status) {
+        status.textContent = filtered.length === 1
+          ? `1 concepto encontrado`
+          : `Mostrando ` + filtered.length + ` conceptos fundamentales`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="panel" style="grid-column: 1 / -1; background: var(--background);">
+          <p><strong>Sin coincidencias.</strong> No hay conceptos que coincidan con tu búsqueda actual.</p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="resetSearch()">Mostrar todos los conceptos</button>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(function (item) {
+        return `<article class="result-card">
+          <div>
+            <span class="kicker" style="font-size: 0.6875rem;">` + item.book + `</span>
+            <h3 style="margin-top: var(--space-xs); font-size: 1.25rem;">` + item.title + `</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">` + item.summary + `</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary btn-sm" href="` + item.target + `">Ir a la sección</a>
+          </div>
+        </article>`;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // POLIS & SOUL SIMULATOR
+    // =========================================================================
+    function setPolisMode(mode) {
+      appState.polisMode = mode;
+      const btnH = document.getElementById(`btn-mode-harmony`);
+      const btnU = document.getElementById(`btn-mode-usurp`);
+      if (btnH && btnU) {
+        if (mode === `harmony`) {
+          btnH.className = `btn btn-sm btn-pill-active`;
+          btnU.className = `btn btn-sm btn-secondary`;
+        } else {
+          btnU.className = `btn btn-sm btn-pill-active`;
+          btnH.className = `btn btn-sm btn-secondary`;
+        }
+      }
+      renderPolisSimulator();
+      saveAppState();
+    }
+
+    function selectStratum(stratum, btn) {
+      appState.stratum = stratum;
+      const btns = document.querySelectorAll(`[data-stratum]`);
+      btns.forEach(function (el) {
+        el.className = `btn btn-sm btn-secondary`;
+      });
+      if (btn) {
+        btn.className = `btn btn-sm btn-pill-active`;
+      }
+      renderPolisSimulator();
+      saveAppState();
+    }
+
+    function selectStratumBySvg(stratum) {
+      const btn = document.querySelector(`[data-stratum="` + stratum + `"]`);
+      selectStratum(stratum, btn);
+    }
+
+    function renderPolisSimulator() {
+      const box = document.getElementById(`polis-detail-box`);
+      const data = STRATA_DATA[appState.stratum];
+      if (!box || !data) return;
+
+      const isHarmony = appState.polisMode === `harmony`;
+      const badgeHtml = isHarmony
+        ? `<span class="badge-emerald">Armonía · ` + data.virtue + `</span>`
+        : `<span class="badge-terracotta">Injusticia · Confusión de funciones</span>`;
+
+      box.innerHTML = `
+        <div style="margin-bottom: var(--space-sm);">` + badgeHtml + `</div>
+        <h3>` + data.title + `</h3>
+        <p>` + (isHarmony ? data.harmonyDesc : data.usurpDesc) + `</p>
+      `;
+
+      // Update SVG highlight
+      const rows = [`racional`, `irascible`, `concupiscible`];
+      rows.forEach(function (key) {
+        const g = document.getElementById(`svg-row-` + key);
+        if (!g) return;
+        const rects = g.querySelectorAll(`rect`);
+        const active = key === appState.stratum;
+        rects.forEach(function (r) {
+          if (active) {
+            r.setAttribute(`fill`, isHarmony ? `var(--primary-container)` : `var(--error-container)`);
+            r.setAttribute(`stroke`, isHarmony ? `var(--primary)` : `var(--error)`);
+            r.setAttribute(`stroke-width`, `2.5`);
+          } else {
+            r.setAttribute(`fill`, `var(--surface-container-low)`);
+            r.setAttribute(`stroke`, `var(--outline-variant)`);
+            r.setAttribute(`stroke-width`, `1.5`);
+          }
+        });
+      });
+
+      const jBar = document.getElementById(`svg-justice-bar`);
+      const jText = document.getElementById(`svg-justice-text`);
+      if (jBar && jText) {
+        if (isHarmony) {
+          jBar.setAttribute(`fill`, `var(--tertiary-container)`);
+          jBar.setAttribute(`stroke`, `var(--tertiary)`);
+          jText.setAttribute(`fill`, `var(--on-tertiary-container)`);
+          jText.textContent = `JUSTICIA: Cada parte realiza su función sin invadir las ajenas (acorde armónico)`;
+        } else {
+          jBar.setAttribute(`fill`, `var(--error-container)`);
+          jBar.setAttribute(`stroke`, `var(--error)`);
+          jText.setAttribute(`fill`, `var(--on-error-container)`);
+          jText.textContent = `INJUSTICIA: Usurpación de papeles — trastorno y ruina del Estado y del alma`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // EDUCATION TIMELINE
+    // =========================================================================
+    function selectEduStage(idx, btn) {
+      appState.eduStage = idx;
+      const btns = document.querySelectorAll(`[data-edu]`);
+      btns.forEach(function (el) {
+        el.classList.remove(`is-active`);
+      });
+      if (btn) btn.classList.add(`is-active`);
+      renderEduStage();
+      saveAppState();
+    }
+
+    function renderEduStage() {
+      const box = document.getElementById(`edu-detail`);
+      const stage = EDU_STAGES[appState.eduStage];
+      if (!box || !stage) return;
+      box.innerHTML = `
+        <span class="kicker">` + stage.age + `</span>
+        <h3 style="margin-top: var(--space-xs);">` + stage.title + `</h3>
+        <p style="margin-bottom: 0;">` + stage.body + `</p>
+      `;
+    }
+
+    // =========================================================================
+    // KNOWLEDGE / CAVE EXPLORER
+    // =========================================================================
+    function selectKnowledge(idx, btn) {
+      appState.knowledgeIdx = idx;
+      const btns = document.querySelectorAll(`[data-know]`);
+      btns.forEach(function (el) {
+        el.classList.remove(`is-active`);
+      });
+      if (btn) btn.classList.add(`is-active`);
+      renderKnowledge();
+      saveAppState();
+    }
+
+    function renderKnowledge() {
+      const box = document.getElementById(`knowledge-detail`);
+      const item = KNOWLEDGE_LEVELS[appState.knowledgeIdx];
+      if (!box || !item) return;
+
+      box.innerHTML = `
+        <span class="kicker">` + item.realm + `</span>
+        <h3 style="margin-top: var(--space-xs);">` + item.name + `</h3>
+        <p><strong>Objeto propio:</strong> ` + item.object + `</p>
+        <p><strong>Correspondencia en la Caverna:</strong> ` + item.cave + `</p>
+        <p style="margin-bottom: 0;"><strong>Carácter epistemológico:</strong> ` + item.character + `</p>
+      `;
+
+      const beacon = document.getElementById(`cave-beacon`);
+      if (beacon) {
+        beacon.setAttribute(`cx`, String(item.beacon.x));
+        beacon.setAttribute(`cy`, String(item.beacon.y));
+      }
+    }
+
+    function toggleReturnDuty() {
+      appState.returnDutyOpen = !appState.returnDutyOpen;
+      const note = document.getElementById(`return-duty-note`);
+      if (note) {
+        note.style.display = appState.returnDutyOpen ? `block` : `none`;
+      }
+      saveAppState();
+    }
+
+    // =========================================================================
+    // REGIMES STEPPER & SOUL CALCULATOR & CHART
+    // =========================================================================
+    function selectRegime(idx, btn) {
+      appState.regimeIdx = idx;
+      const btns = document.querySelectorAll(`[data-regime]`);
+      btns.forEach(function (el) {
+        el.className = `btn btn-sm btn-secondary`;
+      });
+      if (btn) btn.className = `btn btn-sm btn-pill-active`;
+      renderRegime();
+      saveAppState();
+    }
+
+    function renderRegime() {
+      const box = document.getElementById(`regime-detail`);
+      const reg = REGIMES_DATA[appState.regimeIdx];
+      if (!box || !reg) return;
+      box.innerHTML = `
+        <div class="kicker-row" style="margin-bottom: var(--space-xs);">
+          <span class="kicker">Carácter individual: ` + reg.soul + `</span>
+          <span class="badge-terracotta">Principio: ` + reg.principle + `</span>
+        </div>
+        <h3>` + reg.name + `</h3>
+        <p><strong>Génesis política:</strong> ` + reg.cause + `</p>
+        <p style="margin-bottom: 0;"><strong>Retrato psicológico:</strong> ` + reg.portrait + `</p>
+      `;
+    }
+
+    function updateSoulCalculator() {
+      const sR = document.getElementById(`slider-razon`);
+      const sH = document.getElementById(`slider-honor`);
+      const sD = document.getElementById(`slider-deseo`);
+      if (sR) appState.soulRazon = Number(sR.value);
+      if (sH) appState.soulHonor = Number(sH.value);
+      if (sD) appState.soulDeseo = Number(sD.value);
+      renderSoulCalculator();
+      saveAppState();
+    }
+
+    function renderSoulCalculator() {
+      const vR = document.getElementById(`val-razon`);
+      const vH = document.getElementById(`val-honor`);
+      const vD = document.getElementById(`val-deseo`);
+      const resBox = document.getElementById(`soul-calc-result`);
+      if (vR) vR.textContent = String(appState.soulRazon);
+      if (vH) vH.textContent = String(appState.soulHonor);
+      if (vD) vD.textContent = String(appState.soulDeseo);
+      if (!resBox) return;
+
+      const r = appState.soulRazon;
+      const h = appState.soulHonor;
+      const d = appState.soulDeseo;
+
+      let title = `Carácter Filosófico (Aristocrático)`;
+      let detail = `Predomina el deseo de verdad y conocimiento. Según el Libro IX, el filósofo es el único juez competente (por experiencia, reflexión y razón) y bebe su felicidad en los únicos placeres reales y puros.`;
+
+      if (h > r && h >= d) {
+        title = `Carácter Timocrático (Ambicioso)`;
+        detail = `Domina la fogosidad orientada a los honores y la victoria. Ocupa el segundo lugar en felicidad según el juicio del sabio, pero sacrifica la guía plena de la razón.`;
+      } else if (d > r && d > h) {
+        if (d >= 8 && r <= 3) {
+          title = `Carácter Tiránico (Apetitos desenfrenados)`;
+          detail = `Cuando el apetito avasalla por completo a la razón y la templanza desaparece, el alma queda esclavizada por pasiones tiránicas y sufre placeres ilusorios o meras negaciones del dolor.`;
+        } else if (h >= 5) {
+          title = `Carácter Democrático (Mezcla de deseos)`;
+          detail = `Coexisten deseos múltiples sin jerarquía fija entre la razón y el apetito; la igualdad interior impide que un principio estable gobierne el alma.`;
+        } else {
+          title = `Carácter Oligárquico (Interesado / Avaro)`;
+          detail = `Domina el deseo de ganancias y acumulación material. Ocupa el último lugar entre los tres jueces clásicos del placer.`;
+        }
+      }
+
+      resBox.innerHTML = `
+        <span class="kicker">Perfil resultante</span>
+        <h3 style="margin-top: var(--space-xs);">` + title + `</h3>
+        <p style="margin-bottom: 0; font-size: 0.9375rem;">` + detail + `</p>
+      `;
+    }
+
+    function initHappinessChart() {
+      const canvas = document.getElementById(`happiness-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const data1 = styles.getPropertyValue(`--data-1`).trim();
+      const data2 = styles.getPropertyValue(`--data-2`).trim();
+      const data3 = styles.getPropertyValue(`--data-3`).trim();
+      const ink = styles.getPropertyValue(`--on-surface`).trim();
+      const muted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const gridColor = styles.getPropertyValue(`--outline-variant`).trim();
+
+      happinessChart = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Rey Filósofo (Justo)`, `Oligarca`, `Tirano (Injusto)`],
+          datasets: [{
+            label: `Índice proporcional de realidad del placer (escala inversa de distancia: 729 = máxima felicidad)`,
+            data: [729, 243, 1],
+            backgroundColor: [data2, data3, data1],
+            borderRadius: 4,
+            barThickness: 32
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  if (ctx.dataIndex === 0) return `729× respecto al tirano (realidad plena)`;
+                  if (ctx.dataIndex === 1) return `3× menos realidad que el rey (distancia 3)`;
+                  return `1× base mínima (729 veces menor que el rey justo)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 760,
+              grid: { color: gridColor },
+              ticks: { color: muted, font: { family: `Plus Jakarta Sans, sans-serif`, size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: ink, font: { family: `Plus Jakarta Sans, sans-serif`, size: 12, weight: `600` } }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // SPINDLE OF NECESSITY (BOOK X)
+    // =========================================================================
+    function selectSpindleRing(idx) {
+      appState.spindleIdx = idx;
+      renderSpindleRing();
+      saveAppState();
+    }
+
+    function renderSpindleRing() {
+      const box = document.getElementById(`spindle-info`);
+      const hl = document.getElementById(`spindle-highlight`);
+      const radii = [142, 122, 105, 89, 72, 56, 40, 24];
+      const item = SPINDLE_RINGS[appState.spindleIdx];
+      if (!box || !item) return;
+
+      if (hl && radii[appState.spindleIdx]) {
+        hl.setAttribute(`r`, String(radii[appState.spindleIdx]));
+      }
+
+      box.innerHTML = `
+        <span class="kicker">` + item.ring + ` · ` + item.color + `</span>
+        <p style="margin-top: var(--space-xs);"><strong>Anchura:</strong> ` + item.width + `</p>
+        <p><strong>Velocidad:</strong> ` + item.speed + `</p>
+        <p style="margin-bottom: 0;">` + item.note + `</p>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const qObj = QUIZ_QUESTIONS[appState.quizCurrent];
+      const bookTag = document.getElementById(`quiz-book-tag`);
+      const scoreLbl = document.getElementById(`quiz-score-label`);
+      const progressBadge = document.getElementById(`quiz-progress-badge`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsBox = document.getElementById(`quiz-options-list`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+
+      if (!qObj || !qText || !optsBox) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        if (typeof appState.quizAnswers[idx] === `number`) {
+          answeredCount += 1;
+          if (appState.quizAnswers[idx] === q.correct) {
+            correctCount += 1;
+          }
+        }
+      });
+
+      if (bookTag) bookTag.textContent = `Pregunta ` + (appState.quizCurrent + 1) + ` de ` + QUIZ_QUESTIONS.length + ` · ` + qObj.book;
+      if (scoreLbl) scoreLbl.textContent = `Aciertos: ` + correctCount + ` / ` + QUIZ_QUESTIONS.length;
+      if (progressBadge) progressBadge.textContent = answeredCount + ` de ` + QUIZ_QUESTIONS.length + ` respondidas`;
+
+      qText.textContent = qObj.q;
+
+      const userChoice = appState.quizAnswers[appState.quizCurrent];
+      const isAnswered = typeof userChoice === `number`;
+
+      optsBox.innerHTML = qObj.options.map(function (opt, optIdx) {
+        let cls = `quiz-opt-btn`;
+        if (isAnswered) {
+          if (optIdx === qObj.correct) cls += ` is-correct`;
+          else if (optIdx === userChoice) cls += ` is-wrong`;
+        }
+        return `<button type="button" class="` + cls + `" ` + (isAnswered ? `disabled` : ``) + ` onclick="answerQuestion(` + optIdx + `)">
+          <span><strong>` + String.fromCharCode(65 + optIdx) + `.</strong> ` + opt + `</span>
+        </button>`;
+      }).join(``);
+
+      if (fbBox) {
+        if (isAnswered) {
+          const ok = userChoice === qObj.correct;
+          fbBox.style.display = `block`;
+          fbBox.className = `quiz-feedback ` + (ok ? `is-ok` : `is-err`);
+          fbBox.innerHTML = `<p style="margin-bottom:0;"><strong>` + (ok ? `Correcto.` : `Revisa este argumento.`) + `</strong> ` + qObj.explanation + `</p>`;
+        } else {
+          fbBox.style.display = `none`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.quizCurrent === 0;
+      if (nextBtn) {
+        nextBtn.textContent = appState.quizCurrent === QUIZ_QUESTIONS.length - 1 ? `Volver a la primera` : `Siguiente pregunta`;
+      }
+    }
+
+    function answerQuestion(optIdx) {
+      appState.quizAnswers[appState.quizCurrent] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function prevQuestion() {
+      if (appState.quizCurrent > 0) {
+        appState.quizCurrent -= 1;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.quizCurrent < QUIZ_QUESTIONS.length - 1) {
+        appState.quizCurrent += 1;
+      } else {
+        appState.quizCurrent = 0;
+      }
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar cuestionario`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      appState.quizCurrent = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    function initScrollReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    async function initApp() {
+      await loadAppState();
+
+      // Sync UI controls from restored state
+      const searchInput = document.getElementById(`concept-search`);
+      if (searchInput) searchInput.value = appState.searchQuery || ``;
+      const topicBtn = document.querySelector(`[data-topic="` + appState.topic + `"]`);
+      if (topicBtn) {
+        document.querySelectorAll(`[data-topic]`).forEach(function (el) {
+          el.className = `btn btn-sm btn-secondary`;
+        });
+        topicBtn.className = `btn btn-sm btn-pill-active`;
+      }
+
+      const btnH = document.getElementById(`btn-mode-harmony`);
+      const btnU = document.getElementById(`btn-mode-usurp`);
+      if (btnH && btnU) {
+        btnH.className = appState.polisMode === `harmony` ? `btn btn-sm btn-pill-active` : `btn btn-sm btn-secondary`;
+        btnU.className = appState.polisMode === `usurp` ? `btn btn-sm btn-pill-active` : `btn btn-sm btn-secondary`;
+      }
+      const stratumBtn = document.querySelector(`[data-stratum="` + appState.stratum + `"]`);
+      if (stratumBtn) {
+        document.querySelectorAll(`[data-stratum]`).forEach(function (el) { el.className = `btn btn-sm btn-secondary`; });
+        stratumBtn.className = `btn btn-sm btn-pill-active`;
+      }
+
+      const eduBtn = document.querySelector(`[data-edu="` + appState.eduStage + `"]`);
+      if (eduBtn) {
+        document.querySelectorAll(`[data-edu]`).forEach(function (el) { el.classList.remove(`is-active`); });
+        eduBtn.classList.add(`is-active`);
+      }
+
+      const knowBtn = document.querySelector(`[data-know="` + appState.knowledgeIdx + `"]`);
+      if (knowBtn) {
+        document.querySelectorAll(`[data-know]`).forEach(function (el) { el.classList.remove(`is-active`); });
+        knowBtn.classList.add(`is-active`);
+      }
+      const returnNote = document.getElementById(`return-duty-note`);
+      if (returnNote) returnNote.style.display = appState.returnDutyOpen ? `block` : `none`;
+
+      const regBtn = document.querySelector(`[data-regime="` + appState.regimeIdx + `"]`);
+      if (regBtn) {
+        document.querySelectorAll(`[data-regime]`).forEach(function (el) { el.className = `btn btn-sm btn-secondary`; });
+        regBtn.className = `btn btn-sm btn-pill-active`;
+      }
+
+      const sR = document.getElementById(`slider-razon`);
+      const sH = document.getElementById(`slider-honor`);
+      const sD = document.getElementById(`slider-deseo`);
+      if (sR) sR.value = String(appState.soulRazon);
+      if (sH) sH.value = String(appState.soulHonor);
+      if (sD) sD.value = String(appState.soulDeseo);
+
+      // Render all modules
+      renderConcepts();
+      renderPolisSimulator();
+      renderEduStage();
+      renderKnowledge();
+      renderRegime();
+      renderSoulCalculator();
+      renderSpindleRing();
+      renderQuiz();
+      initHappinessChart();
+      initScrollReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

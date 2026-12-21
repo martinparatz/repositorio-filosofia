@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Hipias Mayor de Platón — Dossier Interactivo sobre lo Bello (τὸ καλόν)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Supporting Briefing UI tokens (no inline hex outside :root) */
+      --tag-amber-bg: #f5e6c4;
+      --btn-secondary-border: #c8c4b8;
+      --positive-bg: #e7f3ed;
+      --error-bg: #fdeceb;
+      --secondary-soft: #e7eff2;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale — Narrative */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+    }
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Dossier bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Hero header */
+    .hero-section {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 58ch;
+    }
+    .hero-summary {
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    /* Quick jump nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    /* Hero dossier stats stack */
+    .hero-figures {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .hero-figures .aside-box {
+      grid-column: 1 / -1;
+    }
+
+    /* Warm stone aside box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section headings */
+    .section-block {
+      padding-top: var(--space-md);
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      margin-bottom: var(--space-xs);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 1.0625rem;
+      margin-bottom: var(--space-lg);
+      max-width: 65ch;
+    }
+
+    /* Index badges */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Adaptive card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .takeaway-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .takeaway-card h3 {
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+    .takeaway-card p {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cast & Context 2-column asymmetric split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tags & chips */
+    .tag {
+      display: inline-block;
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .tag-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Dialectic Timeline Interactive Module */
+    .timeline-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container);
+    }
+    .step-btn[aria-current="step"] {
+      background: var(--surface-container);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1px var(--outline);
+    }
+    .step-btn-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+      display: block;
+    }
+    .step-btn-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .timeline-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .stage-title {
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 1.18;
+    }
+    .stage-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stage-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .stage-box-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .quote-strip {
+      border-left: 3px solid var(--primary-container);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* SVG Dialectic Arc Diagram */
+    .arc-card {
+      margin-top: var(--space-md);
+    }
+    .arc-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Matrix Interactive Section */
+    .matrix-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .input-field, .select-field {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-field {
+      padding-right: var(--space-xl);
+    }
+    .matrix-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.matrix-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+      white-space: nowrap;
+    }
+    table.matrix-table tbody tr {
+      border-bottom: 1px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.matrix-table tbody tr:hover {
+      background: var(--background);
+    }
+    table.matrix-table tbody td {
+      padding: var(--space-md);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .def-cell-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .matrix-detail-row td {
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .matrix-empty {
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    /* Concrete Examples Gallery */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .example-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .example-object {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .example-versus {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    /* Quiz Socratico */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--positive-bg);
+      box-shadow: inset 4px 0 0 var(--positive);
+      border-color: var(--positive);
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-bg);
+      box-shadow: inset 4px 0 0 var(--error);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+    }
+    .quiz-feedback.is-correct {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+    }
+    .faq-trigger:hover {
+      background: var(--surface-container);
+    }
+    .faq-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+    .faq-panel {
+      padding: 0 var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    /* CTA Footer Band */
+    .cta-band {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      min-height: 1.2em;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries */
+    @container (min-width: 440px) {
+      .card-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .card-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .hero-layout,
+      .split-grid,
+      .timeline-shell,
+      .quiz-shell,
+      .cta-band {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cta-actions {
+        justify-content: flex-start;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-figures,
+      .stage-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cta-band {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- 1. HERO / DOSSIER OPENING -->
+    <header class="hero-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier Filosófico</span>
+          <span class="dossier-meta">Platón · ca. 390 a. C. · Ιππίας Μείζων</span>
+        </div>
+        <span class="dossier-meta" id="study-status-badge">Progreso: 0 / 8 preguntas</span>
+      </div>
+
+      <div class="hero-layout">
+        <div>
+          <h1 class="title">Hipias Mayor: la búsqueda de lo bello en sí</h1>
+          <p class="standfirst">
+            Por qué confundir los objetos hermosos con la idea universal de belleza conduce a seis refutaciones sucesivas y a una conclusión socrática: «Las cosas bellas son difíciles».
+          </p>
+          <p class="hero-summary">
+            En este primer diálogo atribuido a Platón, Sócrates somete a examen la vanidad intelectual del sofista Hipias de Élide. Lo que empieza como una charla sobre discursos admirados en Esparta se convierte en una demolición rigurosa de seis definiciones de <em>lo bello</em> (<em>τὸ καλόν</em>) —desde una joven hermosa hasta el placer estético— que prepara el terreno para la teoría platónica de las Ideas en <em>Fedro</em> y <em>El Banquete</em>.
+          </p>
+
+          <nav class="jump-nav" aria-label="Navegación principal del estudio">
+            <a class="btn btn-primary" href="#linea-dialetica">Recorrer la línea dialéctica</a>
+            <a class="btn btn-secondary" href="#matriz-definiciones">Comparar las 6 definiciones</a>
+            <a class="btn btn-secondary" href="#quiz-socratico">Hacer el quiz socrático</a>
+          </nav>
+        </div>
+
+        <div class="hero-figures">
+          <div class="figure-card">
+            <div class="figure-label">Definiciones refutadas</div>
+            <div class="value">6</div>
+            <div class="figure-note">Tres propuestas particulares de Hipias y tres tesis generales examinadas con Sócrates.</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Datación sugerida</div>
+            <div class="value">390 a. C.</div>
+            <div class="figure-note">Serie de los Primeros Diálogos; autoría disputada, aunque el consenso favorece a Platón.</div>
+          </div>
+          <div class="aside-box">
+            <div class="aside-title">Pregunta rectora del diálogo</div>
+            <p>
+              «No te pregunto <em>qué cosas</em> son bellas, sino <em>qué es lo bello</em> mismo: aquello por lo cual toda cosa bella —piedra, madera, hombre, dios, acción o ciencia— resulta ser bella».
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. PUNTOS CLAVE -->
+    <section class="section-block reveal-section" id="puntos-clave">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Síntesis</span>
+          <span class="dossier-meta">Cuatro pilares para leer el diálogo</span>
+        </div>
+      </div>
+      <h2 class="section-heading">La distinción entre lo bello particular y lo bello en sí sostiene toda la obra</h2>
+      <p class="section-deck">
+        Cada refutación del diálogo demuestra que ningún objeto, cualidad material ni sensación placentera explica por sí sola la belleza universal.
+      </p>
+
+      <div class="card-grid">
+        <article class="figure-card takeaway-card">
+          <div><span class="index-num">01</span></div>
+          <h3>Cosa bella no equivale a «lo bello»</h3>
+          <p>
+            Hipias responde con ejemplos (una mujer, el oro, la riqueza), pero Sócrates exige la esencia común: aquello que hace bella a una doncella, a una lira, a una marmita y a una ley por igual.
+          </p>
+        </article>
+
+        <article class="figure-card takeaway-card">
+          <div><span class="index-num">02</span></div>
+          <h3>Crítica a la sofística venal</h3>
+          <p>
+            El preámbulo contrapone a los antiguos sabios (Tales, Bías, Anaxágoras), indiferentes al lucro, frente a sofistas como Gorgias, Pródico, Protágoras e Hipias, que miden su sabiduría en minas de plata.
+          </p>
+        </article>
+
+        <article class="figure-card takeaway-card">
+          <div><span class="index-num">03</span></div>
+          <h3>Ser bello frente a parecer bello</h3>
+          <p>
+            Al analizar «lo conveniente» (armonía o decoro), Sócrates demuestra que la apariencia engañosa —como un traje elegante sobre un cuerpo mal formado— no es belleza verdadera.
+          </p>
+        </article>
+
+        <article class="figure-card takeaway-card">
+          <div><span class="index-num">04</span></div>
+          <h3>Diálogo negativo y aporía fecunda</h3>
+          <p>
+            El diálogo cierra sin una definición definitiva, pero despeja el error y prepara el ascenso filosófico hacia <em>Fedro</em> y <em>El Banquete</em>, donde Diotima expondrá la idea suprema de lo bello.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. CONTEXTO Y PERSONAJES -->
+    <section class="section-block reveal-section" id="contexto-personajes">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Escenario y Voces</span>
+          <span class="dossier-meta">Atenas · Traducción de Patricio de Azcárate</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Tres voces articulan el examen: un sofista célebre, Sócrates y un crítico implacable</h2>
+      <p class="section-deck">
+        La ironía del preámbulo expone la paradoja de Hipias: cosecha fortunas en Sicilia, pero no gana ni un óbolo en la legalista Lacedemonia.
+      </p>
+
+      <div class="split-grid">
+        <div class="card-grid">
+          <article class="figure-card card-wrapper">
+            <div class="card-inner">
+              <div>
+                <span class="tag">Interlocutor sofista</span>
+                <h3 style="margin-top: var(--space-xs); font-size: 1.25rem;">Hipias de Élide</h3>
+                <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.9375rem;">
+                  Embajador y polímita seguro de su prestigio. Presume de recordar 50 nombres tras oírlos una sola vez y de ganar 150 minas en Sicilia y más de 20 en la pequeña aldea de Ínico.
+                </p>
+              </div>
+              <div>
+                <div class="figure-label">Punto ciego</div>
+                <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                  En Lacedemonia los jóvenes lo aplauden por sus genealogías de héroes y su discurso sobre las bellas ocupaciones (<em>Pirro y Néstor</em>), pero la ley prohíbe pagar educación extranjera.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="figure-card card-wrapper">
+            <div class="card-inner">
+              <div>
+                <span class="tag tag-slate">Filósofo ateniense</span>
+                <h3 style="margin-top: var(--space-xs); font-size: 1.25rem;">Sócrates (hijo de Sofronisco)</h3>
+                <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.9375rem;">
+                  Se declara incapaz de ganar dinero con la filosofía, pero desmonta cada definición mediante el diálogo directo. Finge pedir auxilio al «sabio Hipias» para contestar a un interlocutor incómodo.
+                </p>
+              </div>
+              <div>
+                <div class="figure-label">El «terco preguntón»</div>
+                <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                  Al final del diálogo Sócrates revela su identidad: es su propia conciencia crítica, el «hombre que vive conmigo» y no le permite afirmar que sabe lo que ignora.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-title">Dato histórico y textual</div>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+            <strong>Élide, no Elea:</strong> aunque la traducción clásica de Patricio de Azcárate escribe en el argumento «Hipias de Elea», las notas editoriales aclaran que Hipias procedía de <em>Elis</em> o <em>Élide</em> (Peloponeso occidental), no de la Elea itálica de Parménides y Zenón.
+          </p>
+          <p style="font-size: 0.9375rem;">
+            <strong>La provocación inicial:</strong> Hipias invita a Sócrates a escuchar su discurso en la escuela de Fidóstrato dentro de tres días, por encargo de Eudico, hijo de Apemanto. Sócrates aprovecha esa alusión a «las bellas ocupaciones» para lanzar la pregunta decisiva: <em>¿qué es lo bello?</em>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. LÍNEA DE TIEMPO DIALÉCTICA INTERACTIVA -->
+    <section class="section-block reveal-section" id="linea-dialetica">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Línea de Tiempo Dialéctica</span>
+          <span class="dossier-meta">8 pasos del método socrático (elenchus)</span>
+        </div>
+      </div>
+      <h2 class="section-heading">De la vanidad sofística a la aporía: sigue el avance del argumento paso a paso</h2>
+      <p class="section-deck">
+        Selecciona cada hito de la conversación para examinar qué tesis se propone, qué ejemplo la ilustra y cómo se desmorona bajo el interrogatorio.
+      </p>
+
+      <div class="timeline-shell">
+        <div class="timeline-steps" id="timeline-steps" role="list" aria-label="Etapas del diálogo Hipias Mayor">
+          <!-- Generado dinámicamente por JS -->
+        </div>
+
+        <div class="timeline-stage" id="timeline-stage" aria-live="polite">
+          <!-- Generado dinámicamente por JS -->
+        </div>
+      </div>
+
+      <!-- Esquema visual del ascenso de abstracción -->
+      <figure class="figure-card arc-card">
+        <div class="figure-label">Arquitectura del diálogo — Del caso concreto a la causa universal</div>
+        <svg class="arc-svg" viewBox="0 0 920 190" role="img" aria-label="Esquema de las dos fases de definiciones en Hipias Mayor" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="135" x2="880" y2="135" stroke="var(--data-context)" stroke-width="2" />
+          <line x1="440" y1="22" x2="440" y2="168" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <text x="50" y="34" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">FASE I · RESPUESTAS DE HIPIAS (CASOS PARTICULARES)</text>
+          <text x="460" y="34" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">FASE II · TESIS GENERALES (PROPIEDADES Y EFECTOS)</text>
+
+          <!-- Nodos Fase I -->
+          <circle cx="95" cy="135" r="8" fill="var(--data-2)" />
+          <text x="95" y="112" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">1. Doncella</text>
+          <text x="95" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Relatividad</text>
+
+          <circle cx="220" cy="135" r="8" fill="var(--data-2)" />
+          <text x="220" y="112" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">2. El Oro</text>
+          <text x="220" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Contexto de uso</text>
+
+          <circle cx="355" cy="135" r="8" fill="var(--data-2)" />
+          <text x="355" y="112" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">3. Vida y Honras</text>
+          <text x="355" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Solo humano</text>
+
+          <!-- Nodos Fase II -->
+          <circle cx="515" cy="135" r="8" fill="var(--data-1)" />
+          <text x="515" y="112" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">4. Conveniente</text>
+          <text x="515" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Apariencia vs. Ser</text>
+
+          <circle cx="655" cy="135" r="8" fill="var(--data-1)" />
+          <text x="655" y="112" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">5. Útil / Ventajoso</text>
+          <text x="655" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Causa ≠ Efecto</text>
+
+          <circle cx="795" cy="135" r="8" fill="var(--data-1)" />
+          <text x="795" y="112" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">6. Vista y Oído</text>
+          <text x="795" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Círculo vicioso</text>
+
+          <!-- Aporía -->
+          <rect x="858" y="123" width="24" height="24" rx="2" fill="var(--data-4)" />
+          <text x="870" y="139" text-anchor="middle" fill="var(--on-error)" font-family="var(--font-label)" font-size="12" font-weight="700">?</text>
+          <text x="870" y="112" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-body)" font-size="11" font-weight="700">Aporía</text>
+        </svg>
+        <figcaption class="figure-note" style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm); margin-top: var(--space-sm);">
+          <strong style="color: var(--on-surface);">Lectura estructural:</strong> Cada refutación obliga a Hipias y a Sócrates a elevar el nivel de generalidad, pasando de objetos concretos (1–3) a cualidades relacionales o psicológicas (4–6), hasta desembocar en la aporía final.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 5. MATRIZ COMPARATIVA DE LAS 6 DEFINICIONES -->
+    <section class="section-block reveal-section" id="matriz-definiciones">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Matriz Comparativa</span>
+          <span class="dossier-meta">Buscable, filtrable y expandible</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Las seis hipótesis sobre lo bello frente a las objeciones de Sócrates</h2>
+      <p class="section-deck">
+        Filtra por proponente o nivel de abstracción, busca un ejemplo específico (como «Fidias», «marmita» o «cuchara») y despliega el análisis lógico de cada fila.
+      </p>
+
+      <div class="matrix-controls">
+        <div class="control-group">
+          <label class="control-label" for="matrix-search">Buscar concepto o ejemplo</label>
+          <input class="input-field" id="matrix-search" type="search" oninput="filterMatrix()" autocomplete="off">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="matrix-proponent">Propuesto por</label>
+          <select class="select-field" id="matrix-proponent" onchange="filterMatrix()">
+            <option value="all">Todos los proponentes</option>
+            <option value="Hipias">Hipias de Élide</option>
+            <option value="Sócrates">Sócrates (para investigar)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="matrix-scope">Naturaleza de la tesis</label>
+          <select class="select-field" id="matrix-scope" onchange="filterMatrix()">
+            <option value="all">Todas las categorías</option>
+            <option value="Particular">Definición particular (objeto/estado)</option>
+            <option value="Universal">Definición general (cualidad/relación)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-secondary" type="button" onclick="resetMatrixFilters()">Limpiar filtros</button>
+      </div>
+
+      <div class="matrix-count" id="matrix-count">Mostrando 6 de 6 definiciones</div>
+
+      <div class="table-scroll">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Definición propuesta</th>
+              <th scope="col">Proponente y tipo</th>
+              <th scope="col">Ejemplo clave del texto</th>
+              <th scope="col">Falla lógica principal</th>
+              <th scope="col">Detalle</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody">
+            <!-- Renderizado por JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. EJEMPLOS CONCRETOS DEL TEXTO -->
+    <section class="section-block reveal-section" id="ejemplos-texto">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Casos y Contraejemplos</span>
+          <span class="dossier-meta">Imágenes cotidianas contra definiciones estrechas</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Cuatro contraejemplos cotidianos con los que Sócrates desarma la elocuencia sofística</h2>
+      <p class="section-deck">
+        Frente al tono elevado que Hipias exige, el «terco preguntón» introduce objetos domésticos para demostrar que la belleza no reside en el lujo ni en la jerarquía social.
+      </p>
+
+      <div class="examples-grid">
+        <article class="figure-card example-card">
+          <div>
+            <span class="example-versus">Refutación 1 · Relatividad comparativa</span>
+            <h3 class="example-object" style="margin-top: var(--space-xs);">La marmita de barro frente a la doncella</h3>
+            <p style="margin-top: var(--space-sm); color: var(--on-surface-variant); font-size: 0.9375rem;">
+              Hipias considera grosero hablar de una marmita, pero admite que una vasija bien redondeada, lisa, cocida, con dos asas y seis platos es bella. Sin embargo, comparada con una joven hermosa resulta fea, del mismo modo que —citando a Heráclito— la joven más bella es fea frente a una diosa.
+            </p>
+          </div>
+          <div><span class="tag">Lección: lo relativo no es esencia</span></div>
+        </article>
+
+        <article class="figure-card example-card">
+          <div>
+            <span class="example-versus">Refutación 2 · Idoneidad de los materiales</span>
+            <h3 class="example-object" style="margin-top: var(--space-xs);">La cuchara de higuera y la Atenea de Fidias</h3>
+            <p style="margin-top: var(--space-sm); color: var(--on-surface-variant); font-size: 0.9375rem;">
+              Fidias no hizo de oro el rostro, manos y pies de Atenea, sino de marfil, y usó piedra preciosa para los ojos. Y para remover un guiso en una marmita al fuego, una cuchara de madera de higuera es más bella que una de oro, porque perfuma las verduras y no rompe la vasija.
+            </p>
+          </div>
+          <div><span class="tag">Lección: el oro no embellece todo</span></div>
+        </article>
+
+        <article class="figure-card example-card">
+          <div>
+            <span class="example-versus">Refutación 4 · Ilusión y apariencia</span>
+            <h3 class="example-object" style="margin-top: var(--space-xs);">El traje elegante sobre un cuerpo deforme</h3>
+            <p style="margin-top: var(--space-sm); color: var(--on-surface-variant); font-size: 0.9375rem;">
+              Un hombre mal formado parece bello gracias a un calzado y un traje bien ajustados. Si «lo conveniente» solo hace <em>parecer</em> bellas las cosas, actúa como un engaño; además, las bellas leyes muchas veces no parecen bellas a todos los hombres.
+            </p>
+          </div>
+          <div><span class="tag">Lección: parecer no es ser</span></div>
+        </article>
+
+        <article class="figure-card example-card">
+          <div>
+            <span class="example-versus">Refutación 5 · Ambigüedad moral del poder</span>
+            <h3 class="example-object" style="margin-top: var(--space-xs);">El poder político como medio eficaz</h3>
+            <p style="margin-top: var(--space-sm); color: var(--on-surface-variant); font-size: 0.9375rem;">
+              Si lo útil es lo que permite lograr un fin, el poder sería lo más bello. Pero como todos los hombres cometen más males que bienes involuntariamente, el poder que sirve para el mal es feo. Al restringirlo al «bien», lo bello queda reducido erróneamente a mera causa separada de su efecto.
+            </p>
+          </div>
+          <div><span class="tag">Lección: utilidad sin fin moral falla</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. QUIZ SOCRÁTICO INTERACTIVO -->
+    <section class="section-block reveal-section" id="quiz-socratico">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Quiz Socrático</span>
+          <span class="dossier-meta">8 preguntas basadas en el texto · Progreso guardado</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Pon a prueba tu lectura: ¿resistirías el interrogatorio de Sócrates?</h2>
+      <p class="section-deck">
+        Cada pregunta evalúa un argumento concreto del diálogo. Recibirás retroalimentación inmediata con la razón textual exacta y tu puntuación quedará guardada.
+      </p>
+
+      <div class="quiz-shell">
+        <div class="figure-card" id="quiz-card">
+          <!-- Renderizado por JS -->
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-title">Marcador de sesión</div>
+          <div class="figure-label" style="margin-top: var(--space-sm);">Aciertos acumulados</div>
+          <div class="value" id="quiz-score-display" style="font-family: var(--font-headline); font-size: 2rem; font-weight: 600;">0 / 8</div>
+
+          <div class="figure-label" style="margin-top: var(--space-md);">Avance del cuestionario</div>
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <p class="figure-note" id="quiz-progress-text" style="margin-top: var(--space-xs);">0 de 8 preguntas respondidas.</p>
+
+          <div style="margin-top: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm);">
+            <button class="btn btn-secondary" type="button" id="quiz-reset-btn" onclick="handleResetQuiz(this)">Reiniciar cuestionario</button>
+          </div>
+          <p class="inline-status" id="quiz-status-msg" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 8. PREGUNTAS FRECUENTES (FAQ) -->
+    <section class="section-block reveal-section" id="faq">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">07 · Preguntas Frecuentes</span>
+          <span class="dossier-meta">Claves históricas y filosóficas del texto</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Dudas habituales sobre el Hipias Mayor</h2>
+      <p class="section-deck">
+        Despliega cada pregunta para consultar las aclaraciones basadas en el argumento de Patricio de Azcárate y las notas editoriales del texto.
+      </p>
+
+      <div class="faq-list" id="faq-list">
+        <!-- Renderizado por JS -->
+      </div>
+    </section>
+
+    <!-- 9. LLAMADA A LA ACCIÓN (CTA) Y FUENTES -->
+    <footer class="section-block reveal-section">
+      <div class="cta-band">
+        <div>
+          <span class="dossier-pill" style="margin-bottom: var(--space-sm);">Síntesis de estudio</span>
+          <h2 class="section-heading" style="font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);">Lleva contigo la guía completa de definiciones y refutaciones</h2>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            Exporta un resumen estructurado en texto plano con los 6 intentos de definición, los contraejemplos de Fidias, la marmita y la cuchara de higuera, y tus resultados del quiz socrático.
+          </p>
+          <p class="inline-status" id="export-status" aria-live="polite"></p>
+        </div>
+
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" onclick="exportStudyGuide()">Descargar guía de estudio (.txt)</button>
+          <a class="btn btn-secondary" href="#linea-dialetica">Volver al inicio del diálogo</a>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-lg); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+        <p style="max-width: none;">
+          <strong>Fuente base:</strong> Platón, <em>Hipias mayor o de lo bello</em> (Ιππίας Μείζων, ca. 390 a. C.), en <em>Obras completas de Platón: Diálogos socráticos</em>, traducción y argumento de Patricio de Azcárate, con notas editoriales sobre Élide, Fidias y la sentencia de Solón (<em>χαλεπὰ τὰ καλά</em>).
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================
+       DATA (Template literals only)
+       ============================ */
+    const TIMELINE_STEPS = [
+      {
+        id: `paso-1`,
+        num: `01`,
+        shortTitle: `El negocio de los sofistas`,
+        meta: `Preámbulo · Élide y Esparta`,
+        speaker: `Sócrates e Hipias`,
+        badge: `Contexto`,
+        thesis: `Los sofistas modernos cobran grandes sumas por su enseñanza, al contrario que los antiguos sabios.`,
+        example: `Hipias ganó 150 minas en Sicilia y más de 20 en Ínico; Gorgias, Pródico y Protágoras también se enriquecieron. En cambio, Pítaco, Bías, Tales y Anaxágoras evitaron el dinero público y privado.`,
+        refutation: `Sócrates revela la ironía: en Esparta —ciudad amante de las leyes y la virtud— Hipias es aplaudido por su discurso de Pirro y Néstor y por sus genealogías heroicas, pero no gana ni un solo dracma porque las leyes locales prohíben la educación extranjera.`,
+        quote: `«El objeto de esa filosofía es enriquecerse… ¿de dónde procede que no has venido lleno de dinero de Lacedemonia?»`
+      },
+      {
+        id: `paso-2`,
+        num: `02`,
+        shortTitle: `La pregunta esencial`,
+        meta: `Transición metodológica`,
+        speaker: `El «terco preguntón»`,
+        badge: `Método`,
+        thesis: `Para juzgar si un discurso o acción es bello, primero hay que saber qué es «lo bello en sí».`,
+        example: `Así como los justos lo son por la justicia, los sabios por la sabiduría y lo bueno por el bien, todo lo que es bello lo es mediante lo bello.`,
+        refutation: `Hipias no distingue al principio entre preguntar «qué es bello» (enumerar cosas bellas) y «qué es lo bello» (definir la cualidad que hace bellas todas las cosas).`,
+        quote: `«Nuestro hombre no te pregunta por lo que es bello o por las cosas bellas, sino qué es lo bello.»`
+      },
+      {
+        id: `paso-3`,
+        num: `03`,
+        shortTitle: `Def. 1: Una joven hermosa`,
+        meta: `Objeto particular`,
+        speaker: `Propuesta de Hipias`,
+        badge: `Refutada`,
+        thesis: `Lo bello es una joven hermosa, apoyado en el sentido común.`,
+        example: `Sócrates opone otros objetos bellos admitidos: una hermosa yegua (celebrada incluso por el oráculo de Apolo), una hermosa lira y una marmita bien trabajada con dos asas y seis platos.`,
+        refutation: `La más bella marmita parece fea comparada con una joven hermosa; y según Heráclito, la más bella doncella es fea frente a una diosa. Lo particular es bello y feo a la vez según el término de comparación.`,
+        quote: `«Me das por bello lo que según tú mismo tan pronto es bello, tan pronto feo.»`
+      },
+      {
+        id: `paso-4`,
+        num: `04`,
+        shortTitle: `Def. 2: El oro`,
+        meta: `Materia preciosa`,
+        speaker: `Propuesta de Hipias`,
+        badge: `Refutada`,
+        thesis: `Lo bello es el oro, porque aplicado a cualquier cosa fea la vuelve hermosa.`,
+        example: `Fidias esculpió en marfil —no en oro— el rostro, manos y pies de su Atenea, y puso piedra preciosa en las pupilas. Y en una marmita de verduras al fuego conviene una cuchara de higuera, no una de oro.`,
+        refutation: `El marfil, la piedra y hasta la madera de higuera son más bellos que el oro cuando cuadran mejor con el objeto y su uso. El oro por sí mismo no garantiza belleza.`,
+        quote: `«¿Habremos, pues, de convenir, Hipias, en que la cuchara de higuera es más bella que la cuchara de oro?»`
+      },
+      {
+        id: `paso-5`,
+        num: `05`,
+        shortTitle: `Def. 3: Riqueza y honras fúnebres`,
+        meta: `Ideal de vida griega`,
+        speaker: `Propuesta de Hipias`,
+        badge: `Refutada`,
+        thesis: `En todo tiempo y lugar es bello ser rico, sano, honrado por los griegos, vivir mucho y recibir magníficos funerales de los descendientes tras sepultar a los padres.`,
+        example: `El crítico pregunta si fue bello que Aquiles, su abuelo Éaco o Heracles —hijos de dioses— enterraran a sus padres inmortales.`,
+        refutation: `Hipias se ve obligado a excluir a dioses y semidioses (para quienes sería impío). Además, esta definición solo aplica a ciertos hombres y deja fuera el arte, la naturaleza y las ciencias.`,
+        quote: `«Lo que has dicho de la sepultura es aún más ridículamente bello para los unos y feo para los otros.»`
+      },
+      {
+        id: `paso-6`,
+        num: `06`,
+        shortTitle: `Def. 4: Lo conveniente (armonía)`,
+        meta: `Cualidad relacional`,
+        speaker: `Sugerencia aceptada por Hipias`,
+        badge: `Refutada`,
+        thesis: `Lo bello es lo conveniente o decoroso (lo que cuadra bien y produce acuerdo o proporción entre partes).`,
+        example: `Un hombre mal formado parece bello gracias a la elegancia de su calzado y su traje; y las bellas leyes e instituciones muchas veces no parecen bellas a todos.`,
+        refutation: `Lo conveniente o bien hace <em>ser</em> bellas las cosas o solo hace que <em>parezcan</em> bellas. Hipias admite que hace <em>parecerlas</em> tales, convirtiendo la conveniencia en ilusión o ficción, no en la esencia real de lo bello.`,
+        quote: `«Una misma cosa no puede ser a la vez causa de ilusión y de verdad.»`
+      },
+      {
+        id: `paso-7`,
+        num: `07`,
+        shortTitle: `Def. 5: Lo útil y lo ventajoso`,
+        meta: `Finalidad y causa`,
+        speaker: `Propuesta de Sócrates`,
+        badge: `Refutada`,
+        thesis: `Lo bello es primero «lo útil» y, tras corregirlo, «lo ventajoso» (lo útil para un buen fin).`,
+        example: `Ojos útiles para ver, cuerpo útil para la carrera, naves, leyes y el poder político. Pero los hombres usan el poder para hacer más mal que bien involuntariamente.`,
+        refutation: `Si lo ventajoso produce el bien, entonces lo bello es la <em>causa</em> («el padre») y el bien es el <em>efecto</em> («el hijo»). Como causa y efecto son distintos, se seguiría el absurdo de que lo bello no es bueno ni lo bueno es bello; además, el bien no puede depender de lo bello.`,
+        quote: `«El padre no es el hijo, ni el hijo el padre… luego lo bello no es lo bueno, ni lo bueno lo bello.»`
+      },
+      {
+        id: `paso-8`,
+        num: `08`,
+        shortTitle: `Def. 6: Vista, oído y aporía final`,
+        meta: `Placer estético y desenlace`,
+        speaker: `Sócrates e Hipias`,
+        badge: `Aporía`,
+        thesis: `Lo bello es el placer percibido por la vista y el oído (pinturas, estatuas, música, discursos); ante el fracaso, Hipias reduce lo bello a la retórica persuasiva.`,
+        example: `Excluye leyes e instituciones, así como sabores, perfumes y placeres del amor. Además, Sócrates distingue propiedades colectivas («dos» o «par») de propiedades individuales («uno» o «impar»).`,
+        refutation: `Si los placeres visuales y auditivos son bellos por ser «los mejores y menos perjudiciales» (placer ventajoso), se vuelve al círculo vicioso de la Def. 5. El diálogo termina sin definición, recordando el proverbio: «Las cosas bellas son difíciles».`,
+        quote: `«¿Cómo puedes juzgar si una arenga o una acción es bella, sin saber lo que es bello? … Las cosas bellas son difíciles.»`
+      }
+    ];
+
+    const DEFINITIONS_DATA = [
+      {
+        id: 1,
+        name: `Una joven hermosa`,
+        proponent: `Hipias`,
+        scope: `Particular`,
+        example: `Una bella doncella frente a una yegua (oráculo de Apolo), una lira, una marmita de barro y una diosa.`,
+        flaw: `Relatividad por comparación`,
+        critique: `Confunde un objeto bello con lo bello en sí. Siguiendo a Heráclito, lo bello frente a algo inferior (marmita o mono) se vuelve feo frente a algo superior (diosa).`,
+        verdict: `Refutada`
+      },
+      {
+        id: 2,
+        name: `El oro`,
+        proponent: `Hipias`,
+        scope: `Particular`,
+        example: `La estatua de Atenea de Fidias (marfil y piedra preciosa) y una cuchara de madera de higuera frente a una de oro en la marmita.`,
+        flaw: `Depende de la adecuación`,
+        critique: `El oro no embellece todo objeto al que se aplica: Fidias usó marfil y piedra preciosa en Atenea, y la cuchara de higuera es preferible en la cocina por olor y resistencia.`,
+        verdict: `Refutada`
+      },
+      {
+        id: 3,
+        name: `Riqueza, salud, longevidad y honras fúnebres`,
+        proponent: `Hipias`,
+        scope: `Particular`,
+        example: `Aquiles, Éaco, Heracles y demás héroes hijos de dioses frente a Tántalo, Dárdano o Pelops.`,
+        flaw: `Alcance restringido e impiedad`,
+        critique: `No es bello en todo tiempo y para todos: sepultar a padres divinos o inmortales sería impío. Además excluye el arte, la naturaleza y las ciencias.`,
+        verdict: `Refutada`
+      },
+      {
+        id: 4,
+        name: `Lo conveniente o decoroso (armonía)`,
+        proponent: `Hipias`,
+        scope: `Universal`,
+        example: `Traje y calzado elegantes sobre un hombre mal formado; leyes e instituciones cuya belleza se ignora o discute.`,
+        flaw: `Apariencia frente a verdad`,
+        critique: `Si solo hace <em>parecer</em> bellas las cosas, es ficción e ilusión. Si las hiciera <em>ser</em> bellas, todas las leyes bellas parecerían bellas a todos, lo cual no ocurre.`,
+        verdict: `Refutada`
+      },
+      {
+        id: 5,
+        name: `Lo útil y lo ventajoso (causa del bien)`,
+        proponent: `Sócrates`,
+        scope: `Universal`,
+        example: `Ojos que ven, cuerpo para la carrera, naves, instrumentos, leyes y el poder político (usado para el bien o el mal).`,
+        flaw: `Separa causa y efecto`,
+        critique: `Lo útil sin fin moral sirve también para el mal. Al limitarlo a lo «ventajoso», lo bello queda como causa del bien; como causa ≠ efecto, lo bello dejaría de ser bueno.`,
+        verdict: `Refutada`
+      },
+      {
+        id: 6,
+        name: `Placer de la vista y del oído`,
+        proponent: `Sócrates`,
+        scope: `Universal`,
+        example: `Pinturas, estatuas, tapicerías, música y discursos frente a leyes, perfumes, comida, vino y la paridad numérica (1 + 1 = 2).`,
+        flaw: `Falta de propiedad común y círculo vicioso`,
+        critique: `Deja fuera la belleza moral y otros placeres; «vista y oído» no es propiedad de cada sentido por separado; y definirlo como «placer ventajoso» repite la falla de la Def. 5.`,
+        verdict: `Refutada`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `En el preámbulo del diálogo, ¿por qué Hipias no ganó dinero en Lacedemonia (Esparta) a pesar de su gran fama?`,
+        options: [
+          `Porque los jóvenes espartanos despreciaban la virtud y preferían el comercio`,
+          `Porque las leyes lacedemonias prohibían dar a los hijos una educación extranjera`,
+          `Porque los habitantes de Esparta carecían de dinero para pagar sus lecciones`
+        ],
+        correct: 1,
+        explanation: `Hipias admite que los jóvenes espartanos aman la virtud y son ricos, pero la ley de Lacedemonia impide alterar sus costumbres ni recibir educación extranjera.`
+      },
+      {
+        q: `¿Cuál es el error metodológico fundamental de Hipias al proponer «una joven hermosa» como definición de lo bello?`,
+        options: [
+          `Confunde un objeto bello particular con «lo bello en sí» que hace bellas a todas las cosas`,
+          `Desconoce la opinión del oráculo de Apolo sobre las yeguas de Tesalia`,
+          `Se niega a admitir que la belleza divina sea superior a la belleza humana`
+        ],
+        correct: 0,
+        explanation: `Sócrates señala que su interrogador no pregunta qué cosas son bellas, sino qué es lo bello mismo; una doncella es bella frente a una marmita, pero fea comparada con una diosa.`
+      },
+      {
+        q: `¿Qué obra y artista cita Sócrates para refutar la tesis de Hipias de que «el oro» es lo que hace bellas todas las cosas?`,
+        options: [
+          `La Venus de Botticelli y los templos de Sicilia`,
+          `Las esculturas de Dédalo por su movimiento natural`,
+          `La estatua de Atenea de Fidias, cuyo rostro, manos y pies eran de marfil y sus ojos de piedra preciosa`
+        ],
+        correct: 2,
+        explanation: `Fidias no empleó oro en el rostro, manos, pies ni pupilas de Atenea, sino marfil y piedra preciosa blanca porque cuadraban mejor; igual que una cuchara de higuera cuadra mejor que una de oro en la marmita.`
+      },
+      {
+        q: `Según Sócrates, ¿por qué la definición «ser rico, sano, honrado y recibir funerales de los hijos» fracasa universalmente?`,
+        options: [
+          `Porque ningún mortal desea vivir muchos años ni ser honrado por Grecia`,
+          `Porque no puede aplicarse a los dioses ni a héroes hijos de dioses como Aquiles o Heracles`,
+          `Porque los sofistas antiguos prohibían los funerales magníficos`
+        ],
+        correct: 1,
+        explanation: `Enterrar a padres inmortales o divinos sería impío; además, la definición solo abarca a ciertos hombres y excluye el arte, la naturaleza y los dioses.`
+      },
+      {
+        q: `¿Por qué rechaza Sócrates que «lo conveniente o decoroso» sea la esencia de lo bello?`,
+        options: [
+          `Porque Hipias concede que lo conveniente solo hace *parecer* bellas las cosas, convirtiéndose en ilusión`,
+          `Porque la armonía de las partes solo existe en la aritmética y la geometría`,
+          `Porque el calzado y el traje elegantes siempre hacen feo a quien los lleva`
+        ],
+        correct: 0,
+        explanation: `Una misma cosa no puede ser causa de ilusión y de verdad; si lo conveniente hiciera realmente bellas las cosas, nadie ignoraría ni disputaría sobre la belleza de las leyes.`
+      },
+      {
+        q: `¿Qué paradoja lógica destruye la definición de lo bello como «lo ventajoso» (lo útil para un buen fin)?`,
+        options: [
+          `Que lo ventajoso exige conocimientos de astronomía que los espartanos ignoran`,
+          `Que si lo bello es la causa («el padre») y el bien el efecto («el hijo»), entonces lo bello no sería bueno ni lo bueno sería bello`,
+          `Que los hombres hacen siempre el bien voluntariamente y nunca necesitan poder político`
+        ],
+        correct: 1,
+        explanation: `La causa eficiente y su efecto son dos cosas distintas; subordinar el bien como mero efecto producido por lo bello obligaría a negar que lo bello sea bueno.`
+      },
+      {
+        q: `Al examinar «los placeres de la vista y del oído», ¿para qué introduce Sócrates el ejemplo numérico de «uno» (impar) y «dos» (par)?`,
+        options: [
+          `Para demostrar que Hipias no sabe repetir más de cincuenta números seguidos`,
+          `Para probar que ciertas cualidades pertenecen a dos elementos juntos, pero no a cada uno por separado`,
+          `Para afirmar que la aritmética es más bella que la música y la pintura`
+        ],
+        correct: 1,
+        explanation: `Lo bello debe pertenecer tanto a ambos placeres juntos como a cada uno por separado; sin embargo, «ser agradable a la vista y al oído» solo ocurre en conjunto, no individualmente.`
+      },
+      {
+        q: `¿Quién resulta ser finalmente el «terco preguntón» que refuta a Sócrates y lo persigue sin descanso?`,
+        options: [
+          `Eudico, el hijo de Apemanto, en la escuela de Fidóstrato`,
+          `El propio Sócrates, hijo de Sofronisco (su conciencia crítica interior)`,
+          `El legislador Solón citado al final del argumento`
+        ],
+        correct: 1,
+        explanation: `Sócrates confiesa que quien no le deja sentar proposiciones ligeras es «Sócrates, hijo de Sofronisco», que vive con él en casa y lo reprende por hablar de bellas ocupaciones sin saber qué es lo bello.`
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: `¿Es seguro que Platón escribió el Hipias Mayor y en qué época se sitúa?`,
+        a: `Pertenece a la serie de los Primeros Diálogos, redactados cuando Platón era aún joven, con fecha sugerida hacia el 390 a. C. Aunque su autoría permaneció largamente en disputa, el consenso académico actual se inclina a favorecer su autenticidad.`
+      },
+      {
+        q: `¿Por qué el texto aclara que Hipias era de «Élide» y no de «Elea»?`,
+        a: `Aunque el argumento introductorio de Patricio de Azcárate escribe «Hipias de Elea», el propio diálogo lo llama «extranjero de Elis». Las notas editoriales precisan que procedía de Elis o Élide (región occidental del Peloponeso), y no de la Elea itálica (actual Velia) célebre por la escuela de Parménides y Zenón.`
+      },
+      {
+        q: `¿Por qué es un diálogo «negativo» si no ofrece una definición ganadora de lo bello?`,
+        a: `Porque su propósito es refutar una a una las teorías estrechas, contradictorias o sofísticas sobre lo bello (de poetas, antiguos filósofos y sofistas). Al limpiar el terreno mediante la aporía («Las cosas bellas son difíciles»), prepara y reclama las doctrinas constructivas que Platón expondrá en Fedro y El Banquete (por boca de Diotima).`
+      },
+      {
+        q: `¿Cuál es la diferencia entre el Hipias Mayor y el Hipias Menor?`,
+        a: `Ambos diálogos pertenecen a la misma época temprana y comparten como interlocutor al sofista Hipias de Élide, pero el Hipias Menor es considerablemente más breve que el Hipias Mayor (también llamado «o de lo bello»).`
+      },
+      {
+        q: `¿Qué significa la exclamación «¡Por el Perro!» y el proverbio final «Las cosas bellas son difíciles»?`,
+        a: `Según las notas del texto, «¡Por el Perro!» era una pintoresca interjección usada por Sócrates para no ofender ni jurar en vano por los dioses. El proverbio final «χαλεπὰ τὰ καλά» («las cosas bellas son difíciles») procede originalmente de Solón y resume el rigor filosófico que exige conocer lo bello antes de elogiar discursos.`
+      }
+    ];
+
+    /* ============================
+       APPLICATION STATE
+       ============================ */
+    let appState = {
+      activeStep: 0,
+      expandedDefId: null,
+      quizIndex: 0,
+      quizAnswers: {},
+      openFaqIndex: 0
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeStep: appState.activeStep,
+            expandedDefId: appState.expandedDefId,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers,
+            openFaqIndex: appState.openFaqIndex
+          });
+        } catch (err) {
+          /* Silently ignore in non-persistent preview */
+        }
+      }
+    }
+
+    /* ============================
+       1. TIMELINE RENDER & CONTROLS
+       ============================ */
+    function renderTimeline() {
+      const stepsEl = document.getElementById(`timeline-steps`);
+      const stageEl = document.getElementById(`timeline-stage`);
+      if (!stepsEl || !stageEl) return;
+
+      stepsEl.innerHTML = TIMELINE_STEPS.map(function (step, idx) {
+        const isCurrent = idx === appState.activeStep;
+        return `
+          <button
+            type="button"
+            class="step-btn"
+            aria-current="${isCurrent ? `step` : `false`}"
+            onclick="selectTimelineStep(${idx})"
+          >
+            <span class="index-num">${step.num}</span>
+            <span>
+              <span class="step-btn-title">${step.shortTitle}</span>
+              <span class="step-btn-sub">${step.meta}</span>
+            </span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = TIMELINE_STEPS[appState.activeStep] || TIMELINE_STEPS[0];
+      const badgeClass = current.badge === `Refutada` ? `tag tag-error` : (current.badge === `Aporía` ? `tag` : `tag tag-slate`);
+      const isFirst = appState.activeStep === 0;
+      const isLast = appState.activeStep === TIMELINE_STEPS.length - 1;
+
+      stageEl.innerHTML = `
+        <div class="stage-header">
+          <div>
+            <span class="dossier-meta">Etapa ${current.num} de 08 · ${current.speaker}</span>
+            <h3 class="stage-title">${current.shortTitle}</h3>
+          </div>
+          <span class="${badgeClass}">${current.badge}</span>
+        </div>
+
+        <div class="quote-strip">${current.quote}</div>
+
+        <div class="stage-columns">
+          <div class="stage-box">
+            <div class="stage-box-label">Planteamiento inicial</div>
+            <p style="font-size: 0.9375rem;">${current.thesis}</p>
+            <div class="stage-box-label" style="margin-top: var(--space-md);">Ejemplo o referencia del texto</div>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">${current.example}</p>
+          </div>
+          <div class="stage-box">
+            <div class="stage-box-label">Examen y refutación socrática</div>
+            <p style="font-size: 0.9375rem;">${current.refutation}</p>
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <button type="button" class="btn btn-secondary" ${isFirst ? `disabled` : ``} onclick="stepTimeline(-1)">
+            &larr; Paso anterior
+          </button>
+          <span class="dossier-meta">Hito ${appState.activeStep + 1} / ${TIMELINE_STEPS.length}</span>
+          <button type="button" class="btn btn-primary" ${isLast ? `disabled` : ``} onclick="stepTimeline(1)">
+            Siguiente paso &rarr;
+          </button>
+        </div>
+      `;
+    }
+
+    function selectTimelineStep(idx) {
+      if (idx < 0 || idx >= TIMELINE_STEPS.length) return;
+      appState.activeStep = idx;
+      renderTimeline();
+      persistState();
+    }
+
+    function stepTimeline(delta) {
+      selectTimelineStep(appState.activeStep + delta);
+    }
+
+    /* ============================
+       2. COMPARATIVE MATRIX
+       ============================ */
+    function filterMatrix() {
+      const searchInput = document.getElementById(`matrix-search`);
+      const propSelect = document.getElementById(`matrix-proponent`);
+      const scopeSelect = document.getElementById(`matrix-scope`);
+      const tbody = document.getElementById(`matrix-tbody`);
+      const countEl = document.getElementById(`matrix-count`);
+      if (!searchInput || !propSelect || !scopeSelect || !tbody || !countEl) return;
+
+      const q = searchInput.value.trim().toLowerCase();
+      const prop = propSelect.value;
+      const scope = scopeSelect.value;
+
+      const filtered = DEFINITIONS_DATA.filter(function (item) {
+        const matchesProp = prop === `all` || item.proponent === prop;
+        const matchesScope = scope === `all` || item.scope === scope;
+        const haystack = `${item.name} ${item.example} ${item.flaw} ${item.critique}`.toLowerCase();
+        const matchesQuery = !q || haystack.indexOf(q) !== -1;
+        return matchesProp && matchesScope && matchesQuery;
+      });
+
+      countEl.textContent = `Mostrando ${filtered.length} de ${DEFINITIONS_DATA.length} definiciones`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="matrix-empty">
+              No hay definiciones que coincidan con «${escapeHtml(searchInput.value.trim())}» y los filtros actuales. Prueba limpiar los filtros para ver las seis tesis del diálogo.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (item) {
+        const isExpanded = appState.expandedDefId === item.id;
+        const propTag = item.proponent === `Hipias` ? `tag` : `tag tag-slate`;
+        const rows = `
+          <tr>
+            <td><span class="index-num">0${item.id}</span></td>
+            <td>
+              <span class="def-cell-title">${item.name}</span>
+              <span class="tag tag-error">${item.verdict}</span>
+            </td>
+            <td>
+              <span class="${propTag}">${item.proponent}</span>
+              <div class="figure-note" style="margin-top: var(--space-xs);">${item.scope}</div>
+            </td>
+            <td>${item.example}</td>
+            <td><strong>${item.flaw}</strong></td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                aria-expanded="${isExpanded ? `true` : `false`}"
+                onclick="toggleMatrixDetail(${item.id})"
+              >
+                ${isExpanded ? `Ocultar` : `Ver análisis`}
+              </button>
+            </td>
+          </tr>
+        `;
+
+        if (!isExpanded) return rows;
+
+        return rows + `
+          <tr class="matrix-detail-row">
+            <td colspan="6">
+              <div class="aside-title">Refutación detallada — Definición 0${item.id}</div>
+              <p style="max-width: 75ch;">${item.critique}</p>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function toggleMatrixDetail(defId) {
+      appState.expandedDefId = appState.expandedDefId === defId ? null : defId;
+      filterMatrix();
+      persistState();
+    }
+
+    function resetMatrixFilters() {
+      const searchInput = document.getElementById(`matrix-search`);
+      const propSelect = document.getElementById(`matrix-proponent`);
+      const scopeSelect = document.getElementById(`matrix-scope`);
+      if (searchInput) searchInput.value = ``;
+      if (propSelect) propSelect.value = `all`;
+      if (scopeSelect) scopeSelect.value = `all`;
+      appState.expandedDefId = null;
+      filterMatrix();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    /* ============================
+       3. SOCRATIC QUIZ
+       ============================ */
+    function computeQuizStats() {
+      let answeredCount = 0;
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (item, idx) {
+        const chosen = appState.quizAnswers[idx];
+        if (typeof chosen === `number`) {
+          answeredCount += 1;
+          if (chosen === item.correct) score += 1;
+        }
+      });
+      return { answeredCount: answeredCount, score: score, total: QUIZ_QUESTIONS.length };
+    }
+
+    function renderQuiz() {
+      const cardEl = document.getElementById(`quiz-card`);
+      const scoreEl = document.getElementById(`quiz-score-display`);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      const textEl = document.getElementById(`quiz-progress-text`);
+      const statusBadge = document.getElementById(`study-status-badge`);
+      if (!cardEl || !scoreEl || !fillEl || !textEl) return;
+
+      const stats = computeQuizStats();
+      scoreEl.textContent = `${stats.score} / ${stats.total}`;
+      const pct = Math.round((stats.answeredCount / stats.total) * 100);
+      fillEl.style.width = `${pct}%`;
+      textEl.textContent = `${stats.answeredCount} de ${stats.total} preguntas respondidas.`;
+      if (statusBadge) {
+        statusBadge.textContent = `Progreso: ${stats.answeredCount} / ${stats.total} preguntas`;
+      }
+
+      const idx = appState.quizIndex;
+      const question = QUIZ_QUESTIONS[idx];
+      if (!question) return;
+
+      const chosen = appState.quizAnswers[idx];
+      const hasAnswered = typeof chosen === `number`;
+      const isCorrect = hasAnswered && chosen === question.correct;
+
+      const letters = [`A`, `B`, `C`];
+      const optionsHtml = question.options.map(function (opt, optIdx) {
+        let extraClass = ``;
+        if (hasAnswered) {
+          if (optIdx === question.correct) {
+            extraClass = `is-correct`;
+          } else if (optIdx === chosen) {
+            extraClass = `is-wrong`;
+          }
+        }
+        return `
+          <button
+            type="button"
+            class="quiz-option-btn ${extraClass}"
+            ${hasAnswered ? `disabled` : ``}
+            onclick="answerQuiz(${idx}, ${optIdx})"
+          >
+            <span class="index-num">${letters[optIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        feedbackHtml = `
+          <div class="quiz-feedback ${isCorrect ? `is-correct` : `is-wrong`}">
+            <div class="aside-title" style="color: ${isCorrect ? `var(--positive)` : `var(--error)`};">
+              ${isCorrect ? `Respuesta correcta` : `Respuesta revisada por Sócrates`}
+            </div>
+            <p style="font-size: 0.9375rem;">${question.explanation}</p>
+          </div>
+        `;
+      }
+
+      cardEl.innerHTML = `
+        <div class="stage-header">
+          <span class="dossier-meta">Pregunta 0${idx + 1} de 0${stats.total}</span>
+          <span class="tag tag-slate">${hasAnswered ? `Respondida` : `Pendiente`}</span>
+        </div>
+
+        <h3 style="font-size: 1.3125rem; line-height: 1.3; margin-top: var(--space-md);">${question.q}</h3>
+
+        <div class="quiz-options">
+          ${optionsHtml}
+        </div>
+
+        ${feedbackHtml}
+
+        <div class="stage-controls" style="margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-secondary" ${idx === 0 ? `disabled` : ``} onclick="navigateQuiz(-1)">
+            &larr; Anterior
+          </button>
+          <span class="dossier-meta">${idx + 1} / ${stats.total}</span>
+          <button type="button" class="btn btn-primary" ${idx === stats.total - 1 ? `disabled` : ``} onclick="navigateQuiz(1)">
+            Siguiente &rarr;
+          </button>
+        </div>
+      `;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (typeof appState.quizAnswers[qIdx] === `number`) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      const msg = document.getElementById(`quiz-status-msg`);
+      if (msg) msg.textContent = ``;
+      const resetBtn = document.getElementById(`quiz-reset-btn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Reiniciar cuestionario`;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function navigateQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      appState.quizIndex = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      const msg = document.getElementById(`quiz-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        if (msg) msg.textContent = `Pulsa de nuevo para borrar tus respuestas guardadas.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar cuestionario`;
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      if (msg) msg.textContent = `Cuestionario reiniciado.`;
+      renderQuiz();
+      persistState();
+    }
+
+    /* ============================
+       4. FAQ ACCORDION
+       ============================ */
+    function renderFaq() {
+      const container = document.getElementById(`faq-list`);
+      if (!container) return;
+
+      container.innerHTML = FAQ_ITEMS.map(function (item, idx) {
+        const isOpen = appState.openFaqIndex === idx;
+        return `
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="${isOpen ? `true` : `false`}"
+              onclick="toggleFaq(${idx})"
+            >
+              <span>${item.q}</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel" ${isOpen ? `` : `hidden`}>
+              <p>${item.a}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleFaq(idx) {
+      appState.openFaqIndex = appState.openFaqIndex === idx ? null : idx;
+      renderFaq();
+      persistState();
+    }
+
+    /* ============================
+       5. EXPORT STUDY GUIDE CTA
+       ============================ */
+    function exportStudyGuide() {
+      const stats = computeQuizStats();
+      const lines = [
+        `GUIA DE ESTUDIO: HIPIAS MAYOR O DE LO BELLO (PLATON)`,
+        `Traduccion base: Patricio de Azcarate | Datacion sugerida: ca. 390 a. C.`,
+        `====================================================================`,
+        ``,
+        `PREGUNTA RECTORIA:`,
+        `No que cosas son bellas, sino que es lo bello en si (aquello por lo cual toda cosa bella es bella).`,
+        ``,
+        `LAS 6 DEFINICIONES Y SUS REFUTACIONES:`,
+        ``
+      ];
+
+      DEFINITIONS_DATA.forEach(function (d) {
+        lines.push(`0${d.id}. ${d.name} (${d.proponent} - ${d.scope})`);
+        lines.push(`    Ejemplo: ${d.example}`);
+        lines.push(`    Falla logica: ${d.flaw}`);
+        lines.push(`    Critica: ${d.critique.replace(/<[^>]+>/g, ``)}`);
+        lines.push(``);
+      });
+
+      lines.push(`DESENLACE:`);
+      lines.push(`Aporia final con el proverbio atribuido a Solon: "Las cosas bellas son dificiles".`);
+      lines.push(`Tu resultado en el Quiz Socratico: ${stats.score} de ${stats.total} aciertos (${stats.answeredCount} respondidas).`);
+
+      const content = lines.join(`\n`);
+      const statusEl = document.getElementById(`export-status`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `guia_hipias_mayor_platon.txt`
+        });
+        if (statusEl) statusEl.textContent = `Guía exportada como guia_hipias_mayor_platon.txt.`;
+        return;
+      }
+
+      try {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `guia_hipias_mayor_platon.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = `Guía descargada como guia_hipias_mayor_platon.txt.`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `No se pudo iniciar la descarga en este entorno.`;
+      }
+    }
+
+    /* ============================
+       6. REVEAL OBSERVER & INIT
+       ============================ */
+    function initRevealObserver() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (sec) { sec.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function (sec) { observer.observe(sec); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeStep === `number` && saved.activeStep >= 0 && saved.activeStep < TIMELINE_STEPS.length) {
+              appState.activeStep = saved.activeStep;
+            }
+            if (typeof saved.expandedDefId === `number` || saved.expandedDefId === null) {
+              appState.expandedDefId = saved.expandedDefId;
+            }
+            if (typeof saved.quizIndex === `number` && saved.quizIndex >= 0 && saved.quizIndex < QUIZ_QUESTIONS.length) {
+              appState.quizIndex = saved.quizIndex;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+            if (typeof saved.openFaqIndex === `number` || saved.openFaqIndex === null) {
+              appState.openFaqIndex = saved.openFaqIndex;
+            }
+          }
+        } catch (err) {
+          /* Ignore load errors */
+        }
+      }
+
+      renderTimeline();
+      filterMatrix();
+      renderQuiz();
+      renderFaq();
+      initRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

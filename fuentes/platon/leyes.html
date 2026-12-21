@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Las Leyes de Platón — Arquitectura de una ciudad posible</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Semantic & derived tones */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --title-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --title-brass-text: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-btn-ghost-hover: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+      --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+      --positive-tint: color-mix(in srgb, var(--secondary) 11%, var(--surface-container-low));
+      --error-tint: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+      --warning-tint: color-mix(in srgb, var(--tertiary) 12%, var(--surface-container-low));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 2px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      z-index: 100;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+      top: var(--space-md);
+    }
+
+    /* Page Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Navigation strip */
+    .top-nav {
+      background: var(--primary);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+    }
+    .top-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--title-brass-text);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--title-lede);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--on-primary);
+      border-bottom-color: var(--outline);
+    }
+
+    /* 1. Navy Title Band (Hero) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--title-brass-text);
+      margin: 0 0 var(--space-md);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md);
+      max-width: 22ch;
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--title-lede);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+      font-weight: 400;
+    }
+    .hero-rule {
+      width: 100%;
+      height: 1px;
+      background: color-mix(in srgb, var(--outline) 65%, var(--primary));
+      border: 0;
+      margin: var(--space-lg) 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn-on-navy {
+      background: var(--on-primary);
+      color: var(--primary);
+      border-color: var(--on-primary);
+      font-weight: 600;
+    }
+    .btn-on-navy:hover {
+      background: var(--surface-container);
+    }
+    .btn-on-navy-outline {
+      background: transparent;
+      color: var(--on-primary);
+      border-color: color-mix(in srgb, var(--outline) 80%, var(--on-primary));
+    }
+    .btn-on-navy-outline:hover {
+      background: var(--title-btn-ghost-hover);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Key Figures Strip */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Section Headers (Brass Section Rule) */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-intro {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Editorial Columns */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col p {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+    }
+    .prose-col p:last-child { margin-bottom: 0; }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Tags / Stamps */
+    .stamp {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .stamp-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Key Points List */
+    .key-points-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .key-points-list {
+      list-style: none;
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .key-point-item {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .key-point-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .key-num {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.4;
+    }
+    .key-point-item strong {
+      display: block;
+      color: var(--on-surface);
+      font-weight: 600;
+      margin-bottom: 0.125rem;
+    }
+    .key-point-item span {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Two Doctors Analogy */
+    .analogy-box {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .analogy-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .segmented-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .analogy-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .quote-rule {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Dialectical Timeline */
+    .timeline-shell {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .timeline-route-wrap {
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container);
+    }
+    .step-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-top: 2px solid var(--outline);
+    }
+    .step-book {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .step-title-short {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .timeline-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .timeline-meta-box {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Comparative Matrix Table */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .table-wrap {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .charter-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--brass-rule);
+    }
+    .charter-table tbody td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .charter-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .charter-table tbody tr.is-highlighted {
+      background: var(--primary-container);
+    }
+    .dim-cell {
+      font-weight: 600;
+      color: var(--primary);
+      width: 22%;
+    }
+    .shift-badge {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Card Grid for Examples */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .example-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .example-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Nocturnal Council & Cardinal Virtues Module */
+    .council-wrapper {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .council-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 760px) {
+      .council-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+    .schematic-card {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover {
+      opacity: 0.88;
+    }
+    .virtue-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .virtue-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 0.125rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .virtue-btn:hover {
+      background: var(--surface-container);
+    }
+    .virtue-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .virtue-btn.is-active .virtue-sub {
+      color: var(--title-brass-text);
+    }
+    .virtue-sub {
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .virtue-detail-panel {
+      background: var(--background);
+      border-top: var(--brass-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .disciplines-strip {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .discipline-tile {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--outline);
+      font-size: 0.875rem;
+    }
+    .discipline-tile strong {
+      display: block;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+    .discipline-tile span {
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--brass-rule);
+      background: var(--surface-container-low);
+      box-shadow: var(--leaf-underline);
+    }
+    .faq-item {
+      border-bottom: var(--hairline);
+    }
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .faq-trigger:hover {
+      background: var(--surface-container);
+    }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--tertiary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-panel {
+      padding: 0 var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* Maieutic Quiz */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .q-dot.is-current {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      font-weight: 700;
+    }
+    .q-dot.is-correct {
+      border-color: var(--secondary);
+      background: var(--positive-tint);
+      color: var(--secondary);
+    }
+    .q-dot.is-wrong {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-sm);
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .option-btn.selected-correct {
+      background: var(--positive-tint);
+      border-color: var(--secondary);
+    }
+    .option-btn.selected-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .maieutic-feedback {
+      padding: var(--space-md) var(--space-lg);
+      border-left: 3px solid var(--outline);
+      background: var(--background);
+    }
+    .maieutic-feedback.is-correct {
+      border-left-color: var(--secondary);
+      background: var(--positive-tint);
+    }
+    .maieutic-feedback.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-tint);
+    }
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .inline-notice {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Footer / CTA Band */
+    .closing-band {
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .closing-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .source-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .editorial-split,
+      .analogy-body,
+      .timeline-detail,
+      .closing-inner {
+        grid-template-columns: 1fr;
+      }
+      .timeline-steps {
+        grid-template-columns: repeat(3, minmax(140px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-xl) var(--space-md);
+      }
+      .top-nav-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .timeline-steps {
+        grid-template-columns: repeat(2, minmax(130px, 1fr));
+      }
+      .virtue-selector-grid {
+        grid-template-columns: 1fr;
+      }
+      .charter-table thead th,
+      .charter-table tbody td {
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <nav class="top-nav" aria-label="Navegación principal">
+    <div class="top-nav-inner">
+      <span class="brand-mark">Platón · Νόμοι (ca. 350 a. C.)</span>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="#fundamentos">Fundamentos</a></li>
+        <li><a class="nav-link" href="#linea-dialetica">Línea dialéctica</a></li>
+        <li><a class="nav-link" href="#matriz-comparativa">República vs. Leyes</a></li>
+        <li><a class="nav-link" href="#consejo-nocturno">Consejo Nocturno</a></li>
+        <li><a class="nav-link" href="#faq">Preguntas</a></li>
+        <li><a class="nav-link" href="#cuestionario">Autoevaluación</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <p class="hero-kicker">Guía filosófica interactiva · Traducción base de Patricio de Azcárate</p>
+      <h1>Las Leyes: arquitectura de una ciudad posible</h1>
+      <p class="lede">
+        En el diálogo más extenso de su ancianidad, Platón sustituye el gobierno utópico de los reyes filósofos por una legislación positiva y realista. Tres ancianos caminan por Creta para fundar en palabras una colonia justa bajo la soberanía de la ley y la educación moral.
+      </p>
+      <hr class="hero-rule">
+      <div class="hero-actions">
+        <a class="btn btn-on-navy" href="#linea-dialetica">Explorar la línea dialéctica</a>
+        <a class="btn btn-on-navy-outline" href="#cuestionario">Iniciar cuestionario mayéutico</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="page-grid">
+
+    <!-- Key Figures Strip -->
+    <section aria-label="Cifras estructurales de la obra" class="figures-grid reveal">
+      <article class="figure-card">
+        <p class="figure-label">Arquitectura del diálogo</p>
+        <p class="figure-value">12 libros</p>
+        <p class="figure-delta">3 bloques: espíritu, instituciones y penas</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Población cívica fija</p>
+        <p class="figure-value">5.040 hogares</p>
+        <p class="figure-delta">12 tribus con lotes familiares indivisibles</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Emplazamiento geográfico</p>
+        <p class="figure-value">80 estadios</p>
+        <p class="figure-delta">Distancia mínima respecto del mar</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Fin de la legislación</p>
+        <p class="figure-value">4 virtudes</p>
+        <p class="figure-delta">Prudencia, justicia, fortaleza y templanza</p>
+      </article>
+    </section>
+
+    <!-- Section 1: Context, Key Points & Two Doctors Example -->
+    <section id="fundamentos" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-kicker">01 · Preludio y método legislativo</p>
+        <h2>De la ciudad ideal en Atenas al camino de Cnosos</h2>
+        <p class="section-intro">
+          A diferencia de casi toda la obra platónica, Sócrates no participa porque la escena transcurre fuera de Atenas, en la isla de Creta.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3>Tres ancianos fundan una ciudad en la conversación</h3>
+          <p>
+            Un anciano <strong>Ateniense</strong> (contrafigura del propio Platón tras sus experiencias políticas en Siracusa), el cretense <strong>Clinias</strong> y el espartano <strong>Megilo</strong> caminan desde Cnosos hasta el templo de Júpiter (Zeus). Al enterarse de que Clinias debe presidir la fundación de una nueva colonia, acuerdan proyectar sus leyes mediante el diálogo.
+          </p>
+          <p>
+            El Ateniense parte de una crítica constructiva a las legislaciones antiguas de Minos y Licurgo: el legislador no debe orientar la ciudad únicamente hacia el valor guerrero, sino hacia la <strong>virtud entera</strong>, buscando tres bienes cívicos inseparables: <strong>libertad, concordia y cultura</strong>.
+          </p>
+          <p>
+            Por ello condena los regímenes simples y desmesurados: la monarquía persa llevó al exceso la autoridad despótica, mientras la democracia ateniense llevó al exceso la libertad sin freno. La ciencia política consiste en combinar principios contrarios para asegurar el equilibrio.
+          </p>
+        </div>
+
+        <aside class="key-points-panel" aria-label="Puntos clave del diálogo">
+          <h3>Cuatro puntos clave</h3>
+          <ol class="key-points-list">
+            <li class="key-point-item">
+              <span class="key-num">01</span>
+              <div>
+                <strong>Soberanía de la ley</strong>
+                <span>Los magistrados son «primeros servidores de las leyes»; cuando la ley queda sometida al gobernante, el Estado se arruina.</span>
+              </div>
+            </li>
+            <li class="key-point-item">
+              <span class="key-num">02</span>
+              <div>
+                <strong>Jerarquía de los bienes</strong>
+                <span>Primero el alma y las virtudes divinas (con la prudencia al frente); luego el cuerpo (salud, belleza, vigor); al final la riqueza prudente.</span>
+              </div>
+            </li>
+            <li class="key-point-item">
+              <span class="key-num">03</span>
+              <div>
+                <strong>Justo medio político</strong>
+                <span>Las leyes verdaderas procuran el bien universal del Estado, no el provecho de facciones vencedoras sobre vencidos.</span>
+              </div>
+            </li>
+            <li class="key-point-item">
+              <span class="key-num">04</span>
+              <div>
+                <strong>Persuasión antes que castigo</strong>
+                <span>Toda ley debe ir precedida de un preámbulo razonado que ilumine la voluntad del ciudadano antes de amenazar con penas.</span>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+
+      <!-- Interactive Example: Two Doctors -->
+      <div class="analogy-box" aria-labelledby="ejemplo-medicos-titulo">
+        <div class="analogy-header">
+          <div>
+            <span class="stamp">Ejemplo ilustrativo · Libro IV</span>
+            <h3 id="ejemplo-medicos-titulo" style="margin-top: var(--space-xs);">La doble medicina y el arte de legislar</h3>
+          </div>
+          <div class="segmented-row" role="group" aria-label="Comparar métodos legislativos">
+            <button type="button" class="seg-btn" id="btn-doc-free" aria-pressed="true" onclick="setDoctorMode('free')">Médico de hombres libres</button>
+            <button type="button" class="seg-btn" id="btn-doc-slave" aria-pressed="false" onclick="setDoctorMode('slave')">Médico de esclavos</button>
+          </div>
+        </div>
+        <div id="doctor-panel" class="analogy-body">
+          <div>
+            <h4 id="doctor-heading">Persuasión mediante el preámbulo razonado</h4>
+            <p id="doctor-desc">
+              El verdadero médico examina el origen y progreso del mal junto al enfermo y sus amigos. No prescribe remedios sino después de instruir al paciente con buenas razones y disponerlo con dulzura. Así, el legislador antepone un preámbulo a cada ley para que el ciudadano comprenda su espíritu y obedezca por convicción.
+            </p>
+          </div>
+          <blockquote id="doctor-quote" class="quote-rule">
+            «Quitar a la ley el carácter de una intimación imperiosa, para darle el de una especie de invitación razonada, más conforme con la sabiduría del legislador y la dignidad del ciudadano.»
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Dialectical Timeline -->
+    <section id="linea-dialetica" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-kicker">02 · Línea de tiempo dialéctica</p>
+        <h2>El itinerario de los doce libros hacia el templo de Zeus</h2>
+        <p class="section-intro">
+          Patricio de Azcárate divide los doce libros en tres partes de cuatro libros cada una: espíritu de la legislación, instituciones del Estado y sanción penal con la teodicea. Recorre las seis etapas clave de la marcha.
+        </p>
+      </div>
+
+      <div class="timeline-shell">
+        <!-- Vector route progress bar -->
+        <div aria-hidden="true">
+          <svg viewBox="0 0 900 54" class="schematic-svg" style="max-height: 54px;">
+            <line x1="45" y1="27" x2="855" y2="27" stroke="var(--outline-variant)" stroke-width="2" />
+            <line id="timeline-progress-line" x1="45" y1="27" x2="45" y2="27" stroke="var(--primary)" stroke-width="3" />
+            <circle cx="45" cy="27" r="7" fill="var(--primary)" />
+            <circle cx="207" cy="27" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <circle cx="369" cy="27" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <circle cx="531" cy="27" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <circle cx="693" cy="27" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <circle cx="855" cy="27" r="7" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <text x="45" y="49" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="Inter, sans-serif">CNOSOS</text>
+            <text x="855" y="49" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Inter, sans-serif">TEMPLO DE ZEUS</text>
+          </svg>
+        </div>
+
+        <div class="timeline-route-wrap">
+          <div class="timeline-steps" id="timeline-steps" role="tablist" aria-label="Etapas del diálogo">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="timeline-detail" id="timeline-detail" aria-live="polite">
+          <div>
+            <span class="stamp" id="tl-block-tag">Bloque I · Introducción general</span>
+            <h3 id="tl-title" style="margin-top: var(--space-sm);">Libros I–III: La virtud completa y el gobierno mixto</h3>
+            <p id="tl-summary"></p>
+            <p id="tl-example" style="color: var(--on-surface-variant);"></p>
+          </div>
+          <div class="timeline-meta-box">
+            <p class="figure-label">Regla institucional o principio</p>
+            <p id="tl-rule" style="margin: 0; font-weight: 600; color: var(--primary);"></p>
+            <hr style="width: 100%; border: 0; border-top: var(--hairline); margin: var(--space-xs) 0;">
+            <p class="figure-label">Eje textual</p>
+            <blockquote id="tl-quote" class="quote-rule" style="font-size: 0.9375rem;"></blockquote>
+          </div>
+        </div>
+
+        <div class="timeline-controls">
+          <span id="tl-counter" class="figure-label">Etapa 1 de 6</span>
+          <div class="segmented-row">
+            <button type="button" class="btn btn-secondary" id="tl-prev" onclick="stepTimeline(-1)">Etapa anterior</button>
+            <button type="button" class="btn btn-primary" id="tl-next" onclick="stepTimeline(1)">Siguiente etapa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Comparative Matrix (República vs. Leyes) + Practical Examples -->
+    <section id="matriz-comparativa" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-kicker">03 · Matriz comparativa</p>
+        <h2>De La República a Las Leyes: del ideal absoluto al segundo Estado</h2>
+        <p class="section-intro">
+          Platón no abandona los principios morales de <em>La República</em>, pero modera su rigor al pasar del pensamiento puro a la condición imperfecta de los seres humanos reales.
+        </p>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="segmented-row" role="group" aria-label="Filtrar dimensiones comparativas">
+          <button type="button" class="seg-btn" id="flt-all" aria-pressed="true" onclick="filterMatrix('all')">Todas (6)</button>
+          <button type="button" class="seg-btn" id="flt-politica" aria-pressed="false" onclick="filterMatrix('politica')">Poder y Ley</button>
+          <button type="button" class="seg-btn" id="flt-economia" aria-pressed="false" onclick="filterMatrix('economia')">Propiedad y Familia</button>
+          <button type="button" class="seg-btn" id="flt-cultura" aria-pressed="false" onclick="filterMatrix('cultura')">Educación y Control</button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-highlight-shifts" aria-pressed="false" onclick="toggleMatrixHighlight()">
+          Destacar cesiones al individuo
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th scope="col">Dimensión</th>
+              <th scope="col">La República (Estado ideal)</th>
+              <th scope="col">Las Leyes (Segundo Estado)</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3>Tres ejemplos concretos de legislación práctica</h3>
+        <div class="card-grid" style="margin-top: var(--space-md);">
+          <article class="example-card">
+            <span class="stamp">Libro VIII · Agronomía</span>
+            <h4>Linderos, aguas y enjambres de abejas</h4>
+            <p>
+              Quien invada el campo vecino pagará el daño más el doble adicional para curar su impudencia. Se castiga atraer enjambres ajenos con ruido de vasos de bronce o no guardar distancia al plantar árboles y encender fuego.
+            </p>
+          </article>
+          <article class="example-card">
+            <span class="stamp">Libro IX · Justicia penal</span>
+            <h4>Los robos y los tres tiranos interiores</h4>
+            <p>
+              Todo robo, grande o pequeño, conlleva la restitución del doble: la ley juzga la intención injusta y no solo la cuantía. El magistrado distingue el daño involuntario (reparable) de la culpa nacida de cólera, placer o ignorancia.
+            </p>
+          </article>
+          <article class="example-card">
+            <span class="stamp">Libros II y VII · Cultura</span>
+            <h4>El coro de Baco y jueces mayores de 50 años</h4>
+            <p>
+              Las obras poéticas se someten a censura previa. A diferencia de Sicilia o Italia, donde la multitud decide el premio a mano alzada y corrompe el gusto, aquí jueces virtuosos mayores de cincuenta años educan al público.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Nocturnal Council & Cardinal Virtues -->
+    <section id="consejo-nocturno" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-kicker">04 · Conservación del Estado y Virtud</p>
+        <h2>El Consejo Nocturno y las cuatro virtudes cardinales</h2>
+        <p class="section-intro">
+          Una fundación queda incompleta si carece de recursos para perpetuarse. En el Libro XII, Platón confía la salvaguardia del Estado a una asamblea suprema de guardadores ancianos y jóvenes —conocida en la tradición platónica como el Consejo Nocturno—, estructurada como la cabeza y los sentidos de un cuerpo sabio.
+        </p>
+      </div>
+
+      <div class="council-wrapper">
+        <div class="council-inner">
+          <!-- Interactive SVG Schematic -->
+          <div class="schematic-card">
+            <p class="figure-label" style="margin-bottom: var(--space-sm);">Esquema interactivo · Analogía del Libro XII</p>
+            <svg viewBox="0 0 420 350" class="schematic-svg" role="img" aria-label="Diagrama de la Cabeza del Estado y las cuatro virtudes cardinales">
+              <!-- Outer Head Boundary -->
+              <rect x="20" y="18" width="380" height="314" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="210" y="42" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-weight="600" font-family="Inter, sans-serif" letter-spacing="1.2">LA CABEZA DEL ESTADO (CONSERVACIÓN)</text>
+
+              <!-- Guardadores Jóvenes (Senses) -->
+              <g class="svg-node" onclick="selectCouncilItem('jovenes')" tabindex="0" role="button" aria-label="Seleccionar Guardadores Jóvenes: Ojos y oídos">
+                <rect id="node-jovenes" x="45" y="60" width="330" height="62" rx="2" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="210" y="85" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700" font-family="Libre Caslon Text, serif">Guardadores Jóvenes · Ojos y Oídos</text>
+                <text x="210" y="106" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="Inter, sans-serif">Centinelas en lo alto: observación, sagacidad y memoria</text>
+              </g>
+
+              <!-- Connector Arrow -->
+              <line x1="210" y1="122" x2="210" y2="144" stroke="var(--outline)" stroke-width="2" />
+              <polygon points="205,140 215,140 210,147" fill="var(--outline)" />
+
+              <!-- Guardadores Ancianos (Inteligencia) -->
+              <g class="svg-node" onclick="selectCouncilItem('ancianos')" tabindex="0" role="button" aria-label="Seleccionar Guardadores Ancianos: Inteligencia">
+                <rect id="node-ancianos" x="45" y="148" width="330" height="62" rx="2" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="210" y="173" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700" font-family="Libre Caslon Text, serif">Guardadores Ancianos · Inteligencia</text>
+                <text x="210" y="194" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="Inter, sans-serif">Prudencia, deliberación y ciencia suprema de la virtud</text>
+              </g>
+
+              <!-- Connector to Virtues -->
+              <line x1="210" y1="210" x2="210" y2="232" stroke="var(--outline)" stroke-width="2" />
+              <text x="210" y="246" text-anchor="middle" fill="var(--tertiary)" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" letter-spacing="1">UNIDAD DE LA VIRTUD ENTERA</text>
+
+              <!-- 4 Cardinal Virtues nodes -->
+              <g class="svg-node" onclick="selectCouncilItem('prudencia')" tabindex="0" role="button" aria-label="Seleccionar virtud: Prudencia">
+                <rect id="node-prudencia" x="40" y="258" width="80" height="52" rx="2" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="80" y="282" text-anchor="middle" fill="var(--on-primary)" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Prudencia</text>
+                <text x="80" y="298" text-anchor="middle" fill="var(--title-brass-text)" font-size="9.5" font-family="Inter, sans-serif">1.ª Divina</text>
+              </g>
+              <g class="svg-node" onclick="selectCouncilItem('justicia')" tabindex="0" role="button" aria-label="Seleccionar virtud: Justicia">
+                <rect id="node-justicia" x="128" y="258" width="80" height="52" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="168" y="282" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Justicia</text>
+                <text x="168" y="298" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5" font-family="Inter, sans-serif">Equidad</text>
+              </g>
+              <g class="svg-node" onclick="selectCouncilItem('fortaleza')" tabindex="0" role="button" aria-label="Seleccionar virtud: Fortaleza">
+                <rect id="node-fortaleza" x="216" y="258" width="80" height="52" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="256" y="282" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Fortaleza</text>
+                <text x="256" y="298" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5" font-family="Inter, sans-serif">Valor</text>
+              </g>
+              <g class="svg-node" onclick="selectCouncilItem('templanza')" tabindex="0" role="button" aria-label="Seleccionar virtud: Templanza">
+                <rect id="node-templanza" x="304" y="258" width="80" height="52" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="344" y="282" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Templanza</text>
+                <text x="344" y="298" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5" font-family="Inter, sans-serif">Moderación</text>
+              </g>
+            </svg>
+            <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin: var(--space-sm) 0 0;">
+              Pulsa sobre cualquier órgano del Consejo o sobre una virtud cardinal para inspeccionar su función en el Estado.
+            </p>
+          </div>
+
+          <!-- Interactive Inspector Panel -->
+          <div>
+            <p class="figure-label" style="margin-bottom: var(--space-sm);">Selector de virtudes y órganos de vigilancia</p>
+            <div class="virtue-selector-grid" role="group" aria-label="Seleccionar virtud u órgano">
+              <button type="button" class="virtue-btn is-active" id="vbtn-prudencia" onclick="selectCouncilItem('prudencia')">
+                <span class="virtue-sub">Virtud rectora</span>
+                <strong>Prudencia (Sabiduría)</strong>
+              </button>
+              <button type="button" class="virtue-btn" id="vbtn-justicia" onclick="selectCouncilItem('justicia')">
+                <span class="virtue-sub">Virtud cívica</span>
+                <strong>Justicia</strong>
+              </button>
+              <button type="button" class="virtue-btn" id="vbtn-fortaleza" onclick="selectCouncilItem('fortaleza')">
+                <span class="virtue-sub">Virtud firme</span>
+                <strong>Fortaleza (Valor)</strong>
+              </button>
+              <button type="button" class="virtue-btn" id="vbtn-templanza" onclick="selectCouncilItem('templanza')">
+                <span class="virtue-sub">Virtud reguladora</span>
+                <strong>Templanza</strong>
+              </button>
+              <button type="button" class="virtue-btn" id="vbtn-jovenes" onclick="selectCouncilItem('jovenes')">
+                <span class="virtue-sub">Órgano sensorial</span>
+                <strong>Guardadores Jóvenes</strong>
+              </button>
+              <button type="button" class="virtue-btn" id="vbtn-ancianos" onclick="selectCouncilItem('ancianos')">
+                <span class="virtue-sub">Órgano deliberativo</span>
+                <strong>Guardadores Ancianos</strong>
+              </button>
+            </div>
+
+            <div class="virtue-detail-panel" id="council-detail" aria-live="polite">
+              <span class="stamp" id="cd-tag">Primera de las virtudes</span>
+              <h3 id="cd-title" style="margin-top: var(--space-xs);">Prudencia y Sabiduría Filosófica</h3>
+              <p id="cd-body" style="margin: 0 0 var(--space-sm);"></p>
+              <p id="cd-link" style="margin: 0; font-size: 0.9375rem; color: var(--secondary); font-weight: 600;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Disciplines of the Guardians -->
+        <div class="disciplines-strip">
+          <p class="figure-label">Plan de estudios exigido a los magistrados y guardadores superiores</p>
+          <div class="disciplines-grid">
+            <div class="discipline-tile">
+              <strong>1. Ciencia de la virtud</strong>
+              <span>Comprender cómo las cuatro virtudes forman una sola unidad.</span>
+            </div>
+            <div class="discipline-tile">
+              <strong>2. Moral y estética</strong>
+              <span>Distinguir la naturaleza de lo bueno y de lo bello.</span>
+            </div>
+            <div class="discipline-tile">
+              <strong>3. Dialéctica</strong>
+              <span>Dar razón de lo que se sabe y comunicarlo con claridad.</span>
+            </div>
+            <div class="discipline-tile">
+              <strong>4. Teodicea</strong>
+              <span>Demostrar la existencia, providencia y justicia de los dioses.</span>
+            </div>
+            <div class="discipline-tile">
+              <strong>5. Astronomía y física</strong>
+              <span>Contemplar el orden racional en los movimientos celestes.</span>
+            </div>
+            <div class="discipline-tile">
+              <strong>6. Música</strong>
+              <span>Armonizar el espíritu para imprimir orden en las instituciones.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: FAQ -->
+    <section id="faq" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-kicker">05 · Preguntas frecuentes</p>
+        <h2>Claves rápidas para el estudio del diálogo</h2>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a1" id="faq-q1" onclick="toggleFaq('faq-q1', 'faq-a1')">
+            <span>¿Por qué Sócrates no aparece en Las Leyes?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+          <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden>
+            <p>
+              El diálogo transcurre en Creta, en el trayecto entre Cnosos y el templo de Zeus. En los escritos de Platón, Sócrates nunca aparece fuera de Atenas. Su lugar lo ocupa un anciano extranjero ateniense anónimo que actúa como contrafigura del propio Platón en su madurez tardía.
+            </p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2" id="faq-q2" onclick="toggleFaq('faq-q2', 'faq-a2')">
+            <span>¿Por qué debe fundarse la ciudad al menos a 80 estadios del mar?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+          <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+            <p>
+              Platón desconfía del comercio marítimo porque introduce costumbres extranjeras, afán de lucro y espíritu mercantil. Sostiene que las virtudes cívicas se sostienen mejor en tierra firme, priorizando las victorias terrestres de Maratón y Platea sobre las navales de Salamina y Artemisio en la formación moral de los griegos.
+            </p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3" id="faq-q3" onclick="toggleFaq('faq-q3', 'faq-a3')">
+            <span>¿Cómo distingue el Libro IX el daño involuntario de la injusticia?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+          <div class="faq-panel" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+            <p>
+              Un perjuicio cometido sin querer y contra la voluntad no constituye una injusticia moral, aunque deba repararse e indemnizarse para reconciliar a las partes. La injusticia nace cuando el alma cede ante tres tiranos interiores: la cólera (con el temor), el placer (con sus pasiones) o la ignorancia.
+            </p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4" id="faq-q4" onclick="toggleFaq('faq-q4', 'faq-a4')">
+            <span>¿Por qué Platón admite excepcionalmente a un «tirano joven» en el Libro IV?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+          <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+            <p>
+              Solo como recurso rápido de transición hacia buenas leyes: si un gobernante absoluto joven posee memoria, penetración, valor y, sobre todo, templanza, y colabora con un legislador sabio, puede implantar la reforma con su ejemplo y energía. Pero una vez constituido, el verdadero gobierno es mixto y regido por la ley.
+            </p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a5" id="faq-q5" onclick="toggleFaq('faq-q5', 'faq-a5')">
+            <span>¿Qué demuestra la Teodicea del Libro X respecto al alma y los dioses?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+          <div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+            <p>
+              Refuta tres errores impíos: negar la existencia divina, negar su providencia o creer que se les soborna con sacrificios. Prueba que el alma —principio capaz de moverse por sí mismo— es anterior al cuerpo y gobierna las revoluciones regulares del sol, la luna y los astros con inteligencia.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6: Maieutic Self-Assessment Quiz -->
+    <section id="cuestionario" class="section-block reveal">
+      <div class="section-head">
+        <p class="section-kicker">06 · Cuestionario mayéutico</p>
+        <h2>Autoevaluación razonada sobre Las Leyes</h2>
+        <p class="section-intro">
+          Responde seis preguntas concebidas al modo del diálogo ateniense. Cada elección activa una explicación razonada que examina tus supuestos y los contrasta con el texto.
+        </p>
+      </div>
+
+      <div class="quiz-shell" id="quiz-shell">
+        <div class="quiz-status-bar">
+          <div>
+            <span class="figure-label" id="quiz-progress-label">Progreso: 0 de 6 respondidas</span>
+            <p style="margin: 0; font-weight: 600; color: var(--primary);" id="quiz-score-label">Aciertos: 0</p>
+          </div>
+          <div class="quiz-q-dots" id="quiz-dots" role="tablist" aria-label="Selector de preguntas">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div id="quiz-stage" aria-live="polite">
+          <span class="stamp" id="quiz-topic-tag">Pregunta 1</span>
+          <h3 id="quiz-question-text" style="margin-top: var(--space-sm);"></h3>
+          <div class="quiz-options" id="quiz-options">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="quiz-feedback" class="maieutic-feedback" hidden>
+          <p class="figure-label" id="quiz-feedback-title" style="margin-bottom: var(--space-xs);"></p>
+          <p id="quiz-feedback-body" style="margin: 0;"></p>
+        </div>
+
+        <div id="quiz-summary" class="analogy-box" hidden>
+          <span class="stamp stamp-positive">Cuestionario completado</span>
+          <h3 id="summary-headline" style="margin-top: var(--space-xs);"></h3>
+          <p id="summary-desc" style="margin: 0 0 var(--space-md);"></p>
+          <div class="segmented-row">
+            <button type="button" class="btn btn-primary" onclick="downloadStudySummary()">Descargar resumen de estudio (.txt)</button>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <div class="segmented-row">
+            <button type="button" class="btn btn-secondary" id="quiz-prev" onclick="moveQuestion(-1)">Pregunta anterior</button>
+            <button type="button" class="btn btn-primary" id="quiz-next" onclick="moveQuestion(1)">Siguiente pregunta</button>
+          </div>
+          <div class="segmented-row">
+            <span id="quiz-reset-notice" class="inline-notice" role="status"></span>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="handleResetQuiz(this)">Reiniciar autoevaluación</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="closing-band">
+    <div class="closing-inner">
+      <div>
+        <p class="section-kicker" style="margin-bottom: var(--space-xs);">Síntesis y cierre</p>
+        <h3>La ley como inteligencia compartida</h3>
+        <p style="margin: 0; color: var(--on-surface-variant); max-width: 60ch;">
+          Si en <em>La República</em> la armonía descansaba en la sabiduría irrestricta de los filósofos, en <em>Las Leyes</em> Platón confía la salud pública a una constitución mixta, la educación continua y magistrados sometidos al imperio de la ley.
+        </p>
+      </div>
+      <div class="segmented-row" style="justify-content: flex-start;">
+        <a class="btn btn-primary" href="#linea-dialetica">Repasar los 12 libros</a>
+        <button type="button" class="btn btn-secondary" onclick="downloadStudySummary()">Exportar guía de estudio</button>
+      </div>
+    </div>
+    <div class="closing-inner" style="grid-template-columns: 1fr; gap: 0;">
+      <p class="source-note">
+        <strong>Fuentes:</strong> Platón, <em>Las leyes</em> (Νόμοι, ca. 350 a. C.), versión y «Argumento de Las leyes» de Patricio de Azcárate. Todo el contenido expositivo, cifras (12 libros, 5.040 familias, 80 estadios, 12 tribus), ejemplos y preguntas proceden directamente de los pasajes de la obra.
+      </p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Data Arrays (no trailing commas, backtick strings for safety)
+    const TIMELINE_STATIONS = [
+      {
+        book: `Libros I–III`,
+        shortTitle: `Virtud y gobierno mixto`,
+        blockTag: `Bloque I · Espíritu de la legislación`,
+        title: `La virtud entera y el equilibrio entre autoridad y libertad`,
+        summary: `El Ateniense examina las leyes de Minos (Creta) y Licurgo (Esparta). Aunque estimadas por forjar valor militar, una legislación excelente debe cultivar todas las virtudes juntas para alcanzar libertad, concordia y cultura.`,
+        example: `Ejemplo histórico: Persia llevó al exceso el poder monárquico y perdió el afecto de sus súbditos; Atenas llevó al exceso la libertad democrática. La ciencia del legislador combina principios contrarios.`,
+        rule: `Subordinar los bienes humanos (salud, belleza, vigor, riqueza) a los bienes divinos encabezados por la prudencia.`,
+        quote: `«El secreto de la ciencia del legislador no está en la sencillez de un medio de gobierno, sino en la combinación de medios contrarios.»`
+      },
+      {
+        book: `Libros IV–V`,
+        shortTitle: `80 estadios y 5.040 lotes`,
+        blockTag: `Bloque I–II · Preludio y base territorial`,
+        title: `Emplazamiento interior, preámbulos y número fijo de hogares`,
+        summary: `Antes de redactar leyes particulares, se fijan las condiciones de la nueva colonia de Cnosos: tierra interior alejada del comercio marítimo, población depurada y 5.040 familias repartidas en 12 tribus.`,
+        example: `Cada padre designa a un solo heredero varón para su lote de tierra y habitación, preservando perpetuamente el número de 5.040 hogares sin concentrar fortunas en oro ni plata.`,
+        rule: `Mínimo 80 estadios respecto del mar; preámbulo persuasivo antes de cada ley; magistrados como primeros servidores de la ley.`,
+        quote: `«Donde quiera que la ley es la única soberana y donde los magistrados son sus primeros súbditos, veo afianzada la salud pública.»`
+      },
+      {
+        book: `Libro VI`,
+        shortTitle: `Magistrados y familias`,
+        blockTag: `Bloque II · Constitución política`,
+        title: `Elección de magistrados, matrimonio y condición femenina`,
+        summary: `La ciudad nombra magistrados políticos, militares, civiles, religiosos y judiciales, vigilados para que la impericia no arruine unas buenas leyes. Las mujeres participan en funciones públicas dentro de límites decorosos.`,
+        example: `Comedores comunes separados y vigilancia matrimonial durante diez años en el templo de Ilitia; las parejas infecundas tras una década se separan consultando a parientes y matronas.`,
+        rule: `Igualdad proporcional según virtud y mérito (justicia política), limitando el sorteo azaroso al mínimo necesario.`,
+        quote: `«No se ordenará a la mujer nada que no sea proporcionado a sus fuerzas y conforme con la honestidad de su sexo.»`
+      },
+      {
+        book: `Libros VII–VIII`,
+        shortTitle: `Educación, música y milicia`,
+        blockTag: `Bloque II · Costumbres y vida cívica`,
+        title: `Formación desde el nacimiento, censura poética y defensa`,
+        summary: `El cuidado físico y moral abarca toda la vida: paseos de embarazadas, juegos vigilados entre los tres y seis años en lugares sagrados, separación de sexos a los seis años y prácticas mensuales de armas.`,
+        example: `Los poetas deben someter sus cantos a los magistrados antes de representarlos; el culto a Plutón recuerda la primacía del alma sobre el cuerpo, y se prohíbe el lucro comercial ajeno a la agricultura.`,
+        rule: `Los jueces de certámenes musicales deben tener al menos cincuenta años para guiar el gusto público hacia el orden y la virtud.`,
+        quote: `«El verdadero legislador no debe limitarse a hacer leyes; es preciso que interpole consejos acerca de todo lo que juzgue digno de alabanza o censura.»`
+      },
+      {
+        book: `Libro IX`,
+        shortTitle: `Justicia penal y el alma`,
+        blockTag: `Bloque III · Sanción penal`,
+        title: `Distinción entre daño involuntario, injusticia y atenuantes`,
+        summary: `Aunque el legislador preferiría no necesitar leyes penales, la debilidad humana exige prever sacrilegios, sediciones, robos y homicidios. La pena busca reparar el daño y curar o contener el vicio del alma.`,
+        example: `Quien roba restituye el doble sin importar la cuantía, pero si el delincuente actuó bajo locura, enfermedad, vejez o imbecilidad, se evita la pena capital y se exige reparación razonable.`,
+        rule: `Tres tiranos interiores explican la injusticia voluntaria: cólera/temor, placer/pasiones e ignorancia simple o doble.`,
+        quote: `«Si alguno hace daño a otro sin quererlo y contra su voluntad, no por ello comete una injusticia; el legislador debe reparar el daño y reconciliar.»`
+      },
+      {
+        book: `Libros X–XII`,
+        shortTitle: `Teodicea y Guardadores`,
+        blockTag: `Bloque III · Fundamento divino y cierre`,
+        title: `Primacía del alma automoviente y Consejo de conservación`,
+        summary: `El Libro X refuta el ateísmo y la superstición demostrando que el alma es anterior al cuerpo y ordena los astros. El Libro XII instituye el tribunal de censores y el órgano supremo de guardadores.`,
+        example: `Los censores fiscalizan las cuentas de todo magistrado al concluir su mandato; el Consejo supremo une a guardadores jóvenes (ojos) y ancianos (inteligencia) para custodiar el fin único de las cuatro virtudes.`,
+        rule: `Nadie es digno de gobernar si no une las virtudes civiles con el estudio de la virtud, la teodicea, la astronomía y la música.`,
+        quote: `«El alma es el más antiguo de todos los seres y el principio del movimiento; tiene autoridad natural sobre el cuerpo.»`
+      }
+    ];
+
+    const MATRIX_ROWS = [
+      {
+        category: `politica`,
+        dimension: `Soberanía y forma de gobierno`,
+        republica: `Omnipotencia absoluta del Estado dirigido por reyes filósofos según la idea pura del Bien.`,
+        leyes: `Gobierno mixto que combina principios monárquicos y democráticos bajo la soberanía absoluta de la ley escrita.`,
+        shift: `Del arbitrio sabio al imperio de la ley`
+      },
+      {
+        category: `economia`,
+        dimension: `Propiedad y distribución de la tierra`,
+        republica: `Comunidad total de bienes en las clases superiores; supresión del nombre mismo de propiedad («todo es común entre amigos»).`,
+        leyes: `Reparto en 5.040 lotes familiares heredables por un solo hijo varón; prohibición de oro, plata y enriquecimiento por usura.`,
+        shift: `Recuperación de la propiedad familiar regulada`
+      },
+      {
+        category: `economia`,
+        dimension: `Familia y condición de la mujer`,
+        republica: `Comunidad de mujeres e hijos entre los guardianes; participación idéntica de las mujeres en todos los ejercicios y cargos.`,
+        leyes: `Matrimonio monógamo vigilado, vida familiar estable y participación cívica femenina proporcionada a sus fuerzas y decoro.`,
+        shift: `Dignificación de la familia monogámica`
+      },
+      {
+        category: `politica`,
+        dimension: `Estructura social y participación`,
+        republica: `División estricta en tres clases según aptitudes naturales (filósofos, guerreros, productores), sin voto electoral general.`,
+        leyes: `Distribución en 12 tribus y cuatro clases censitarias móviles; los ciudadanos participan mediante el derecho de elección.`,
+        shift: `Mayor movilidad censitaria y voto ciudadano`
+      },
+      {
+        category: `cultura`,
+        dimension: `Instrumento de obediencia`,
+        republica: `Educación rigurosa y música controlada que moldean las almas desde la infancia sin código penal detallado.`,
+        leyes: `Doble método legal: cada mandato lleva un preámbulo persuasivo (como el médico de libres) seguido de la sanción penal.`,
+        shift: `Invitación razonada antes de la coacción`
+      },
+      {
+        category: `cultura`,
+        dimension: `Guardadores y fiscalización del poder`,
+        republica: `Los guardianes filósofos rigen sin rendición de cuentas institucional ante tribunales ciudadanos.`,
+        leyes: `Magistrados sometidos al tribunal de censores al término del cargo y guiados por la asamblea de guardadores jóvenes y ancianos.`,
+        shift: `Rendición de cuentas y vigilancia mutua`
+      }
+    ];
+
+    const COUNCIL_ITEMS = {
+      prudencia: {
+        tag: `1.ª Virtud divina`,
+        title: `Prudencia (Sabiduría filosófica)`,
+        body: `Ocupa el primer lugar entre todos los bienes divinos. Es la luz que impide que la riqueza, la fuerza o el poder se vuelvan ciegos. En los guardadores ancianos se une con la inteligencia para deliberar sobre el fin último de la polis.`,
+        link: `Sin prudencia, las demás cualidades carecen de rumbo; ella convierte al «Pluto ciego» en riqueza previsora.`
+      },
+      justicia: {
+        tag: `Virtud de equilibrio`,
+        title: `Justicia`,
+        body: `Consiste en resistir a los tres tiranos interiores del alma (cólera, placer e ignorancia) y en aplicar la igualdad proporcional: dar a cada cual según su virtud y mérito, buscando siempre el bien universal del Estado y no el provecho de una facción.`,
+        link: `Sostiene los pactos civiles, las sentencias penales del Libro IX y la fiscalización de los censores.`
+      },
+      fortaleza: {
+        tag: `Virtud firme`,
+        title: `Fortaleza (Valor integral)`,
+        body: `Mientras Creta y Esparta reducían la legislación al valor ante los peligros de la guerra, Platón enseña que la verdadera fortaleza resiste tanto al temor y al dolor como a la seducción de los placeres y la prosperidad.`,
+        link: `Es necesaria incluso para los jueces del teatro y la música, que no deben ceder por cobardía ante la multitud.`
+      },
+      templanza: {
+        tag: `Virtud moderadora`,
+        title: `Templanza`,
+        body: `Es el acuerdo armonioso entre los sentimientos de amor y aversión y la recta razón. Platón advierte en el Libro III que la templanza sola, desnuda de las otras virtudes, es un mero accesorio, pero unida a la sabiduría da valor a todas las demás.`,
+        link: `Es la cualidad decisiva incluso cuando se imagina un tirano joven que facilite la transición hacia leyes justas.`
+      },
+      jovenes: {
+        tag: `Sentidos del Estado · Libro XII`,
+        title: `Guardadores Jóvenes (Ojos y oídos)`,
+        body: `Elegidos entre los mejores ciudadanos de su edad por su penetración y sagacidad de espíritu. Actúan como centinelas en lo alto de la cabeza del Estado: observan cuanto ocurre en la ciudad, lo confían a su memoria y dan parte a los ancianos.`,
+        link: `Representan la percepción aguda y la ejecución discreta al servicio de la deliberación superior.`
+      },
+      ancianos: {
+        tag: `Inteligencia del Estado · Libro XII`,
+        title: `Guardadores Ancianos (Consejo deliberativo)`,
+        body: `Por su experiencia, singular prudencia y extensión de conocimientos, representan la inteligencia que delibera en el Consejo supremo. Unen las virtudes civiles con el dominio de la teodicea, la dialéctica, la astronomía y la música.`,
+        link: `Junto con los jóvenes conforman el principio de conservación que mantiene viva la constitución a perpetuidad.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `Contexto y propósito · Libros I–III`,
+        question: `¿Por qué el Ateniense cuestiona la idea de que Minos y Licurgo legislaron únicamente para la guerra?`,
+        options: [
+          `Porque la guerra siempre es injusta y debe prohibirse todo ejercicio militar en la ciudad.`,
+          `Porque las mejores leyes desarrollan la virtud entera (prudencia, templanza, justicia y valor), no una sola parte.`,
+          `Porque el comercio marítimo garantiza la paz sin necesidad de virtudes cívicas.`,
+          `Porque las leyes cretenses fueron escritas por poetas teatrales sin experiencia política.`
+        ],
+        correct: 1,
+        explanationCorrect: `Exacto. El Ateniense sostiene que el valor guerrero es solo una parte —y no la superior— de la virtud. El verdadero legislador busca despertar todas las virtudes juntas para lograr libertad, concordia y cultura.`,
+        explanationWrong: `Examina de nuevo el Libro I: Platón no suprime los ejercicios militares (de hecho ordena prácticas mensuales en el Libro VIII), pero enseña que el valor aislado es insuficiente frente a la virtud completa encabezada por la prudencia.`
+      },
+      {
+        topic: `Emplazamiento y economía · Libros IV–V`,
+        question: `Al proyectar la nueva colonia en Creta, ¿qué condición territorial y demográfica exige Platón para evitar la corrupción?`,
+        options: [
+          `Construir un puerto comercial libre y permitir que la población crezca sin límite mediante oro y plata.`,
+          `Situar la ciudad al menos a 80 estadios del mar, prohibir oro y plata, y mantener fijos 5.040 hogares.`,
+          `Repartir todas las tierras cada año al azar y abolir por completo el matrimonio monógamo.`,
+          `Confiar el cultivo y los cargos públicos exclusivamente a mercaderes extranjeros.`
+        ],
+        correct: 1,
+        explanationCorrect: `Correcto. La distancia mínima de 80 estadios protege de las costumbres mercantiles del mar; la economía agrícola moderada sin oro ni plata y los 5.040 lotes heredables por un solo varón evitan litigios y desigualdad extrema.`,
+        explanationWrong: `Recuerda los Libros IV y V: Platón desconfía del espíritu de lucro marítimo y establece 5.040 lotes familiares indivisibles, alejados al menos 80 estadios de la costa.`
+      },
+      {
+        topic: `Método legislativo · Libro IV`,
+        question: `¿Qué enseña la comparación entre el «médico de esclavos» y el «médico de hombres libres»?`,
+        options: [
+          `Que las leyes deben ser breves y autoritarias para ahorrar tiempo en los tribunales.`,
+          `Que cada ley debe llevar un preámbulo persuasivo que explique su razón antes de imponer sanciones.`,
+          `Que solo los médicos pueden ser elegidos magistrados y censores de la colonia.`,
+          `Que los ciudadanos deben redactar sus propias leyes sin intervención de ancianos.`
+        ],
+        correct: 1,
+        explanationCorrect: `Muy bien. Igual que el verdadero médico dialoga, instruye y convence al hombre libre antes de prescribir el remedio, el legislador acompaña la intimación penal con un preámbulo razonado.`,
+        explanationWrong: `Vuelve al ejemplo del Libro IV: el médico tiránico ordena por rutina sin explicar; el legislador filósofo persuade mediante preámbulos para honrar la razón del ciudadano.`
+      },
+      {
+        topic: `Comparación con La República · Argumento y Libro V`,
+        question: `¿Cuál es la diferencia fundamental entre el Estado de La República y el de Las Leyes?`,
+        options: [
+          `En Las Leyes se concede mayor espacio al individuo (hogar, propiedad heredable, familia y voto), aunque bajo leyes inmutables.`,
+          `En Las Leyes se elimina toda educación artística y religiosa para dar prioridad absoluta al dinero.`,
+          `En La República existe propiedad privada hereditaria y en Las Leyes todo se posee en común.`,
+          `En Las Leyes desaparece por completo la autoridad del Estado sobre la educación.`
+        ],
+        correct: 0,
+        explanationCorrect: `Acertado. Como sintetiza Azcárate, todo lo que el Estado cede respecto a la soberanía absoluta de La República lo recobra el ciudadano en Las Leyes mediante tierra, casa, familia monógama y derecho de elección.`,
+        explanationWrong: `Compara ambas obras: la comunidad absoluta de bienes y familias pertenece a La República («primer Estado»); Las Leyes suaviza ese rigor para adaptarse a hombres reales («segundo Estado»).`
+      },
+      {
+        topic: `Justicia penal · Libro IX`,
+        question: `Según el Libro IX, ¿cómo debe evaluar el magistrado un perjuicio causado sin intención frente a un delito voluntario?`,
+        options: [
+          `Debe aplicar siempre la pena capital sin considerar la intención ni la edad del autor.`,
+          `El daño involuntario no es una injusticia moral y se repara para reconciliar; la injusticia nace de cólera, placer o ignorancia.`,
+          `Solo el robo de grandes sumas merece restitución; los hurtos menores quedan impunes.`,
+          `No existe diferencia legal entre actos cometidos por locura y actos premeditados.`
+        ],
+        correct: 1,
+        explanationCorrect: `Exacto. Platón distingue el daño (que debe indemnizarse para restablecer la concordia) de la injusticia movida por los tres tiranos interiores del alma, previendo además atenuantes por enfermedad, vejez o locura.`,
+        explanationWrong: `Repasa el Libro IX: tanto los robos pequeños como los grandes reciben la misma pena de restitución doble porque se juzga el sentimiento culpable, pero el daño involuntario se separa tajantemente de la injusticia.`
+      },
+      {
+        topic: `Teodicea y Consejo Nocturno · Libros X–XII`,
+        question: `¿Cómo funciona la analogía de la «cabeza del Estado» en la institución encargada de conservar la ciudad?`,
+        options: [
+          `Los poetas gobiernan los sentidos y los navegantes dirigen la deliberación política.`,
+          `Los guardadores jóvenes actúan como ojos y oídos atentos, y los ancianos representan la inteligencia que delibera sobre la virtud.`,
+          `Un único tirano joven sustituye para siempre a todos los magistrados y censores.`,
+          `Los esclavos públicos vigilan a los jueces en el teatro para complacer a la multitud.`
+        ],
+        correct: 1,
+        explanationCorrect: `Sobresaliente. En el Libro XII, los guardadores jóvenes observan con sagacidad y confían lo percibido a su memoria, mientras los guardadores ancianos —instruidos en virtud, teodicea, astronomía y música— deliberan con prudencia.`,
+        explanationWrong: `Revisa el esquema del Libro XII: la conservación perpetua del Estado une la percepción de los guardadores jóvenes (ojos) con la inteligencia prudente de los guardadores ancianos.`
+      }
+    ];
+
+    // Application State
+    let appState = {
+      timelineIndex: 0,
+      doctorMode: `free`,
+      matrixFilter: `all`,
+      matrixHighlight: false,
+      councilItem: `prudencia`,
+      currentQuestion: 0,
+      answers: {},
+      openFaqs: []
+    };
+
+    // Persist helper
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    // 1. Two Doctors Analogy
+    function setDoctorMode(mode) {
+      appState.doctorMode = mode;
+      const btnFree = document.getElementById(`btn-doc-free`);
+      const btnSlave = document.getElementById(`btn-doc-slave`);
+      const heading = document.getElementById(`doctor-heading`);
+      const desc = document.getElementById(`doctor-desc`);
+      const quote = document.getElementById(`doctor-quote`);
+
+      if (!btnFree || !btnSlave || !heading || !desc || !quote) return;
+
+      if (mode === `free`) {
+        btnFree.setAttribute(`aria-pressed`, `true`);
+        btnSlave.setAttribute(`aria-pressed`, `false`);
+        heading.textContent = `Persuasión mediante el preámbulo razonado`;
+        desc.textContent = `El verdadero médico examina el origen y progreso del mal junto al enfermo y sus amigos. No prescribe remedios sino después de instruir al paciente con buenas razones y disponerlo con dulzura. Así, el legislador antepone un preámbulo a cada ley para que el ciudadano comprenda su espíritu y obedezca por convicción.`;
+        quote.textContent = `«Quitar a la ley el carácter de una intimación imperiosa, para darle el de una especie de invitación razonada, más conforme con la sabiduría del legislador y la dignidad del ciudadano.»`;
+      } else {
+        btnFree.setAttribute(`aria-pressed`, `false`);
+        btnSlave.setAttribute(`aria-pressed`, `true`);
+        heading.textContent = `Mandato rutinario sin explicación previa`;
+        desc.textContent = `El médico de esclavos aprende su oficio por pura rutina, sin entrar en pormenores ni tolerar que el enfermo razone sobre su mal. Prescribe remedios a modo de tirano y abandona bruscamente al paciente. Una ley sin preámbulo imita este despotismo y solo recurre al miedo de la pena.`;
+        quote.textContent = `«Después de haberle prescrito, a modo de verdadero tirano y dándose aire de hombre entendido, los remedios que la rutina le sugiere, le abandona bruscamente.»`;
+      }
+      saveState();
+    }
+
+    // 2. Dialectical Timeline
+    function renderTimelineSteps() {
+      const container = document.getElementById(`timeline-steps`);
+      if (!container) return;
+      container.innerHTML = ``;
+      TIMELINE_STATIONS.forEach(function (st, idx) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `step-btn` + (idx === appState.timelineIndex ? ` is-active` : ``);
+        btn.setAttribute(`role`, `tab`);
+        btn.setAttribute(`aria-selected`, idx === appState.timelineIndex ? `true` : `false`);
+        btn.onclick = function () { selectTimelineStation(idx); };
+
+        const spanBook = document.createElement(`span`);
+        spanBook.className = `step-book`;
+        spanBook.textContent = st.book;
+
+        const spanTitle = document.createElement(`span`);
+        spanTitle.className = `step-title-short`;
+        spanTitle.textContent = st.shortTitle;
+
+        btn.appendChild(spanBook);
+        btn.appendChild(spanTitle);
+        container.appendChild(btn);
+      });
+    }
+
+    function updateTimelineDisplay() {
+      const st = TIMELINE_STATIONS[appState.timelineIndex];
+      if (!st) return;
+
+      const blockTag = document.getElementById(`tl-block-tag`);
+      const title = document.getElementById(`tl-title`);
+      const summary = document.getElementById(`tl-summary`);
+      const example = document.getElementById(`tl-example`);
+      const rule = document.getElementById(`tl-rule`);
+      const quote = document.getElementById(`tl-quote`);
+      const counter = document.getElementById(`tl-counter`);
+      const prevBtn = document.getElementById(`tl-prev`);
+      const nextBtn = document.getElementById(`tl-next`);
+      const progressLine = document.getElementById(`timeline-progress-line`);
+
+      if (blockTag) blockTag.textContent = st.blockTag;
+      if (title) title.textContent = `${st.book}: ${st.title}`;
+      if (summary) summary.textContent = st.summary;
+      if (example) example.textContent = st.example;
+      if (rule) rule.textContent = st.rule;
+      if (quote) quote.textContent = st.quote;
+      if (counter) counter.textContent = `Etapa ${appState.timelineIndex + 1} de ${TIMELINE_STATIONS.length}`;
+      if (prevBtn) prevBtn.disabled = appState.timelineIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.timelineIndex === TIMELINE_STATIONS.length - 1;
+      if (progressLine) {
+        const endX = 45 + (appState.timelineIndex * 162);
+        progressLine.setAttribute(`x2`, String(endX));
+      }
+
+      renderTimelineSteps();
+    }
+
+    function selectTimelineStation(index) {
+      if (index < 0 || index >= TIMELINE_STATIONS.length) return;
+      appState.timelineIndex = index;
+      updateTimelineDisplay();
+      saveState();
+    }
+
+    function stepTimeline(delta) {
+      const target = appState.timelineIndex + delta;
+      if (target >= 0 && target < TIMELINE_STATIONS.length) {
+        selectTimelineStation(target);
+      }
+    }
+
+    // 3. Comparative Matrix
+    function renderMatrix() {
+      const tbody = document.getElementById(`matrix-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = ``;
+
+      const filtered = MATRIX_ROWS.filter(function (row) {
+        return appState.matrixFilter === `all` || row.category === appState.matrixFilter;
+      });
+
+      filtered.forEach(function (row) {
+        const tr = document.createElement(`tr`);
+        if (appState.matrixHighlight) {
+          tr.className = `is-highlighted`;
+        }
+
+        const tdDim = document.createElement(`td`);
+        tdDim.className = `dim-cell`;
+        tdDim.textContent = row.dimension;
+        if (appState.matrixHighlight) {
+          const badge = document.createElement(`div`);
+          badge.className = `shift-badge`;
+          badge.textContent = `↳ ${row.shift}`;
+          tdDim.appendChild(badge);
+        }
+
+        const tdRep = document.createElement(`td`);
+        tdRep.textContent = row.republica;
+
+        const tdLeyes = document.createElement(`td`);
+        tdLeyes.textContent = row.leyes;
+
+        tr.appendChild(tdDim);
+        tr.appendChild(tdRep);
+        tr.appendChild(tdLeyes);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterMatrix(filterKey) {
+      appState.matrixFilter = filterKey;
+      const keys = [`all`, `politica`, `economia`, `cultura`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`flt-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === filterKey ? `true` : `false`);
+      });
+      renderMatrix();
+      saveState();
+    }
+
+    function toggleMatrixHighlight() {
+      appState.matrixHighlight = !appState.matrixHighlight;
+      const btn = document.getElementById(`btn-highlight-shifts`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.matrixHighlight ? `true` : `false`);
+        btn.textContent = appState.matrixHighlight ? `Ocultar resumen de cambios` : `Destacar cesiones al individuo`;
+      }
+      renderMatrix();
+      saveState();
+    }
+
+    // 4. Nocturnal Council & Cardinal Virtues
+    function selectCouncilItem(key) {
+      const item = COUNCIL_ITEMS[key];
+      if (!item) return;
+      appState.councilItem = key;
+
+      const allKeys = [`prudencia`, `justicia`, `fortaleza`, `templanza`, `jovenes`, `ancianos`];
+      allKeys.forEach(function (k) {
+        const btn = document.getElementById(`vbtn-${k}`);
+        if (btn) {
+          if (k === key) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+
+        const rect = document.getElementById(`node-${k}`);
+        if (rect) {
+          const isVirtue = [`prudencia`, `justicia`, `fortaleza`, `templanza`].indexOf(k) !== -1;
+          if (k === key) {
+            rect.setAttribute(`fill`, `var(--primary)`);
+            rect.setAttribute(`stroke`, `var(--primary)`);
+          } else {
+            rect.setAttribute(`fill`, `var(--background)`);
+            rect.setAttribute(`stroke`, isVirtue ? `var(--outline)` : `var(--primary)`);
+          }
+          const parentG = rect.parentElement;
+          if (parentG) {
+            const texts = parentG.querySelectorAll(`text`);
+            if (texts.length >= 2) {
+              texts[0].setAttribute(`fill`, k === key ? `var(--on-primary)` : (isVirtue ? `var(--on-surface)` : `var(--primary)`));
+              texts[1].setAttribute(`fill`, k === key ? `var(--title-brass-text)` : `var(--on-surface-variant)`);
+            }
+          }
+        }
+      });
+
+      const cdTag = document.getElementById(`cd-tag`);
+      const cdTitle = document.getElementById(`cd-title`);
+      const cdBody = document.getElementById(`cd-body`);
+      const cdLink = document.getElementById(`cd-link`);
+
+      if (cdTag) cdTag.textContent = item.tag;
+      if (cdTitle) cdTitle.textContent = item.title;
+      if (cdBody) cdBody.textContent = item.body;
+      if (cdLink) cdLink.textContent = item.link;
+
+      saveState();
+    }
+
+    // 5. FAQ Accordion
+    function toggleFaq(btnId, panelId) {
+      const btn = document.getElementById(btnId);
+      const panel = document.getElementById(panelId);
+      if (!btn || !panel) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      if (expanded) {
+        panel.setAttribute(`hidden`, ``);
+        appState.openFaqs = appState.openFaqs.filter(function (id) { return id !== btnId; });
+      } else {
+        panel.removeAttribute(`hidden`);
+        if (appState.openFaqs.indexOf(btnId) === -1) {
+          appState.openFaqs.push(btnId);
+        }
+      }
+      saveState();
+    }
+
+    function restoreFaqs() {
+      if (!Array.isArray(appState.openFaqs)) return;
+      appState.openFaqs.forEach(function (btnId) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        const panelId = btn.getAttribute(`aria-controls`);
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          btn.setAttribute(`aria-expanded`, `true`);
+          panel.removeAttribute(`hidden`);
+        }
+      });
+    }
+
+    // 6. Maieutic Quiz
+    function renderQuiz() {
+      const total = QUIZ_QUESTIONS.length;
+      const idx = appState.currentQuestion;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+
+      const answeredCount = Object.keys(appState.answers).length;
+      let correctCount = 0;
+      Object.keys(appState.answers).forEach(function (k) {
+        const qIdx = Number(k);
+        if (appState.answers[k] === QUIZ_QUESTIONS[qIdx].correct) {
+          correctCount += 1;
+        }
+      });
+
+      const progLabel = document.getElementById(`quiz-progress-label`);
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      const progFill = document.getElementById(`quiz-progress-fill`);
+      const topicTag = document.getElementById(`quiz-topic-tag`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optionsBox = document.getElementById(`quiz-options`);
+      const dotsBox = document.getElementById(`quiz-dots`);
+      const feedbackBox = document.getElementById(`quiz-feedback`);
+      const fbTitle = document.getElementById(`quiz-feedback-title`);
+      const fbBody = document.getElementById(`quiz-feedback-body`);
+      const prevBtn = document.getElementById(`quiz-prev`);
+      const nextBtn = document.getElementById(`quiz-next`);
+      const summaryBox = document.getElementById(`quiz-summary`);
+      const summaryHead = document.getElementById(`summary-headline`);
+      const summaryDesc = document.getElementById(`summary-desc`);
+
+      if (progLabel) progLabel.textContent = `Progreso: ${answeredCount} de ${total} respondidas`;
+      if (scoreLabel) scoreLabel.textContent = `Aciertos: ${correctCount}`;
+      if (progFill) progFill.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+      if (topicTag) topicTag.textContent = `Pregunta ${idx + 1} de ${total} · ${q.topic}`;
+      if (qText) qText.textContent = q.question;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === total - 1;
+
+      if (dotsBox) {
+        dotsBox.innerHTML = ``;
+        QUIZ_QUESTIONS.forEach(function (item, i) {
+          const dot = document.createElement(`button`);
+          dot.type = `button`;
+          dot.className = `q-dot`;
+          dot.textContent = String(i + 1);
+          dot.setAttribute(`aria-label`, `Ir a pregunta ${i + 1}`);
+          if (i === idx) dot.classList.add(`is-current`);
+          const chosen = appState.answers[String(i)];
+          if (chosen !== undefined) {
+            dot.classList.add(chosen === item.correct ? `is-correct` : `is-wrong`);
+          }
+          dot.onclick = function () {
+            appState.currentQuestion = i;
+            renderQuiz();
+            saveState();
+          };
+          dotsBox.appendChild(dot);
+        });
+      }
+
+      const selectedOpt = appState.answers[String(idx)];
+      const letters = [`A`, `B`, `C`, `D`];
+
+      if (optionsBox) {
+        optionsBox.innerHTML = ``;
+        q.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          if (selectedOpt === optIdx) {
+            btn.classList.add(optIdx === q.correct ? `selected-correct` : `selected-wrong`);
+          }
+
+          const letterSpan = document.createElement(`span`);
+          letterSpan.className = `option-letter`;
+          letterSpan.textContent = letters[optIdx];
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          btn.onclick = function () {
+            selectQuizOption(idx, optIdx);
+          };
+          optionsBox.appendChild(btn);
+        });
+      }
+
+      if (feedbackBox && fbTitle && fbBody) {
+        if (selectedOpt !== undefined) {
+          feedbackBox.removeAttribute(`hidden`);
+          const isRight = selectedOpt === q.correct;
+          feedbackBox.className = `maieutic-feedback ` + (isRight ? `is-correct` : `is-wrong`);
+          fbTitle.textContent = isRight ? `Criterio acertado · Réplica del Ateniense` : `Revisión mayéutica · Réplica del Ateniense`;
+          fbBody.textContent = isRight ? q.explanationCorrect : q.explanationWrong;
+        } else {
+          feedbackBox.setAttribute(`hidden`, ``);
+        }
+      }
+
+      if (summaryBox && summaryHead && summaryDesc) {
+        if (answeredCount === total) {
+          summaryBox.removeAttribute(`hidden`);
+          summaryHead.textContent = `Has completado el diálogo evaluativo con ${correctCount} de ${total} aciertos`;
+          summaryDesc.textContent = correctCount >= 5
+            ? `Dominas los principios estructurales de Las Leyes: la soberanía legal, la persuasión mediante preámbulos, el contraste con La República y el papel del Consejo Nocturno.`
+            : `Has recorrido los ejes de la legislación platónica. Puedes revisar las preguntas con error o repasar la línea dialéctica antes de descargar tu guía de estudio.`;
+        } else {
+          summaryBox.setAttribute(`hidden`, ``);
+        }
+      }
+    }
+
+    function selectQuizOption(questionIdx, optionIdx) {
+      appState.answers[String(questionIdx)] = optionIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function moveQuestion(delta) {
+      const next = appState.currentQuestion + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.currentQuestion = next;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      const notice = document.getElementById(`quiz-reset-notice`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        if (notice) notice.textContent = `Pulsa otra vez para borrar tus respuestas.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar autoevaluación`;
+      appState.answers = {};
+      appState.currentQuestion = 0;
+      if (notice) notice.textContent = `Cuestionario reiniciado.`;
+      renderQuiz();
+      saveState();
+    }
+
+    // Export study summary
+    function downloadStudySummary() {
+      const answeredCount = Object.keys(appState.answers).length;
+      let correctCount = 0;
+      Object.keys(appState.answers).forEach(function (k) {
+        if (appState.answers[k] === QUIZ_QUESTIONS[Number(k)].correct) correctCount += 1;
+      });
+
+      const lines = [
+        `GUÍA DE ESTUDIO — LAS LEYES DE PLATÓN (ca. 350 a. C.)`,
+        `Basada en la traducción y argumento de Patricio de Azcárate`,
+        `===========================================================`,
+        ``,
+        `1. ESCENARIO Y PERSONAJES`,
+        `- Diálogo en Creta (de Cnosos al templo de Zeus). Sócrates no aparece.`,
+        `- Interlocutores: Un anciano Ateniense, Clinias (Creta) y Megilo (Esparta).`,
+        ``,
+        `2. PRINCIPIOS Y CIFRAS CLAVE`,
+        `- 12 libros en 3 bloques (espíritu, instituciones, sanción penal y teodicea).`,
+        `- Fines del legislador: libertad, concordia y cultura.`,
+        `- 5.040 hogares fijos en 12 tribus; distancia mínima de 80 estadios del mar.`,
+        `- Doble método legal: preámbulo persuasivo (médico de libres) + norma penal.`,
+        ``,
+        `3. LA REPÚBLICA VS. LAS LEYES`,
+        `- La República: comunidad absoluta de bienes y familias; gobierno filosófico puro.`,
+        `- Las Leyes: propiedad familiar regulada, matrimonio monógamo y soberanía de la ley.`,
+        ``,
+        `4. CONSERVACIÓN Y VIRTUDES CARDINALES (LIBRO XII)`,
+        `- Cuatro virtudes: Prudencia (rectora), Justicia, Fortaleza y Templanza.`,
+        `- Consejo de conservación: Guardadores jóvenes (ojos y oídos) + ancianos (inteligencia).`,
+        ``,
+        `TU PROGRESO EN LA AUTOEVALUACIÓN: ${correctCount}/${QUIZ_QUESTIONS.length} aciertos (${answeredCount} respondidas).`
+      ];
+      const textContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `guia_las_leyes_platon.txt`
+        });
+      } else {
+        const blob = new Blob([textContent], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `guia_las_leyes_platon.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // IntersectionObserver for gentle scroll reveals
+    function setupScrollReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { observer.observe(el); });
+    }
+
+    // Initialization
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.timelineIndex === `number`) appState.timelineIndex = saved.timelineIndex;
+            if (typeof saved.doctorMode === `string`) appState.doctorMode = saved.doctorMode;
+            if (typeof saved.matrixFilter === `string`) appState.matrixFilter = saved.matrixFilter;
+            if (typeof saved.matrixHighlight === `boolean`) appState.matrixHighlight = saved.matrixHighlight;
+            if (typeof saved.councilItem === `string`) appState.councilItem = saved.councilItem;
+            if (typeof saved.currentQuestion === `number`) appState.currentQuestion = saved.currentQuestion;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (Array.isArray(saved.openFaqs)) appState.openFaqs = saved.openFaqs;
+          }
+        }
+      } catch (err) {
+        // Fallback cleanly to defaults
+      }
+
+      setDoctorMode(appState.doctorMode);
+      updateTimelineDisplay();
+      filterMatrix(appState.matrixFilter);
+      if (appState.matrixHighlight) {
+        const hlBtn = document.getElementById(`btn-highlight-shifts`);
+        if (hlBtn) {
+          hlBtn.setAttribute(`aria-pressed`, `true`);
+          hlBtn.textContent = `Ocultar resumen de cambios`;
+        }
+        renderMatrix();
+      }
+      selectCouncilItem(appState.councilItem);
+      restoreFaqs();
+      renderQuiz();
+      setupScrollReveals();
+
+      // Keyboard support for SVG interactive nodes
+      document.querySelectorAll(`.svg-node`).forEach(function (node) {
+        node.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            node.click();
+          }
+        });
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
