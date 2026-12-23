@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Pedagogía de Immanuel Kant — Experiencia interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Semantic */
+      --positive: #0d7680;
+      --positive-bg: #e1eff0;
+      --warning: #8a5508;
+      --error-bg: #f9e3e2;
+      --focus: #990f3d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.4vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.18;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      border-top: var(--rule-masthead);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .masthead-edition {
+      color: var(--primary);
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+      border-left: var(--rule-column);
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 2px;
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+
+    /* Hairline columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      padding-top: var(--space-md);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+    }
+    .two-columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .two-columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-note {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      margin-block: var(--space-sm);
+      max-width: 65ch;
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .pull-quote figcaption {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons (Broadsheet square) */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 2.75rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-active {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Stage Stepper */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-tab {
+      font-family: var(--font-label);
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 2.75rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .stage-tab:hover {
+      background-color: var(--surface-container-low);
+    }
+    .stage-tab[aria-selected="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .stage-tab-num {
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+    .stage-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.2;
+    }
+    .stage-tab-status {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .stage-tab[aria-selected="true"] .stage-tab-status {
+      color: var(--on-primary);
+    }
+
+    .schematic-wrap {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+      overflow-x: auto;
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      min-width: 580px;
+      display: block;
+    }
+
+    .stage-panel {
+      padding-top: var(--space-sm);
+    }
+    .key-points-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .key-points-list li {
+      line-height: 1.5;
+    }
+    .example-callout {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .warning-callout {
+      border-left: 3px solid var(--warning);
+      padding-left: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .meta-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+
+    /* Comparison Section */
+    .comp-wrapper { container-type: inline-size; }
+    .comp-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96875rem;
+      margin-top: var(--space-md);
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+    }
+    .data-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .data-table tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    .data-table tr.is-highlighted td {
+      background-color: var(--primary-container);
+      color: var(--on-surface);
+      padding-left: var(--space-sm);
+    }
+
+    .dilemma-strip {
+      border-top: var(--rule-column);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dilemma-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Expandable Accordions */
+    .accordion-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .accordion-list {
+      border-top: var(--rule-ink);
+    }
+    .accordion-item {
+      border-bottom: var(--rule-column);
+    }
+    .accordion-item:last-child {
+      border-bottom: var(--rule-ink);
+    }
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      min-height: 2.75rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.25;
+    }
+    .accordion-trigger:hover {
+      color: var(--primary);
+    }
+    .accordion-icon {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+    .accordion-panel {
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    /* Quiz Module */
+    .quiz-shell {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .quiz-stat-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 0.375rem;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .quiz-dot {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .quiz-dot.is-current {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+    .quiz-dot.is-correct {
+      border-color: var(--positive);
+      background-color: var(--positive-bg);
+      color: var(--on-surface);
+    }
+    .quiz-dot.is-wrong {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 65ch;
+    }
+    .quiz-option {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.45;
+      padding: var(--space-md);
+      min-height: 2.75rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .quiz-option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      padding-top: var(--space-xs);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .quiz-option.selected-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .quiz-option.selected-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .quiz-option.reveal-correct {
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-left: 4px solid var(--outline);
+      background-color: var(--surface-container-low);
+      max-width: 65ch;
+    }
+    .quiz-feedback.is-positive {
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-negative {
+      border-left-color: var(--error);
+    }
+
+    .quiz-summary-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Searchable FAQ */
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 40rem;
+    }
+    .search-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .text-input {
+      flex: 1 1 16rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 2.75rem;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+    .faq-meta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .empty-state {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Final CTA Aside Object */
+    .cta-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .status-note {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      min-height: 1.5rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-2xl);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Container & Responsive Breakpoints */
+    @container (max-width: 680px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .two-columns > * {
+        border-left: 0;
+        padding-left: 0;
+        padding-right: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .two-columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .stage-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .accordion-panel {
+        grid-template-columns: 1fr;
+      }
+      .cta-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns, .two-columns, .stage-tabs, .meta-pair {
+        grid-template-columns: 1fr;
+      }
+      .columns > *, .two-columns > * {
+        border-left: 0;
+        padding-left: 0;
+        padding-right: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+        padding-bottom: var(--space-md);
+      }
+      .columns > :first-child, .two-columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .nav-link {
+        border-left: 0;
+        padding-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header>
+      <div class="masthead-line">
+        <span class="masthead-edition">Tratado de Pedagogía · Immanuel Kant (1803)</span>
+        <nav class="nav-strip" aria-label="Navegación de secciones">
+          <a class="nav-link" href="#estadios">4 Estadios</a>
+          <a class="nav-link" href="#comparacion">Física vs. Moral</a>
+          <a class="nav-link" href="#transformacion">Transformación</a>
+          <a class="nav-link" href="#autoevaluacion">Autoevaluación</a>
+          <a class="nav-link" href="#faq">Preguntas frecuentes</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <h1>«Únicamente por la educación el hombre puede llegar a ser hombre»</h1>
+        <p class="lede">
+          Síntesis interactiva de la <em>Pedagogía</em> de Immanuel Kant —recogida en sus lecciones de Königsberg por Friedrich Theodor Rink y publicada en 1803—: cómo convertir la animalidad instintiva en humanidad moralizada mediante la disciplina, la cultura, la civilidad y la autonomía del deber.
+        </p>
+
+        <div class="columns" aria-label="Cifras y referentes del tratado">
+          <div>
+            <span class="figure-label">Edición original</span>
+            <span class="figure-value">1803</span>
+            <span class="figure-note">Apuntes de F. T. Rink autorizados por Kant en Königsberg.</span>
+          </div>
+          <div>
+            <span class="figure-label">Límite natural</span>
+            <span class="figure-value">~16 años</span>
+            <span class="figure-note">Fin de la educación regular; después actúa la disciplina disimulada.</span>
+          </div>
+          <div>
+            <span class="figure-label">Fin supremo</span>
+            <span class="figure-value">4 fases</span>
+            <span class="figure-note">Disciplina, cultura, civilidad y moralización de la especie.</span>
+          </div>
+          <div>
+            <span class="figure-label">Escuela experimental</span>
+            <span class="figure-value">Dessau</span>
+            <span class="figure-note">Instituto Filantrópico de Basedow elogiado por Kant en 1776.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid" style="padding: 0; max-width: none; width: 100%;">
+      <!-- SECCIÓN 1: SECUENCIA DE DESARROLLO HUMANO -->
+      <section id="estadios" class="section-open" aria-labelledby="heading-estadios">
+        <div class="section-header">
+          <span class="section-label">Parte I · Secuencia del desarrollo humano</span>
+          <h2 id="heading-estadios">El ser humano carece de instinto: cuatro estadios para construir la razón</h2>
+        </div>
+
+        <div class="prose-stack">
+          <p>
+            A diferencia de los animales, a quienes «una razón extraña ha provisto de todo», el ser humano viene al mundo inculto y debe construir el plan de su conducta con ayuda de generaciones anteriores. Kant establece que la educación no debe conformarse con adaptar al niño al mundo presente, sino orientarse hacia un estado futuro mejor de toda la especie humana.
+          </p>
+        </div>
+
+        <!-- Stepper interactivo -->
+        <div>
+          <div class="stage-tabs" role="tablist" aria-label="Estadios de la educación según Kant">
+            <button type="button" class="stage-tab" role="tab" id="tab-stage-0" aria-selected="true" aria-controls="stage-detail-panel" onclick="selectStage(0)">
+              <span class="stage-tab-num">Estadio 01 · Negativo</span>
+              <span class="stage-tab-title">Disciplina</span>
+              <span class="stage-tab-status" id="status-stage-0">Activo</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" id="tab-stage-1" aria-selected="false" aria-controls="stage-detail-panel" onclick="selectStage(1)">
+              <span class="stage-tab-num">Estadio 02 · Positivo</span>
+              <span class="stage-tab-title">Cultura y habilidad</span>
+              <span class="stage-tab-status" id="status-stage-1">Por explorar</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" id="tab-stage-2" aria-selected="false" aria-controls="stage-detail-panel" onclick="selectStage(2)">
+              <span class="stage-tab-num">Estadio 03 · Pragmático</span>
+              <span class="stage-tab-title">Civilidad y prudencia</span>
+              <span class="stage-tab-status" id="status-stage-2">Por explorar</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" id="tab-stage-3" aria-selected="false" aria-controls="stage-detail-panel" onclick="selectStage(3)">
+              <span class="stage-tab-num">Estadio 04 · Fin último</span>
+              <span class="stage-tab-title">Moralización</span>
+              <span class="stage-tab-status" id="status-stage-3">Por explorar</span>
+            </button>
+          </div>
+
+          <!-- Diagrama esquemático SVG -->
+          <div class="schematic-wrap">
+            <svg class="schematic-svg" viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema secuencial de los cuatro estadios educativos desde la animalidad hasta la humanidad moralizada">
+              <line x1="85" y1="52" x2="735" y2="52" stroke="var(--outline-variant)" stroke-width="2" />
+              <line id="svg-progress-line" x1="85" y1="52" x2="85" y2="52" stroke="var(--primary)" stroke-width="3" />
+
+              <g style="cursor: pointer;" onclick="selectStage(0)">
+                <rect id="svg-node-0" x="20" y="24" width="140" height="56" fill="var(--primary)" stroke="var(--primary)" stroke-width="2" />
+                <text id="svg-label-0" x="90" y="48" text-anchor="middle" fill="var(--on-primary)" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700">01. DISCIPLINA</text>
+                <text id="svg-sub-0" x="90" y="66" text-anchor="middle" fill="var(--on-primary)" font-family="Source Serif 4, serif" font-size="11">Borra la animalidad</text>
+              </g>
+
+              <g style="cursor: pointer;" onclick="selectStage(1)">
+                <rect id="svg-node-1" x="225" y="24" width="150" height="56" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text id="svg-label-1" x="300" y="48" text-anchor="middle" fill="var(--on-surface)" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700">02. CULTURA</text>
+                <text id="svg-sub-1" x="300" y="66" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Source Serif 4, serif" font-size="11">Instrucción y habilidad</text>
+              </g>
+
+              <g style="cursor: pointer;" onclick="selectStage(2)">
+                <rect id="svg-node-2" x="440" y="24" width="150" height="56" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text id="svg-label-2" x="515" y="48" text-anchor="middle" fill="var(--on-surface)" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700">03. CIVILIDAD</text>
+                <text id="svg-sub-2" x="515" y="66" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Source Serif 4, serif" font-size="11">Prudencia ciudadana</text>
+              </g>
+
+              <g style="cursor: pointer;" onclick="selectStage(3)">
+                <rect id="svg-node-3" x="655" y="24" width="145" height="56" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text id="svg-label-3" x="727" y="48" text-anchor="middle" fill="var(--on-surface)" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700">04. MORALIZACIÓN</text>
+                <text id="svg-sub-3" x="727" y="66" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Source Serif 4, serif" font-size="11">Máximas del bien</text>
+              </g>
+
+              <text x="20" y="106" fill="var(--on-surface-variant)" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700">PARTIDA: INSTINTO / BARBARIE</text>
+              <text x="800" y="106" text-anchor="end" fill="var(--secondary)" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700">META: AUTONOMÍA DE LA ESPECIE</text>
+            </svg>
+          </div>
+
+          <!-- Panel de detalle del estadio -->
+          <div id="stage-detail-panel" class="stage-panel comp-wrapper" role="tabpanel" aria-live="polite">
+            <div class="two-columns">
+              <div>
+                <span class="tag" id="stage-tag">Fase negativa · Sometimiento a leyes</span>
+                <h3 id="stage-title" style="margin-top: var(--space-xs);">01. Disciplina: impedir que la animalidad ahogue a la humanidad</h3>
+                <p id="stage-summary" style="margin-top: var(--space-md);">
+                  La disciplina es meramente negativa: somete la inclinación salvaje a las leyes de la humanidad y evita que el ser humano se lance aturdido hacia el peligro. Quien carece de cultura puede ilustrar su mente más tarde; quien carece de disciplina conserva una barbarie imposible de corregir.
+                </p>
+
+                <div class="meta-pair">
+                  <div>
+                    <span class="figure-label">Figura educativa</span>
+                    <span id="stage-educator" style="font-weight: 600;">Padres, niñeras y escuela temprana</span>
+                  </div>
+                  <div>
+                    <span class="figure-label">Valor generado</span>
+                    <span id="stage-value" style="font-weight: 600;">Autocontrol frente al capricho</span>
+                  </div>
+                </div>
+
+                <div class="example-callout">
+                  <span class="figure-label" style="color: var(--primary);">Ejemplo en el tratado de Kant</span>
+                  <p id="stage-example">
+                    Al principio se envía a los niños a la escuela no para que aprendan materias complejas, sino para habituarlos a permanecer tranquilos y observar puntualmente lo ordenado, evitando que queden esclavos de sus caprichos momentáneos.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <span class="figure-label">Puntos clave del estadio</span>
+                <ul class="key-points-list" id="stage-bullets">
+                  <li>Debe aplicarse muy temprano, porque la inclinación natural a la libertad sin reglas se vuelve incorregible con los años.</li>
+                  <li>Su función es prevenir faltas y desbastar la incultura, no enseñar contenidos ni esclavizar la voluntad.</li>
+                  <li>La disciplina precede siempre a la instrucción: sin ella, todo saber posterior se apoya en el capricho.</li>
+                </ul>
+
+                <div class="warning-callout">
+                  <span class="figure-label" style="color: var(--warning);">Error pedagógico a evitar</span>
+                  <p id="stage-pitfall">
+                    Mimar al niño con ternura excesiva o ceder ante sus gritos: como ocurre en la educación de príncipes y aristócratas, nunca ser contrariado produce choque constante y fracaso al entrar en sociedad.
+                  </p>
+                </div>
+
+                <div class="btn-row" style="margin-top: var(--space-lg);">
+                  <button type="button" class="btn btn-secondary" id="btn-prev-stage" onclick="stepStage(-1)" disabled>Estadio anterior</button>
+                  <button type="button" class="btn btn-primary" id="btn-next-stage" onclick="stepStage(1)">Siguiente estadio</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: COMPARACIÓN EDUCACIÓN FÍSICA VS MORAL -->
+      <section id="comparacion" class="section-open comp-wrapper" aria-labelledby="heading-comparacion">
+        <div class="section-header">
+          <span class="section-label">Parte II · Anatomía del tratado</span>
+          <h2 id="heading-comparacion">Educación física frente a educación moral: naturaleza contra libertad</h2>
+        </div>
+
+        <div class="prose-stack">
+          <p>
+            Kant traza una frontera nítida entre lo que formamos en el ser humano como criatura natural y lo que cultivamos en él como ser libre. La educación física abarca los cuidados del cuerpo y el ejercicio mecánico o libre de las facultades del espíritu (memoria, sentidos, atención); la educación práctica o moral forma la personalidad autónoma capaz de elegir buenos fines.
+          </p>
+        </div>
+
+        <div class="comp-filter-row" role="group" aria-label="Filtrar ejes de comparación">
+          <button type="button" class="btn btn-active" id="filter-all" onclick="setCompFilter('all')">Vista completa</button>
+          <button type="button" class="btn btn-secondary" id="filter-principio" onclick="setCompFilter('principio')">Principio y sujeto</button>
+          <button type="button" class="btn btn-secondary" id="filter-metodo" onclick="setCompFilter('metodo')">Método y obediencia</button>
+          <button type="button" class="btn btn-secondary" id="filter-ejemplos" onclick="setCompFilter('ejemplos')">Ejemplos de Kant</button>
+        </div>
+
+        <div class="two-columns">
+          <div>
+            <span class="tag">Esfera de la naturaleza</span>
+            <h3 style="margin-top: var(--space-xs);">Educación física (Cuidados y cultivo natural)</h3>
+            <p style="margin-top: var(--space-sm);">
+              Comprende aquello que el ser humano comparte con los animales —manutención, abrigo sin molicie, endurecimiento corporal— junto con el entrenamiento de sentidos, memoria e ingenio. El alumno recibe la dirección de otro de modo pasivo y se apoya en el ejercicio, la costumbre moderada y la disciplina.
+            </p>
+            <ul class="key-points-list" style="margin-top: var(--space-md);">
+              <li><strong>Primera infancia negativa:</strong> no añadir artificios a la previsión natural; rechazar mantillas opresivas, andadores y corsés.</li>
+              <li><strong>Endurecimiento sano:</strong> cama fresca y dura, baños fríos, correr, saltar, lanzar al blanco y orientarse por el sol sin instrumentos superfluos.</li>
+              <li><strong>Cultivo del espíritu:</strong> distinguir la cultura libre (juego y recreo) de la cultura escolar (trabajo obligatorio que combate la ociosidad).</li>
+            </ul>
+          </div>
+
+          <div>
+            <span class="tag">Esfera de la libertad</span>
+            <h3 style="margin-top: var(--space-xs);">Educación práctica o moral (Carácter y deber)</h3>
+            <p style="margin-top: var(--space-sm);">
+              Forma al ser que obra libremente, se basta a sí mismo y adquiere un valor intrínseco ante toda la humanidad. Aquí el alumno es activo: no basta cumplir una orden externa por miedo o hábito; debe comprender la justicia de sus máximas y querer el bien porque es bueno en sí mismo.
+            </p>
+            <ul class="key-points-list" style="margin-top: var(--space-md);">
+              <li><strong>Fundar el carácter:</strong> facilidad firme para obrar según máximas subjetivas derivadas del propio entendimiento.</li>
+              <li><strong>Deberes consigo mismo y con otros:</strong> preservar la dignidad humana sin mentira ni bajeza, y venerar el derecho de toda persona.</li>
+              <li><strong>Autonomía sin sobornos:</strong> eliminar recompensas mercenarias y castigos airados que degradan la moral a simple cálculo de conveniencia.</li>
+            </ul>
+          </div>
+        </div>
+
+        <table class="data-table" aria-label="Tabla comparativa entre educación física y educación moral">
+          <thead>
+            <tr>
+              <th>Dimensión</th>
+              <th>Educación Física</th>
+              <th>Educación Práctica / Moral</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-axis="principio">
+              <td><strong>Fundamento</strong></td>
+              <td>Leyes de la naturaleza (cuerpo y facultades cognitivas).</td>
+              <td>Leyes de la libertad (voluntad guiada por la razón práctica).</td>
+            </tr>
+            <tr data-axis="principio">
+              <td><strong>Rol del alumno</strong></td>
+              <td>Pasivo: sigue la dirección y reglas impuestas por el adulto.</td>
+              <td>Activo: deduce y adopta sus propias máximas del deber.</td>
+            </tr>
+            <tr data-axis="metodo">
+              <td><strong>Tipo de coacción</strong></td>
+              <td>Coacción mecánica y disciplina temprana para evitar daños.</td>
+              <td>Coacción moral: comprensión racional del deber y respeto al derecho.</td>
+            </tr>
+            <tr data-axis="metodo">
+              <td><strong>Sanción ante faltas</strong></td>
+              <td>Obstáculos naturales y negativa irrevocable sin cólera.</td>
+              <td>Sanción moral: frialdad, desprecio ante la mentira y pérdida de estima.</td>
+            </tr>
+            <tr data-axis="ejemplos">
+              <td><strong>Ejemplos concretos</strong></td>
+              <td>Cama dura, <em>arcuccio</em> italiano, aprender a nadar, mapas y <em>Orbis pictus</em>.</td>
+              <td>Repudiar la mentira por el rubor interno; no tolerar altanería frente al pobre.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Casos interactivos de diagnóstico rápido -->
+        <div class="dilemma-strip">
+          <div>
+            <span class="figure-label">Casos prácticos de lectura</span>
+            <h3>¿Cómo responde Kant ante situaciones concretas de crianza?</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Seleccionar dilema pedagógico">
+            <button type="button" class="btn btn-active" id="dilemma-btn-0" onclick="selectDilemma(0)">Caso 1: Andadores y caídas</button>
+            <button type="button" class="btn btn-secondary" id="dilemma-btn-1" onclick="selectDilemma(1)">Caso 2: Llanto por capricho</button>
+            <button type="button" class="btn btn-secondary" id="dilemma-btn-2" onclick="selectDilemma(2)">Caso 3: Mentira y castigo físico</button>
+          </div>
+          <div class="dilemma-box" id="dilemma-output" aria-live="polite">
+            <span class="figure-label" style="color: var(--primary);" id="dilemma-sphere">Educación física negativa · Prescindir de instrumentos</span>
+            <p id="dilemma-text">
+              <strong>Situación:</strong> Un padre compra andadores y chichoneras acolchadas para evitar que su hijo caiga al aprender a caminar.<br>
+              <strong>Criterio de Kant:</strong> Es un error artificial. Los andadores aplastan el pecho tierno y las chichoneras anulan el recurso natural del niño (poner las manos al caer). Cuantos más instrumentos artificiales se usen, más dependiente será el ser humano; conviene dejarlo arrastrarse sobre mantas hasta caminar por sí mismo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: COMPONENTES EXPANDIBLES SOBRE LA TRANSFORMACIÓN MORAL -->
+      <section id="transformacion" class="section-open" aria-labelledby="heading-transformacion">
+        <div class="section-header">
+          <span class="section-label">Parte III · De la animalidad a la humanidad</span>
+          <h2 id="heading-transformacion">Cinco claves de la transformación moral y su contexto histórico</h2>
+        </div>
+
+        <figure class="pull-quote">
+          <blockquote>
+            «¿Cómo cultivar la libertad por la coacción? Yo debo acostumbrarle a sufrir una coacción en su libertad, y al mismo tiempo debo guiarle para que haga un buen uso de ella.»
+          </blockquote>
+          <figcaption>Immanuel Kant — Introducción a la Pedagogía (1803)</figcaption>
+        </figure>
+
+        <div class="accordion-controls">
+          <span class="faq-meta" id="accordion-status">1 de 5 bloques expandidos</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="toggleAllAccordions(true)">Expandir todos</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleAllAccordions(false)">Contraer todos</button>
+          </div>
+        </div>
+
+        <div class="accordion-list" id="transformation-accordions">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="acc-panel-0" id="acc-btn-0" onclick="toggleAccordion(0)">
+              <span>1. Del instinto animal a la razón propia: el enigma del aprendizaje humano</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="acc-panel-0">
+              <div class="prose-stack">
+                <p>
+                  Kant observa que los animales emplean sus fuerzas de manera regular apenas nacen, guiados por el instinto. Incluso los pájaros ofrecen un caso notable de aprendizaje: si se cambian huevos de gorrión al nido de un canario aislado, los gorriones aprenden el canto del canario y transmiten esa tradición.
+                </p>
+                <p>
+                  El ser humano carece de instinto que resuelva su conducta y exige que una generación eduque a la siguiente. Sólo mediante el arte razonado —no mecánico y ciego— de la pedagogía se desenvuelven los gérmenes para el bien depositados en la especie.
+                </p>
+              </div>
+              <div>
+                <span class="figure-label">Ideas clave</span>
+                <ul class="key-points-list">
+                  <li>No existen gérmenes para el mal en el hombre; el mal nace de no someter la naturaleza a reglas.</li>
+                  <li>El desarrollo pleno de la razón pertenece a la especie humana, no al individuo aislado.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-panel-1" id="acc-btn-1" onclick="toggleAccordion(1)">
+              <span>2. Las tres reglas para conciliar libertad y coacción legítima</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="acc-panel-1" hidden>
+              <div class="prose-stack">
+                <p>
+                  Si la educación fuera mero mecanismo sin libertad, el joven jamás sabría gobernarse al concluirla. Por eso Kant formula tres condiciones estrictas para conciliar la sumisión necesaria con el ejercicio futuro de la voluntad libre:
+                </p>
+                <p>
+                  Primero, dejar libre al niño en todo momento excepto cuando pueda dañarse (como coger un cuchillo) o estorbar la libertad ajena. Segundo, mostrarle que sólo alcanzará sus fines dejando alcanzar los suyos a los demás. Tercero, hacerle comprender que la coacción impuesta sirve precisamente para que algún día sea independiente.
+                </p>
+              </div>
+              <div>
+                <span class="figure-label">Cita de referencia</span>
+                <p class="figure-note">
+                  Kant evoca el lema de Toby en <em>Tristram Shandy</em> al soltar una mosca: «No debemos importunarnos unos a otros; el mundo es bastante grande para todos».
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-panel-2" id="acc-btn-2" onclick="toggleAccordion(2)">
+              <span>3. Trabajo frente a juego y la diferencia entre instructor y ayo</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="acc-panel-2" hidden>
+              <div class="prose-stack">
+                <p>
+                  Aunque el niño necesita horas de recreo libre, Kant rechaza la ilusión pedagógica —satirizada por Lichtenberg— de convertir todo estudio en juego. El ser humano es el único animal obligado a trabajar y debe acostumbrarse desde la escuela, entendida como una cultura coercitiva que llena el ánimo con un fin útil.
+                </p>
+                <p>
+                  Asimismo distingue entre el <strong>instructor</strong> (<em>Informator</em>), que transmite contenidos didácticos y educa para la escuela, y el <strong>ayo</strong> (<em>Hofmeister</em>), que actúa como director pragmático y educa para la vida.
+                </p>
+              </div>
+              <div>
+                <span class="figure-label">Regla metodológica</span>
+                <ul class="key-points-list">
+                  <li>Unir siempre el saber y el poder: lo que se produce por sí mismo (como dibujar mapas o aplicar reglas gramaticales) se comprende sólidamente.</li>
+                  <li>Evitar la lectura dispersa de novelas en la infancia, que debilita la memoria y distrae la atención.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-panel-3" id="acc-btn-3" onclick="toggleAccordion(3)">
+              <span>4. Moralidad autónoma, religión natural y defensa de la escuela laica</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="acc-panel-3" hidden>
+              <div class="prose-stack">
+                <p>
+                  Como explica el prólogo de Mariano Fernández Enguita, la filosofía crítica de Kant distingue entre <em>legalidad</em> (cumplir la norma por interés o temor) y <em>moralidad</em> (obrar por respeto al deber). Si se enseña al niño a evitar el vicio sólo porque Dios lo prohíbe, buscará excepciones o actuará de modo interesado.
+                </p>
+                <p>
+                  Por ello Kant propone que la formación moral preceda a la instrucción teológica: se llega a la idea de Dios desde la moralidad y no a la inversa. Para la religión universal recomienda el método socrático (extraer razones del propio alumno), reservando el método mecánico-catequístico para hechos históricos. Esta postura inspiró a los defensores de la escuela laica y neutral entre confesiones.
+                </p>
+              </div>
+              <div>
+                <span class="figure-label">Imperativo categórico</span>
+                <p class="figure-note">
+                  «Obra de tal modo que uses a la humanidad, tanto en tu persona como en la de cualquier otro, siempre como un fin al mismo tiempo y nunca solamente como un medio.»
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-panel-4" id="acc-btn-4" onclick="toggleAccordion(4)">
+              <span>5. Escuelas experimentales, Rousseau, Basedow y los límites de época</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="acc-panel-4" hidden>
+              <div class="prose-stack">
+                <p>
+                  Kant defiende la necesidad de escuelas experimentales antes de fundar escuelas normales rígidas, criticando el mecanismo ciego impuesto por el Estado en Austria. Elogia al Instituto Filantrópico de Dessau dirigido por Basedow, donde los maestros gozaban de libertad metodológica, aunque desconfía de esperar reformas duraderas de los príncipes, quienes suelen ver a sus súbditos como simples instrumentos estatales.
+                </p>
+                <p>
+                  El estudio crítico incluido en el volumen advierte también dos límites históricos relevantes: la preferencia de Kant por la iniciativa privada restringía de hecho el acceso a una minoría, y su reflexión pedagógica se orienta casi exclusivamente al varón ciudadano, excluyendo a las mujeres de la instrucción científica y del derecho político según sus textos previos de 1764 y 1797.
+                </p>
+              </div>
+              <div>
+                <span class="figure-label">Influencias ilustradas</span>
+                <ul class="key-points-list">
+                  <li><strong>Rousseau:</strong> educación negativa temprana, defensa de la primera leche materna (<em>meconium</em>) y autonomía de juicio.</li>
+                  <li><strong>Basedow:</strong> autor del <em>Libro del método</em> y fundador del <em>Filantropinum</em> de Dessau (1774).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: CUESTIONARIO DE AUTOEVALUACIÓN PEDAGÓGICA -->
+      <section id="autoevaluacion" class="section-open" aria-labelledby="heading-quiz">
+        <div class="section-header">
+          <span class="section-label">Parte IV · Autoevaluación pedagógica</span>
+          <h2 id="heading-quiz">Pon a prueba tu criterio frente a seis dilemas kantianos</h2>
+        </div>
+
+        <div class="prose-stack">
+          <p>
+            Responde estas seis situaciones basadas en los preceptos del tratado y los fragmentos pedagógicos. Tu progreso y puntuación quedan guardados automáticamente durante la sesión.
+          </p>
+        </div>
+
+        <div class="quiz-shell" id="quiz-container">
+          <div class="quiz-header-bar">
+            <div>
+              <span class="figure-label" id="quiz-step-label">Pregunta 1 de 6</span>
+              <span class="quiz-stat-num" id="quiz-score-label">Puntuación: 0 / 6</span>
+            </div>
+            <div class="quiz-dots" id="quiz-dots" role="navigation" aria-label="Selector de preguntas del cuestionario"></div>
+          </div>
+
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <div id="quiz-question-area">
+            <span class="tag" id="quiz-topic-tag">Educación física negativa</span>
+            <h3 id="quiz-question-text" style="margin-top: var(--space-xs); max-width: 60ch;">Cargando pregunta…</h3>
+            <div class="quiz-options" id="quiz-options" style="margin-top: var(--space-md);"></div>
+            <div class="quiz-feedback" id="quiz-feedback" hidden style="margin-top: var(--space-md);"></div>
+          </div>
+
+          <div class="btn-row" style="justify-content: space-between;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="moveQuiz(-1)" disabled>Anterior</button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="moveQuiz(1)">Siguiente pregunta</button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="handleResetQuiz(this)">Reiniciar cuestionario</button>
+          </div>
+
+          <div class="quiz-summary-panel" id="quiz-summary" hidden aria-live="polite">
+            <span class="figure-label" style="color: var(--primary);">Diagnóstico pedagógico completo</span>
+            <h3 id="quiz-summary-title">Resultado final</h3>
+            <p id="quiz-summary-body"></p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="downloadStudyGuide()">Exportar resumen y resultados (.txt)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: PREGUNTAS FRECUENTES BUSCABLES Y LLAMADAS A LA ACCIÓN -->
+      <section id="faq" class="section-open" aria-labelledby="heading-faq">
+        <div class="section-header">
+          <span class="section-label">Parte V · Preguntas frecuentes (FAQ)</span>
+          <h2 id="heading-faq">Dudas esenciales sobre el texto, su método y sus límites</h2>
+        </div>
+
+        <div class="search-field">
+          <label class="search-label" for="faq-search">Buscar por concepto, autor o tema (ej. Rousseau, 16 años, socrático, escuela laica)</label>
+          <div class="search-row">
+            <input type="search" id="faq-search" class="text-input" placeholder="Escribe una palabra clave…" oninput="filterFaqs(this.value)">
+            <button type="button" class="btn btn-secondary" onclick="clearFaqSearch()">Limpiar filtro</button>
+          </div>
+          <span class="faq-meta" id="faq-count">Mostrando 7 de 7 preguntas frecuentes</span>
+        </div>
+
+        <div class="accordion-list" id="faq-list"></div>
+
+        <div class="empty-state" id="faq-empty" hidden>
+          <h3>Sin coincidencias en las preguntas frecuentes</h3>
+          <p>Ninguna entrada contiene ese término. Prueba buscar por «disciplina», «Basedow», «religión», «trabajo» o «mujeres».</p>
+          <button type="button" class="btn btn-primary" onclick="clearFaqSearch()">Mostrar todas las preguntas</button>
+        </div>
+
+        <!-- Llamada a la acción final -->
+        <aside class="cta-panel" aria-labelledby="cta-heading">
+          <div class="prose-stack">
+            <span class="figure-label" style="color: var(--primary);">Síntesis operativa y llamada a la acción</span>
+            <h2 id="cta-heading">Lleva el programa kantiano a tu práctica educativa</h2>
+            <p>
+              El legado central de Kant reside en reemplazar el adiestramiento mecánico por la formación de seres capaces de pensar y actuar por principios universales.
+            </p>
+            <ul class="key-points-list">
+              <li><strong>Disciplina sin servilismo:</strong> sustituye el castigo airado y las recompensas externas por consecuencias naturales y respeto al derecho ajeno.</li>
+              <li><strong>Aprender haciendo:</strong> prioriza producir, mapear y dialogar socráticamente frente a la memorización vacía para un examen.</li>
+              <li><strong>Horizonte cosmopolita:</strong> educa pensando en una humanidad futura más justa, no en la mera comodidad inmediata.</li>
+            </ul>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <span class="figure-label">Acciones recomendadas</span>
+            <a class="btn btn-primary" href="#autoevaluacion">Completar autoevaluación pedagógica</a>
+            <button type="button" class="btn btn-secondary" onclick="downloadStudyGuide()">Descargar guía de estudio (.txt)</button>
+            <a class="btn btn-secondary" href="#estadios">Repasar los cuatro estadios</a>
+            <p class="status-note" id="cta-status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>Fuentes y edición de referencia</strong>
+      <span>
+        Basado en <em>Pedagogía</em> de Immanuel Kant (<em>Pädagogik</em>, 1803, a partir de los apuntes de clase de Friedrich Theodor Rink; traducción de Lorenzo Luzuriaga y José Luis Pascual; prólogo, cronología y notas de Mariano Fernández Enguita, junto con los artículos sobre el Instituto Filantrópico de Dessau de 1776 y los <em>Fragmentos Pedagógicos</em>).
+      </span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const STAGES_DATA = [
+      {
+        tag: `Estadio 01 · Fase negativa`,
+        title: `01. Disciplina: impedir que la animalidad ahogue a la humanidad`,
+        summary: `La disciplina es meramente negativa: somete los impulsos animales y el capricho a las leyes de la humanidad. Sin disciplina temprana, la inclinación natural hacia la libertad sin freno desemboca en barbarie permanente, imposible de corregir en la edad adulta.`,
+        educator: `Padres, nodrizas y escuela inicial`,
+        value: `Dominio propio y sujeción a reglas`,
+        example: `Kant señala que al principio se envía a los niños a la escuela no tanto para que aprendan materias complejas, sino para habituarlos a permanecer tranquilos y cumplir puntualmente lo ordenado.`,
+        bullets: [
+          `Borra la animalidad al frenar al niño antes de que se lance aturdido a los peligros.`,
+          `La falta de instrucción cultural puede remediarse tarde; la falta de disciplina nunca.`,
+          `Debe imponerse sin cólera ni humillación para no engendrar un carácter servil o disimulado.`
+        ],
+        pitfall: `Mimar en exceso o ceder ante los gritos del infante —como solía ocurrir en la educación de los aristócratas— produce frustración constante cuando el adulto choca con las normas del mundo.`
+      },
+      {
+        tag: `Estadio 02 · Fase positiva`,
+        title: `02. Cultura e instrucción: adquirir habilidad para todo fin`,
+        summary: `La cultura representa el lado positivo de la educación y comprende la instrucción y la enseñanza. Proporciona la habilidad, es decir, la posesión de facultades (leer, escribir, razonar, orientarse) aplicables a múltiples propósitos posibles.`,
+        educator: `Instructor (Informator) y maestros`,
+        value: `Valor individual y capacidad técnica`,
+        example: `Comenzar la instrucción científica por la geografía física y matemática mediante mapas y grabados (como el Orbis pictus), uniendo el saber con el hacer: se comprende mucho mejor un mapa cuando uno mismo lo dibuja.`,
+        bullets: [
+          `Algunas habilidades sirven para cualquier fin (leer, escribir); otras para fines específicos (música).`,
+          `Hay que cultivar las facultades inferiores (memoria, imaginación) siempre al servicio del entendimiento y el juicio.`,
+          `Debe separarse el tiempo libre del juego del trabajo escolar obligatorio para formar el hábito de la laboriosidad.`
+        ],
+        pitfall: `Convertir la memoria en un mero ejercicio mecánico para exámenes futuros o enseñar palabras vacías sin imágenes ni comprensión real de las reglas.`
+      },
+      {
+        tag: `Estadio 03 · Formación pragmática`,
+        title: `03. Civilidad y prudencia: integrarse en la sociedad humana`,
+        summary: `No basta con poseer habilidad técnica; la prudencia es la facultad de aplicar bien esa habilidad en el trato con otras personas. La civilidad exige buenas maneras, amabilidad, franqueza sin impertinencia y adaptación al medio social para llegar a ser ciudadano.`,
+        educator: `Ayo (Hofmeister) y vida escolar pública`,
+        value: `Valor público y ciudadanía`,
+        example: `Kant elogia la educación pública frente a la puramente doméstica porque en la escuela el joven aprende a medir sus fuerzas frente a iguales, choca con el derecho ajeno y sólo sobresale por mérito propio.`,
+        bullets: [
+          `Enseñar franqueza unida a bondad, evitando tanto la timidez huraña como la arrogancia altanera.`,
+          `Los buenos modales y la cortesía pertenecen al refinamiento final, no deben imponerse antes que la inteligencia.`,
+          `La escuela pública corrige privilegios familiares y ofrece la mejor imagen del futuro ciudadano.`
+        ],
+        pitfall: `Avergonzar constantemente al niño pequeño («¡puf, avergüénzate!») por actos triviales vuelve su carácter huraño, falso y reservado; el rubor debe reservarse para cuando miente.`
+      },
+      {
+        tag: `Estadio 04 · Fin supremo`,
+        title: `04. Moralización: obrar por máximas universales del bien`,
+        summary: `Vivimos en una época de disciplina, cultura y civilidad, pero todavía no de moralización. El hombre no debe ser sólo hábil para cualquier propósito, sino poseer un criterio moral firme para elegir exclusivamente fines buenos que puedan ser aprobados por todos.`,
+        educator: `Razón práctica autónoma del propio alumno`,
+        value: `Valor intrínseco ante toda la especie humana`,
+        example: `Cuando un niño miente, no debe aplicarse un castigo físico ni ofrecer recompensas por decir la verdad; debe tratársele con fría pérdida de estimación y hacerle comprender que la mentira es aborrecible en sí misma y destruye su dignidad.`,
+        bullets: [
+          `Se apoya en máximas comprendidas por el propio alumno, nunca en el temor servil ni en premios interesados.`,
+          `Exige deberes hacia uno mismo (dignidad interior, sobriedad, veracidad) y hacia los demás (veneración del derecho humano).`,
+          `Funda el carácter: la resolución firme de deducir la regla de las acciones desde la propia razón.`
+        ],
+        pitfall: `Basar la conducta en premios o castigos externos genera una índole mercenaria; al salir al mundo real, donde el bien no siempre recibe recompensa inmediata, esa persona obrará sólo por cálculo egoísta.`
+      }
+    ];
+
+    const DILEMMAS_DATA = [
+      {
+        sphere: `Educación física negativa · Prescindir de instrumentos`,
+        text: `<strong>Situación:</strong> Un padre compra andadores y chichoneras acolchadas para evitar que su hijo caiga al aprender a caminar.<br><strong>Criterio de Kant:</strong> Es un error artificial. Los andadores aplastan el pecho tierno y las chichoneras anulan el recurso natural del niño (poner las manos al caer). Cuantos más instrumentos artificiales se usen, más dependiente será el ser humano; conviene dejarlo arrastrarse sobre mantas hasta caminar por sí mismo.`
+      },
+      {
+        sphere: `Disciplina del espíritu · Voluntad y resistencia natural`,
+        text: `<strong>Situación:</strong> Un niño de corta edad grita furiosamente cada vez que desea un objeto y sus cuidadores corren a complacerlo para acallarlo.<br><strong>Criterio de Kant:</strong> Se pervierte su carácter y se le vuelve despótico. Debe auxiliársele cuando grita por daño real, pero ignorar el llanto por cólera y conceder lo conveniente sólo cuando lo pide amigablemente. La negativa razonada debe ser irrevocable.`
+      },
+      {
+        sphere: `Educación moral · Carácter y veracidad`,
+        text: `<strong>Situación:</strong> Un alumno miente para librarse de una tarea; el maestro le golpea con la palmeta y le exige besarle la mano como gratitud.<br><strong>Criterio de Kant:</strong> Doble error gravísimo. Exigir gratitud tras el golpe habitúa al disimulo y la falsedad, y el castigo físico no funda moralidad. La mentira debe castigarse con pérdida de estimación y frialdad moral para que el joven despierte su rubor interior.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        topic: `Educación física negativa`,
+        question: `¿Por qué desaconseja Kant el uso de mantillas apretadas, andadores y chichoneras en la primera infancia?`,
+        options: [
+          `Porque resultan demasiado costosos para la mayoría de las familias prusianas.`,
+          `Porque sustituyen las defensas naturales del niño, deforman el cuerpo y crean dependencia de instrumentos artificiales.`,
+          `Porque retrasan el aprendizaje de la lectura y la escritura mecánica.`,
+          `Porque contradicen las normas del Instituto Filantrópico de Dessau sobre el uniforme escolar.`
+        ],
+        correct: 1,
+        explanation: `Kant sostiene que la primera educación física debe ser negativa y prescindir de artificios: las mantillas causan angustia y deformaciones, los andadores dañan el pecho y las chichoneras impiden que el niño aprenda a protegerse con sus propias manos.`
+      },
+      {
+        topic: `Disciplina y libertad`,
+        question: `Según Kant, ¿qué ocurre cuando se complace todo lo que un niño exige mediante llantos y gritos?`,
+        options: [
+          `Se fortalece su autonomía de juicio y su confianza ciudadana.`,
+          `Se cultiva un espíritu libre similar al ideal de Rousseau.`,
+          `Se corrompe su corazón al habituarlo a mandar despóticamente sobre los adultos.`,
+          `Se acelera el paso de la obediencia pasiva a la moralización.`
+        ],
+        correct: 2,
+        explanation: `Para Kant, dejar que el débil mande sobre el fuerte por sus gritos es la primera corrupción del carácter: el niño se acostumbra a ver cumplidos todos sus caprichos y reacciona con furor cuando encuentra la resistencia natural de la sociedad.`
+      },
+      {
+        topic: `Trabajo frente a juego`,
+        question: `¿Cuál es la postura de Kant respecto a la idea de enseñar absolutamente todo a los niños como si fuera un juego?`,
+        options: [
+          `La aprueba por completo, porque la coacción escolar destruye el ingenio infantil.`,
+          `La rechaza: el niño necesita recreo libre, pero la escuela debe enseñarle a trabajar bajo una coacción legítima.`,
+          `La acepta únicamente para la enseñanza de la religión revelada.`,
+          `Considera que el juego sólo sirve hasta los seis años y después debe prohibirse por completo.`
+        ],
+        correct: 1,
+        explanation: `Siguiendo la crítica de Lichtenberg, Kant afirma que es absurdo tratar todo como juego. El hombre es el único animal que necesita trabajar y la escuela debe funcionar como cultura coercitiva que forme la afición al trabajo sin esclavizar al alumno.`
+      },
+      {
+        topic: `Moralización y carácter`,
+        question: `¿Cuál es el castigo más adecuado y coherente con la moralidad cuando un niño o joven miente?`,
+        options: [
+          `Aplicar un castigo físico severo y hacerle pedir perdón besando la mano del maestro.`,
+          `Prometerle una recompensa material si promete no volver a mentir.`,
+          `Acogerle con frialdad, retirarle la estimación y mostrarle que la mentira es aborrecible en sí misma.`,
+          `Ignorar el hecho, pues la mentira demuestra una imaginación viva digna de elogio.`
+        ],
+        correct: 2,
+        explanation: `La veracidad es la base del carácter. Kant rechaza premios y golpes porque generan una índole servil o mercenaria; el único castigo moral apropiado para la mentira es la pérdida de estimación y credibilidad.`
+      },
+      {
+        topic: `Religión y escuela laica`,
+        question: `¿Por qué sostiene Kant que la educación moral debe preceder a la enseñanza teológica o religiosa dogmática?`,
+        options: [
+          `Porque los niños deben evitar el vicio por su maldad intrínseca y no sólo por miedo al castigo o deseo de premio divino.`,
+          `Porque la religión carece de todo vínculo con el perfeccionamiento humano.`,
+          `Porque el método mecánico-catequístico está prohibido en todas las escuelas europeas.`,
+          `Porque los padres no tienen autoridad para hablar de moral antes de los dieciséis años.`
+        ],
+        correct: 0,
+        explanation: `Si el niño cree que el vicio sólo es malo porque Dios lo prohíbe, pensará que puede obtener excepciones. Se llega a Dios mediante la moralidad autónoma, no a la moralidad mediante el temor religioso; de ahí la defensa de una escuela neutral entre confesiones.`
+      },
+      {
+        topic: `Fin cosmopolita de la educación`,
+        question: `¿Cuál es el principio fundamental que Kant exige tener presente a quienes diseñan planes educativos?`,
+        options: [
+          `Educar conforme a las costumbres pasadas para preservar intacta la sociedad estamental.`,
+          `Educar exclusivamente para satisfacer las necesidades fiscales del Estado y del príncipe.`,
+          `Educar no conforme al estado presente, sino conforme a un estado futuro mejor posible de la especie humana.`,
+          `Delegar toda la formación moral exclusivamente en la educación doméstica privada.`
+        ],
+        correct: 2,
+        explanation: `Kant advierte que los padres suelen buscar sólo que sus hijos prosperen hoy y los príncipes ven a sus súbditos como instrumentos. Un plan educativo debe concebirse cosmopolitamente, mirando la perfección futura de toda la humanidad.`
+      }
+    ];
+
+    const FAQ_DATA = [
+      {
+        q: `¿Escribió Kant directamente la Pedagogía o cuál es el origen de este libro?`,
+        a: `Kant no fue pedagogo de profesión, pero como profesor ordinario en la Universidad de Königsberg desde 1770 debía impartir por turno la cátedra complementaria de pedagogía. Su alumno Friedrich Theodor Rink recogió los apuntes de esas lecciones y publicó la obra en 1803 con autorización expresa del filósofo.`,
+        tags: `origen 1803 rink königsberg apuntes`
+      },
+      {
+        q: `¿Hasta qué edad considera Kant que debe durar la educación regular?`,
+        a: `Aproximadamente hasta los dieciséis años, época en que la Naturaleza indica que el joven puede conducirse por sí mismo y asumir responsabilidades adultas. Pasada esa edad pueden seguir empleándose recursos de cultura y una disciplina disimulada, pero ya no la educación regular de infancia y adolescencia.`,
+        tags: `edad 16 años adolescencia duracion limite`
+      },
+      {
+        q: `¿Qué diferencia establece Kant entre un Informator (instructor) y un Hofmeister (ayo)?`,
+        a: `El instructor (Informator) es simplemente un profesor encargado de la formación escolástico-mecánica y la didáctica; educa para la escuela. El ayo (Hofmeister) es un director encargado de la formación pragmática y moral; guía la práctica de lo aprendido y educa para la vida.`,
+        tags: `informator hofmeister instructor ayo maestro`
+      },
+      {
+        q: `¿Por qué distinguía Kant entre método socrático y método mecánico-catequístico?`,
+        a: `El método socrático —inspirado en Sócrates como partero de los espíritus— extrae los conocimientos racionales del propio alumno mediante preguntas y es el adecuado para la razón, la moralidad y la religión universal. El método mecánico-catequístico conviene para contenidos históricos o de religión revelada.`,
+        tags: `socratico catequistico metodo razon historia`
+      },
+      {
+        q: `¿Por qué desconfiaba Kant de las escuelas controladas por el Estado y elogiaba Dessau?`,
+        a: `Kant observaba que los príncipes buscan el bien del Estado o la recaudación fiscal antes que el mejoramiento cosmopolita de la humanidad, criticando la rigidez de las escuelas normales austriacas. Por ello apoyó el Instituto Filantrópico de Dessau dirigido por Basedow, donde los maestros experimentaban con libertad metodológica.`,
+        tags: `estado principes dessau basedow filantropinum experimental`
+      },
+      {
+        q: `¿Por qué se asocia la pedagogía de Kant con el origen de la escuela laica?`,
+        a: `Porque al fundamentar la moralidad en la autonomía de la razón práctica y no en dogmas teológicos particulares, Kant propone postergar la instrucción confesional para no entorpecer la formación ética. Esto permitió a los reformadores del siglo XIX defender una escuela religiosamente neutral para alumnos de distintos credos.`,
+        tags: `laica religion neutral moralidad confesiones`
+      },
+      {
+        q: `¿Qué límites históricos y sesgos señala el prólogo de la edición respecto a la mujer y las clases sociales?`,
+        a: `Mariano Fernández Enguita subraya que la Pedagogía omite la educación específica de la mujer y la ciudadanía femenina: en textos de 1764 y 1797 Kant restringía a las mujeres a la esfera doméstica y les negaba formación científica y derecho al voto. Además, su preferencia por escuelas privadas frente a las públicas estatales dejaba de hecho la educación en manos de una minoría acomodada.`,
+        tags: `mujeres sesgo prologo enguita clase privada`
+      }
+    ];
+
+    const appState = {
+      activeStage: 0,
+      visitedStages: [0],
+      compFilter: 'all',
+      activeDilemma: 0,
+      quizIndex: 0,
+      quizAnswers: {},
+      expandedItems: [0],
+      faqQuery: ''
+    };
+
+    async function loadSavedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') {
+        return null;
+      }
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        return saved || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') {
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState({
+          activeStage: appState.activeStage,
+          visitedStages: appState.visitedStages,
+          compFilter: appState.compFilter,
+          activeDilemma: appState.activeDilemma,
+          quizIndex: appState.quizIndex,
+          quizAnswers: appState.quizAnswers,
+          expandedItems: appState.expandedItems
+        });
+      } catch (e) {
+        /* ignore persistence failure outside host */
+      }
+    }
+
+    function renderStage() {
+      const idx = appState.activeStage;
+      const stage = STAGES_DATA[idx];
+      if (!stage) return;
+
+      for (let i = 0; i < STAGES_DATA.length; i++) {
+        const tab = document.getElementById(`tab-stage-${i}`);
+        const status = document.getElementById(`status-stage-${i}`);
+        const rect = document.getElementById(`svg-node-${i}`);
+        const label = document.getElementById(`svg-label-${i}`);
+        const sub = document.getElementById(`svg-sub-${i}`);
+        const isCurrent = i === idx;
+        const isVisited = appState.visitedStages.indexOf(i) !== -1;
+
+        if (tab) tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        if (status) {
+          if (isCurrent) status.textContent = `Activo`;
+          else if (isVisited) status.textContent = `Explorado`;
+          else status.textContent = `Por explorar`;
+        }
+        if (rect && label && sub) {
+          if (isCurrent) {
+            rect.setAttribute('fill', 'var(--primary)');
+            rect.setAttribute('stroke', 'var(--primary)');
+            rect.setAttribute('stroke-width', '2');
+            label.setAttribute('fill', 'var(--on-primary)');
+            sub.setAttribute('fill', 'var(--on-primary)');
+          } else if (isVisited) {
+            rect.setAttribute('fill', 'var(--surface-container-low)');
+            rect.setAttribute('stroke', 'var(--secondary)');
+            rect.setAttribute('stroke-width', '1.5');
+            label.setAttribute('fill', 'var(--on-surface)');
+            sub.setAttribute('fill', 'var(--on-surface-variant)');
+          } else {
+            rect.setAttribute('fill', 'var(--background)');
+            rect.setAttribute('stroke', 'var(--outline)');
+            rect.setAttribute('stroke-width', '1.5');
+            label.setAttribute('fill', 'var(--on-surface)');
+            sub.setAttribute('fill', 'var(--on-surface-variant)');
+          }
+        }
+      }
+
+      const progressLine = document.getElementById('svg-progress-line');
+      const xStops = [85, 300, 515, 735];
+      if (progressLine) {
+        progressLine.setAttribute('x2', String(xStops[idx] || 85));
+      }
+
+      const tagEl = document.getElementById('stage-tag');
+      const titleEl = document.getElementById('stage-title');
+      const summaryEl = document.getElementById('stage-summary');
+      const educatorEl = document.getElementById('stage-educator');
+      const valueEl = document.getElementById('stage-value');
+      const exampleEl = document.getElementById('stage-example');
+      const bulletsEl = document.getElementById('stage-bullets');
+      const pitfallEl = document.getElementById('stage-pitfall');
+      const prevBtn = document.getElementById('btn-prev-stage');
+      const nextBtn = document.getElementById('btn-next-stage');
+
+      if (tagEl) tagEl.textContent = stage.tag;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (summaryEl) summaryEl.textContent = stage.summary;
+      if (educatorEl) educatorEl.textContent = stage.educator;
+      if (valueEl) valueEl.textContent = stage.value;
+      if (exampleEl) exampleEl.textContent = stage.example;
+      if (pitfallEl) pitfallEl.textContent = stage.pitfall;
+
+      if (bulletsEl) {
+        bulletsEl.innerHTML = '';
+        stage.bullets.forEach(function(item) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          bulletsEl.appendChild(li);
+        });
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === STAGES_DATA.length - 1;
+        nextBtn.textContent = idx === STAGES_DATA.length - 1 ? `Estadio final completado` : `Siguiente estadio`;
+      }
+    }
+
+    function selectStage(index) {
+      if (index < 0 || index >= STAGES_DATA.length) return;
+      appState.activeStage = index;
+      if (appState.visitedStages.indexOf(index) === -1) {
+        appState.visitedStages.push(index);
+      }
+      renderStage();
+      persistState();
+    }
+
+    function stepStage(delta) {
+      selectStage(appState.activeStage + delta);
+    }
+
+    function setCompFilter(axis) {
+      appState.compFilter = axis;
+      const filterIds = ['all', 'principio', 'metodo', 'ejemplos'];
+      filterIds.forEach(function(id) {
+        const btn = document.getElementById(`filter-${id}`);
+        if (btn) {
+          btn.className = id === axis ? 'btn btn-active' : 'btn btn-secondary';
+        }
+      });
+
+      const rows = document.querySelectorAll('.data-table tbody tr');
+      rows.forEach(function(row) {
+        const rowAxis = row.getAttribute('data-axis');
+        if (axis === 'all') {
+          row.classList.remove('is-highlighted');
+        } else if (rowAxis === axis) {
+          row.classList.add('is-highlighted');
+        } else {
+          row.classList.remove('is-highlighted');
+        }
+      });
+      persistState();
+    }
+
+    function selectDilemma(idx) {
+      const item = DILEMMAS_DATA[idx];
+      if (!item) return;
+      appState.activeDilemma = idx;
+
+      for (let i = 0; i < DILEMMAS_DATA.length; i++) {
+        const btn = document.getElementById(`dilemma-btn-${i}`);
+        if (btn) {
+          btn.className = i === idx ? 'btn btn-active' : 'btn btn-secondary';
+        }
+      }
+
+      const sphereEl = document.getElementById('dilemma-sphere');
+      const textEl = document.getElementById('dilemma-text');
+      if (sphereEl) sphereEl.textContent = item.sphere;
+      if (textEl) textEl.innerHTML = item.text;
+      persistState();
+    }
+
+    function updateAccordionStatus() {
+      const statusEl = document.getElementById('accordion-status');
+      const count = appState.expandedItems.length;
+      if (statusEl) {
+        statusEl.textContent = `${count} de 5 bloques expandidos`;
+      }
+    }
+
+    function syncAccordions() {
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`acc-btn-${i}`);
+        const panel = document.getElementById(`acc-panel-${i}`);
+        const isOpen = appState.expandedItems.indexOf(i) !== -1;
+        if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (panel) panel.hidden = !isOpen;
+      }
+      updateAccordionStatus();
+    }
+
+    function toggleAccordion(index) {
+      const pos = appState.expandedItems.indexOf(index);
+      if (pos === -1) {
+        appState.expandedItems.push(index);
+      } else {
+        appState.expandedItems.splice(pos, 1);
+      }
+      syncAccordions();
+      persistState();
+    }
+
+    function toggleAllAccordions(expandAll) {
+      appState.expandedItems = expandAll ? [0, 1, 2, 3, 4] : [];
+      syncAccordions();
+      persistState();
+    }
+
+    function computeScore() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_DATA.forEach(function(q, idx) {
+        const chosen = appState.quizAnswers[idx];
+        if (typeof chosen === 'number') {
+          answeredCount += 1;
+          if (chosen === q.correct) correctCount += 1;
+        }
+      });
+      return { correctCount: correctCount, answeredCount: answeredCount };
+    }
+
+    function renderQuiz() {
+      const idx = appState.quizIndex;
+      const q = QUIZ_DATA[idx];
+      if (!q) return;
+
+      const stats = computeScore();
+      const stepLabel = document.getElementById('quiz-step-label');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      const fillEl = document.getElementById('quiz-progress-fill');
+      const dotsEl = document.getElementById('quiz-dots');
+      const topicEl = document.getElementById('quiz-topic-tag');
+      const questionEl = document.getElementById('quiz-question-text');
+      const optionsEl = document.getElementById('quiz-options');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const summaryEl = document.getElementById('quiz-summary');
+
+      if (stepLabel) stepLabel.textContent = `Pregunta ${idx + 1} de ${QUIZ_DATA.length}`;
+      if (scoreLabel) scoreLabel.textContent = `Puntuación: ${stats.correctCount} / ${QUIZ_DATA.length} (${stats.answeredCount} respondidas)`;
+      if (fillEl) fillEl.style.width = `${Math.round((stats.answeredCount / QUIZ_DATA.length) * 100)}%`;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = '';
+        QUIZ_DATA.forEach(function(item, i) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'quiz-dot';
+          dot.textContent = String(i + 1);
+          dot.setAttribute('aria-label', `Ir a la pregunta ${i + 1}`);
+          if (i === idx) dot.classList.add('is-current');
+          if (typeof appState.quizAnswers[i] === 'number') {
+            dot.classList.add(appState.quizAnswers[i] === item.correct ? 'is-correct' : 'is-wrong');
+          }
+          dot.onclick = function() {
+            appState.quizIndex = i;
+            renderQuiz();
+          };
+          dotsEl.appendChild(dot);
+        });
+      }
+
+      if (topicEl) topicEl.textContent = q.topic;
+      if (questionEl) questionEl.textContent = q.question;
+
+      const userChoice = appState.quizAnswers[idx];
+      const hasAnswered = typeof userChoice === 'number';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (optionsEl) {
+        optionsEl.innerHTML = '';
+        q.options.forEach(function(optText, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          btn.disabled = hasAnswered;
+
+          if (hasAnswered) {
+            if (optIdx === userChoice && optIdx === q.correct) {
+              btn.classList.add('selected-correct');
+            } else if (optIdx === userChoice && optIdx !== q.correct) {
+              btn.classList.add('selected-wrong');
+            } else if (optIdx === q.correct) {
+              btn.classList.add('reveal-correct');
+            }
+          }
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'quiz-option-letter';
+          letterSpan.textContent = `${letters[optIdx]}.`;
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          btn.onclick = function() {
+            answerQuiz(optIdx);
+          };
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      if (feedbackEl) {
+        if (hasAnswered) {
+          const isRight = userChoice === q.correct;
+          feedbackEl.hidden = false;
+          feedbackEl.className = `quiz-feedback ${isRight ? 'is-positive' : 'is-negative'}`;
+          feedbackEl.innerHTML = `<strong>${isRight ? 'Respuesta correcta.' : 'Criterio a revisar.'}</strong> ${q.explanation}`;
+        } else {
+          feedbackEl.hidden = true;
+          feedbackEl.textContent = '';
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === QUIZ_DATA.length - 1;
+        nextBtn.textContent = idx === QUIZ_DATA.length - 1 ? `Última pregunta` : `Siguiente pregunta`;
+      }
+
+      if (summaryEl) {
+        if (stats.answeredCount === QUIZ_DATA.length) {
+          summaryEl.hidden = false;
+          const sTitle = document.getElementById('quiz-summary-title');
+          const sBody = document.getElementById('quiz-summary-body');
+          let verdict = `Criterio en formación`;
+          let advice = `Conviene repasar los apartados sobre disciplina temprana, rechazo de premios mercenarios y autonomía moral.`;
+          if (stats.correctCount >= 5) {
+            verdict = `Criterio autónomo consolidado (${stats.correctCount}/6)`;
+            advice = `Distingues con precisión entre educación física negativa, cultura del trabajo escolar y moralización fundada en máximas propias.`;
+          } else if (stats.correctCount >= 3) {
+            verdict = `Dominio intermedio (${stats.correctCount}/6)`;
+            advice = `Comprendes el núcleo de la disciplina kantiana, aunque conviene revisar la relación entre moralidad, religión laica y uso de instrumentos.`;
+          }
+          if (sTitle) sTitle.textContent = verdict;
+          if (sBody) sBody.textContent = advice;
+        } else {
+          summaryEl.hidden = true;
+        }
+      }
+    }
+
+    function answerQuiz(optionIndex) {
+      appState.quizAnswers[appState.quizIndex] = optionIndex;
+      renderQuiz();
+      persistState();
+    }
+
+    function moveQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next < 0 || next >= QUIZ_DATA.length) return;
+      appState.quizIndex = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reiniciar cuestionario`;
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    function renderFaqs() {
+      const listEl = document.getElementById('faq-list');
+      const countEl = document.getElementById('faq-count');
+      const emptyEl = document.getElementById('faq-empty');
+      if (!listEl) return;
+
+      const query = (appState.faqQuery || '').trim().toLowerCase();
+      const filtered = FAQ_DATA.filter(function(item) {
+        if (!query) return true;
+        const haystack = `${item.q} ${item.a} ${item.tags}`.toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      listEl.innerHTML = '';
+      if (countEl) {
+        countEl.textContent = `Mostrando ${filtered.length} de ${FAQ_DATA.length} preguntas frecuentes`;
+      }
+
+      if (filtered.length === 0) {
+        if (emptyEl) emptyEl.hidden = false;
+        return;
+      }
+      if (emptyEl) emptyEl.hidden = true;
+
+      filtered.forEach(function(item, i) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'accordion-item';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'accordion-trigger';
+        btn.setAttribute('aria-expanded', i === 0 && query !== '' ? 'true' : 'false');
+
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = item.q;
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'accordion-icon';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.textContent = '+';
+
+        const panel = document.createElement('div');
+        panel.className = 'accordion-panel';
+        panel.style.gridTemplateColumns = 'minmax(0, 1fr)';
+        panel.hidden = !(i === 0 && query !== '');
+
+        const p = document.createElement('p');
+        p.textContent = item.a;
+        panel.appendChild(p);
+
+        btn.onclick = function() {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          panel.hidden = expanded;
+        };
+
+        btn.appendChild(titleSpan);
+        btn.appendChild(iconSpan);
+        wrapper.appendChild(btn);
+        wrapper.appendChild(panel);
+        listEl.appendChild(wrapper);
+      });
+    }
+
+    function filterFaqs(value) {
+      appState.faqQuery = value;
+      renderFaqs();
+    }
+
+    function clearFaqSearch() {
+      const input = document.getElementById('faq-search');
+      if (input) input.value = '';
+      appState.faqQuery = '';
+      renderFaqs();
+    }
+
+    function buildStudyGuideText() {
+      const stats = computeScore();
+      const lines = [
+        `GUÍA DE ESTUDIO — PEDAGOGÍA DE IMMANUEL KANT (1803)`,
+        `===================================================`,
+        `Tesis central: "Únicamente por la educación el hombre puede llegar a ser hombre."`,
+        ``,
+        `1. LOS CUATRO ESTADIOS DEL DESARROLLO HUMANO`,
+        `- Disciplina (negativa): somete la animalidad y el capricho a las leyes de la humanidad.`,
+        `- Cultura (positiva): instrucción y habilidad para alcanzar cualquier fin propuesto.`,
+        `- Civilidad (pragmática): prudencia y buenas maneras para integrarse como ciudadano.`,
+        `- Moralización (fin último): obrar por máximas propias y elegir sólo fines buenos.`,
+        ``,
+        `2. EDUCACIÓN FÍSICA VS. EDUCACIÓN MORAL`,
+        `- Física: leyes de la naturaleza, cuidados sin molicie, rechazo de mantillas/andadores, cultura del trabajo escolar.`,
+        `- Moral: leyes de la libertad, formación del carácter, deber consigo mismo y con los demás, rechazo de premios mercenarios.`,
+        ``,
+        `3. TU AUTOEVALUACIÓN PEDAGÓGICA`,
+        `Preguntas respondidas: ${stats.answeredCount} de ${QUIZ_DATA.length}`,
+        `Aciertos obtenidos: ${stats.correctCount} de ${QUIZ_DATA.length}`,
+        ``,
+        `Fuente: Immanuel Kant, Pedagogía (apuntes de F. T. Rink, 1803; prólogo de M. Fernández Enguita).`
+      ];
+      return lines.join('\n');
+    }
+
+    function downloadStudyGuide() {
+      const content = buildStudyGuideText();
+      const statusEl = document.getElementById('cta-status');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'kant-pedagogia-resumen.txt'
+        });
+        if (statusEl) {
+          statusEl.textContent = `Resumen descargado como kant-pedagogia-resumen.txt.`;
+        }
+      } else {
+        if (statusEl) {
+          statusEl.textContent = `Guía generada (${content.length} caracteres). La descarga directa se habilita al ejecutarse dentro de Gemini Notebook.`;
+        }
+      }
+    }
+
+    async function initApp() {
+      const saved = await loadSavedState();
+      if (saved) {
+        if (typeof saved.activeStage === 'number') appState.activeStage = saved.activeStage;
+        if (Array.isArray(saved.visitedStages)) appState.visitedStages = saved.visitedStages;
+        if (typeof saved.compFilter === 'string') appState.compFilter = saved.compFilter;
+        if (typeof saved.activeDilemma === 'number') appState.activeDilemma = saved.activeDilemma;
+        if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+        if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+        if (Array.isArray(saved.expandedItems)) appState.expandedItems = saved.expandedItems;
+      }
+
+      renderStage();
+      setCompFilter(appState.compFilter);
+      selectDilemma(appState.activeDilemma);
+      syncAccordions();
+      renderQuiz();
+      renderFaqs();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

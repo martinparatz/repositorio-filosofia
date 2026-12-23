@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Lecciones de ética — Laboratorio interactivo sobre Immanuel Kant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #eaf1f4;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fbeae8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e4f0ea;
+      --warning: #785008;
+      --warning-container: #f7ecd2;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--border-control);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus & accessibility */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 { font-size: var(--display-size); line-height: 1.07; }
+    h2 { font-size: var(--headline-size); line-height: 1.14; }
+    h3 { font-size: var(--subhead-size); line-height: 1.24; }
+    p { margin: 0 0 var(--space-md) 0; max-width: 65ch; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.25;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.06em;
+    }
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip--petrol {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-chip--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-chip--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Hero / Masthead */
+    .hero-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 60ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--warning-container);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Figure cards & Asides */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .quote-band {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .quote-band blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .quote-band cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Progress & Index Nav */
+    .progress-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      margin-top: var(--space-md);
+    }
+    .stat-mini-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.05em;
+    }
+    .stat-mini-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .toc-link-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Section scaffolding */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-header-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .section-lead {
+      color: var(--secondary);
+      font-weight: 600;
+      max-width: 65ch;
+      margin-top: var(--space-sm);
+    }
+    .module-check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .module-check-btn[aria-pressed="true"] {
+      background: var(--positive-container);
+      color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+    }
+
+    /* Card grids */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+
+    /* Key points list */
+    .key-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .key-points li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .key-points li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Interactive Segmented Toggle / Mode Switcher */
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toggle-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-btn:hover {
+      background: var(--surface-container);
+    }
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .toggle-btn--petrol[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Search & Filter Explorer */
+    .search-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .text-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus);
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .glossary-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .glossary-latin {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Expandable Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .accordion-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--card-border);
+      background: var(--surface-container-low);
+    }
+    .accordion-panel[hidden] { display: none; }
+    .accordion-body {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Diagram SVG styling */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .tribunal-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-box-externum { fill: var(--surface-container); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .svg-box-internum { fill: var(--secondary-tint); stroke: var(--secondary); stroke-width: 1.5; }
+    .svg-box-gold { fill: var(--warning-container); stroke: var(--tertiary); stroke-width: 1.5; }
+    .svg-text-head { fill: var(--on-surface); font-family: var(--font-headline); font-weight: 600; font-size: 15px; }
+    .svg-text-label { fill: var(--secondary); font-family: var(--font-label); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .svg-text-body { fill: var(--on-surface-variant); font-family: var(--font-body); font-size: 12.5px; }
+    .svg-line { stroke: var(--outline); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+    /* Quiz styles */
+    .quiz-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option--correct {
+      background: var(--positive-container);
+      box-shadow: inset 0 0 0 1.5px var(--positive);
+    }
+    .quiz-option--wrong {
+      background: var(--error-container);
+      box-shadow: inset 0 0 0 1.5px var(--error);
+    }
+    .quiz-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .quiz-feedback--correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .quiz-feedback--wrong {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @container (min-width: 480px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+    @container (max-width: 479px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .hero-block { grid-template-columns: minmax(0, 1fr); }
+      .search-controls { grid-template-columns: minmax(0, 1fr); }
+      .section-header-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .progress-summary { grid-template-columns: minmax(0, 1fr); }
+      .figure-card, .aside-box, .diagram-frame { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD / HERO -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier Filosófico</span>
+          <span class="dossier-meta">Immanuel Kant · Lecciones de ética</span>
+        </div>
+        <span class="dossier-meta" id="reading-progress-meta">Módulos completados: 0 / 5</span>
+      </div>
+
+      <div class="hero-block">
+        <div>
+          <h1>Lecciones de ética: el laboratorio del formalismo moral</h1>
+          <p class="standfirst">
+            Antes de la <em>Fundamentación</em> y la <em>Crítica de la razón práctica</em>, Kant forjó en sus cursos universitarios la distinción entre el deber y las inclinaciones, la veracidad incondicionada y la conciencia como tribunal interior.
+          </p>
+          <div class="hero-actions">
+            <a href="#sec-laboratorio" class="btn btn-primary">Explorar los módulos de estudio</a>
+            <a href="#sec-cuestionario" class="btn btn-gold">Evaluar mis conocimientos</a>
+          </div>
+        </div>
+
+        <aside class="aside-box" aria-label="Resumen de avance y propósito">
+          <span class="tag-chip">Guía interactiva</span>
+          <h3 style="margin-top: var(--space-sm);">Qué dominarás en esta ruta</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Comprender por qué la moralidad reside en la validez universal de la regla y en el respeto a la humanidad como fin en sí misma, distinguiendo el juicio del entendimiento del móvil de la voluntad.
+          </p>
+          <div class="progress-summary">
+            <div>
+              <div class="stat-mini-label">Módulos</div>
+              <div class="stat-mini-val" id="hero-stat-modules">0 / 5</div>
+            </div>
+            <div>
+              <div class="stat-mini-label">Aciertos Quiz</div>
+              <div class="stat-mini-val" id="hero-stat-quiz">0 / 8</div>
+            </div>
+            <div>
+              <div class="stat-mini-label">Términos</div>
+              <div class="stat-mini-val" id="hero-stat-terms">10</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="toc-nav" aria-label="Índice de secciones">
+        <a class="toc-link" href="#sec-laboratorio"><span class="toc-link-num">01</span> Discernimiento y móvil</a>
+        <a class="toc-link" href="#sec-imperativos"><span class="toc-link-num">02</span> Deber vs. inclinaciones</a>
+        <a class="toc-link" href="#sec-veracidad"><span class="toc-link-num">03</span> Veracidad incondicionada</a>
+        <a class="toc-link" href="#sec-deberes"><span class="toc-link-num">04</span> Deberes propios y ajenos</a>
+        <a class="toc-link" href="#sec-conciencia"><span class="toc-link-num">05</span> Tribunal interior</a>
+        <a class="toc-link" href="#sec-cuestionario"><span class="toc-link-num">06</span> Cuestionario</a>
+        <a class="toc-link" href="#sec-faq"><span class="toc-link-num">07</span> Preguntas frecuentes</a>
+      </nav>
+    </header>
+
+    <!-- 01: EL LABORATORIO DEL FORMALISMO -->
+    <section id="sec-laboratorio" class="lesson-section" aria-labelledby="title-01">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">Fundamentos · Discernimiento, móvil y autonomía</span>
+        </div>
+        <button type="button" class="module-check-btn" id="check-mod-1" aria-pressed="false" onclick="toggleModuleComplete('mod1', this)">
+          Marcar como estudiado
+        </button>
+      </div>
+
+      <div class="section-header-grid">
+        <div>
+          <h2 id="title-01">La moralidad se discierne con el entendimiento, pero requiere un móvil para ejecutarse</h2>
+          <p class="section-lead">
+            Kant separa el juicio intelectual que distingue lo justo de la fuerza práctica —«la piedra filosofal»— capaz de mover la voluntad humana frente a los impulsos sensibles.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="figure-card">
+          <span class="tag-chip tag-chip--petrol">Principio interno</span>
+          <h3 style="margin-top: var(--space-sm);">Autonomía frente a la teología</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            La ley moral no emana de la voluntad arbitraria de un ser extraño ni de una mera prohibición externa (<em>obligatio positiva</em>). Una acción es querida por Dios porque es buena en sí misma (<em>obligatio naturalis</em>), no al revés.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag-chip">La pirueta psicológica</span>
+          <h3 style="margin-top: var(--space-sm);">Esperanza sin interés egoísta</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            El ser humano no posee una estructura tan sutil para obrar solo por fundamentos objetivos. Puede esperar ser digno de felicidad si actúa moralmente, pero nunca debe dejarse motivar por la recompensa.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag-chip tag-chip--positive">Depravación vs. error</span>
+          <h3 style="margin-top: var(--space-sm);">El defecto no está en el juicio</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            La inmoralidad no surge de un fallo intelectual del entendimiento, sino de la depravación de la voluntad o del corazón: ocurre cuando la fuerza propulsora de la sensibilidad vence sobre la del entendimiento.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Comparison: Discernimiento vs Ejecución -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="dossier-meta">Comparador interactivo de planos</span>
+            <h3>Contraste entre el plano del discernimiento y el de la ejecución</h3>
+          </div>
+          <div class="toggle-group" role="group" aria-label="Seleccionar plano moral">
+            <button type="button" class="toggle-btn toggle-btn--petrol" id="plano-btn-discernimiento" aria-pressed="true" onclick="setPlanoView('discernimiento')">
+              Plano del Discernimiento
+            </button>
+            <button type="button" class="toggle-btn toggle-btn--petrol" id="plano-btn-ejecucion" aria-pressed="false" onclick="setPlanoView('ejecucion')">
+              Plano de la Ejecución
+            </button>
+            <button type="button" class="toggle-btn toggle-btn--petrol" id="plano-btn-obligatio" aria-pressed="false" onclick="setPlanoView('obligatio')">
+              Obligatio Naturalis vs. Positiva
+            </button>
+          </div>
+        </div>
+        <div id="plano-output" class="aside-box" aria-live="polite"></div>
+      </div>
+
+      <!-- Searchable Glossary Explorer -->
+      <div class="figure-card">
+        <span class="dossier-meta">Sección buscable · Vocabulario de las Lecciones</span>
+        <h3 style="margin-top: var(--space-xs);">Explorador de conceptos técnicos</h3>
+        <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Busca un concepto en español o en su formulación latina original de las clases de Kant, o filtra por bloque temático.
+        </p>
+
+        <div class="search-controls" style="margin-top: var(--space-md);">
+          <div class="field-group">
+            <label for="glossary-search" class="field-label">Buscar término, idea o ejemplo</label>
+            <input type="search" id="glossary-search" class="text-input" placeholder="Ej.: obligatio, mentira, arbitrio, conciencia, bien supremo…" oninput="filterGlossary()">
+          </div>
+          <div class="field-group">
+            <span class="field-label">Filtrar por área</span>
+            <div class="toggle-group" role="group" aria-label="Filtrar conceptos por categoría">
+              <button type="button" class="toggle-btn btn-sm" id="cat-btn-todos" aria-pressed="true" onclick="setGlossaryCat('todos')">Todos</button>
+              <button type="button" class="toggle-btn btn-sm" id="cat-btn-imperativos" aria-pressed="false" onclick="setGlossaryCat('imperativos')">Imperativos</button>
+              <button type="button" class="toggle-btn btn-sm" id="cat-btn-deberes" aria-pressed="false" onclick="setGlossaryCat('deberes')">Deberes</button>
+              <button type="button" class="toggle-btn btn-sm" id="cat-btn-conciencia" aria-pressed="false" onclick="setGlossaryCat('conciencia')">Conciencia</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="glossary-results" class="glossary-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 02: EL DEBER FRENTE A LAS INCLINACIONES -->
+    <section id="sec-imperativos" class="lesson-section" aria-labelledby="title-02">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">Reglas prácticas · Imperativos y autocracia</span>
+        </div>
+        <button type="button" class="module-check-btn" id="check-mod-2" aria-pressed="false" onclick="toggleModuleComplete('mod2', this)">
+          Marcar como estudiado
+        </button>
+      </div>
+
+      <div>
+        <h2 id="title-02">El imperativo moral manda absolutamente, frente al cálculo pragmático y las inclinaciones</h2>
+        <p class="section-lead">
+          La voluntad humana es imperfecta y libre (<em>arbitrium liberum</em>): para obrar bien necesita una imposición objetiva (<em>Nöthigung</em>) que someta la sensibilidad a leyes universales.
+        </p>
+      </div>
+
+      <!-- Tripartite Imperatives Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Tipo de imperativo</th>
+              <th scope="col">Carácter y bondad</th>
+              <th scope="col">Relación con el fin</th>
+              <th scope="col">Ejemplo de las <em>Lecciones</em></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Reglas de la habilidad</strong><br><span class="glossary-latin">Imperativo problemático</span></td>
+              <td>Hipotético<br><span class="tag-chip">Bonitas problematica</span></td>
+              <td>Medio necesario para un fin cualquiera y arbitrario; no pertenece a la filosofía práctica sino a la técnica.</td>
+              <td>Trazar un triángulo, un cuadrado o un hexágono en geometría práctica.</td>
+            </tr>
+            <tr>
+              <td><strong>Consejos de la sagacidad</strong><br><span class="glossary-latin">Imperativo pragmático</span></td>
+              <td>Condicionado a posteriori<br><span class="tag-chip">Bonitas pragmatica</span></td>
+              <td>Medio para alcanzar el propio bienestar o felicidad; no concuerda con el albedrío ajeno ni siempre con el propio.</td>
+              <td>Ahorrar en la juventud, ser veraz en el comercio porque equivale a dinero en metálico.</td>
+            </tr>
+            <tr>
+              <td><strong>Mandatos de la moralidad</strong><br><span class="glossary-latin">Imperativo categórico</span></td>
+              <td>Incondicionado y absoluto<br><span class="tag-chip tag-chip--petrol">Bonitas moralis</span></td>
+              <td>Expresa la bondad de la acción en y por sí misma; su regla permite que todo libre arbitrio concuerde entre sí.</td>
+              <td>«No debes mentir», cualesquiera que sean las circunstancias; mantener una promesa por respeto a la regla universal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Simulator: Deber vs Inclinación -->
+      <div class="figure-card card-wrapper">
+        <span class="dossier-meta">Simulador comparativo · Deber frente a inclinaciones</span>
+        <h3 style="margin-top: var(--space-xs);">Analizador de casos: ¿Sagacidad, inclinación sensible o deber moral?</h3>
+        <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Selecciona una situación de las <em>Lecciones de ética</em> y cambia la lente de motivación para examinar si la acción posee valor moral intrínseco o solo utilidad pragmática.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-md);">
+          <div>
+            <span class="field-label">1. Elige un escenario</span>
+            <div class="toggle-group" style="margin-top: var(--space-xs);" role="group" aria-label="Escenarios morales">
+              <button type="button" class="toggle-btn btn-sm" id="sim-case-promesa" aria-pressed="true" onclick="setSimCase('promesa')">Mantener una promesa</button>
+              <button type="button" class="toggle-btn btn-sm" id="sim-case-carta" aria-pressed="false" onclick="setSimCase('carta')">Carta que encoleriza</button>
+              <button type="button" class="toggle-btn btn-sm" id="sim-case-indigente" aria-pressed="false" onclick="setSimCase('indigente')">Ayudar al indigente</button>
+              <button type="button" class="toggle-btn btn-sm" id="sim-case-apetito" aria-pressed="false" onclick="setSimCase('apetito')">Moderación ante excesos</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">2. Elige el móvil de la voluntad</span>
+            <div class="toggle-group" style="margin-top: var(--space-xs);" role="group" aria-label="Móvil de la acción">
+              <button type="button" class="toggle-btn btn-sm toggle-btn--petrol" id="sim-lens-stimuli" aria-pressed="false" onclick="setSimLens('stimuli')">Inclinación sensible (Per stimulos)</button>
+              <button type="button" class="toggle-btn btn-sm toggle-btn--petrol" id="sim-lens-sagacidad" aria-pressed="false" onclick="setSimLens('sagacidad')">Regla de sagacidad (Pragmática)</button>
+              <button type="button" class="toggle-btn btn-sm toggle-btn--petrol" id="sim-lens-moral" aria-pressed="true" onclick="setSimLens('moral')">Imperativo moral (Per motiva)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-output" class="aside-box" style="margin-top: var(--space-lg);" aria-live="polite"></div>
+      </div>
+
+      <!-- Key takeaways on Autocracia -->
+      <div class="aside-box">
+        <span class="tag-chip">Autocracia del espíritu</span>
+        <h3 style="margin-top: var(--space-sm);">Cómo someter al «pueblo interior» de las pasiones</h3>
+        <ul class="key-points" style="margin-top: var(--space-md);">
+          <li>
+            <span class="index-num">A</span>
+            <div><strong>Disciplina pragmática vs. disciplina moral:</strong> levantarse temprano o moderar el alimento por salud es disciplina prudencial; constreñir la sensibilidad según leyes éticas es la verdadera autocracia moral.</div>
+          </li>
+          <li>
+            <span class="index-num">B</span>
+            <div><strong>Suspensio judicii (aplazamiento del juicio):</strong> la fortaleza de ánimo permite postergar la respuesta cuando la cólera o la persuasión turban el juicio, en lugar de reaccionar de inmediato por impulso.</div>
+          </li>
+          <li>
+            <span class="index-num">C</span>
+            <div><strong>Sosiego estoico ante el mal físico, pesar ante el mal moral:</strong> frente a las adversidades naturales (<em>Übel</em>) cabe la serenidad; pero frente al vicio o mal moral (<em>Böse</em>) la impasibilidad vuelve abominable al carácter.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03: LA VERACIDAD COMO DEBER INCONDICIONADO -->
+    <section id="sec-veracidad" class="lesson-section" aria-labelledby="title-03">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Casuística fundacional · Veracidad y promesa</span>
+        </div>
+        <button type="button" class="module-check-btn" id="check-mod-3" aria-pressed="false" onclick="toggleModuleComplete('mod3', this)">
+          Marcar como estudiado
+        </button>
+      </div>
+
+      <div>
+        <h2 id="title-03">La veracidad armoniza todos los fines humanos; la mentira socava el pacto de la humanidad</h2>
+        <p class="section-lead">
+          «No debes mentir» constituye el ejemplo predilecto de Kant en los albores de su formalismo: quien cumple su palabra detenta un valor intrínseco inmediato, al margen del resultado.
+        </p>
+      </div>
+
+      <div class="quote-band">
+        <blockquote>
+          «La veracidad concuerda con todas mis reglas, pues una verdad concuerda con la verdad de los otros y se armoniza con cualquier fin y voluntad ajenos, de modo que cada cual puede ajustarse a ello. Sin embargo, mentir es contradictorio.»
+        </blockquote>
+        <cite>Immanuel Kant · Lecciones de ética (Moralphilosophie Collins)</cite>
+      </div>
+
+      <div class="accordion-list" aria-label="Casos prácticos expandibles sobre la veracidad">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="ver-panel-1" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">Caso 01</span>
+              <span>¿Por qué la mentira «inofensiva» o en broma sigue siendo condenable?</span>
+            </span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="ver-panel-1" class="accordion-panel">
+            <div class="accordion-body">
+              <p>Una vez que declaramos que vamos a manifestar nuestra intención a otro, rompemos el pacto tácito si no lo hacemos con veracidad. Aunque no dañe a un individuo concreto (<em>in praejudicium</em> de un particular), atenta <em>in praejudicium</em> de toda la humanidad al destruir la confianza que hace posible cualquier asociación humana.</p>
+              <p><strong>Ejemplo del texto:</strong> Si prometo regalarle a alguien una botella de vino y luego me lo tomo a risa, cometo un engaño; aunque el destinatario no tuviera derecho jurídico a exigirme el obsequio, este ya formaba idealmente parte de su patrimonio.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ver-panel-2" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">Caso 02</span>
+              <span>Diferencia entre deslealtad, falsa promesa y veracidad comercial</span>
+            </span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="ver-panel-2" class="accordion-panel" hidden>
+            <div class="accordion-body">
+              <p><strong>Veracidad en el comercio:</strong> decir la verdad para conservar clientes o reputación es solo <em>mediatamente</em> bueno según la sagacidad («tan buena como el dinero en metálico»), pero carece de valor moral interno si no se adopta por respeto a la regla universal.</p>
+              <p><strong>Deslealtad vs. engaño:</strong> el engaño supone una falsa promesa hecha sin ánimo de cumplir; la deslealtad consiste en prometer con veracidad inicial pero no cumplir hasta el punto en que resultaría satisfactorio.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ver-panel-3" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">Caso 03</span>
+              <span>El punto delicado: ¿admite Kant alguna «mentira por necesidad»?</span>
+            </span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="ver-panel-3" class="accordion-panel" hidden>
+            <div class="accordion-body">
+              <p>Kant advierte que justificar el robo, el asesinato o la mentira por mera «necesidad» dejaría las reglas morales sin criterio fijo y destruiría la moralidad. Sin embargo, en las <em>Lecciones</em> examina un supuesto límite muy preciso:</p>
+              <p><strong>Ejemplo del asaltante:</strong> si alguien me coacciona por la fuerza preguntando «¿llevas dinero encima?», mi silencio le delataría que lo llevo y responder la verdad haría que me lo arrebatara. Cuando me veo coaccionado a declarar bajo amenaza, no puedo escudarme en el silencio y sé con certeza que el interlocutor hará un uso impropio de mi declaración, la mentira aparece como defensa legítima frente a una confesión arrancada a la fuerza.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: DEBERES PARA CONSIGO MISMO VS. PARA CON LOS DEMÁS -->
+    <section id="sec-deberes" class="lesson-section" aria-labelledby="title-04">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">Arquitectura de la virtud · Dignidad y justicia</span>
+        </div>
+        <button type="button" class="module-check-btn" id="check-mod-4" aria-pressed="false" onclick="toggleModuleComplete('mod4', this)">
+          Marcar como estudiado
+        </button>
+      </div>
+
+      <div>
+        <h2 id="title-04">Los deberes para consigo mismo son el punto arquimédico de toda obligación hacia los demás</h2>
+        <p class="section-lead">
+          Quien envilece su propia condición humana pierde todo valor absoluto y queda incapacitado para cumplir sus deberes externos; entre estos últimos, la justicia prima siempre sobre la mera benevolencia.
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="figure-card">
+          <span class="tag-chip tag-chip--petrol">Valor absoluto · Internos</span>
+          <h3 style="margin-top: var(--space-sm);">Deberes para con uno mismo</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            No se fundan en el bienestar ni en la autobenevolencia (error que Kant reprocha a Wolff, Gellert y Baumgarten), sino en la <strong>autoestima</strong> y el honor interno de no degradar a la humanidad en nuestra persona.
+          </p>
+          <ul class="key-points" style="margin-top: var(--space-md);">
+            <li>
+              <span class="index-num">01</span>
+              <div><strong>Persona, no cosa:</strong> el ser humano puede disponer de su condición, pero no de su propia persona como propiedad o mercancía.</div>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <div><strong>Primacía absoluta:</strong> violarlos despoja al hombre de todo valor absoluto; observarlos es condición para respetar a otros.</div>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <div><strong>Ámbito ético, no jurídico:</strong> nadie conculca la justicia pública al obrar contra sí, pero internamente está ligado por los fines esenciales de la humanidad.</div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag-chip">Valor relativo · Externos</span>
+          <h3 style="margin-top: var(--space-sm);">Deberes para con los demás</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Solo tenemos deberes directos hacia otros seres humanos (los deberes hacia animales son indirectos, en cuanto reflejan nuestra disposición moral). Se dividen en dos órdenes estrictamente jerarquizados:
+          </p>
+          <ul class="key-points" style="margin-top: var(--space-md);">
+            <li>
+              <span class="index-num">I</span>
+              <div><strong>Justicia (<em>Obligatio passiva</em>):</strong> fundada en el derecho ajeno, sacrosanto e inviolable. Deber perfecto y exigible coactivamente (ej. pagar una deuda sin importar si el acreedor es rico o pobre).</div>
+            </li>
+            <li>
+              <span class="index-num">II</span>
+              <div><strong>Benevolencia (<em>Obligatio activa</em>):</strong> deber imperfecto y meritorio de socorrer al desdichado. Nadie puede ser forzado externamente a la magnanimidad, pero sí obligado por su propia razón.</div>
+            </li>
+            <li>
+              <span class="index-num">III</span>
+              <div><strong>Amor por principios:</strong> el amor como afecto espontáneo no puede mandarse; el amor de benevolencia (desear que el prójimo se haga digno de felicidad) sí es deber universal.</div>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Expandable Case Studies on Duties -->
+      <div class="figure-card">
+        <span class="dossier-meta">Módulo expandible · Ejemplos prácticos y límites morales</span>
+        <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Cuatro casos límite analizados por Kant en clase</h3>
+
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="deb-panel-1" onclick="toggleAccordion(this)">
+              <span class="accordion-trigger-left">
+                <span class="index-num">01</span>
+                <span>El donante injusto que construye un hospital</span>
+              </span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="deb-panel-1" class="accordion-panel" hidden>
+              <div class="accordion-body">
+                <p>Quien comete injusticias y sustrae lo suyo a muchos para luego donar su fortuna a un hospital sustituye deberes obligatorios de justicia por acciones meritorias de benevolencia. Kant sentencia que tales dádivas son delitos aún mayores cuando se ofrecen como «sobornos» para lavar la culpa: los deberes de afecto están siempre subordinados al respeto inviolable del derecho ajeno.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="deb-panel-2" onclick="toggleAccordion(this)">
+              <span class="accordion-trigger-left">
+                <span class="index-num">02</span>
+                <span>Servilismo, aceptación de favores y venta de partes del cuerpo</span>
+              </span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="deb-panel-2" class="accordion-panel" hidden>
+              <div class="accordion-body">
+                <p><strong>Servilismo y favores:</strong> quien se deja utilizar servilmente por dinero renuncia a su condición humana. Incluso aceptar favores sin extrema necesidad o sin plena confianza de amistad contrae una deuda de gratitud impagable que restringe la independencia.</p>
+                <p><strong>Integridad corporal:</strong> no está permitido vender un dedo por diez mil táleros, pues tasar una parte del cuerpo convertiría al ser humano en mercancía disponible al capricho ajeno. Lo mismo ocurre al reducir a la persona a mero objeto de placer sexual aislado de la condición humana.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="deb-panel-3" onclick="toggleAccordion(this)">
+              <span class="accordion-trigger-left">
+                <span class="index-num">03</span>
+                <span>Suicidio frente al sacrificio honrado de la vida</span>
+              </span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="deb-panel-3" class="accordion-panel" hidden>
+              <div class="accordion-body">
+                <p>El suicidio es para Kant la destrucción misma de la libertad, fundamento y máximo exponente del valor humano; quien se cree dueño de quitarse la vida se sitúa por debajo de la naturaleza animal y abre la puerta a considerarse dueño de la vida ajena. (En cambio, acortar la vida por intemperancia implica <em>culpa</em>, no <em>dolus</em> premeditado).</p>
+                <p>Sin embargo, conservar la vida no es el deber supremo: el soldado que defiende a los suyos hasta morir o quien afronta la muerte antes que cometer un acto infame actúa con dignidad, pues «más vale morir honradamente que prolongar la vida unos cuantos años mediante acciones indignas».</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="deb-panel-4" onclick="toggleAccordion(this)">
+              <span class="accordion-trigger-left">
+                <span class="index-num">04</span>
+                <span>Actividad y valor de la vida frente a la ociosidad</span>
+              </span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="deb-panel-4" class="accordion-panel" hidden>
+              <div class="accordion-body">
+                <p>Estar <em>satisfecho</em> de la vida no equivale a estar <em>harto</em> de ella. Quien colma su tiempo con acciones y quehaceres útiles siente su vitalidad y muere satisfecho sin lamentar haber vivido; el ocioso siente cada instante vacío como una eternidad y, al mirar atrás, siente que aún no ha vivido. Cultivar la diligencia («ser solícito», opuesto a indolente) es condición básica para cumplir todo deber.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: LA CONCIENCIA MORAL COMO TRIBUNAL INTERIOR -->
+    <section id="sec-conciencia" class="lesson-section" aria-labelledby="title-05">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">Psicología moral · Forum internum</span>
+        </div>
+        <button type="button" class="module-check-btn" id="check-mod-5" aria-pressed="false" onclick="toggleModuleComplete('mod5', this)">
+          Marcar como estudiado
+        </button>
+      </div>
+
+      <div>
+        <h2 id="title-05">La conciencia moral no opina: instruye un juicio obligatorio en nuestro tribunal interior</h2>
+        <p class="section-lead">
+          Más allá de la facultad especulativa de juzgar (<em>urteilen</em>), la conciencia (<em>Gewissen</em>) es un instinto natural e irresistible que procesa (<em>richten</em>), absuelve o condena incluso contra nuestro arbitrio.
+        </p>
+      </div>
+
+      <!-- Schematic Diagram: Forum Externum vs Forum Internum -->
+      <div class="diagram-frame">
+        <span class="dossier-meta">Esquema comparativo · Los dos tribunales de imputación</span>
+        <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Forum Externum (Humanum) vs. Forum Internum (Conscientiae)</h3>
+
+        <svg class="tribunal-svg" viewBox="0 0 820 265" role="img" aria-label="Esquema comparativo entre el tribunal externo humano y el tribunal interno de la conciencia moral">
+          <!-- Left Box: Forum Externum -->
+          <rect x="10" y="15" width="375" height="235" rx="6" class="svg-box-externum"></rect>
+          <text x="30" y="45" class="svg-text-label">FORUM EXTERNUM · FORUM HUMANUM</text>
+          <text x="30" y="72" class="svg-text-head">Tribunal jurídico y externo</text>
+          <text x="30" y="102" class="svg-text-body">• Objeto: actos consumados con prueba externa.</text>
+          <text x="30" y="126" class="svg-text-body">• No castiga el mero conatus (espada desenvainada</text>
+          <text x="30" y="144" class="svg-text-body">  sin haber ejecutado el crimen todavía).</text>
+          <text x="30" y="172" class="svg-text-body">• Coacción: física o legal externa (obligatio externa).</text>
+          <text x="30" y="200" class="svg-text-body">• Límite: no puede escrutar la disposición de ánimo.</text>
+          <text x="30" y="228" class="svg-text-body">• Sentencia: requiere poderío (Gewalt) legítimo.</text>
+
+          <!-- Divider -->
+          <line x1="410" y1="25" x2="410" y2="240" class="svg-line"></line>
+
+          <!-- Right Box: Forum Internum -->
+          <rect x="435" y="15" width="375" height="235" rx="6" class="svg-box-internum"></rect>
+          <text x="455" y="45" class="svg-text-label">FORUM INTERNUM · FORUM CONSCIENTIAE</text>
+          <text x="455" y="72" class="svg-text-head">Tribunal interior (representante divino)</text>
+          <text x="455" y="102" class="svg-text-body">• Objeto: intenciones ocultas y disposición de ánimo.</text>
+          <text x="455" y="126" class="svg-text-body">• Basta el propósito deliberado para ser culpable</text>
+          <text x="455" y="144" class="svg-text-body">  éticamente ante la pureza de la ley moral.</text>
+          <text x="455" y="172" class="svg-text-body">• Carácter: involuntario, insobornable e ineludible.</text>
+          <text x="455" y="200" class="svg-text-body">• Veredicto: absuelve o condena (nunca recompensa).</text>
+          <text x="455" y="228" class="svg-text-body">• Exigencia: arrepentimiento moral + reparación real.</text>
+        </svg>
+      </div>
+
+      <!-- Interactive Comparison: Conciencia vs Análogo & Patologías -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="dossier-meta">Selector interactivo · Diagnóstico de la conciencia</span>
+            <h3>Distingue la conciencia auténtica de sus falsos análogos y desviaciones</h3>
+          </div>
+          <div class="toggle-group" role="group" aria-label="Estados de la conciencia">
+            <button type="button" class="toggle-btn btn-sm" id="cons-btn-autentica" aria-pressed="true" onclick="setConcienciaView('autentica')">Conciencia auténtica</button>
+            <button type="button" class="toggle-btn btn-sm" id="cons-btn-analogo" aria-pressed="false" onclick="setConcienciaView('analogo')">Análogo (Sagacidad)</button>
+            <button type="button" class="toggle-btn btn-sm" id="cons-btn-fases" aria-pressed="false" onclick="setConcienciaView('fases')">Antes, durante y después</button>
+            <button type="button" class="toggle-btn btn-sm" id="cons-btn-desviaciones" aria-pressed="false" onclick="setConcienciaView('desviaciones')">Micrológica y melancólica</button>
+          </div>
+        </div>
+        <div id="conciencia-output" class="aside-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 06: CUESTIONARIO DE EVALUACIÓN -->
+    <section id="sec-cuestionario" class="lesson-section" aria-labelledby="title-06">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">Evaluación interactiva · 8 cuestiones sobre deontología kantiana</span>
+        </div>
+        <span class="dossier-meta" id="quiz-score-badge">Puntuación: 0 / 8</span>
+      </div>
+
+      <div>
+        <h2 id="title-06">Cuestionario de evaluación sobre moralidad y deontología</h2>
+        <p class="section-lead">
+          Pon a prueba tu comprensión de las <em>Lecciones de ética</em>. Cada respuesta ofrece retroalimentación inmediata fundamentada en los pasajes originales de Kant.
+        </p>
+      </div>
+
+      <div class="figure-card quiz-shell">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <span class="dossier-meta" id="quiz-counter">Pregunta 1 de 8</span>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="prevQuestion()" id="quiz-prev-btn">Anterior</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="nextQuestion()" id="quiz-next-btn">Siguiente</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetQuizInline(this)" id="quiz-reset-btn">Reiniciar cuestionario</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 12.5%;"></div>
+        </div>
+
+        <div id="quiz-stage"></div>
+
+        <div id="quiz-summary-panel" class="aside-box" style="display: none;" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 07: PREGUNTAS FRECUENTES Y LLAMADAS A LA ACCIÓN -->
+    <section id="sec-faq" class="lesson-section" aria-labelledby="title-07">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">07</span>
+          <span class="dossier-meta">Preguntas frecuentes (FAQ) y síntesis de estudio</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 id="title-07">Preguntas frecuentes sobre las Lecciones de ética</h2>
+        <p class="section-lead">
+          Respuestas directas a las dudas más habituales al estudiar la transición hacia el formalismo moral de Kant.
+        </p>
+      </div>
+
+      <div class="accordion-list" aria-label="Preguntas frecuentes">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-1" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">FAQ 01</span>
+              <span>¿Se basa la moralidad kantiana en obedecer la voluntad de Dios?</span>
+            </span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-1" class="accordion-panel" hidden>
+            <div class="accordion-body">
+              <p>No en el plano del discernimiento. Kant rechaza el principio teológico externo (como el de Crusius): pueblos sin una noción adecuada de Dios distinguen con claridad el deber y la fealdad de la mentira. Una acción no es buena porque Dios la mande; Dios la manda porque es buena en sí misma según la razón pura. La religión actúa como móvil auxiliar o esperanza del bien supremo, pero nunca como fundamento que define lo moral.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-2" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">FAQ 02</span>
+              <span>¿Por qué el culto religioso externo (ayunos o ritos) carece de valor moral por sí solo?</span>
+            </span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-2" class="accordion-panel" hidden>
+            <div class="accordion-body">
+              <p>Kant distingue la religión de los ritos de la religión de la intencionalidad. Los actos externos de sumisión nacen del antropomorfismo (tratar a Dios como a un príncipe ávido de honores) y no ayudan a nadie por sí mismos. El auténtico culto consiste en las disposiciones virtuosas que rigen todas las acciones de la vida.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-3" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">FAQ 03</span>
+              <span>¿Tenemos deberes morales directos hacia los animales o seres inanimados?</span>
+            </span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-3" class="accordion-panel" hidden>
+            <div class="accordion-body">
+              <p>En estas lecciones Kant critica a Baumgarten por hablar de deberes hacia seres inanimados e irracionales. Reduce todos los deberes externos a deberes para con los demás hombres: los seres inanimados están sometidos a nuestro arbitrio y los deberes respecto a los animales son indirectos, es decir, nos conciernen en cuanto afectan a nuestra propia humanidad y sensibilidad moral.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-4" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">FAQ 04</span>
+              <span>¿Puede el Estado o la ley obligarme a ser virtuoso o a amar a mi prójimo?</span>
+            </span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-4" class="accordion-panel" hidden>
+            <div class="accordion-body">
+              <p>La coacción externa (<em>forum externum</em>) solo alcanza a los deberes perfectos de justicia y derecho ajeno, como pagar una deuda o restituir una ofensa. Nadie puede ser coaccionado por otro a ser magnánimo ni a sentir afecto espontáneo; tampoco nadie puede hacerme feliz contra mi voluntad imponiéndome su idea de dicha.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-5" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">FAQ 05</span>
+              <span>¿Basta el arrepentimiento en el lecho de muerte ante el tribunal de la conciencia?</span>
+            </span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-5" class="accordion-panel" hidden>
+            <div class="accordion-body">
+              <p>No. Cuando el remordimiento surge solo ante la proximidad de la muerte, suele obedecer al temor a las secuelas y no a la aversión al vicio (como el jugador que se enfurece tras perder). Además, una sentencia de la conciencia exige dos resultados: arrepentimiento moral y acción reparadora conforme a la ley. Los llantos sin saldo de deuda ni enmienda no bastan ni <em>in foro humano</em> ni <em>in foro divino</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-6" onclick="toggleAccordion(this)">
+            <span class="accordion-trigger-left">
+              <span class="index-num">FAQ 06</span>
+              <span>¿Qué papel juega la educación según la edad en las Lecciones de ética?</span>
+            </span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-6" class="accordion-panel" hidden>
+            <div class="accordion-body">
+              <p>Kant distingue tres estadios: en la <strong>infancia</strong> se corrige con consecuencias tangibles (ej. no hacer caso al niño si miente) sin largas explicaciones; en la <strong>juventud</strong> (hacia los diez años, cuando despunta la reflexión) se ofrecen razones y principios sobre deberes civiles y filantropía; y al borde de la <strong>madurez</strong> (desde los dieciséis años) cesa la mera disciplina y se forma el carácter en el respeto a la dignidad humana propia y ajena.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to Action Footer Box -->
+      <div class="figure-card" style="background: var(--surface-container);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-lg);">
+          <div style="max-width: 58ch;">
+            <span class="dossier-pill">Acción final de estudio</span>
+            <h3 style="margin-top: var(--space-sm);">Consolida tus notas sobre el formalismo kantiano</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+              Descarga un resumen en texto plano con tus resultados del cuestionario, los módulos completados y las distinciones esenciales de las <em>Lecciones de ética</em>.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="exportStudySummary()">Descargar resumen de estudio (.txt)</button>
+            <a href="#sec-cuestionario" class="btn btn-secondary">Volver al cuestionario</a>
+          </div>
+        </div>
+        <div id="export-status" class="dossier-meta" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <div>
+        <strong>Fuentes y atribución editorial:</strong> Contenido elaborado íntegramente a partir de los pasajes de <em>Lecciones de ética</em> de Immanuel Kant (tradición textual de las lecciones de filosofía moral compiladas por Collins y Menzer, con referencias comparativas a la <em>Fundamentación</em> y la <em>Crítica de la razón práctica</em> incluidas en el texto fuente).
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA (Backtick template literals for safe quotes and apostrophes)
+    // =========================================================================
+
+    const PLANO_DATA = {
+      discernimiento: {
+        tag: `Autonomía racional · Entendimiento`,
+        title: `Plano del discernimiento (Principium dijudicationis)`,
+        body: `La razón y el entendimiento se bastan por sí solos para distinguir lo moralmente bueno de lo malo y discriminar las reglas morales frente a las pragmáticas. Este principio es intelectual e interno (<em>principium morale intellectuale internum est</em>): no depende de una tercera instancia ni de mandatos divinos arbitrarios.`,
+        example: `Ejemplo: «No debes mentir» se reconoce a priori como regla válida universalmente para todo libre arbitrio, incluso en pueblos que no poseen un concepto adecuado de Dios.`
+      },
+      ejecucion: {
+        tag: `El móvil · «La piedra filosofal»`,
+        title: `Plano de la ejecución (Principium executionis)`,
+        body: `Que el entendimiento juzgue que una acción es buena no garantiza que la ejecutemos. El ser humano carece de una estructura tan sutil como para ser movido únicamente por fundamentos objetivos. Aquí intervienen el sentimiento moral y la idea del bien supremo como móvil que vence la inercia sensible sin volver interesado el acto.`,
+        example: `Regla de oro kantiana: «Aquel que vive moralmente puede esperar ser recompensado por ello, si bien no debe dejarse motivar por esa esperanza».`
+      },
+      obligatio: {
+        tag: `Crítica a Crusius y la moral teológica`,
+        title: `Obligatio naturalis vs. Obligatio positiva`,
+        body: `La <strong>obligatio positiva</strong> nace de una ley arbitraria externa (el arbitrio de otro): manda hacer algo indiferente en sí porque fue prohibido. En cambio, la <strong>obligatio naturalis</strong> es directa y brota de la índole intrínseca de la acción misma: no miento porque sea malo en sí mismo, y el talante moral consiste en obrar por esa bondad absoluta.`,
+        example: `Distinción clave: Una acción no es justa porque Dios la quiera; Dios la quiere y la demanda precisamente porque es justa y buena en sí misma.`
+      }
+    };
+
+    const GLOSSARY_ITEMS = [
+      {
+        term: `Bonitas moralis`,
+        latin: `Bondad absoluta de la acción`,
+        cat: `imperativos`,
+        def: `Valor intrínseco inmediato de una acción libre conforme a reglas universalmente válidas, con independencia de cualquier fin apetecido.`
+      },
+      {
+        term: `Bonitas pragmatica`,
+        latin: `Bondad de la sagacidad`,
+        cat: `imperativos`,
+        def: `Utilidad condicionada de una acción como medio para conseguir nuestra propia felicidad o bienestar; no otorga valor moral interno.`
+      },
+      {
+        term: `Arbitrium liberum vs. brutum`,
+        latin: `Albedrío libre frente al animal`,
+        cat: `imperativos`,
+        def: `El animal está urgido necesariamente por estímulos sensibles (per stimulos); el hombre posee libre arbitrio y puede contenerse frente a los impulsos.`
+      },
+      {
+        term: `Necessitatio practica (Nöthigung)`,
+        latin: `Imposición objetiva del deber`,
+        cat: `imperativos`,
+        def: `Ejecución objetivamente necesaria para una voluntad humana imperfecta que experimenta resistencia sensible; Dios actúa moralmente sin imposición.`
+      },
+      {
+        term: `Suspensio judicii`,
+        latin: `Aplazamiento del juicio`,
+        cat: `imperativos`,
+        def: `Elemento clave de la autocracia del espíritu: postergar una decisión o respuesta (ej. ante una carta que encoleriza) hasta juzgar con serenidad.`
+      },
+      {
+        term: `Obligatio activa vs. passiva`,
+        latin: `Mérito frente a deuda jurídica`,
+        cat: `deberes`,
+        def: `En la activa (benevolencia) estoy obligado a la acción (socorrer al desdichado), pero no vinculado jurídicamente a él; en la passiva (justicia) estoy obligado al acreedor.`
+      },
+      {
+        term: `Deberes para consigo mismo`,
+        latin: `Punto arquimédico de la moral`,
+        cat: `deberes`,
+        def: `Deberes negativos que restringen las inclinaciones para respetar la humanidad en nuestra persona como fin y nunca como cosa; su violación destruye todo valor absoluto.`
+      },
+      {
+        term: `In praejudicium de la humanidad`,
+        latin: `Agravio al género humano`,
+        cat: `deberes`,
+        def: `Toda mentira, aunque no perjudique a un particular, infringe el derecho elemental de la humanidad al socavar la base de toda asociación humana.`
+      },
+      {
+        term: `Forum internum vs. externum`,
+        latin: `Tribunal interior frente al tribunal humano`,
+        cat: `conciencia`,
+        def: `El tribunal humano exige pruebas y actos externos; el tribunal interior (conciencia) juzga disposiciones ocultas e intenciones sin que quepa engaño ni evasión.`
+      },
+      {
+        term: `Conciencia micrológica y melancólica`,
+        latin: `Desviaciones del escrúpulo`,
+        cat: `conciencia`,
+        def: `La micrológica se obsesiona con minucias indiferentes (adiaphora) descuidando lo grave; la melancólica inventa culpas sin fundamento real y actúa como un tirano.`
+      }
+    ];
+
+    const SIM_CASES = {
+      promesa: {
+        title: `Mantener una promesa empeñada`,
+        stimuli: {
+          badge: `Sin valor moral · Dependiente del afecto`,
+          verdict: `Inclinación sensible (Per stimulos)`,
+          detail: `Si mantienes tu palabra únicamente porque te resulta grato satisfacer tu simpatía o evitar molestias inmediatas, la acción no es propiamente moral: si mañana cambiara tu estado de ánimo o nadie quisiera cumplir, la promesa serviría de bien poco.`
+        },
+        sagacidad: {
+          badge: `Bonitas pragmatica · Regla comercial`,
+          verdict: `Regla de la sagacidad (Pragmática)`,
+          detail: `Cumplir la palabra en el comercio porque la reputación de honradez «es tan buena como el dinero en metálico» hace de la veracidad un medio útil para el bienestar, pero no le confiere valor interno absoluto.`
+        },
+        moral: {
+          badge: `Bonitas moralis · Valor intrínseco inmediato`,
+          verdict: `Imperativo categórico (Per motiva)`,
+          detail: `Cuando examinas mediante el entendimiento si tu regla puede valer universalmente y cumples tu promesa deseando que todos mantengan su palabra, tu acción armoniza con todo libre arbitrio y detenta una bondad absoluta en sí misma.`
+        }
+      },
+      carta: {
+        title: `Recibir una carta que te encoleriza`,
+        stimuli: {
+          badge: `Dominio de la pasión · Riesgo de arrebato`,
+          verdict: `Impulso patológico (Per stimulos)`,
+          detail: `Contestar en el acto dejándote arrastrar por el enojo muestra ausencia de autocracia: la inclinación pasional ciega al entendimiento y te impide conservar la dignidad serena del juicio.`
+        },
+        sagacidad: {
+          badge: `Disciplina prudencial · Cálculo de consecuencias`,
+          verdict: `Regla de la sagacidad (Pragmática)`,
+          detail: `Aguardar un día para no perjudicar tus propios intereses ni empeorar una relación comercial es disciplina prudencial: el entendimiento se limita a servir a tu bienestar futuro.`
+        },
+        moral: {
+          badge: `Autocracia del espíritu · Suspensio judicii`,
+          verdict: `Dominio moral sobre sí mismo`,
+          detail: `Aplicar la <em>suspensio judicii</em> —postergar voluntariamente la respuesta hasta dejar correr unos días— demuestra fortaleza moral del alma al someter las pasiones bajo el gobierno del libre arbitrio.`
+        }
+      },
+      indigente: {
+        title: `Disponer de recursos ante alguien en indigencia`,
+        stimuli: {
+          badge: `Preferencia egoísta · Regla no universalizable`,
+          verdict: `Inclinación sensible (Diversiones)`,
+          detail: `Si prefieres gastar ese dinero en tus diversiones siendo indiferente al necesitado, tu máxima entra en contradicción con tu propio arbitrio: no querrías que otro se mostrara igual de indiferente si tú padecieras indigencia.`
+        },
+        sagacidad: {
+          badge: `Falso mérito · Soborno de la culpa`,
+          verdict: `Interés o reputación pragmática`,
+          detail: `Dar ayuda solo para ganar aplauso social o «lavar» injusticias previas carece de disposición moral; la benevolencia jamás puede usarse para evadir deberes obligatorios de justicia.`
+        },
+        moral: {
+          badge: `Obligatio activa · Amor por principios`,
+          verdict: `Benevolencia moral universalizable`,
+          detail: `Aunque el indigente no pueda exigirte jurídicamente la ayuda, la razón te obliga a la acción (<em>obligatio activa</em>) porque todos comparten los bienes del mundo y tu regla concuerda con la ley universal.`
+        }
+      },
+      apetito: {
+        title: `Moderarse frente a la comida, la bebida o el placer`,
+        stimuli: {
+          badge: `Arbitrium brutum · Degradación`,
+          verdict: `Sujeción a estímulos sensibles`,
+          detail: `A diferencia del animal que come irrefrenablemente ante el alimento, el hombre que bebe hasta perder el sentido o da rienda suelta a fantasías contra la naturaleza destruye el uso de su libertad y se hace objeto de menosprecio.`
+        },
+        sagacidad: {
+          badge: `Regla de salud · Prudencia`,
+          verdict: `Disciplina pragmática`,
+          detail: `Abstenerse de platos demasiado aderezados o bebidas nocivas solo para evitar enfermedades y conservar bienestar es una regla prudencial: atiende a las consecuencias físicas, no todavía al principio moral.`
+        },
+        moral: {
+          badge: `Autoestima · Fin primordial humano`,
+          verdict: `Deber para con uno mismo`,
+          detail: `Restringir la libertad frente a las inclinaciones para compatibilizar nuestras fuerzas con el mayor uso posible de la libertad respeta la humanidad en nuestra persona y evita que entremos en colisión con nosotros mismos.`
+        }
+      }
+    };
+
+    const CONCIENCIA_VIEWS = {
+      autentica: {
+        tag: `Tribunal interior legítimo`,
+        title: `La conciencia moral (Gewissen) como juez incorruptible`,
+        body: `Es un instinto natural —no un mero hábito adquirido por educación— que nos fuerza involuntariamente a comparecer ante un tribunal interior. A diferencia de la facultad especulativa de opinar (<em>urteilen</em>), instruye un proceso judicial (<em>richten</em>) que absuelve o condena según la pureza de la ley. Su dictamen legítimo produce dos consecuencias inseparables: arrepentimiento moral y acción reparadora.`
+      },
+      analogo: {
+        tag: `Confusión frecuente`,
+        title: `El análogo de la conciencia (reproche de la sagacidad)`,
+        body: `Muy a menudo se confunde la conciencia moral con el impulso de autoadularse o autocensurarse según las reglas de la sagacidad. El reo ante la muerte que se enfurece consigo mismo por haberse dejado atrapar <em>in fraganti</em>, o el jugador desafortunado que se tira de los pelos por apostar mal, no aborrecen el vicio en sí mismo, sino sus secuelas imprudentes.`
+      },
+      fases: {
+        tag: `Dinámica temporal del acto`,
+        title: `Antes, durante y después de la acción`,
+        body: `<strong>Antes del acto:</strong> la conciencia puede disuadir, pero su voz suena más débil porque la inclinación aún es poderosa y busca satisfacerse. <strong>Durante el acto:</strong> su vigor crece. <strong>Después del acto:</strong> satisfecha la inclinación, la pasión más fuerte languidece y deja de oponer resistencia; entonces la conciencia cobra su máximo vigor y estalla el remordimiento.`
+      },
+      desviaciones: {
+        tag: `Riesgos del escrúpulo y la costumbre`,
+        title: `Conciencia concomitante debilitada, micrológica y melancólica`,
+        body: `Quien repite el vicio (como el fumador) debilita su conciencia concomitante hasta volverla mera espectadora. La <strong>conciencia micrológica</strong> se obsesiona con minucias indiferentes (<em>adiaphora</em>, como si es lícito gastar bromas el día de los Santos Inocentes o un gesto protocolario) descuidando lo esencial. La <strong>conciencia melancólica</strong> busca culpas sin fundamento real y oficia como un tirano que acaba haciendo que el sujeto «la mande de vacaciones».`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `Según las Lecciones de ética, ¿qué papel cumple Dios respecto al discernimiento de lo bueno y lo malo?`,
+        options: [
+          `Una acción se vuelve buena únicamente porque la voluntad divina la manda de forma arbitraria.`,
+          `La razón discierne por sí misma la bondad intrínseca de la acción; Dios la manda porque es moralmente buena en sí misma.`,
+          `Solo los pueblos que conocen la teología revelada pueden distinguir la mentira de la verdad.`,
+          `La moralidad depende por completo del temor a los castigos jurídicos externos.`
+        ],
+        correct: 1,
+        explanation: `Kant rechaza la moral teológica externa (como la de Crusius): el principio moral es intelectual e interno (obligatio naturalis). La teología actúa en el plano del móvil o de la esperanza del bien supremo, pero no funda la validez del deber.`
+      },
+      {
+        q: `¿Cómo caracteriza Kant la diferencia entre un imperativo pragmático y un imperativo moral?`,
+        options: [
+          `El pragmático busca medios para un fin arbitrario cualquiera y el moral busca la felicidad individual.`,
+          `El pragmático manda a posteriori como medio para el bienestar propio; el moral manda absolutamente por la bondad intrínseca de la acción.`,
+          `Ambos son idénticos porque toda obligación deriva del cálculo comercial.`,
+          `El pragmático se aplica a Dios y el moral solo a los animales.`
+        ],
+        correct: 1,
+        explanation: `Los imperativos de la sagacidad (pragmáticos) enuncian una bonitas hypothetica condicionada a la felicidad y no sirven como regla universal. El imperativo moral enuncia una bonitas absoluta sin atender a fines particulares.`
+      },
+      {
+        q: `En la «pirueta psicológica» del bien supremo, ¿cómo debe relacionarse el agente moral con la recompensa?`,
+        options: [
+          `Debe actuar buscando ante todo su propio placer sensible.`,
+          `No debe esperar jamás felicidad alguna, pues la ley moral exige infelicidad.`,
+          `Puede esperar hacerse digno de la felicidad si vive moralmente, pero no debe dejarse motivar por esa esperanza.`,
+          `Debe sustituir el deber de justicia por donaciones piadosas.`
+        ],
+        correct: 2,
+        explanation: `Kant distingue claramente el discernimiento desinteresado (el deber por la regla universal) de la esperanza elpidológica del bien supremo como complemento que evita el desaliento humano.`
+      },
+      {
+        q: `¿Por qué considera Kant que mentir es condenable incluso cuando no perjudica a nadie en concreto?`,
+        options: [
+          `Porque la sagacidad comercial aconseja no perder clientes.`,
+          `Porque rompe el pacto tácito de declarar la intención e infringe el derecho elemental de toda la humanidad.`,
+          `Porque todo engaño conlleva automáticamente una sanción penal en el forum externum.`,
+          `Porque el mentiroso siempre olvida su propia mentira.`
+        ],
+        correct: 1,
+        explanation: `Aunque no actúe en perjuicio de un individuo concreto, quien miente actúa in praejudicium de toda la humanidad, socavando los cimientos que hacen posible cualquier asociación humana.`
+      },
+      {
+        q: `¿En qué único caso extremo contemplan las Lecciones de ética que mentir aparece como defensa?`,
+        options: [
+          `Cuando se trata de una broma protocolaria en el día de los Santos Inocentes.`,
+          `Cuando la mentira resulta más rentable en un contrato comercial.`,
+          `Cuando alguien nos coacciona por la fuerza a declarar, no podemos refugiarnos en el silencio y hará un uso impropio de nuestro testimonio.`,
+          `Siempre que el agente decida subjetivamente que se halla en apuros.`
+        ],
+        correct: 2,
+        explanation: `Kant ilustra este caso límite con el asaltante que pregunta bajo amenaza si llevamos dinero encima: si el silencio equivale a confesar que sí lo llevamos, mentir opera como defensa frente a una declaración arrancada por coacción.`
+      },
+      {
+        q: `¿Por qué ocupan los deberes para consigo mismo el primer lugar en la ética kantiana?`,
+        options: [
+          `Porque consisten en fomentar egoístamente nuestro bienestar temporal antes de ayudar a otros.`,
+          `Porque su violación despoja al hombre de todo valor absoluto y son condición previa para observar los deberes hacia los demás.`,
+          `Porque admiten coacción jurídica pública si nos perjudicamos a nosotros mismos.`,
+          `Porque permiten vender partes del cuerpo si el precio es suficientemente alto.`
+        ],
+        correct: 1,
+        explanation: `Los deberes hacia uno mismo se fundan en la autoestima y el respeto a la humanidad como fin en sí mismo, nunca como cosa. Sin esa dignidad interna, el hombre carece de valor absoluto y no puede cumplir rectamente sus deberes ajenos.`
+      },
+      {
+        q: `¿Qué diferencia esencial separa a los deberes de justicia (obligatio passiva) de los deberes de benevolencia (obligatio activa)?`,
+        options: [
+          `La justicia se funda en el derecho ajeno y admite coacción externa; la benevolencia obliga a la acción pero no permite que el beneficiario la exija por la fuerza.`,
+          `La benevolencia es siempre más importante que pagar las deudas contraídas.`,
+          `Solo la justicia depende del amor espontáneo del corazón.`,
+          `Ninguno de los dos guarda relación con los demás seres humanos.`
+        ],
+        correct: 0,
+        explanation: `Los deberes de justicia son perfectos y sagrados (p. ej. pagar al acreedor). Los de benevolencia son meritorios e imperfectos: obligan por nuestra propia razón a socorrer al desdichado, pero nunca sustituyen una injusticia previa.`
+      },
+      {
+        q: `¿Qué distingue al remordimiento del análogo de la conciencia frente a un acto imprudente?`,
+        options: [
+          `El análogo de la conciencia solo aparece en personas muy educadas.`,
+          `La sagacidad nos reprocha haber obrado imprudentemente o habernos dejado atrapar; la conciencia moral nos acusa ante el tribunal interior y exige reparación real.`,
+          `La conciencia moral reparte recompensas y premios cuando obramos bien.`,
+          `La conciencia moral puede ignorarse voluntariamente porque es una facultad arbitraria.`
+        ],
+        correct: 1,
+        explanation: `El reo sorprendido in fraganti o el jugador desafortunado lamentan su torpeza (sagacidad). En cambio, la conciencia moral es un tribunal involuntario que solo absuelve o condena, exigiendo arrepentimiento moral y cumplimiento efectivo de la ley.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+
+    const appState = {
+      completedModules: [],
+      planoView: `discernimiento`,
+      glossaryQuery: ``,
+      glossaryCat: `todos`,
+      simCase: `promesa`,
+      simLens: `moral`,
+      concienciaView: `autentica`,
+      currentQuizIndex: 0,
+      quizAnswers: {} // { "0": 1, "1": 2, ... }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback if host shim is unavailable
+      }
+    }
+
+    function updateProgressUI() {
+      const modCount = appState.completedModules.length;
+      const totalMods = 5;
+      const score = computeQuizScore();
+      const totalQuiz = QUIZ_QUESTIONS.length;
+
+      const metaEl = document.getElementById('reading-progress-meta');
+      if (metaEl) metaEl.textContent = `Módulos completados: ${modCount} / ${totalMods}`;
+
+      const heroMod = document.getElementById('hero-stat-modules');
+      if (heroMod) heroMod.textContent = `${modCount} / ${totalMods}`;
+
+      const heroQuiz = document.getElementById('hero-stat-quiz');
+      if (heroQuiz) heroQuiz.textContent = `${score} / ${totalQuiz}`;
+
+      const quizBadge = document.getElementById('quiz-score-badge');
+      if (quizBadge) quizBadge.textContent = `Puntuación: ${score} / ${totalQuiz}`;
+
+      const modMap = ['mod1', 'mod2', 'mod3', 'mod4', 'mod5'];
+      modMap.forEach((key, idx) => {
+        const btn = document.getElementById(`check-mod-${idx + 1}`);
+        if (!btn) return;
+        const done = appState.completedModules.indexOf(key) !== -1;
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+        btn.textContent = done ? `Estudiado ✓` : `Marcar como estudiado`;
+      });
+    }
+
+    function toggleModuleComplete(modId, btn) {
+      const idx = appState.completedModules.indexOf(modId);
+      if (idx === -1) {
+        appState.completedModules.push(modId);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    // =========================================================================
+    // SECTION 01: PLANO VIEW & GLOSSARY EXPLORER
+    // =========================================================================
+
+    function setPlanoView(key) {
+      if (!PLANO_DATA[key]) return;
+      appState.planoView = key;
+      const keys = ['discernimiento', 'ejecucion', 'obligatio'];
+      keys.forEach((k) => {
+        const btn = document.getElementById(`plano-btn-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+      renderPlanoView();
+      persistState();
+    }
+
+    function renderPlanoView() {
+      const out = document.getElementById('plano-output');
+      const data = PLANO_DATA[appState.planoView] || PLANO_DATA.discernimiento;
+      if (!out) return;
+      out.innerHTML = `
+        <span class="tag-chip tag-chip--petrol">${data.tag}</span>
+        <h4 style="margin-top: var(--space-sm); font-size: 1.15rem;">${data.title}</h4>
+        <p style="margin-top: var(--space-xs);">${data.body}</p>
+        <p style="margin-top: var(--space-sm); font-size: 0.9375rem; color: var(--secondary); font-weight: 600;">${data.example}</p>
+      `;
+    }
+
+    function setGlossaryCat(cat) {
+      appState.glossaryCat = cat;
+      const cats = ['todos', 'imperativos', 'deberes', 'conciencia'];
+      cats.forEach((c) => {
+        const btn = document.getElementById(`cat-btn-${c}`);
+        if (btn) btn.setAttribute('aria-pressed', c === cat ? 'true' : 'false');
+      });
+      renderGlossary();
+      persistState();
+    }
+
+    function filterGlossary() {
+      const input = document.getElementById('glossary-search');
+      if (input) {
+        appState.glossaryQuery = input.value;
+      }
+      renderGlossary();
+    }
+
+    function renderGlossary() {
+      const container = document.getElementById('glossary-results');
+      if (!container) return;
+      const q = (appState.glossaryQuery || ``).trim().toLowerCase();
+      const cat = appState.glossaryCat || `todos`;
+
+      const filtered = GLOSSARY_ITEMS.filter((item) => {
+        const matchCat = cat === `todos` || item.cat === cat;
+        const text = `${item.term} ${item.latin} ${item.def}`.toLowerCase();
+        const matchQ = !q || text.indexOf(q) !== -1;
+        return matchCat && matchQ;
+      });
+
+      const countEl = document.getElementById('hero-stat-terms');
+      if (countEl) countEl.textContent = `${filtered.length}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="aside-box" style="grid-column: 1 / -1;">
+            <strong>Sin coincidencias</strong>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">Ningún término coincide con «${escapeHtml(q)}». Prueba otra palabra clave o restablece el filtro a «Todos».</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => `
+        <article class="glossary-item">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <strong style="font-family: var(--font-headline); font-size: 1.05rem;">${item.term}</strong>
+            <span class="tag-chip">${item.cat}</span>
+          </div>
+          <span class="glossary-latin">${item.latin}</span>
+          <p style="font-size: 0.9rem; margin: 0;">${item.def}</p>
+        </article>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // SECTION 02: SIMULADOR DEBER VS INCLINACIONES
+    // =========================================================================
+
+    function setSimCase(caseKey) {
+      if (!SIM_CASES[caseKey]) return;
+      appState.simCase = caseKey;
+      const cases = ['promesa', 'carta', 'indigente', 'apetito'];
+      cases.forEach((c) => {
+        const btn = document.getElementById(`sim-case-${c}`);
+        if (btn) btn.setAttribute('aria-pressed', c === caseKey ? 'true' : 'false');
+      });
+      renderSimulator();
+      persistState();
+    }
+
+    function setSimLens(lensKey) {
+      appState.simLens = lensKey;
+      const lenses = ['stimuli', 'sagacidad', 'moral'];
+      lenses.forEach((l) => {
+        const btn = document.getElementById(`sim-lens-${l}`);
+        if (btn) btn.setAttribute('aria-pressed', l === lensKey ? 'true' : 'false');
+      });
+      renderSimulator();
+      persistState();
+    }
+
+    function renderSimulator() {
+      const out = document.getElementById('sim-output');
+      if (!out) return;
+      const scenario = SIM_CASES[appState.simCase] || SIM_CASES.promesa;
+      const result = scenario[appState.simLens] || scenario.moral;
+      let chipClass = `tag-chip`;
+      if (appState.simLens === `moral`) chipClass = `tag-chip tag-chip--positive`;
+      if (appState.simLens === `stimuli`) chipClass = `tag-chip tag-chip--error`;
+
+      out.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span class="dossier-meta">${scenario.title}</span>
+          <span class="${chipClass}">${result.badge}</span>
+        </div>
+        <h4 style="margin-top: var(--space-sm); font-size: 1.15rem;">${result.verdict}</h4>
+        <p style="margin-top: var(--space-xs);">${result.detail}</p>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 03, 04 & 07: ACCORDIONS
+    // =========================================================================
+
+    function toggleAccordion(trigger) {
+      if (!trigger) return;
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      const panelId = trigger.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (panel) {
+        if (expanded) {
+          panel.setAttribute('hidden', '');
+        } else {
+          panel.removeAttribute('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 05: CONCIENCIA VIEWS
+    // =========================================================================
+
+    function setConcienciaView(key) {
+      if (!CONCIENCIA_VIEWS[key]) return;
+      appState.concienciaView = key;
+      const keys = ['autentica', 'analogo', 'fases', 'desviaciones'];
+      keys.forEach((k) => {
+        const btn = document.getElementById(`cons-btn-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+      renderConcienciaView();
+      persistState();
+    }
+
+    function renderConcienciaView() {
+      const out = document.getElementById('conciencia-output');
+      if (!out) return;
+      const data = CONCIENCIA_VIEWS[appState.concienciaView] || CONCIENCIA_VIEWS.autentica;
+      out.innerHTML = `
+        <span class="tag-chip tag-chip--petrol">${data.tag}</span>
+        <h4 style="margin-top: var(--space-sm); font-size: 1.15rem;">${data.title}</h4>
+        <p style="margin-top: var(--space-xs);">${data.body}</p>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 06: QUIZ ENGINE
+    // =========================================================================
+
+    function computeQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const ans = appState.quizAnswers[String(idx)];
+        if (typeof ans === 'number' && ans === q.correct) {
+          score += 1;
+        }
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const stage = document.getElementById('quiz-stage');
+      const counter = document.getElementById('quiz-counter');
+      const fill = document.getElementById('quiz-progress-fill');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const summaryPanel = document.getElementById('quiz-summary-panel');
+      if (!stage) return;
+
+      const idx = Math.max(0, Math.min(appState.currentQuizIndex, QUIZ_QUESTIONS.length - 1));
+      appState.currentQuizIndex = idx;
+      const item = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[String(idx)];
+      const answered = typeof chosen === 'number';
+
+      if (counter) counter.textContent = `Pregunta ${idx + 1} de ${QUIZ_QUESTIONS.length}`;
+      if (fill) fill.style.width = `${((idx + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `Ver resultado final` : `Siguiente`;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optionsHtml = item.options.map((opt, oIdx) => {
+        let cls = `quiz-option`;
+        if (answered) {
+          if (oIdx === item.correct) cls += ` quiz-option--correct`;
+          else if (oIdx === chosen) cls += ` quiz-option--wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="selectQuizOption(${idx}, ${oIdx})">
+            <span class="quiz-letter">${letters[oIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = ``;
+      if (answered) {
+        const isCorrect = chosen === item.correct;
+        feedbackHtml = `
+          <div class="quiz-feedback ${isCorrect ? 'quiz-feedback--correct' : 'quiz-feedback--wrong'}" role="status">
+            <strong>${isCorrect ? `Respuesta correcta.` : `Respuesta incorrecta.`}</strong>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">${item.explanation}</p>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <h3 style="font-size: 1.25rem; margin-bottom: var(--space-md);">${item.q}</h3>
+        <div class="quiz-option-list">${optionsHtml}</div>
+        <div style="margin-top: var(--space-md);">${feedbackHtml}</div>
+      `;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      if (summaryPanel) {
+        if (answeredCount === QUIZ_QUESTIONS.length) {
+          const score = computeQuizScore();
+          let levelText = `Nivel inicial: conviene repasar los módulos de imperativos y deberes hacia uno mismo.`;
+          if (score >= 7) levelText = `Dominio sobresaliente: distingues con precisión el discernimiento intelectual, la veracidad absoluta y el tribunal interior.`;
+          else if (score >= 5) levelText = `Buen aprovechamiento: comprendes las bases del deber kantiano, con margen para afinar las distinciones casuísticas.`;
+
+          summaryPanel.style.display = 'block';
+          summaryPanel.innerHTML = `
+            <span class="tag-chip tag-chip--positive">Evaluación completada</span>
+            <h4 style="margin-top: var(--space-sm); font-size: 1.15rem;">Resultado global: ${score} de ${QUIZ_QUESTIONS.length} aciertos</h4>
+            <p style="margin-top: var(--space-xs);">${levelText}</p>
+          `;
+        } else {
+          summaryPanel.style.display = 'none';
+        }
+      }
+
+      updateProgressUI();
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      if (typeof appState.quizAnswers[String(qIdx)] === 'number') return;
+      appState.quizAnswers[String(qIdx)] = oIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function prevQuestion() {
+      if (appState.currentQuizIndex > 0) {
+        appState.currentQuizIndex -= 1;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentQuizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.currentQuizIndex += 1;
+        renderQuiz();
+        persistState();
+      } else {
+        const summary = document.getElementById('quiz-summary-panel');
+        if (summary) {
+          summary.style.display = 'block';
+          if (Object.keys(appState.quizAnswers).length < QUIZ_QUESTIONS.length) {
+            const score = computeQuizScore();
+            const answeredCount = Object.keys(appState.quizAnswers).length;
+            summary.innerHTML = `
+              <span class="tag-chip">Cuestionario en curso</span>
+              <h4 style="margin-top: var(--space-sm);">Has respondido ${answeredCount} de ${QUIZ_QUESTIONS.length} preguntas (${score} aciertos)</h4>
+              <p style="margin-top: var(--space-xs);">Usa «Anterior» para completar las preguntas pendientes y ver tu diagnóstico definitivo.</p>
+            `;
+          }
+          summary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+
+    function resetQuizInline(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmar reinicio`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reiniciar cuestionario`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reiniciar cuestionario`;
+      appState.quizAnswers = {};
+      appState.currentQuizIndex = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // EXPORT SUMMARY
+    // =========================================================================
+
+    function exportStudySummary() {
+      const score = computeQuizScore();
+      const answered = Object.keys(appState.quizAnswers).length;
+      const mods = appState.completedModules.length;
+      const text = [
+        `GUÍA DE ESTUDIO — LECCIONES DE ÉTICA (IMMANUEL KANT)`,
+        `====================================================`,
+        `Módulos marcados como estudiados: ${mods} de 5`,
+        `Cuestionario de deontología: ${score} aciertos (${answered} de ${QUIZ_QUESTIONS.length} respondidas)`,
+        ``,
+        `SÍNTESIS DE PUNTOS CLAVE:`,
+        `1. Discernimiento vs. Móvil: La razón distingue el bien por principio interno (obligatio naturalis); la voluntad humana necesita respeto y esperanza del bien supremo sin motivarse por recompensa.`,
+        `2. Tres Imperativos: Habilidad (problemático), Sagacidad (pragmático / felicidad) y Moralidad (categórico / bondad absoluta).`,
+        `3. Veracidad: «No debes mentir» armoniza todo libre arbitrio; mentir daña in praejudicium a la humanidad entera.`,
+        `4. Deberes: Los deberes para consigo mismo (autoestima y humanidad como fin) fundamentan los deberes ajenos; la justicia (obligatio passiva) prima sobre la benevolencia (obligatio activa).`,
+        `5. Conciencia Moral (Gewissen): Tribunal interior ineludible que juzga las intenciones y exige arrepentimiento moral y reparación efectiva.`
+      ].join('\n');
+
+      const statusEl = document.getElementById('export-status');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'resumen-lecciones-etica-kant.txt'
+        });
+        if (statusEl) statusEl.textContent = `Archivo descargado: resumen-lecciones-etica-kant.txt`;
+      } else {
+        if (statusEl) statusEl.textContent = `Resumen listo (${mods}/5 módulos · ${score}/${QUIZ_QUESTIONS.length} aciertos).`;
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION & STATE RESTORE
+    // =========================================================================
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+            if (saved.planoView && PLANO_DATA[saved.planoView]) appState.planoView = saved.planoView;
+            if (typeof saved.glossaryQuery === 'string') appState.glossaryQuery = saved.glossaryQuery;
+            if (saved.glossaryCat) appState.glossaryCat = saved.glossaryCat;
+            if (saved.simCase && SIM_CASES[saved.simCase]) appState.simCase = saved.simCase;
+            if (saved.simLens) appState.simLens = saved.simLens;
+            if (saved.concienciaView && CONCIENCIA_VIEWS[saved.concienciaView]) appState.concienciaView = saved.concienciaView;
+            if (typeof saved.currentQuizIndex === 'number') appState.currentQuizIndex = saved.currentQuizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults
+      }
+
+      const searchInput = document.getElementById('glossary-search');
+      if (searchInput) searchInput.value = appState.glossaryQuery;
+
+      setPlanoView(appState.planoView);
+      setGlossaryCat(appState.glossaryCat);
+      setSimCase(appState.simCase);
+      setSimLens(appState.simLens);
+      setConcienciaView(appState.concienciaView);
+      renderQuiz();
+      updateProgressUI();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore if outside host
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
